@@ -1,0 +1,1325 @@
+{
+  "source": "Group Facebook công khai Trường Đại học Hải Phòng (sinhvien.dhhp, ~49.000 thành viên)",
+  "period": "2024-12-30 -> 2026-12-15",
+  "ref_date": "2026-10-20",
+  "provider": "bm25",
+  "corpus_note": "Kho 7 văn bản quy chế mô phỏng chuẩn hóa (MOCK demonstration corpus); trong đó QD-DKHP-HPU-2026 và QD-CCDR-HPU-2026 được biên soạn sau khi khảo sát 500 bài đăng.",
+  "environment": {
+    "python": "3.14.8",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD"
+  },
+  "corpus_documents": 7,
+  "corpus_chunks": 73,
+  "overall": {
+    "questions_total": 217,
+    "posts_total": 500,
+    "questions_answered": 29,
+    "posts_answered": 76,
+    "question_coverage_rate": 0.1336,
+    "post_coverage_rate": 0.152,
+    "avg_latency_ms": 102.253,
+    "median_latency_ms": 79.115
+  },
+  "enrolled_academic_domain": {
+    "questions_total": 105,
+    "posts_total": 188,
+    "questions_answered": 29,
+    "posts_answered": 76,
+    "question_coverage_rate": 0.2762,
+    "post_coverage_rate": 0.4043
+  },
+  "out_of_scope_domain": {
+    "questions_total": 112,
+    "posts_total": 312,
+    "questions_answered_false_positives": 0,
+    "posts_answered_false_positives": 0,
+    "oos_false_positive_question_rate": 0.0,
+    "safe_refusal_question_rate": 1.0,
+    "safe_refusal_post_rate": 1.0
+  },
+  "gold_evaluation": {
+    "gold_answerable_questions": 29,
+    "gold_answerable_posts": 76,
+    "gold_answered_questions": 29,
+    "gold_answered_posts": 76,
+    "article_exact_questions": 29,
+    "article_exact_posts": 76,
+    "article_exact_question_rate": 1.0,
+    "article_exact_post_rate": 1.0,
+    "primary_citation_in_gold_questions": 29,
+    "strict_clause_exact_questions": 27,
+    "strict_clause_exact_posts": 69,
+    "strict_clause_exact_question_rate": 0.931,
+    "strict_clause_exact_post_rate": 0.9079,
+    "partial_clause_items": [
+      {
+        "id": "FP104",
+        "frequency": 4,
+        "question": "Chứng chỉ MOS có quy đổi chuẩn đầu ra Tin học được không? TOEIC quy đổi chuẩn đầu ra tiếng Anh cần bao nhiêu điểm?",
+        "gold_citations": [
+          {
+            "rid": "QD-CCDR-HPU-2026",
+            "aid": "Điều 3",
+            "clauses": [
+              "1"
+            ]
+          },
+          {
+            "rid": "QD-CCDR-HPU-2026",
+            "aid": "Điều 2",
+            "clauses": [
+              "1"
+            ]
+          }
+        ],
+        "predicted_citations": [
+          {
+            "rid": "QD-CCDR-HPU-2026",
+            "aid": "Điều 3",
+            "clauses": [
+              "1"
+            ]
+          },
+          {
+            "rid": "QD-CCDR-HPU-2026",
+            "aid": "Điều 2",
+            "clauses": [
+              "2"
+            ]
+          }
+        ],
+        "missing_clauses": [
+          "QD-CCDR-HPU-2026 Điều 2 Khoản 1"
+        ]
+      },
+      {
+        "id": "FP105",
+        "frequency": 3,
+        "question": "Trường có thi/kiểm tra tiếng Anh đầu vào không? Chuẩn đầu ra tiếng Anh cần TOEIC/IELTS bao nhiêu điểm?",
+        "gold_citations": [
+          {
+            "rid": "QD-CCDR-HPU-2026",
+            "aid": "Điều 1",
+            "clauses": [
+              "1"
+            ]
+          },
+          {
+            "rid": "QD-CCDR-HPU-2026",
+            "aid": "Điều 2",
+            "clauses": [
+              "1"
+            ]
+          }
+        ],
+        "predicted_citations": [
+          {
+            "rid": "QD-CCDR-HPU-2026",
+            "aid": "Điều 1",
+            "clauses": [
+              "1"
+            ]
+          },
+          {
+            "rid": "QD-CCDR-HPU-2026",
+            "aid": "Điều 2",
+            "clauses": [
+              "2"
+            ]
+          }
+        ],
+        "missing_clauses": [
+          "QD-CCDR-HPU-2026 Điều 2 Khoản 1"
+        ]
+      }
+    ],
+    "unanswerable_questions_total": 188,
+    "unanswerable_posts_total": 424,
+    "intra_domain_unanswerable_questions": 76,
+    "intra_domain_false_positive_questions": 0,
+    "all_unanswerable_false_positive_questions": 0,
+    "ungrounded_false_positives": []
+  },
+  "by_category": [
+    {
+      "category": "Tuyển sinh & nhập học",
+      "in_academic_scope_domain": false,
+      "questions_total": 68,
+      "posts_total": 223,
+      "gold_answerable_questions": 0,
+      "gold_answerable_posts": 0,
+      "questions_answered": 0,
+      "posts_answered": 0,
+      "gold_article_exact_questions": 0,
+      "gold_article_exact_posts": 0,
+      "gold_clause_exact_questions": 0,
+      "gold_clause_exact_posts": 0,
+      "questions_refused": 68,
+      "posts_refused": 223
+    },
+    {
+      "category": "Ngành, chuyển ngành & song ngành",
+      "in_academic_scope_domain": true,
+      "questions_total": 32,
+      "posts_total": 46,
+      "gold_answerable_questions": 2,
+      "gold_answerable_posts": 3,
+      "questions_answered": 2,
+      "posts_answered": 3,
+      "gold_article_exact_questions": 2,
+      "gold_article_exact_posts": 3,
+      "gold_clause_exact_questions": 2,
+      "gold_clause_exact_posts": 3,
+      "questions_refused": 30,
+      "posts_refused": 43
+    },
+    {
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "in_academic_scope_domain": true,
+      "questions_total": 18,
+      "posts_total": 43,
+      "gold_answerable_questions": 5,
+      "gold_answerable_posts": 18,
+      "questions_answered": 5,
+      "posts_answered": 18,
+      "gold_article_exact_questions": 5,
+      "gold_article_exact_posts": 18,
+      "gold_clause_exact_questions": 3,
+      "gold_clause_exact_posts": 11,
+      "questions_refused": 13,
+      "posts_refused": 25
+    },
+    {
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "in_academic_scope_domain": true,
+      "questions_total": 18,
+      "posts_total": 30,
+      "gold_answerable_questions": 11,
+      "gold_answerable_posts": 21,
+      "questions_answered": 11,
+      "posts_answered": 21,
+      "gold_article_exact_questions": 11,
+      "gold_article_exact_posts": 21,
+      "gold_clause_exact_questions": 11,
+      "gold_clause_exact_posts": 21,
+      "questions_refused": 7,
+      "posts_refused": 9
+    },
+    {
+      "category": "Học phí",
+      "in_academic_scope_domain": false,
+      "questions_total": 10,
+      "posts_total": 29,
+      "gold_answerable_questions": 0,
+      "gold_answerable_posts": 0,
+      "questions_answered": 0,
+      "posts_answered": 0,
+      "gold_article_exact_questions": 0,
+      "gold_article_exact_posts": 0,
+      "gold_clause_exact_questions": 0,
+      "gold_clause_exact_posts": 0,
+      "questions_refused": 10,
+      "posts_refused": 29
+    },
+    {
+      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
+      "in_academic_scope_domain": false,
+      "questions_total": 15,
+      "posts_total": 27,
+      "gold_answerable_questions": 0,
+      "gold_answerable_posts": 0,
+      "questions_answered": 0,
+      "posts_answered": 0,
+      "gold_article_exact_questions": 0,
+      "gold_article_exact_posts": 0,
+      "gold_clause_exact_questions": 0,
+      "gold_clause_exact_posts": 0,
+      "questions_refused": 15,
+      "posts_refused": 27
+    },
+    {
+      "category": "Học lại, nợ môn & cải thiện điểm",
+      "in_academic_scope_domain": true,
+      "questions_total": 9,
+      "posts_total": 27,
+      "gold_answerable_questions": 3,
+      "gold_answerable_posts": 20,
+      "questions_answered": 3,
+      "posts_answered": 20,
+      "gold_article_exact_questions": 3,
+      "gold_article_exact_posts": 20,
+      "gold_clause_exact_questions": 3,
+      "gold_clause_exact_posts": 20,
+      "questions_refused": 6,
+      "posts_refused": 7
+    },
+    {
+      "category": "Thi & phúc khảo",
+      "in_academic_scope_domain": true,
+      "questions_total": 16,
+      "posts_total": 26,
+      "gold_answerable_questions": 3,
+      "gold_answerable_posts": 7,
+      "questions_answered": 3,
+      "posts_answered": 7,
+      "gold_article_exact_questions": 3,
+      "gold_article_exact_posts": 7,
+      "gold_clause_exact_questions": 3,
+      "gold_clause_exact_posts": 7,
+      "questions_refused": 13,
+      "posts_refused": 19
+    },
+    {
+      "category": "Ký túc xá & đời sống",
+      "in_academic_scope_domain": false,
+      "questions_total": 13,
+      "posts_total": 25,
+      "gold_answerable_questions": 0,
+      "gold_answerable_posts": 0,
+      "questions_answered": 0,
+      "posts_answered": 0,
+      "gold_article_exact_questions": 0,
+      "gold_article_exact_posts": 0,
+      "gold_clause_exact_questions": 0,
+      "gold_clause_exact_posts": 0,
+      "questions_refused": 13,
+      "posts_refused": 25
+    },
+    {
+      "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+      "in_academic_scope_domain": true,
+      "questions_total": 8,
+      "posts_total": 10,
+      "gold_answerable_questions": 4,
+      "gold_answerable_posts": 5,
+      "questions_answered": 4,
+      "posts_answered": 5,
+      "gold_article_exact_questions": 4,
+      "gold_article_exact_posts": 5,
+      "gold_clause_exact_questions": 4,
+      "gold_clause_exact_posts": 5,
+      "questions_refused": 4,
+      "posts_refused": 5
+    },
+    {
+      "category": "Quân sự (GDQP-AN)",
+      "in_academic_scope_domain": false,
+      "questions_total": 6,
+      "posts_total": 8,
+      "gold_answerable_questions": 0,
+      "gold_answerable_posts": 0,
+      "questions_answered": 0,
+      "posts_answered": 0,
+      "gold_article_exact_questions": 0,
+      "gold_article_exact_posts": 0,
+      "gold_clause_exact_questions": 0,
+      "gold_clause_exact_posts": 0,
+      "questions_refused": 6,
+      "posts_refused": 8
+    },
+    {
+      "category": "Học bổng & hỗ trợ",
+      "in_academic_scope_domain": true,
+      "questions_total": 4,
+      "posts_total": 6,
+      "gold_answerable_questions": 1,
+      "gold_answerable_posts": 2,
+      "questions_answered": 1,
+      "posts_answered": 2,
+      "gold_article_exact_questions": 1,
+      "gold_article_exact_posts": 2,
+      "gold_clause_exact_questions": 1,
+      "gold_clause_exact_posts": 2,
+      "questions_refused": 3,
+      "posts_refused": 4
+    }
+  ],
+  "answered_items": [
+    {
+      "id": "FP072",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "in_academic_scope_domain": true,
+      "frequency": 2,
+      "question": "Muốn chuyển ngành thì làm thế nào, điều kiện và thủ tục ra sao?",
+      "confidence": 0.8,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 4",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 4",
+          "heading": "Chuyển ngành, văn bằng thứ hai và thời gian hoàn thành khóa học",
+          "clauses": [
+            "1"
+          ]
+        },
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 4",
+          "heading": "Chuyển ngành, văn bằng thứ hai và thời gian hoàn thành khóa học",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "answer": "Chuyển ngành, văn bằng thứ hai và thời gian hoàn thành khóa học\nYêu cầu và thủ tục chuyển ngành: Sinh viên hoàn thành năm học thứ nhất, không bị cảnh báo học vụ hoặc kỷ luật, có điểm trúng tuyển không thấp hơn mức trúng tuyển ngành chuyển đến cùng khóa nộp hồ sơ xin chuyển ngành tại Phòng Đào tạo để hai khoa chuyên môn xét duyệt.\n\nChuyển ngành, văn bằng thứ hai và thời gian hoàn thành khóa học\nNgười đã có bằng tốt nghiệp đại học ngành khác được đăng ký học ngành đại học mới theo hệ văn bằng thứ hai vào các đợt tuyển sinh hằng năm; thời gian tối đa để ra trường của khóa chính quy không vượt quá 2 lần thời gian thiết kế chuẩn (tối đa 8 năm đối với khóa 4 năm), tính từ khi nhập học."
+    },
+    {
+      "id": "FP086",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "in_academic_scope_domain": true,
+      "frequency": 1,
+      "question": "Trường có cho học song ngành không, nên đổi ngành hay học song ngành thì tốt hơn khi học không tốt?",
+      "confidence": 0.875,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-DTDC-HPU-2026",
+          "aid": "Điều 6",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-DTDC-HPU-2026",
+          "aid": "Điều 6",
+          "heading": "Học cùng lúc hai chương trình (Song ngành)",
+          "clauses": [
+            "2"
+          ]
+        },
+        {
+          "rid": "QD-DTDC-HPU-2026",
+          "aid": "Điều 6",
+          "heading": "Học cùng lúc hai chương trình (Song ngành)",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "answer": "Học cùng lúc hai chương trình (Song ngành)\nSinh viên học song ngành đóng học phí theo số tín chỉ thực tế đăng ký cộng thêm phụ phí quản lý 15%.\n\nHọc cùng lúc hai chương trình (Song ngành)\nSinh viên được đăng ký học song ngành khi điểm trung bình tích lũy đạt từ 2.8 trở lên và tín chỉ tích lũy đạt từ 30 tín chỉ."
+    },
+    {
+      "id": "FP101",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "in_academic_scope_domain": true,
+      "frequency": 9,
+      "question": "Có chứng chỉ ngoại ngữ (IELTS/VSTEP...) thì đăng ký xét duyệt quy đổi/miễn thi đầu vào, miễn học phần và chuẩn đầu ra như thế nào, khi nào xét duyệt?",
+      "confidence": 1.0,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 2",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 2",
+          "heading": "Chuẩn đầu ra tiếng Anh và xét duyệt chứng chỉ ngoại ngữ",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "answer": "Chuẩn đầu ra tiếng Anh và xét duyệt chứng chỉ ngoại ngữ\nSinh viên có chứng chỉ ngoại ngữ hợp lệ (IELTS, VSTEP, TOEIC còn thời hạn 24 tháng) nộp hồ sơ đăng ký xét duyệt quy đổi, miễn thi đầu vào, miễn học phần và chuẩn đầu ra vào đầu mỗi học kỳ tại Phòng Đào tạo theo thông báo xét duyệt học kỳ."
+    },
+    {
+      "id": "FP104",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "in_academic_scope_domain": true,
+      "frequency": 4,
+      "question": "Chứng chỉ MOS có quy đổi chuẩn đầu ra Tin học được không? TOEIC quy đổi chuẩn đầu ra tiếng Anh cần bao nhiêu điểm?",
+      "confidence": 0.6667,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": false,
+      "gold_citations": [
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 3",
+          "clauses": [
+            "1"
+          ]
+        },
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 2",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 3",
+          "heading": "Chuẩn đầu ra Tin học và chứng chỉ MOS",
+          "clauses": [
+            "1"
+          ]
+        },
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 2",
+          "heading": "Chuẩn đầu ra tiếng Anh và xét duyệt chứng chỉ ngoại ngữ",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "answer": "Chuẩn đầu ra Tin học và chứng chỉ MOS\nSinh viên đăng ký dự thi chứng chỉ Ứng dụng công nghệ thông tin cơ bản theo các đợt thi định kỳ tại Trung tâm Ngoại ngữ - Tin học của trường, hoặc sử dụng chứng chỉ quốc tế MOS đạt từ 700/1000 điểm để xét quy đổi chuẩn đầu ra Tin học.\n\nChuẩn đầu ra tiếng Anh và xét duyệt chứng chỉ ngoại ngữ\nSinh viên có chứng chỉ ngoại ngữ hợp lệ (IELTS, VSTEP, TOEIC còn thời hạn 24 tháng) nộp hồ sơ đăng ký xét duyệt quy đổi, miễn thi đầu vào, miễn học phần và chuẩn đầu ra vào đầu mỗi học kỳ tại Phòng Đào tạo theo thông báo xét duyệt học kỳ."
+    },
+    {
+      "id": "FP105",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "in_academic_scope_domain": true,
+      "frequency": 3,
+      "question": "Trường có thi/kiểm tra tiếng Anh đầu vào không? Chuẩn đầu ra tiếng Anh cần TOEIC/IELTS bao nhiêu điểm?",
+      "confidence": 0.6154,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": false,
+      "gold_citations": [
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 1",
+          "clauses": [
+            "1"
+          ]
+        },
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 2",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 1",
+          "heading": "Kiểm tra tiếng Anh đầu vào đối với tân sinh viên",
+          "clauses": [
+            "1"
+          ]
+        },
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 2",
+          "heading": "Chuẩn đầu ra tiếng Anh và xét duyệt chứng chỉ ngoại ngữ",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "answer": "Kiểm tra tiếng Anh đầu vào đối với tân sinh viên\nĐầu khóa học, tân sinh viên các ngành không chuyên tiếng Anh dự thi kiểm tra tiếng Anh đầu vào theo lịch từng khoa (bài thi trắc nghiệm đánh giá kỹ năng nghe, đọc và sử dụng ngôn ngữ) để xếp lớp tiếng Anh theo trình độ; sinh viên kiểm tra tiếng Anh đầu vào không đạt sẽ học lớp bổ trợ nền tảng trong kế hoạch học tập mà không phải đóng thêm tiền lệ phí ngoài học phí tín chỉ đăng ký.\n\nChuẩn đầu ra tiếng Anh và xét duyệt chứng chỉ ngoại ngữ\nSinh viên có chứng chỉ ngoại ngữ hợp lệ (IELTS, VSTEP, TOEIC còn thời hạn 24 tháng) nộp hồ sơ đăng ký xét duyệt quy đổi, miễn thi đầu vào, miễn học phần và chuẩn đầu ra vào đầu mỗi học kỳ tại Phòng Đào tạo theo thông báo xét duyệt học kỳ."
+    },
+    {
+      "id": "FP111",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "in_academic_scope_domain": true,
+      "frequency": 1,
+      "question": "Kiểm tra thông tin chứng chỉ trên trang sinh viên thì xem ở mục nào?",
+      "confidence": 0.8182,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 4",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 4",
+          "heading": "Tra cứu chứng chỉ, thời hạn hoàn thiện và thủ tục lấy bằng tốt nghiệp",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "answer": "Tra cứu chứng chỉ, thời hạn hoàn thiện và thủ tục lấy bằng tốt nghiệp\nSinh viên kiểm tra thông tin chứng chỉ tại mục Chứng chỉ trên trang Cổng thông tin sinh viên; sinh viên khóa cũ còn thiếu chuẩn đầu ra tiếng Anh hoặc Tin học có thời hạn tối đa để hoàn thiện trong tổng thời gian thiết kế tối đa của khóa học."
+    },
+    {
+      "id": "FP115",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "in_academic_scope_domain": true,
+      "frequency": 1,
+      "question": "Kiểm tra tiếng Anh đầu vào không đạt thì có phải đóng thêm tiền học tiếng Anh không?",
+      "confidence": 1.0,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 1",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 1",
+          "heading": "Kiểm tra tiếng Anh đầu vào đối với tân sinh viên",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "answer": "Kiểm tra tiếng Anh đầu vào đối với tân sinh viên\nĐầu khóa học, tân sinh viên các ngành không chuyên tiếng Anh dự thi kiểm tra tiếng Anh đầu vào theo lịch từng khoa (bài thi trắc nghiệm đánh giá kỹ năng nghe, đọc và sử dụng ngôn ngữ) để xếp lớp tiếng Anh theo trình độ; sinh viên kiểm tra tiếng Anh đầu vào không đạt sẽ học lớp bổ trợ nền tảng trong kế hoạch học tập mà không phải đóng thêm tiền lệ phí ngoài học phí tín chỉ đăng ký."
+    },
+    {
+      "id": "FP119",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "in_academic_scope_domain": true,
+      "frequency": 4,
+      "question": "Đăng ký học phần rồi thì lịch học cụ thể như thế nào, xem ở đâu?",
+      "confidence": 0.7273,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 1",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 1",
+          "heading": "Đăng ký học phần, thời khóa biểu và rút hoặc chuyển lớp học phần",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "answer": "Đăng ký học phần, thời khóa biểu và rút hoặc chuyển lớp học phần\nĐầu mỗi học kỳ, các học phần trong từng học kỳ đều do sinh viên tự đăng ký trực tuyến trên Cổng thông tin sinh viên (từ 14 đến 24 tín chỉ trong học kỳ chính); sau khi đăng ký học phần, sinh viên xem lịch học cụ thể, giờ học và phòng học tại mục Thời khóa biểu cá nhân trên trang sinh viên."
+    },
+    {
+      "id": "FP120",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "in_academic_scope_domain": true,
+      "frequency": 3,
+      "question": "Muốn mở lớp Giáo dục thể chất theo nhu cầu thì gom bao nhiêu sinh viên, đăng ký mở lớp như thế nào?",
+      "confidence": 0.9231,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 3",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 3",
+          "heading": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ",
+          "clauses": [
+            "2"
+          ]
+        },
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 3",
+          "heading": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "answer": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ\nLớp học kỳ phụ, lớp học phần, học lại, học cải thiện hoặc lớp Giáo dục thể chất mở theo nhu cầu vào đầu mỗi học kỳ phụ khi gom đủ tối thiểu 15 sinh viên cùng đăng ký danh sách và nộp đơn đề nghị mở lớp tại Phòng Đào tạo.\n\nHọc lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ\nĐợt đăng ký học lại và học cải thiện điểm mở trực tuyến trên Cổng thông tin sinh viên vào đầu mỗi học kỳ chính và học kỳ phụ; học phần bị điểm F (kể cả học phần Giáo dục thể chất) bắt buộc đăng ký học lại, còn học phần đạt điểm D hoặc D+ được đăng ký học cải thiện điểm trước khi xét tốt nghiệp."
+    },
+    {
+      "id": "FP121",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "in_academic_scope_domain": true,
+      "frequency": 3,
+      "question": "Muốn rút hoặc đổi học phần đã đăng ký (ví dụ ngoại ngữ 2) thì xin rút như thế nào?",
+      "confidence": 0.6923,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 1",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 1",
+          "heading": "Đăng ký học phần, thời khóa biểu và rút hoặc chuyển lớp học phần",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "answer": "Đăng ký học phần, thời khóa biểu và rút hoặc chuyển lớp học phần\nSinh viên muốn rút hoặc đổi học phần đã đăng ký, hoặc xin chuyển lớp học phần khi thời khóa biểu trùng lịch cá nhân thì thực hiện trực tuyến trong 2 tuần đầu học kỳ; khi cổng đăng ký đã khóa rút và đã tính học phí hoặc lớp học phần đăng ký bị lỗi, sinh viên tải mẫu đơn đăng ký, rút học phần trên Cổng thông tin sinh viên để nộp trực tiếp tại Phòng Đào tạo xem xét trường hợp bất khả kháng."
+    },
+    {
+      "id": "FP122",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "in_academic_scope_domain": true,
+      "frequency": 2,
+      "question": "Các học phần trong từng học kỳ sinh viên phải tự đăng ký phải không?",
+      "confidence": 1.0,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 1",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 1",
+          "heading": "Đăng ký học phần, thời khóa biểu và rút hoặc chuyển lớp học phần",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "answer": "Đăng ký học phần, thời khóa biểu và rút hoặc chuyển lớp học phần\nĐầu mỗi học kỳ, các học phần trong từng học kỳ đều do sinh viên tự đăng ký trực tuyến trên Cổng thông tin sinh viên (từ 14 đến 24 tín chỉ trong học kỳ chính); sau khi đăng ký học phần, sinh viên xem lịch học cụ thể, giờ học và phòng học tại mục Thời khóa biểu cá nhân trên trang sinh viên."
+    },
+    {
+      "id": "FP123",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "in_academic_scope_domain": true,
+      "frequency": 2,
+      "question": "Lớp học kỳ phụ của một học phần có mở không, đăng ký như thế nào?",
+      "confidence": 1.0,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 3",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 3",
+          "heading": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ",
+          "clauses": [
+            "2"
+          ]
+        },
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 3",
+          "heading": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "answer": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ\nLớp học kỳ phụ, lớp học phần, học lại, học cải thiện hoặc lớp Giáo dục thể chất mở theo nhu cầu vào đầu mỗi học kỳ phụ khi gom đủ tối thiểu 15 sinh viên cùng đăng ký danh sách và nộp đơn đề nghị mở lớp tại Phòng Đào tạo.\n\nHọc lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ\nĐợt đăng ký học lại và học cải thiện điểm mở trực tuyến trên Cổng thông tin sinh viên vào đầu mỗi học kỳ chính và học kỳ phụ; học phần bị điểm F (kể cả học phần Giáo dục thể chất) bắt buộc đăng ký học lại, còn học phần đạt điểm D hoặc D+ được đăng ký học cải thiện điểm trước khi xét tốt nghiệp."
+    },
+    {
+      "id": "FP125",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "in_academic_scope_domain": true,
+      "frequency": 2,
+      "question": "Xin chuyển lớp học phần (thời khóa biểu trùng lịch cá nhân, đổi lớp với bạn khác) làm như thế nào?",
+      "confidence": 0.9286,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 1",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 1",
+          "heading": "Đăng ký học phần, thời khóa biểu và rút hoặc chuyển lớp học phần",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "answer": "Đăng ký học phần, thời khóa biểu và rút hoặc chuyển lớp học phần\nSinh viên muốn rút hoặc đổi học phần đã đăng ký, hoặc xin chuyển lớp học phần khi thời khóa biểu trùng lịch cá nhân thì thực hiện trực tuyến trong 2 tuần đầu học kỳ; khi cổng đăng ký đã khóa rút và đã tính học phí hoặc lớp học phần đăng ký bị lỗi, sinh viên tải mẫu đơn đăng ký, rút học phần trên Cổng thông tin sinh viên để nộp trực tiếp tại Phòng Đào tạo xem xét trường hợp bất khả kháng."
+    },
+    {
+      "id": "FP127",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "in_academic_scope_domain": true,
+      "frequency": 1,
+      "question": "Sinh viên năm nhất, học kỳ 2 đã được đăng kí học vượt chưa?",
+      "confidence": 0.8182,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 2",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 2",
+          "heading": "Quy định đăng ký học vượt",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "answer": "Quy định đăng ký học vượt\nSinh viên từ học kỳ 2 năm thứ nhất trở đi được đăng ký học vượt các học phần tiếp theo trong chương trình khi có điểm trung bình tích lũy đạt từ 2.50 trở lên và đã hoàn thành học phần tiên quyết."
+    },
+    {
+      "id": "FP128",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "in_academic_scope_domain": true,
+      "frequency": 1,
+      "question": "Đăng ký nhầm học phần không thuộc khóa của mình, hệ thống đã khóa rút và đã tính học phí thì lên phòng đào tạo có rút được không?",
+      "confidence": 0.5789,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 1",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 1",
+          "heading": "Đăng ký học phần, thời khóa biểu và rút hoặc chuyển lớp học phần",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "answer": "Đăng ký học phần, thời khóa biểu và rút hoặc chuyển lớp học phần\nSinh viên muốn rút hoặc đổi học phần đã đăng ký, hoặc xin chuyển lớp học phần khi thời khóa biểu trùng lịch cá nhân thì thực hiện trực tuyến trong 2 tuần đầu học kỳ; khi cổng đăng ký đã khóa rút và đã tính học phí hoặc lớp học phần đăng ký bị lỗi, sinh viên tải mẫu đơn đăng ký, rút học phần trên Cổng thông tin sinh viên để nộp trực tiếp tại Phòng Đào tạo xem xét trường hợp bất khả kháng."
+    },
+    {
+      "id": "FP129",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "in_academic_scope_domain": true,
+      "frequency": 1,
+      "question": "Học kỳ phụ (ví dụ môn bóng rổ) học như thế nào, có nên đăng ký không?",
+      "confidence": 1.0,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 3",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 3",
+          "heading": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ",
+          "clauses": [
+            "1"
+          ]
+        },
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 3",
+          "heading": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "answer": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ\nĐợt đăng ký học lại và học cải thiện điểm mở trực tuyến trên Cổng thông tin sinh viên vào đầu mỗi học kỳ chính và học kỳ phụ; học phần bị điểm F (kể cả học phần Giáo dục thể chất) bắt buộc đăng ký học lại, còn học phần đạt điểm D hoặc D+ được đăng ký học cải thiện điểm trước khi xét tốt nghiệp.\n\nHọc lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ\nLớp học kỳ phụ, lớp học phần, học lại, học cải thiện hoặc lớp Giáo dục thể chất mở theo nhu cầu vào đầu mỗi học kỳ phụ khi gom đủ tối thiểu 15 sinh viên cùng đăng ký danh sách và nộp đơn đề nghị mở lớp tại Phòng Đào tạo."
+    },
+    {
+      "id": "FP132",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "in_academic_scope_domain": true,
+      "frequency": 1,
+      "question": "Đọc thời khóa biểu như thế nào để biết giờ học và phòng học?",
+      "confidence": 0.75,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 1",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 1",
+          "heading": "Đăng ký học phần, thời khóa biểu và rút hoặc chuyển lớp học phần",
+          "clauses": [
+            "1"
+          ]
+        },
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 1",
+          "heading": "Đăng ký học phần, thời khóa biểu và rút hoặc chuyển lớp học phần",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "answer": "Đăng ký học phần, thời khóa biểu và rút hoặc chuyển lớp học phần\nĐầu mỗi học kỳ, các học phần trong từng học kỳ đều do sinh viên tự đăng ký trực tuyến trên Cổng thông tin sinh viên (từ 14 đến 24 tín chỉ trong học kỳ chính); sau khi đăng ký học phần, sinh viên xem lịch học cụ thể, giờ học và phòng học tại mục Thời khóa biểu cá nhân trên trang sinh viên.\n\nĐăng ký học phần, thời khóa biểu và rút hoặc chuyển lớp học phần\nSinh viên muốn rút hoặc đổi học phần đã đăng ký, hoặc xin chuyển lớp học phần khi thời khóa biểu trùng lịch cá nhân thì thực hiện trực tuyến trong 2 tuần đầu học kỳ; khi cổng đăng ký đã khóa rút và đã tính học phí hoặc lớp học phần đăng ký bị lỗi, sinh viên tải mẫu đơn đăng ký, rút học phần trên Cổng thông tin sinh viên để nộp trực tiếp tại Phòng Đào tạo xem xét trường hợp bất khả kháng."
+    },
+    {
+      "id": "FP135",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "in_academic_scope_domain": true,
+      "frequency": 1,
+      "question": "Mẫu đơn đăng ký học phần nộp cho phòng Đào tạo khi lớp học phần đăng ký bị lỗi lấy ở đâu?",
+      "confidence": 0.8125,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 1",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 1",
+          "heading": "Đăng ký học phần, thời khóa biểu và rút hoặc chuyển lớp học phần",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "answer": "Đăng ký học phần, thời khóa biểu và rút hoặc chuyển lớp học phần\nSinh viên muốn rút hoặc đổi học phần đã đăng ký, hoặc xin chuyển lớp học phần khi thời khóa biểu trùng lịch cá nhân thì thực hiện trực tuyến trong 2 tuần đầu học kỳ; khi cổng đăng ký đã khóa rút và đã tính học phí hoặc lớp học phần đăng ký bị lỗi, sinh viên tải mẫu đơn đăng ký, rút học phần trên Cổng thông tin sinh viên để nộp trực tiếp tại Phòng Đào tạo xem xét trường hợp bất khả kháng."
+    },
+    {
+      "id": "FP162",
+      "category": "Học lại, nợ môn & cải thiện điểm",
+      "in_academic_scope_domain": true,
+      "frequency": 15,
+      "question": "Muốn mở lớp học phần/học lại/học cải thiện theo nhu cầu (gom sinh viên cùng nợ môn hoặc cùng nhu cầu) thì cần bao nhiêu người, đăng ký/đề nghị mở lớp như thế nào, khi nào học?",
+      "confidence": 0.8,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 3",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 3",
+          "heading": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ",
+          "clauses": [
+            "2"
+          ]
+        },
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 3",
+          "heading": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "answer": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ\nLớp học kỳ phụ, lớp học phần, học lại, học cải thiện hoặc lớp Giáo dục thể chất mở theo nhu cầu vào đầu mỗi học kỳ phụ khi gom đủ tối thiểu 15 sinh viên cùng đăng ký danh sách và nộp đơn đề nghị mở lớp tại Phòng Đào tạo.\n\nHọc lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ\nĐợt đăng ký học lại và học cải thiện điểm mở trực tuyến trên Cổng thông tin sinh viên vào đầu mỗi học kỳ chính và học kỳ phụ; học phần bị điểm F (kể cả học phần Giáo dục thể chất) bắt buộc đăng ký học lại, còn học phần đạt điểm D hoặc D+ được đăng ký học cải thiện điểm trước khi xét tốt nghiệp."
+    },
+    {
+      "id": "FP163",
+      "category": "Học lại, nợ môn & cải thiện điểm",
+      "in_academic_scope_domain": true,
+      "frequency": 4,
+      "question": "Đợt đăng ký học lại/học cải thiện khi nào mở, đăng ký ở đâu và như thế nào?",
+      "confidence": 0.7778,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 3",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 3",
+          "heading": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "answer": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ\nĐợt đăng ký học lại và học cải thiện điểm mở trực tuyến trên Cổng thông tin sinh viên vào đầu mỗi học kỳ chính và học kỳ phụ; học phần bị điểm F (kể cả học phần Giáo dục thể chất) bắt buộc đăng ký học lại, còn học phần đạt điểm D hoặc D+ được đăng ký học cải thiện điểm trước khi xét tốt nghiệp."
+    },
+    {
+      "id": "FP170",
+      "category": "Học lại, nợ môn & cải thiện điểm",
+      "in_academic_scope_domain": true,
+      "frequency": 1,
+      "question": "Học phần bị điểm F thì có bắt buộc đăng ký học lại không?",
+      "confidence": 1.0,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 3",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 3",
+          "heading": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "answer": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ\nĐợt đăng ký học lại và học cải thiện điểm mở trực tuyến trên Cổng thông tin sinh viên vào đầu mỗi học kỳ chính và học kỳ phụ; học phần bị điểm F (kể cả học phần Giáo dục thể chất) bắt buộc đăng ký học lại, còn học phần đạt điểm D hoặc D+ được đăng ký học cải thiện điểm trước khi xét tốt nghiệp."
+    },
+    {
+      "id": "FP171",
+      "category": "Thi & phúc khảo",
+      "in_academic_scope_domain": true,
+      "frequency": 4,
+      "question": "Thi học phần được mang tài liệu gì vào phòng thi?",
+      "confidence": 1.0,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 5",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 5",
+          "heading": "Quy đổi điểm thang 4 và quy định giấy tờ, tài liệu phòng thi",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "answer": "Quy đổi điểm thang 4 và quy định giấy tờ, tài liệu phòng thi\nSinh viên đảm bảo chuyên cần (không vắng quá 25% số tiết) khi đi thi kết thúc học phần phải xuất trình thẻ sinh viên hoặc CCCD; nếu mất CCCD và chưa có thẻ sinh viên thì được dùng CCCD trên ứng dụng định danh điện tử VNeID mức độ 2, và chỉ được mang tài liệu vào phòng thi khi đề thi ghi rõ là đề thi mở."
+    },
+    {
+      "id": "FP174",
+      "category": "Thi & phúc khảo",
+      "in_academic_scope_domain": true,
+      "frequency": 2,
+      "question": "Mất CCCD (chưa có thẻ sinh viên) thì đi thi dùng CCCD trên VNeID được không?",
+      "confidence": 1.0,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 5",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 5",
+          "heading": "Quy đổi điểm thang 4 và quy định giấy tờ, tài liệu phòng thi",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "answer": "Quy đổi điểm thang 4 và quy định giấy tờ, tài liệu phòng thi\nSinh viên đảm bảo chuyên cần (không vắng quá 25% số tiết) khi đi thi kết thúc học phần phải xuất trình thẻ sinh viên hoặc CCCD; nếu mất CCCD và chưa có thẻ sinh viên thì được dùng CCCD trên ứng dụng định danh điện tử VNeID mức độ 2, và chỉ được mang tài liệu vào phòng thi khi đề thi ghi rõ là đề thi mở."
+    },
+    {
+      "id": "FP180",
+      "category": "Thi & phúc khảo",
+      "in_academic_scope_domain": true,
+      "frequency": 1,
+      "question": "Bảng quy đổi điểm thang 4 (GPA) xem ở đâu, quy đổi như thế nào?",
+      "confidence": 0.6923,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 5",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 5",
+          "heading": "Quy đổi điểm thang 4 và quy định giấy tờ, tài liệu phòng thi",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "answer": "Quy đổi điểm thang 4 và quy định giấy tờ, tài liệu phòng thi\nBảng quy đổi điểm học phần từ thang điểm 10 sang điểm chữ và thang điểm 4 (GPA) công bố trên Cổng thông tin sinh viên như sau: A (8.5–10.0 quy đổi 4.0), B (7.0–8.4 quy đổi 3.0), C (5.5–6.9 quy đổi 2.0), D (4.0–5.4 quy đổi 1.0) và F (0.0–3.9 quy đổi 0.0)."
+    },
+    {
+      "id": "FP201",
+      "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+      "in_academic_scope_domain": true,
+      "frequency": 2,
+      "question": "Đã tốt nghiệp (kể cả khóa cũ chưa lấy bằng) thì lấy bằng ở đâu, cần mang giấy tờ gì, có gửi bưu chính hoặc nhờ người lấy hộ được không?",
+      "confidence": 0.7895,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 4",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 4",
+          "heading": "Tra cứu chứng chỉ, thời hạn hoàn thiện và thủ tục lấy bằng tốt nghiệp",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "answer": "Tra cứu chứng chỉ, thời hạn hoàn thiện và thủ tục lấy bằng tốt nghiệp\nSinh viên đã tốt nghiệp (kể cả khóa cũ chưa lấy bằng) lấy bằng trực tiếp tại Phòng Đào tạo khi mang theo CCCD bản chính; trường không gửi bằng qua bưu chính nhưng cho phép nhờ người thân lấy hộ khi có giấy ủy quyền hợp pháp kèm CCCD của hai bên."
+    },
+    {
+      "id": "FP202",
+      "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+      "in_academic_scope_domain": true,
+      "frequency": 1,
+      "question": "Điểm tốt nghiệp được tính như thế nào để xét xếp loại bằng (xuất sắc, giỏi, khá)?",
+      "confidence": 0.5625,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-TTTN-HPU-2026",
+          "aid": "Điều 5",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-TTTN-HPU-2026",
+          "aid": "Điều 5",
+          "heading": "Xếp loại hạng tốt nghiệp",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "answer": "Xếp loại hạng tốt nghiệp\nXuất sắc: Điểm tích lũy từ 3.60 đến 4.00. Giỏi: Từ 3.20 đến 3.59. Khá: Từ 2.50 đến 3.19. Trung bình: Từ 2.00 đến 2.49."
+    },
+    {
+      "id": "FP204",
+      "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+      "in_academic_scope_domain": true,
+      "frequency": 1,
+      "question": "Trượt/học lại quá 5% tổng số tín chỉ có bị hạ xếp loại bằng tốt nghiệp không?",
+      "confidence": 0.7059,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-TTTN-HPU-2026",
+          "aid": "Điều 5",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-TTTN-HPU-2026",
+          "aid": "Điều 5",
+          "heading": "Xếp loại hạng tốt nghiệp",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "answer": "Xếp loại hạng tốt nghiệp\nHạng tốt nghiệp sẽ bị giảm một bậc nếu sinh viên có khối lượng học phần thi lại vượt quá 10% tổng số tín chỉ hoặc từng bị kỷ luật mức cảnh cáo."
+    },
+    {
+      "id": "FP207",
+      "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+      "in_academic_scope_domain": true,
+      "frequency": 1,
+      "question": "Thời gian tối đa để ra trường (4 năm) tính từ khi nhập học hay từ đợt xét tốt nghiệp đầu tiên?",
+      "confidence": 0.8,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 4",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 4",
+          "heading": "Chuyển ngành, văn bằng thứ hai và thời gian hoàn thành khóa học",
+          "clauses": [
+            "2"
+          ]
+        }
+      ],
+      "answer": "Chuyển ngành, văn bằng thứ hai và thời gian hoàn thành khóa học\nNgười đã có bằng tốt nghiệp đại học ngành khác được đăng ký học ngành đại học mới theo hệ văn bằng thứ hai vào các đợt tuyển sinh hằng năm; thời gian tối đa để ra trường của khóa chính quy không vượt quá 2 lần thời gian thiết kế chuẩn (tối đa 8 năm đối với khóa 4 năm), tính từ khi nhập học."
+    },
+    {
+      "id": "FP214",
+      "category": "Học bổng & hỗ trợ",
+      "in_academic_scope_domain": true,
+      "frequency": 2,
+      "question": "Danh sách học bổng theo kỳ của khoa xem ở đâu?",
+      "confidence": 0.6667,
+      "has_gold_label": true,
+      "gold_article_exact": true,
+      "gold_clause_exact": true,
+      "gold_citations": [
+        {
+          "rid": "QD-HBHT-HPU-2026",
+          "aid": "Điều 6",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "rid": "QD-HBHT-HPU-2026",
+          "aid": "Điều 6",
+          "heading": "Công bố danh sách học bổng theo kỳ",
+          "clauses": [
+            "1"
+          ]
+        }
+      ],
+      "answer": "Công bố danh sách học bổng theo kỳ\nDanh sách học bổng theo kỳ của từng khoa công bố công khai tại chuyên mục Học bổng trên trang Cổng thông tin sinh viên."
+    }
+  ]
+}

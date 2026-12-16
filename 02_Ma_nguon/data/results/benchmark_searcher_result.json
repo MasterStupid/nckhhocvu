@@ -1,0 +1,38 @@
+{
+  "corpus": "bundled demo",
+  "chunks": 73,
+  "semantic": false,
+  "rounds": 5,
+  "queries_per_round": 20,
+  "environment": {
+    "python": "3.14.8",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD"
+  },
+  "comparison_mode": "uncached_vs_cached_chunk_features",
+  "before": {
+    "build_cpu_ms": 296.875,
+    "median_cpu_ms_per_query": 496.094,
+    "round_cpu_ms_per_query": [
+      496.094,
+      480.469,
+      509.375,
+      503.906,
+      478.125
+    ]
+  },
+  "after": {
+    "build_cpu_ms": 281.25,
+    "median_cpu_ms_per_query": 21.875,
+    "round_cpu_ms_per_query": [
+      21.875,
+      21.094,
+      21.875,
+      21.094,
+      22.656
+    ]
+  },
+  "parity_queries": 80,
+  "identical_results": true,
+  "cpu_reduction_percent": 95.59
+}

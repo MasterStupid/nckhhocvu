@@ -1,0 +1,3177 @@
+{
+  "source": "Group Facebook công khai Trường Đại học Hải Phòng (sinhvien.dhhp, ~49.000 thành viên)",
+  "period": "2024-12-30 -> 2026-12-15",
+  "waves": 4,
+  "total_posts": 500,
+  "total_canonical_questions": 217,
+  "posts_by_year": {
+    "2024": 10,
+    "2025": 168,
+    "2026": 322
+  },
+  "items": [
+    {
+      "id": "FP001",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Điểm quy đổi học bạ cao hơn điểm chuẩn thì có đỗ không, điểm ưu tiên khu vực được cộng như thế nào?",
+      "frequency": 32,
+      "first_seen": "2025-06-03",
+      "last_seen": "2026-08-12",
+      "comment_count_max": 32,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2393716854348241/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2463976373988955/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2708474679539122/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2740769949642928/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2742105039509419/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2743025062750750/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2744973452555911/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2750371625349427/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2750388338681089/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2750492675337322/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2750748388645084/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2750982721954984/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2751257718594151/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2751528421900414/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2752855525101037/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2753456571707599/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2754736908246232/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2756565294730060/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2761252830927973/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2762051580848098/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2762420584144531/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2781013702285219/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2787793481607241/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2787814471605142/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2787901538263102/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2787948644925058/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2787974178255838/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2788525718200684/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2788539164866006/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2789022351484354/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2789480468105209/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2790761961310393/"
+      ]
+    },
+    {
+      "id": "FP002",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Giấy báo trúng tuyển/email nhập học khi nào nhận được, nhận bằng cách nào (bưu điện hay trực tiếp)?",
+      "frequency": 20,
+      "first_seen": "2025-08-23",
+      "last_seen": "2026-08-19",
+      "comment_count_max": 17,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2465041187215807/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2468371333549459/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2468756163510976/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2469306183455974/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2471348446585081/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2472086969844562/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2473171999736059/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2792300684489854/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2792461614473761/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2792518401134749/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2792552664464656/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2793324611054128/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2793835061003083/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2795239860862603/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2795580914161831/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2796420717411184/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2796424784077444/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2797342060652383/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2797736033946319/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2797782070608382/"
+      ]
+    },
+    {
+      "id": "FP003",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Hồ sơ nhập học cần chuẩn bị giấy tờ gì (bản sao/PDF có được không), nộp/bổ sung ở đâu?",
+      "frequency": 12,
+      "first_seen": "2025-08-13",
+      "last_seen": "2026-09-10",
+      "comment_count_max": 8,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2455877871465472/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2462441527475773/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2464950157224910/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2791272597925996/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2791445657908690/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2791782991208290/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2795910940795495/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2796423657410890/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2796424024077520/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2796424420744147/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2798387317214524/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2819077431812179/"
+      ]
+    },
+    {
+      "id": "FP004",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Đợt xét tuyển bổ sung/đợt 2 khi nào, còn tuyển ngành nào, đăng ký cần hồ sơ gì?",
+      "frequency": 11,
+      "first_seen": "2025-08-23",
+      "last_seen": "2026-08-28",
+      "comment_count_max": 13,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2465052020548057/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2465647240488535/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2467827910270468/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2472078886512037/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2475935096126416/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2750539311999325/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2765949797124943/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2789947844725138/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2790562247997031/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2803369470049642/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2806474963072426/"
+      ]
+    },
+    {
+      "id": "FP005",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Đăng ký xét tuyển/xét học bạ cần làm trên web trường, web của Bộ hay cả hai? Có cần nộp hồ sơ giấy/học bạ bản cứng về trường không?",
+      "frequency": 11,
+      "first_seen": "2025-06-20",
+      "last_seen": "2026-08-10",
+      "comment_count_max": 10,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2408135926239667/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2422887701431156/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2739418136444776/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2745842782468978/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2754338528286070/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2754767674909822/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2756541601399096/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2757863321266924/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2759256561127600/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2762499607469962/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2788621584857764/"
+      ]
+    },
+    {
+      "id": "FP006",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Xét tuyển học bạ: trường có xét không, thủ tục/các bước đăng ký và thời gian nộp hồ sơ như thế nào?",
+      "frequency": 9,
+      "first_seen": "2025-03-29",
+      "last_seen": "2026-07-03",
+      "comment_count_max": 10,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2334028743650386/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2643143582738899/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2660333081019949/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2705590529827537/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2736179730101950/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2738356129884310/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2738524313200825/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2751884791864777/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2752371991816057/"
+      ]
+    },
+    {
+      "id": "FP007",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Không đăng ký được nguyện vọng/xét tuyển trên hệ thống (lỗi thanh toán, OTP, quên mật khẩu, không có phương thức) thì xử lý thế nào, có nộp hồ sơ trực tiếp tại trường được không?",
+      "frequency": 8,
+      "first_seen": "2026-06-17",
+      "last_seen": "2026-07-14",
+      "comment_count_max": 25,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2737083706678219/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2737084260011497/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2742181236168466/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2754357001617556/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2755776934808896/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2757769081276348/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2761219377597985/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2762834894103100/"
+      ]
+    },
+    {
+      "id": "FP008",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Thi năng khiếu (Giáo dục Mầm non/Thể chất/Kiến trúc) lịch thi, số đợt thi khi nào, lỡ đợt thi có đợt bổ sung không, đề ôn ở đâu?",
+      "frequency": 7,
+      "first_seen": "2025-02-23",
+      "last_seen": "2026-09-30",
+      "comment_count_max": 7,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2304367126616548/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2379053235814603/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2379308859122374/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2421496091570317/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2678190522567538/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2751465435240046/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2839329476453641/"
+      ]
+    },
+    {
+      "id": "FP009",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Đồng phục tân sinh viên mua/thanh toán cùng lúc nhập học online thế nào, mua lẻ từng món được không, không đăng ký hoặc quên đo/đăng ký size đồng phục thì bổ sung thế nào, chọn size theo chiều cao hay cân nặng?",
+      "frequency": 7,
+      "first_seen": "2025-08-28",
+      "last_seen": "2026-08-20",
+      "comment_count_max": 8,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2469453246774601/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2481700175549908/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2482600992126493/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2495094494210476/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2796810460705543/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2797789690607620/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2798638377189418/"
+      ]
+    },
+    {
+      "id": "FP010",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Hồ sơ đăng ký xét tuyển trên web trường bao lâu được duyệt, làm sao biết hồ sơ đã được xét duyệt/ghi nhận?",
+      "frequency": 7,
+      "first_seen": "2026-06-16",
+      "last_seen": "2026-07-12",
+      "comment_count_max": 6,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2736178393435417/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2745258262527430/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2750459312007325/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2751788878541035/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2755443911508865/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2755520354834554/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2760885617631361/"
+      ]
+    },
+    {
+      "id": "FP011",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Nhập học trực tuyến trên web trường bị lỗi/kẹt ở một bước thì xử lý thế nào, nộp hồ sơ online hay trực tiếp?",
+      "frequency": 6,
+      "first_seen": "2025-09-07",
+      "last_seen": "2026-08-18",
+      "comment_count_max": 7,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2477947645925161/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2762925110760745/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2791689857884270/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2796435624076360/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2796629574056965/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2796998574020065/"
+      ]
+    },
+    {
+      "id": "FP012",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Đã có kết quả trúng tuyển chưa, tra cứu ở đâu?",
+      "frequency": 5,
+      "first_seen": "2026-08-09",
+      "last_seen": "2026-09-18",
+      "comment_count_max": 16,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2787736614946261/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2787744504945472/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2788522281534361/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2789516091434980/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2827110774342178/"
+      ]
+    },
+    {
+      "id": "FP013",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Điểm học bạ quy đổi như thế nào, xem bảng/link quy đổi ở đâu, điểm hiển thị đã gồm điểm cộng/ưu tiên chưa?",
+      "frequency": 5,
+      "first_seen": "2026-06-16",
+      "last_seen": "2026-07-03",
+      "comment_count_max": 6,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2736414130078510/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2746572625729327/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2750265045360085/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2750330262020230/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2752826895103900/"
+      ]
+    },
+    {
+      "id": "FP014",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Ngành Ngôn ngữ Anh/Sư phạm có nhận thí sinh ngoại tỉnh không? Ở tỉnh khác đăng ký thi năng khiếu tại trường được không?",
+      "frequency": 4,
+      "first_seen": "2026-03-19",
+      "last_seen": "2026-08-11",
+      "comment_count_max": 8,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2653085028411421/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2710293202690603/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2751005411952715/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2789514874768435/"
+      ]
+    },
+    {
+      "id": "FP015",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Quy đổi chứng chỉ ngoại ngữ (IELTS) khi xét tuyển đăng ký ở đâu, có cần nộp thêm gì không?",
+      "frequency": 4,
+      "first_seen": "2025-08-24",
+      "last_seen": "2026-07-02",
+      "comment_count_max": 15,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2465700403816552/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2465797500473509/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2743735032679753/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2751718665214723/"
+      ]
+    },
+    {
+      "id": "FP016",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Nhập học phải làm cả trực tuyến và trực tiếp hay chỉ cần một trong hai, nhập học online xong đến ngày nhập học trực tiếp nộp hồ sơ như đã chuẩn bị trên web phải không?",
+      "frequency": 4,
+      "first_seen": "2025-08-25",
+      "last_seen": "2025-08-28",
+      "comment_count_max": 29,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2466585793728013/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2469218893464703/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2469274570125802/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2469296376790288/"
+      ]
+    },
+    {
+      "id": "FP017",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Tuần công dân sinh viên học những gì, lịch học tuần sinh hoạt công dân và lịch học học kỳ khi nào có, bài kiểm tra cuối khóa làm ở đâu?",
+      "frequency": 3,
+      "first_seen": "2025-09-05",
+      "last_seen": "2026-09-04",
+      "comment_count_max": 8,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2476140316105894/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2809703526082903/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2813642209022368/"
+      ]
+    },
+    {
+      "id": "FP018",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Khám sức khỏe nhập học: tự khám ở ngoài được không, quên đăng ký/không chọn khi đóng tiền thì bổ sung thế nào?",
+      "frequency": 3,
+      "first_seen": "2026-08-21",
+      "last_seen": "2026-08-24",
+      "comment_count_max": 3,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2799988683721054/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2800383437014912/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2802568213463101/"
+      ]
+    },
+    {
+      "id": "FP019",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Trường có yêu cầu bắt buộc về đồng phục/trang phục, giày dép không, thay đồng phục mới thì mặc đồng phục cũ được không?",
+      "frequency": 3,
+      "first_seen": "2025-08-21",
+      "last_seen": "2025-09-11",
+      "comment_count_max": 11,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2463431070710152/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2465909463795646/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2481440125575913/"
+      ]
+    },
+    {
+      "id": "FP020",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Tân sinh viên bao giờ khai giảng và bắt đầu đi học, ngày nhập học thường vào khoảng nào?",
+      "frequency": 3,
+      "first_seen": "2025-08-26",
+      "last_seen": "2025-08-31",
+      "comment_count_max": 15,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2467812496938676/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2471415536578372/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2471846199868639/"
+      ]
+    },
+    {
+      "id": "FP021",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Đo đồng phục rồi mà chưa nhận/quên lấy đồng phục thì nhận bổ sung như thế nào?",
+      "frequency": 2,
+      "first_seen": "2026-09-10",
+      "last_seen": "2026-11-10",
+      "comment_count_max": 3,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2819088898477699/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2884337675286154/"
+      ]
+    },
+    {
+      "id": "FP022",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Kết quả xét tuyển học bạ xem ở đâu, đã có chưa?",
+      "frequency": 2,
+      "first_seen": "2026-08-13",
+      "last_seen": "2026-08-13",
+      "comment_count_max": 3,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2791312661255323/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2791558834564039/"
+      ]
+    },
+    {
+      "id": "FP023",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Điểm chuẩn công bố là điểm chung hay điểm riêng từng tổ hợp/khối, có khác nhau giữa tổ hợp gốc và các tổ hợp khác không?",
+      "frequency": 2,
+      "first_seen": "2026-08-09",
+      "last_seen": "2026-08-10",
+      "comment_count_max": 4,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2787778174942105/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2788869301499659/"
+      ]
+    },
+    {
+      "id": "FP024",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Tra cứu điểm xét tuyển theo từng phương thức như thế nào?",
+      "frequency": 2,
+      "first_seen": "2026-08-09",
+      "last_seen": "2026-08-09",
+      "comment_count_max": 8,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2787750658278190/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2787775001609089/"
+      ]
+    },
+    {
+      "id": "FP025",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Nên chọn ngành Sư phạm Tiếng Anh ở ĐH Hải Phòng hay trường khác?",
+      "frequency": 2,
+      "first_seen": "2026-07-04",
+      "last_seen": "2026-07-14",
+      "comment_count_max": 26,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2753846891668567/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2762917244094865/"
+      ]
+    },
+    {
+      "id": "FP026",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Ngành nào có/không xét tuyển bằng học bạ (ví dụ Sư phạm Tiếng Anh, Giáo dục Tiểu học, Công nghệ thông tin)?",
+      "frequency": 2,
+      "first_seen": "2025-04-03",
+      "last_seen": "2026-07-04",
+      "comment_count_max": 7,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2339156826470911/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2753655561687700/"
+      ]
+    },
+    {
+      "id": "FP027",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Ngành sư phạm có điều kiện thứ tự nguyện vọng (ví dụ trong 5 nguyện vọng đầu/NV1) không?",
+      "frequency": 2,
+      "first_seen": "2026-06-23",
+      "last_seen": "2026-07-03",
+      "comment_count_max": 10,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2743031859416737/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2752406908479232/"
+      ]
+    },
+    {
+      "id": "FP028",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Ngành xét tuyển bằng tổ hợp/khối nào (ví dụ Toán-Văn-Sử có xét được ngành Kế toán, Giáo dục Tiểu học thi khối nào)?",
+      "frequency": 2,
+      "first_seen": "2026-06-23",
+      "last_seen": "2026-07-02",
+      "comment_count_max": 3,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2742832692769987/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2751646838555239/"
+      ]
+    },
+    {
+      "id": "FP029",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Xét tuyển phương thức 3.1 quy đổi sang phương thức 1 như thế nào?",
+      "frequency": 2,
+      "first_seen": "2026-06-15",
+      "last_seen": "2026-06-15",
+      "comment_count_max": 9,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2735056453547611/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2735073960212527/"
+      ]
+    },
+    {
+      "id": "FP030",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Hồ sơ xét tuyển online gắn nhầm file/ảnh thì có sao không, sửa thế nào?",
+      "frequency": 2,
+      "first_seen": "2025-09-05",
+      "last_seen": "2026-06-15",
+      "comment_count_max": 6,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2476239929429266/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2735505656836024/"
+      ]
+    },
+    {
+      "id": "FP031",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Điểm xét tuyển của ngành (ví dụ Sư phạm Anh, ngành có dấu sao) được tính như thế nào mà điểm đỗ cao?",
+      "frequency": 2,
+      "first_seen": "2025-07-27",
+      "last_seen": "2025-11-22",
+      "comment_count_max": 6,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2440404513012808/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2550780671975191/"
+      ]
+    },
+    {
+      "id": "FP032",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Liên hệ phòng tuyển sinh để được tư vấn ngành học bằng cách nào?",
+      "frequency": 1,
+      "first_seen": "2026-12-01",
+      "last_seen": "2026-12-01",
+      "comment_count_max": 1,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2911105779276010/"
+      ]
+    },
+    {
+      "id": "FP033",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Có chứng chỉ HSK3 có được vào ngành Ngôn ngữ Trung không?",
+      "frequency": 1,
+      "first_seen": "2026-09-21",
+      "last_seen": "2026-09-21",
+      "comment_count_max": 11,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2829923820727540/"
+      ]
+    },
+    {
+      "id": "FP034",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Nhập học còn thiếu bằng tốt nghiệp THPT, khi nộp bổ sung cần bản chính hay bản photo công chứng?",
+      "frequency": 1,
+      "first_seen": "2026-09-05",
+      "last_seen": "2026-09-05",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2814192442300678/"
+      ]
+    },
+    {
+      "id": "FP035",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Sau khi nhập học bao lâu thì được cấp thẻ sinh viên?",
+      "frequency": 1,
+      "first_seen": "2026-08-27",
+      "last_seen": "2026-08-27",
+      "comment_count_max": 5,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2805440286509227/"
+      ]
+    },
+    {
+      "id": "FP036",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Tuần sinh hoạt công dân sinh viên trùng lịch cá nhân (thi sát hạch lái xe) thì xin nghỉ được không?",
+      "frequency": 1,
+      "first_seen": "2026-08-24",
+      "last_seen": "2026-08-24",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2802720406781215/"
+      ]
+    },
+    {
+      "id": "FP037",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Mưa lụt/giao thông ngưng trệ thì nhập học trực tiếp có được hoãn lại không?",
+      "frequency": 1,
+      "first_seen": "2026-08-23",
+      "last_seen": "2026-08-23",
+      "comment_count_max": 8,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2801917103528212/"
+      ]
+    },
+    {
+      "id": "FP038",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Ngày nhập học trực tiếp buổi sáng mấy giờ có mặt?",
+      "frequency": 1,
+      "first_seen": "2026-08-22",
+      "last_seen": "2026-08-22",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2800349223685000/"
+      ]
+    },
+    {
+      "id": "FP039",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Đăng ký nguyện vọng chưa thanh toán lệ phí xét tuyển thì giấy báo trúng tuyển trên cổng thông tin của Bộ xử lý thế nào?",
+      "frequency": 1,
+      "first_seen": "2026-08-20",
+      "last_seen": "2026-08-20",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2798928273827095/"
+      ]
+    },
+    {
+      "id": "FP040",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Trúng tuyển một ngành rồi muốn đổi sang ngành khác (điểm quy đổi học bạ đủ) có được không?",
+      "frequency": 1,
+      "first_seen": "2026-08-19",
+      "last_seen": "2026-08-19",
+      "comment_count_max": 1,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2797719790614610/"
+      ]
+    },
+    {
+      "id": "FP041",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Nhập học có phải nộp học phí trước mới nhận được sổ Đoàn và giấy nghĩa vụ quân sự không?",
+      "frequency": 1,
+      "first_seen": "2026-08-19",
+      "last_seen": "2026-08-19",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2797481123971810/"
+      ]
+    },
+    {
+      "id": "FP042",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Điểm bằng đúng điểm chuẩn thì có phải xét tiêu chí phụ không?",
+      "frequency": 1,
+      "first_seen": "2026-08-10",
+      "last_seen": "2026-08-10",
+      "comment_count_max": 1,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2788666281519961/"
+      ]
+    },
+    {
+      "id": "FP043",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Đã đăng ký phương thức xét học bạ, muốn chuyển sang xét điểm thi THPT có được không?",
+      "frequency": 1,
+      "first_seen": "2026-08-09",
+      "last_seen": "2026-08-09",
+      "comment_count_max": 5,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2787979314921991/"
+      ]
+    },
+    {
+      "id": "FP044",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Trường có đào tạo từ xa không?",
+      "frequency": 1,
+      "first_seen": "2026-08-08",
+      "last_seen": "2026-08-08",
+      "comment_count_max": 4,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2787021061684483/"
+      ]
+    },
+    {
+      "id": "FP045",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Trúng tuyển đại học nhưng không phải nguyện vọng 1, muốn chuyển sang học cao đẳng có được không?",
+      "frequency": 1,
+      "first_seen": "2026-07-19",
+      "last_seen": "2026-07-19",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2767438010309455/"
+      ]
+    },
+    {
+      "id": "FP046",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Điểm thi trên ngưỡng đảm bảo chất lượng đầu vào thì có được xét học bạ không?",
+      "frequency": 1,
+      "first_seen": "2026-07-15",
+      "last_seen": "2026-07-15",
+      "comment_count_max": 1,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2764194737300449/"
+      ]
+    },
+    {
+      "id": "FP047",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Điểm chuẩn dự kiến năm nay của ngành biến động thế nào?",
+      "frequency": 1,
+      "first_seen": "2026-07-10",
+      "last_seen": "2026-07-10",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2759363414450248/"
+      ]
+    },
+    {
+      "id": "FP048",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Khi nào biết kết quả đỗ/trượt đại học, lúc đó nộp học bạ xét cao đẳng còn kịp không?",
+      "frequency": 1,
+      "first_seen": "2026-07-04",
+      "last_seen": "2026-07-04",
+      "comment_count_max": 3,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2753915104995079/"
+      ]
+    },
+    {
+      "id": "FP049",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Đăng ký xét tuyển bằng điểm đánh giá năng lực Sư phạm Hà Nội mở đến khi nào?",
+      "frequency": 1,
+      "first_seen": "2026-06-29",
+      "last_seen": "2026-06-29",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2748963582156898/"
+      ]
+    },
+    {
+      "id": "FP050",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Xét tuyển Giáo dục Mầm non ngoài Toán, Văn và năng khiếu còn phải thi môn tự chọn nào?",
+      "frequency": 1,
+      "first_seen": "2026-06-25",
+      "last_seen": "2026-06-25",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2744820885904501/"
+      ]
+    },
+    {
+      "id": "FP051",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Điểm thi năng khiếu Giáo dục Mầm non khi nào có, xem ở đâu?",
+      "frequency": 1,
+      "first_seen": "2026-06-21",
+      "last_seen": "2026-06-21",
+      "comment_count_max": 12,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2740417593011497/"
+      ]
+    },
+    {
+      "id": "FP052",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Xếp nguyện vọng xét tuyển học bạ theo thứ tự nào?",
+      "frequency": 1,
+      "first_seen": "2026-06-19",
+      "last_seen": "2026-06-19",
+      "comment_count_max": 1,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2739278466458743/"
+      ]
+    },
+    {
+      "id": "FP053",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Đã đăng ký xét tuyển học bạ rồi muốn đăng ký thêm nguyện vọng thì có phải gửi lại hồ sơ không?",
+      "frequency": 1,
+      "first_seen": "2026-06-19",
+      "last_seen": "2026-06-19",
+      "comment_count_max": 3,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2739142373139019/"
+      ]
+    },
+    {
+      "id": "FP054",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Thi năng khiếu Giáo dục Mầm non bị quên bài/lỗi trình bày thì bị trừ điểm thế nào?",
+      "frequency": 1,
+      "first_seen": "2026-06-18",
+      "last_seen": "2026-06-18",
+      "comment_count_max": 6,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2738264563226800/"
+      ]
+    },
+    {
+      "id": "FP055",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Thi năng khiếu xem số báo danh và phòng thi ở đâu?",
+      "frequency": 1,
+      "first_seen": "2026-06-15",
+      "last_seen": "2026-06-15",
+      "comment_count_max": 5,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2735214096865180/"
+      ]
+    },
+    {
+      "id": "FP056",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Trường có nhận học sinh tốt nghiệp GDTX (giáo dục thường xuyên) không?",
+      "frequency": 1,
+      "first_seen": "2026-06-01",
+      "last_seen": "2026-06-01",
+      "comment_count_max": 27,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2721762541543669/"
+      ]
+    },
+    {
+      "id": "FP057",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Lớp liên thông trung cấp lên đại học ngành Giáo dục Mầm non đăng ký/liên hệ như thế nào?",
+      "frequency": 1,
+      "first_seen": "2026-05-11",
+      "last_seen": "2026-05-11",
+      "comment_count_max": 3,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2701308116922445/"
+      ]
+    },
+    {
+      "id": "FP058",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Hồ sơ đăng ký thi năng khiếu mua/nộp ở đâu?",
+      "frequency": 1,
+      "first_seen": "2026-04-11",
+      "last_seen": "2026-04-11",
+      "comment_count_max": 4,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2674490916270832/"
+      ]
+    },
+    {
+      "id": "FP059",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Điểm chuẩn các ngành năm trước xem ở đâu?",
+      "frequency": 1,
+      "first_seen": "2026-04-08",
+      "last_seen": "2026-04-08",
+      "comment_count_max": 5,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2672052146514709/"
+      ]
+    },
+    {
+      "id": "FP060",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Trường có chương trình đào tạo ngắn hạn tiếng Việt không?",
+      "frequency": 1,
+      "first_seen": "2026-04-07",
+      "last_seen": "2026-04-07",
+      "comment_count_max": 1,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2671118056608118/"
+      ]
+    },
+    {
+      "id": "FP061",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Trường có những ngành nào, các phương thức xét tuyển ra sao?",
+      "frequency": 1,
+      "first_seen": "2026-03-21",
+      "last_seen": "2026-03-21",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2655295084857082/"
+      ]
+    },
+    {
+      "id": "FP062",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Đề án tuyển sinh năm nay có chưa? Xét tuyển ngành sư phạm bằng điểm HSA kết hợp giải HSG tỉnh có được không?",
+      "frequency": 1,
+      "first_seen": "2026-01-06",
+      "last_seen": "2026-01-06",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2588516274868297/"
+      ]
+    },
+    {
+      "id": "FP063",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Thi năng khiếu có lớp/thầy cô trong trường dạy ôn không?",
+      "frequency": 1,
+      "first_seen": "2026-01-05",
+      "last_seen": "2026-01-05",
+      "comment_count_max": 17,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2587444821642109/"
+      ]
+    },
+    {
+      "id": "FP064",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Không ấn được xác nhận nhập học trên hệ thống của Bộ thì còn được nhập học không?",
+      "frequency": 1,
+      "first_seen": "2025-09-05",
+      "last_seen": "2025-09-05",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2476563402730252/"
+      ]
+    },
+    {
+      "id": "FP065",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Điểm trên giấy báo trúng tuyển cao hơn điểm thi THPT, điểm trúng tuyển được tính như thế nào?",
+      "frequency": 1,
+      "first_seen": "2025-08-30",
+      "last_seen": "2025-08-30",
+      "comment_count_max": 9,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2471430209910238/"
+      ]
+    },
+    {
+      "id": "FP066",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Nhập học trực tiếp sớm hơn lịch của ngành (đến trước một ngày) có được không?",
+      "frequency": 1,
+      "first_seen": "2025-08-29",
+      "last_seen": "2025-08-29",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2470438413342751/"
+      ]
+    },
+    {
+      "id": "FP067",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Giấy nhập học in sai điểm thi thì xử lý thế nào?",
+      "frequency": 1,
+      "first_seen": "2025-08-28",
+      "last_seen": "2025-08-28",
+      "comment_count_max": 8,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2469494363437156/"
+      ]
+    },
+    {
+      "id": "FP068",
+      "category": "Tuyển sinh & nhập học",
+      "canonical_question": "Trường còn xét tuyển sớm không?",
+      "frequency": 1,
+      "first_seen": "2025-02-18",
+      "last_seen": "2025-02-18",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2300281230358471/"
+      ]
+    },
+    {
+      "id": "FP069",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Học văn bằng 2 (Ngôn ngữ Anh/Trung, Sư phạm Anh): khi nào mở đợt, học phí bao nhiêu, hình thức học thế nào, được duyệt rồi khi nào đăng ký học phần?",
+      "frequency": 6,
+      "first_seen": "2025-11-17",
+      "last_seen": "2026-09-01",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2546652785721313/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2662875980765659/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2695773074142616/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2715559955497261/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2736205623432694/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2810389512680971/"
+      ]
+    },
+    {
+      "id": "FP070",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Học ngành Logistics cơ hội việc làm và chất lượng giảng dạy thế nào?",
+      "frequency": 3,
+      "first_seen": "2025-08-23",
+      "last_seen": "2026-07-06",
+      "comment_count_max": 4,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2465053220547937/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2465260490527210/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2755465784840011/"
+      ]
+    },
+    {
+      "id": "FP071",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Ngành Ngôn ngữ Trung của trường học như thế nào?",
+      "frequency": 3,
+      "first_seen": "2024-06-14",
+      "last_seen": "2026-04-30",
+      "comment_count_max": 5,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2106195576433705/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2469331273453465/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2691743294545594/"
+      ]
+    },
+    {
+      "id": "FP072",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Muốn chuyển ngành thì làm thế nào, điều kiện và thủ tục ra sao?",
+      "frequency": 2,
+      "first_seen": "2026-07-24",
+      "last_seen": "2026-10-27",
+      "comment_count_max": 9,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2772509443135645/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2868467893539799/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 4",
+          "clauses": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP073",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Trường có đào tạo/tuyển sinh ngành Ngôn ngữ Hàn (tiếng Hàn) không, khi nào mở?",
+      "frequency": 2,
+      "first_seen": "2026-06-15",
+      "last_seen": "2026-08-16",
+      "comment_count_max": 6,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2735125143540742/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2794467364273186/"
+      ]
+    },
+    {
+      "id": "FP074",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Ngành Công nghệ chế tạo máy học như thế nào, chi phí đầu vào khoảng bao nhiêu?",
+      "frequency": 2,
+      "first_seen": "2026-07-31",
+      "last_seen": "2026-08-12",
+      "comment_count_max": 7,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2778551962531393/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2790349808018275/"
+      ]
+    },
+    {
+      "id": "FP075",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Ngành Công nghệ thông tin của trường và các chuyên ngành chính học như thế nào?",
+      "frequency": 2,
+      "first_seen": "2025-07-06",
+      "last_seen": "2025-08-27",
+      "comment_count_max": 60,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2421871261532800/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2468401636879762/"
+      ]
+    },
+    {
+      "id": "FP076",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Ngành Thương mại điện tử của trường học như thế nào?",
+      "frequency": 2,
+      "first_seen": "2025-08-24",
+      "last_seen": "2025-08-26",
+      "comment_count_max": 6,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2465508123835780/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2467600366959889/"
+      ]
+    },
+    {
+      "id": "FP077",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Đã có bằng đại học ngành khác thì có học được ngành Sư phạm Tiểu học không?",
+      "frequency": 1,
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "comment_count_max": 1,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2925181034535151/"
+      ]
+    },
+    {
+      "id": "FP078",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Ngành Sư phạm Toán học trực tiếp nhiều không, có phải học online/học ở cơ sở khác do tòa nhà đang xây không?",
+      "frequency": 1,
+      "first_seen": "2026-09-01",
+      "last_seen": "2026-09-01",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2810187762701146/"
+      ]
+    },
+    {
+      "id": "FP079",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Học chương trình 2 ngành Sư phạm Toán thì lộ trình học thế nào, môn nào nên ưu tiên đăng ký trước?",
+      "frequency": 1,
+      "first_seen": "2026-08-21",
+      "last_seen": "2026-08-21",
+      "comment_count_max": 4,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2799532970433292/"
+      ]
+    },
+    {
+      "id": "FP080",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Học ngành Quản trị kinh doanh có khó không?",
+      "frequency": 1,
+      "first_seen": "2026-08-13",
+      "last_seen": "2026-08-13",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2791674504552472/"
+      ]
+    },
+    {
+      "id": "FP081",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Không đủ điều kiện học song song hai văn bằng thì ngành Văn học có đào tạo nghiệp vụ sư phạm trong chương trình không, hay phải học thêm sau tốt nghiệp?",
+      "frequency": 1,
+      "first_seen": "2026-08-10",
+      "last_seen": "2026-08-10",
+      "comment_count_max": 3,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2788165541570035/"
+      ]
+    },
+    {
+      "id": "FP082",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Ngành Sư phạm Tiểu học có được đăng ký học thêm tiếng Anh để dạy tiểu học bằng tiếng Anh không?",
+      "frequency": 1,
+      "first_seen": "2026-07-12",
+      "last_seen": "2026-07-12",
+      "comment_count_max": 12,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2761415697578353/"
+      ]
+    },
+    {
+      "id": "FP083",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Nên học ngành Văn học hay Kế toán doanh nghiệp của trường?",
+      "frequency": 1,
+      "first_seen": "2026-06-23",
+      "last_seen": "2026-06-23",
+      "comment_count_max": 6,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2742883576098232/"
+      ]
+    },
+    {
+      "id": "FP084",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Ngành bán dẫn của trường học như thế nào?",
+      "frequency": 1,
+      "first_seen": "2026-06-11",
+      "last_seen": "2026-06-11",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2731189623934294/"
+      ]
+    },
+    {
+      "id": "FP085",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Các ngành công nghệ của trường học như thế nào?",
+      "frequency": 1,
+      "first_seen": "2026-04-25",
+      "last_seen": "2026-04-25",
+      "comment_count_max": 6,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2686790051707585/"
+      ]
+    },
+    {
+      "id": "FP086",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Trường có cho học song ngành không, nên đổi ngành hay học song ngành thì tốt hơn khi học không tốt?",
+      "frequency": 1,
+      "first_seen": "2025-09-20",
+      "last_seen": "2025-09-20",
+      "comment_count_max": 3,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2490038318049427/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-DTDC-HPU-2026",
+          "aid": "Điều 6",
+          "clauses": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP087",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Đang học năm 2 có học song bằng ở trường đại học khác được không?",
+      "frequency": 1,
+      "first_seen": "2025-09-03",
+      "last_seen": "2025-09-03",
+      "comment_count_max": 1,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2474847056235220/"
+      ]
+    },
+    {
+      "id": "FP088",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Ngành Quản trị du lịch của trường học như thế nào?",
+      "frequency": 1,
+      "first_seen": "2025-08-27",
+      "last_seen": "2025-08-27",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2468696583516934/"
+      ]
+    },
+    {
+      "id": "FP089",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Ngành Xây dựng dân dụng và công nghiệp của trường học như thế nào?",
+      "frequency": 1,
+      "first_seen": "2025-08-27",
+      "last_seen": "2025-08-27",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2468642150189044/"
+      ]
+    },
+    {
+      "id": "FP090",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Ngành Ngôn ngữ Anh của trường học như thế nào?",
+      "frequency": 1,
+      "first_seen": "2025-08-26",
+      "last_seen": "2025-08-26",
+      "comment_count_max": 12,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2467965603590032/"
+      ]
+    },
+    {
+      "id": "FP091",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Ngành Điện công nghiệp và dân dụng của trường học như thế nào?",
+      "frequency": 1,
+      "first_seen": "2025-08-25",
+      "last_seen": "2025-08-25",
+      "comment_count_max": 19,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2466953760357883/"
+      ]
+    },
+    {
+      "id": "FP092",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Học ngành Kiến trúc có được học vẽ từ đầu không?",
+      "frequency": 1,
+      "first_seen": "2025-08-24",
+      "last_seen": "2025-08-24",
+      "comment_count_max": 21,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2465674957152430/"
+      ]
+    },
+    {
+      "id": "FP093",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Ngành Thiết kế game và Multimedia (CLC) chương trình đào tạo và học phí như thế nào?",
+      "frequency": 1,
+      "first_seen": "2025-08-24",
+      "last_seen": "2025-08-24",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2465467837173142/"
+      ]
+    },
+    {
+      "id": "FP094",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Ngành Công nghệ kỹ thuật cơ điện tử của trường học có ổn không?",
+      "frequency": 1,
+      "first_seen": "2025-08-23",
+      "last_seen": "2025-08-23",
+      "comment_count_max": 5,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2464911583895434/"
+      ]
+    },
+    {
+      "id": "FP095",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Học Ngôn ngữ Anh/Sư phạm tiếng Anh thì học thêm ngoại ngữ phụ là tiếng gì, có được chọn không?",
+      "frequency": 1,
+      "first_seen": "2025-07-08",
+      "last_seen": "2025-07-08",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2424142017972391/"
+      ]
+    },
+    {
+      "id": "FP096",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Nên học ngành Điện cơ hay Công nghệ thông tin?",
+      "frequency": 1,
+      "first_seen": "2025-06-19",
+      "last_seen": "2025-06-19",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2406924169694176/"
+      ]
+    },
+    {
+      "id": "FP097",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Nên học ngành Công tác xã hội hay Công nghệ thông tin?",
+      "frequency": 1,
+      "first_seen": "2025-06-03",
+      "last_seen": "2025-06-03",
+      "comment_count_max": 46,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2393768334343093/"
+      ]
+    },
+    {
+      "id": "FP098",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Trường có bỏ ngành Việt Nam học không?",
+      "frequency": 1,
+      "first_seen": "2025-05-17",
+      "last_seen": "2025-05-17",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2379310219122238/"
+      ]
+    },
+    {
+      "id": "FP099",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Ngành Kế toán nên chọn chuyên ngành nào?",
+      "frequency": 1,
+      "first_seen": "2024-08-25",
+      "last_seen": "2024-08-25",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2158412997878629/"
+      ]
+    },
+    {
+      "id": "FP100",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "canonical_question": "Ngành Công tác xã hội học những gì?",
+      "frequency": 1,
+      "first_seen": "2024-06-04",
+      "last_seen": "2024-06-04",
+      "comment_count_max": 10,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2099177633802166/"
+      ]
+    },
+    {
+      "id": "FP101",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "canonical_question": "Có chứng chỉ ngoại ngữ (IELTS/VSTEP...) thì đăng ký xét duyệt quy đổi/miễn thi đầu vào, miễn học phần và chuẩn đầu ra như thế nào, khi nào xét duyệt?",
+      "frequency": 9,
+      "first_seen": "2025-08-28",
+      "last_seen": "2026-08-28",
+      "comment_count_max": 7,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2469405043446088/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2473175209735738/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2474068662979726/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2511684342551491/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2767829570270299/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2796974770689112/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2801682226885033/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2802440826809173/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2806347006418555/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 2",
+          "clauses": [
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP102",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "canonical_question": "Thi/kiểm tra ngoại ngữ đầu vào: ngành nào phải thi, đăng ký như thế nào, lịch thi từng khoa khi nào, cấu trúc/hình thức bài thi (mấy kỹ năng) ra sao?",
+      "frequency": 8,
+      "first_seen": "2025-08-12",
+      "last_seen": "2026-08-26",
+      "comment_count_max": 15,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2455010231552236/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2465270147192911/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2465957830457476/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2466021367117789/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2466126897107236/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2755712388148684/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2803415626711693/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2804935936559662/"
+      ]
+    },
+    {
+      "id": "FP103",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "canonical_question": "Gần trường có lớp/trung tâm luyện thi chứng chỉ ngoại ngữ, tin học (VSTEP, MOS, TOEIC, tiếng Trung, tiếng Hàn) nào không?",
+      "frequency": 5,
+      "first_seen": "2025-08-26",
+      "last_seen": "2026-11-12",
+      "comment_count_max": 31,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2467761140277145/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2815152158871373/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2858844581168797/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2873813399671915/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2887075198345735/"
+      ]
+    },
+    {
+      "id": "FP104",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "canonical_question": "Chứng chỉ MOS có quy đổi chuẩn đầu ra Tin học được không? TOEIC quy đổi chuẩn đầu ra tiếng Anh cần bao nhiêu điểm?",
+      "frequency": 4,
+      "first_seen": "2025-08-17",
+      "last_seen": "2025-09-18",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2459842477735678/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2459944571058802/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2474034199649839/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2487986624921263/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 3",
+          "clauses": [
+            "1"
+          ]
+        },
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 2",
+          "clauses": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP105",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "canonical_question": "Trường có thi/kiểm tra tiếng Anh đầu vào không? Chuẩn đầu ra tiếng Anh cần TOEIC/IELTS bao nhiêu điểm?",
+      "frequency": 3,
+      "first_seen": "2026-08-10",
+      "last_seen": "2026-08-17",
+      "comment_count_max": 9,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2788845374835385/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2792358691150720/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2795625187490737/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 1",
+          "clauses": [
+            "1"
+          ]
+        },
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 2",
+          "clauses": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP106",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "canonical_question": "Mất gốc tiếng Anh thì gần trường có trung tâm dạy lại từ đầu không?",
+      "frequency": 2,
+      "first_seen": "2026-09-09",
+      "last_seen": "2026-09-09",
+      "comment_count_max": 16,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2818089295244326/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2818089445244311/"
+      ]
+    },
+    {
+      "id": "FP107",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "canonical_question": "Đề cương/ôn tập thi chuẩn đầu ra Tin học gồm những gì?",
+      "frequency": 1,
+      "first_seen": "2026-10-26",
+      "last_seen": "2026-10-26",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2867006367019285/"
+      ]
+    },
+    {
+      "id": "FP108",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "canonical_question": "Khi nào có đợt học tiếng Anh chuẩn đầu ra?",
+      "frequency": 1,
+      "first_seen": "2026-10-01",
+      "last_seen": "2026-10-01",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2840205783032677/"
+      ]
+    },
+    {
+      "id": "FP109",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "canonical_question": "Sinh viên khóa cũ còn thiếu chuẩn đầu ra tiếng Anh thì thời hạn tối đa để hoàn thiện là khi nào?",
+      "frequency": 1,
+      "first_seen": "2026-09-03",
+      "last_seen": "2026-09-03",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2812158852504037/"
+      ]
+    },
+    {
+      "id": "FP110",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "canonical_question": "Đăng ký thi chứng chỉ Ứng dụng công nghệ thông tin cơ bản của trường như thế nào, đợt thi gần nhất khi nào?",
+      "frequency": 1,
+      "first_seen": "2026-08-11",
+      "last_seen": "2026-08-11",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2789479201438669/"
+      ]
+    },
+    {
+      "id": "FP111",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "canonical_question": "Kiểm tra thông tin chứng chỉ trên trang sinh viên thì xem ở mục nào?",
+      "frequency": 1,
+      "first_seen": "2026-07-22",
+      "last_seen": "2026-07-22",
+      "comment_count_max": 5,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2770636526656270/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 4",
+          "clauses": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP112",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "canonical_question": "Ở Hải Phòng thi chứng chỉ tin học ở đâu?",
+      "frequency": 1,
+      "first_seen": "2026-07-09",
+      "last_seen": "2026-07-09",
+      "comment_count_max": 3,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2758513131201943/"
+      ]
+    },
+    {
+      "id": "FP113",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "canonical_question": "Chuyển điểm Tin học cơ sở sang chuẩn đầu ra Tin học làm ở phòng nào, thủ tục thế nào?",
+      "frequency": 1,
+      "first_seen": "2026-01-12",
+      "last_seen": "2026-01-12",
+      "comment_count_max": 1,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2593227377730520/"
+      ]
+    },
+    {
+      "id": "FP114",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "canonical_question": "Trường có tổ chức thi chứng chỉ tiếng Anh B2 không, đăng ký thế nào?",
+      "frequency": 1,
+      "first_seen": "2025-12-29",
+      "last_seen": "2025-12-29",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2581708385549086/"
+      ]
+    },
+    {
+      "id": "FP115",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "canonical_question": "Kiểm tra tiếng Anh đầu vào không đạt thì có phải đóng thêm tiền học tiếng Anh không?",
+      "frequency": 1,
+      "first_seen": "2025-08-25",
+      "last_seen": "2025-08-25",
+      "comment_count_max": 25,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2466906720362587/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 1",
+          "clauses": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP116",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "canonical_question": "Thi chuẩn đầu ra tiếng Nhật gom đủ người thì mở lớp thi như thế nào?",
+      "frequency": 1,
+      "first_seen": "2025-07-11",
+      "last_seen": "2025-07-11",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2426633277723265/"
+      ]
+    },
+    {
+      "id": "FP117",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "canonical_question": "Thi nói tiếng Anh cơ sở mà không nói được thì có qua môn không?",
+      "frequency": 1,
+      "first_seen": "2025-01-11",
+      "last_seen": "2025-01-11",
+      "comment_count_max": 20,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2271557693230825/"
+      ]
+    },
+    {
+      "id": "FP118",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "canonical_question": "Muốn thi chuẩn đầu ra tiếng Anh của trường thì ôn thi ở đâu?",
+      "frequency": 1,
+      "first_seen": "2024-03-29",
+      "last_seen": "2024-03-29",
+      "comment_count_max": 4,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2055481858171744/"
+      ]
+    },
+    {
+      "id": "FP119",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "canonical_question": "Đăng ký học phần rồi thì lịch học cụ thể như thế nào, xem ở đâu?",
+      "frequency": 4,
+      "first_seen": "2026-08-21",
+      "last_seen": "2026-09-02",
+      "comment_count_max": 5,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2799558287097427/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2810317529354836/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2811385759248013/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2811834355869820/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 1",
+          "clauses": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP120",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "canonical_question": "Muốn mở lớp Giáo dục thể chất theo nhu cầu thì gom bao nhiêu sinh viên, đăng ký mở lớp như thế nào?",
+      "frequency": 3,
+      "first_seen": "2026-09-17",
+      "last_seen": "2026-09-28",
+      "comment_count_max": 34,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2826099624443293/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2835830520136870/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2836993903353865/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 3",
+          "clauses": [
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP121",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "canonical_question": "Muốn rút hoặc đổi học phần đã đăng ký (ví dụ ngoại ngữ 2) thì xin rút như thế nào?",
+      "frequency": 3,
+      "first_seen": "2025-08-17",
+      "last_seen": "2025-10-09",
+      "comment_count_max": 3,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2459433647776561/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2475372936182632/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2508384689548123/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 1",
+          "clauses": [
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP122",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "canonical_question": "Các học phần trong từng học kỳ sinh viên phải tự đăng ký phải không?",
+      "frequency": 2,
+      "first_seen": "2025-08-30",
+      "last_seen": "2026-08-28",
+      "comment_count_max": 8,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2471101893276403/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2806335176419738/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 1",
+          "clauses": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP123",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "canonical_question": "Lớp học kỳ phụ của một học phần có mở không, đăng ký như thế nào?",
+      "frequency": 2,
+      "first_seen": "2025-07-05",
+      "last_seen": "2026-08-27",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2421135441606382/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2805795759807013/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 3",
+          "clauses": [
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP124",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "canonical_question": "Giờ học buổi sáng/chiều (trực tiếp và trực tuyến) như thế nào, học trực tuyến bằng cách nào?",
+      "frequency": 2,
+      "first_seen": "2025-09-14",
+      "last_seen": "2026-08-25",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2484202705299655/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2803323273387595/"
+      ]
+    },
+    {
+      "id": "FP125",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "canonical_question": "Xin chuyển lớp học phần (thời khóa biểu trùng lịch cá nhân, đổi lớp với bạn khác) làm như thế nào?",
+      "frequency": 2,
+      "first_seen": "2025-09-15",
+      "last_seen": "2025-09-17",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2485464831840109/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2487006938352565/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 1",
+          "clauses": [
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP126",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "canonical_question": "Đăng ký (thêm) tín chỉ/học phần trên web khi nào mở, đăng ký như thế nào (ví dụ tín chỉ Tin học, tiếng Anh)?",
+      "frequency": 2,
+      "first_seen": "2025-07-02",
+      "last_seen": "2025-08-21",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2418176015235658/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2462666914119901/"
+      ]
+    },
+    {
+      "id": "FP127",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "canonical_question": "Sinh viên năm nhất, học kỳ 2 đã được đăng kí học vượt chưa?",
+      "frequency": 1,
+      "first_seen": "2026-12-13",
+      "last_seen": "2026-12-13",
+      "comment_count_max": 12,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2925947501125171/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 2",
+          "clauses": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP128",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "canonical_question": "Đăng ký nhầm học phần không thuộc khóa của mình, hệ thống đã khóa rút và đã tính học phí thì lên phòng đào tạo có rút được không?",
+      "frequency": 1,
+      "first_seen": "2026-10-07",
+      "last_seen": "2026-10-07",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2846828309037091/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 1",
+          "clauses": [
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP129",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "canonical_question": "Học kỳ phụ (ví dụ môn bóng rổ) học như thế nào, có nên đăng ký không?",
+      "frequency": 1,
+      "first_seen": "2026-10-04",
+      "last_seen": "2026-10-04",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2843933112659944/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 3",
+          "clauses": [
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP130",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "canonical_question": "Đăng ký học phần Giáo dục thể chất trên hệ thống khi nào mở, đăng ký như thế nào?",
+      "frequency": 1,
+      "first_seen": "2026-09-29",
+      "last_seen": "2026-09-29",
+      "comment_count_max": 1,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2837829606603628/"
+      ]
+    },
+    {
+      "id": "FP131",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "canonical_question": "Xin chuyển điểm/chuyển tín chỉ bao lâu thì được cập nhật trên trang sinh viên?",
+      "frequency": 1,
+      "first_seen": "2026-09-26",
+      "last_seen": "2026-09-26",
+      "comment_count_max": 33,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2834745333578722/"
+      ]
+    },
+    {
+      "id": "FP132",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "canonical_question": "Đọc thời khóa biểu như thế nào để biết giờ học và phòng học?",
+      "frequency": 1,
+      "first_seen": "2026-09-05",
+      "last_seen": "2026-09-05",
+      "comment_count_max": 15,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2814574145595841/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 1",
+          "clauses": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP133",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "canonical_question": "Đăng ký học phần không tìm thấy môn trong chương trình (tên môn trên hệ thống khác) thì xử lý thế nào?",
+      "frequency": 1,
+      "first_seen": "2026-08-24",
+      "last_seen": "2026-08-24",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2802469486806307/"
+      ]
+    },
+    {
+      "id": "FP134",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "canonical_question": "Đăng ký học kỳ phụ, các ký hiệu/trạng thái trên hệ thống (KO, CK) nghĩa là gì?",
+      "frequency": 1,
+      "first_seen": "2026-02-05",
+      "last_seen": "2026-02-05",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2615110608875530/"
+      ]
+    },
+    {
+      "id": "FP135",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "canonical_question": "Mẫu đơn đăng ký học phần nộp cho phòng Đào tạo khi lớp học phần đăng ký bị lỗi lấy ở đâu?",
+      "frequency": 1,
+      "first_seen": "2025-09-30",
+      "last_seen": "2025-09-30",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2499267470459845/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 1",
+          "clauses": [
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP136",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "canonical_question": "Môn Công nghệ số có khác môn Tin học cơ sở không?",
+      "frequency": 1,
+      "first_seen": "2025-09-22",
+      "last_seen": "2025-09-22",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2491609831225609/"
+      ]
+    },
+    {
+      "id": "FP137",
+      "category": "Học phí",
+      "canonical_question": "Học phí một học kỳ/một tín chỉ của các ngành (ngoài sư phạm) là bao nhiêu, học phí có thay đổi không, sinh viên khóa cũ quay lại học tiếp tính thế nào?",
+      "frequency": 6,
+      "first_seen": "2024-07-22",
+      "last_seen": "2026-08-28",
+      "comment_count_max": 3,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2131834437203152/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2305293756523885/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2345367365849857/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2756275444759045/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2789554151431174/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2806917213028201/"
+      ]
+    },
+    {
+      "id": "FP138",
+      "category": "Học phí",
+      "canonical_question": "Tân sinh viên hạn đóng học phí nhập học trực tuyến khi nào, có phải đóng trước khi nhập học trực tiếp không, đóng ngay khi nhập học online có an toàn không?",
+      "frequency": 6,
+      "first_seen": "2026-08-15",
+      "last_seen": "2026-08-21",
+      "comment_count_max": 13,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2793391464380776/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2796419870744602/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2797840937269162/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2798526773867245/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2799522893767633/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2799640247089231/"
+      ]
+    },
+    {
+      "id": "FP139",
+      "category": "Học phí",
+      "canonical_question": "Nộp học phí online bị lỗi/không tạo được hoá đơn, đóng tiền quên ghi mã, chuyển khoản rồi mà hệ thống vẫn báo nợ học phí hoặc chưa cập nhật thì xử lý thế nào, bao lâu tiền được ghi nhận?",
+      "frequency": 6,
+      "first_seen": "2025-01-09",
+      "last_seen": "2026-08-20",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2270058306714097/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2279499945769933/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2476049869448272/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2541486746237917/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2798003980586191/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2798631570523432/"
+      ]
+    },
+    {
+      "id": "FP140",
+      "category": "Học phí",
+      "canonical_question": "Tân sinh viên khi nhập học phải nộp tổng cộng khoảng bao nhiêu tiền (theo ngành)?",
+      "frequency": 3,
+      "first_seen": "2025-08-23",
+      "last_seen": "2025-08-25",
+      "comment_count_max": 5,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2464976107222315/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2465315600521699/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2466989620354297/"
+      ]
+    },
+    {
+      "id": "FP141",
+      "category": "Học phí",
+      "canonical_question": "Học phí một tín chỉ ngành/chương trình chất lượng cao là bao nhiêu? Học chương trình cao có phải thi đầu vào tiếng Anh không?",
+      "frequency": 2,
+      "first_seen": "2025-08-24",
+      "last_seen": "2026-07-11",
+      "comment_count_max": 12,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2466020833784509/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2760054004381189/"
+      ]
+    },
+    {
+      "id": "FP142",
+      "category": "Học phí",
+      "canonical_question": "Nộp học phí trực tiếp tại trường thay vì nộp online có được không, hay bắt buộc nộp trực tuyến?",
+      "frequency": 2,
+      "first_seen": "2025-08-29",
+      "last_seen": "2025-08-29",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2470111576708768/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2470620979991161/"
+      ]
+    },
+    {
+      "id": "FP143",
+      "category": "Học phí",
+      "canonical_question": "Học phí học kỳ 2 bắt đầu thu từ tháng mấy, hạn đóng trong bao nhiêu ngày?",
+      "frequency": 1,
+      "first_seen": "2026-11-16",
+      "last_seen": "2026-11-16",
+      "comment_count_max": 4,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2892188894501032/"
+      ]
+    },
+    {
+      "id": "FP144",
+      "category": "Học phí",
+      "canonical_question": "Tiền nhập học thanh toán online luôn hay đóng khi nhập học trực tiếp?",
+      "frequency": 1,
+      "first_seen": "2026-08-18",
+      "last_seen": "2026-08-18",
+      "comment_count_max": 41,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2796359767417279/"
+      ]
+    },
+    {
+      "id": "FP145",
+      "category": "Học phí",
+      "canonical_question": "Ngoài các khoản bắt buộc (BHYT, học QPAN, thi tiếng Anh đầu vào) thì các khoản như KTX, đồng phục, bảo hiểm tự nguyện có đóng sau khi lên trường được không?",
+      "frequency": 1,
+      "first_seen": "2025-08-30",
+      "last_seen": "2025-08-30",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2471409963245596/"
+      ]
+    },
+    {
+      "id": "FP146",
+      "category": "Học phí",
+      "canonical_question": "Ngành/chuyên ngành nào được miễn học phí, mã ngành là gì?",
+      "frequency": 1,
+      "first_seen": "2024-06-29",
+      "last_seen": "2024-06-29",
+      "comment_count_max": 4,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2116101318776464/"
+      ]
+    },
+    {
+      "id": "FP147",
+      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
+      "canonical_question": "Nhập học trực tuyến xong lấy mã sinh viên, mật khẩu/tài khoản ở đâu, đăng nhập thế nào, có rồi phải làm gì tiếp?",
+      "frequency": 8,
+      "first_seen": "2026-08-18",
+      "last_seen": "2026-08-22",
+      "comment_count_max": 23,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2796375650749024/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2796616420724947/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2796681464051776/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2797347210651868/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2798638533856069/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2798840423835880/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2799717250414864/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2800743330312256/"
+      ]
+    },
+    {
+      "id": "FP148",
+      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
+      "canonical_question": "Email sinh viên xem ở đâu, trường đã cấp nhưng đăng nhập không thấy/không vào được thì xử lý thế nào?",
+      "frequency": 4,
+      "first_seen": "2025-10-05",
+      "last_seen": "2026-08-27",
+      "comment_count_max": 7,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2504542459932346/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2506733199713272/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2511751869211405/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2805524299834159/"
+      ]
+    },
+    {
+      "id": "FP149",
+      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
+      "canonical_question": "Không đăng nhập được cổng thông tin sinh viên thì đổi mật khẩu/lấy lại tài khoản như thế nào?",
+      "frequency": 2,
+      "first_seen": "2025-09-28",
+      "last_seen": "2026-01-05",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2497589030627689/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2587454281641163/"
+      ]
+    },
+    {
+      "id": "FP150",
+      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
+      "canonical_question": "Giấy chuyển sinh hoạt Đoàn (và giấy giới thiệu chuyển nghĩa vụ quân sự) là giấy gì, lấy/xin ở đâu?",
+      "frequency": 2,
+      "first_seen": "2025-09-01",
+      "last_seen": "2025-09-03",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2473208273065765/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2474678319585427/"
+      ]
+    },
+    {
+      "id": "FP151",
+      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
+      "canonical_question": "Có nên dùng email trường để đăng nhập các dịch vụ ngoài (như Gemini) không?",
+      "frequency": 1,
+      "first_seen": "2026-10-21",
+      "last_seen": "2026-10-21",
+      "comment_count_max": 13,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2862091524177436/"
+      ]
+    },
+    {
+      "id": "FP152",
+      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
+      "canonical_question": "Mất sổ Đoàn chưa nộp cho trường thì phải làm thế nào?",
+      "frequency": 1,
+      "first_seen": "2026-09-15",
+      "last_seen": "2026-09-15",
+      "comment_count_max": 3,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2823957124657543/"
+      ]
+    },
+    {
+      "id": "FP153",
+      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
+      "canonical_question": "Quên mã sinh viên thì liên hệ ở đâu để lấy lại?",
+      "frequency": 1,
+      "first_seen": "2026-09-03",
+      "last_seen": "2026-09-03",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2812346669151922/"
+      ]
+    },
+    {
+      "id": "FP154",
+      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
+      "canonical_question": "Xin dấu sổ Đoàn ở đâu?",
+      "frequency": 1,
+      "first_seen": "2026-08-20",
+      "last_seen": "2026-08-20",
+      "comment_count_max": 3,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2798922257161030/"
+      ]
+    },
+    {
+      "id": "FP155",
+      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
+      "canonical_question": "Tân sinh viên đã kết nạp Đảng thì hồ sơ chuyển sinh hoạt Đảng cần làm những gì?",
+      "frequency": 1,
+      "first_seen": "2026-08-18",
+      "last_seen": "2026-08-18",
+      "comment_count_max": 3,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2796438064076116/"
+      ]
+    },
+    {
+      "id": "FP156",
+      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
+      "canonical_question": "Xin cấp bảng điểm các năm học trước (sinh viên đã ra trường) liên hệ ở đâu?",
+      "frequency": 1,
+      "first_seen": "2026-06-08",
+      "last_seen": "2026-06-08",
+      "comment_count_max": 3,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2728483180871605/"
+      ]
+    },
+    {
+      "id": "FP157",
+      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
+      "canonical_question": "Thứ Bảy phòng Đào tạo có làm việc không?",
+      "frequency": 1,
+      "first_seen": "2025-12-18",
+      "last_seen": "2025-12-18",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2572443409808917/"
+      ]
+    },
+    {
+      "id": "FP158",
+      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
+      "canonical_question": "Phòng Một cửa của trường nằm ở đâu?",
+      "frequency": 1,
+      "first_seen": "2025-10-16",
+      "last_seen": "2025-10-16",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2515304892189436/"
+      ]
+    },
+    {
+      "id": "FP159",
+      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
+      "canonical_question": "Đã nghỉ học từ nhiều năm trước, nay cần xin lại học bạ/giấy trúng tuyển thì có xin lại được không, lên khu nào và gặp ai?",
+      "frequency": 1,
+      "first_seen": "2025-09-26",
+      "last_seen": "2025-09-26",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2495969527456306/"
+      ]
+    },
+    {
+      "id": "FP160",
+      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
+      "canonical_question": "Ảnh thẻ sinh viên dùng nền trắng hay nền xanh?",
+      "frequency": 1,
+      "first_seen": "2025-09-05",
+      "last_seen": "2025-09-05",
+      "comment_count_max": 1,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2476559176064008/"
+      ]
+    },
+    {
+      "id": "FP161",
+      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
+      "canonical_question": "Trường có cấp email sinh viên đuôi .edu không?",
+      "frequency": 1,
+      "first_seen": "2024-08-29",
+      "last_seen": "2024-08-29",
+      "comment_count_max": 4,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2161930697526859/"
+      ]
+    },
+    {
+      "id": "FP162",
+      "category": "Học lại, nợ môn & cải thiện điểm",
+      "canonical_question": "Muốn mở lớp học phần/học lại/học cải thiện theo nhu cầu (gom sinh viên cùng nợ môn hoặc cùng nhu cầu) thì cần bao nhiêu người, đăng ký/đề nghị mở lớp như thế nào, khi nào học?",
+      "frequency": 15,
+      "first_seen": "2025-02-10",
+      "last_seen": "2026-10-08",
+      "comment_count_max": 24,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2293639357689325/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2351916955194898/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2427276097658983/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2499227720463820/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2530371907349401/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2577075536012371/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2587572114962713/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2638967343156523/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2742811282772128/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2818078695245386/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2818346738551915/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2823210038065585/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2831003870619535/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2831186980601224/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2847512712301984/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 3",
+          "clauses": [
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP163",
+      "category": "Học lại, nợ môn & cải thiện điểm",
+      "canonical_question": "Đợt đăng ký học lại/học cải thiện khi nào mở, đăng ký ở đâu và như thế nào?",
+      "frequency": 4,
+      "first_seen": "2025-08-27",
+      "last_seen": "2026-03-04",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2468687303517862/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2490662484653677/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2584461935273731/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2640381509681773/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 3",
+          "clauses": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP164",
+      "category": "Học lại, nợ môn & cải thiện điểm",
+      "canonical_question": "Điểm trung bình tích lũy đang 2.4, đã hoàn thành đủ tín chỉ thì còn cơ hội cải thiện lên 2.5 không, cần cải thiện bao nhiêu tín chỉ điểm A?",
+      "frequency": 2,
+      "first_seen": "2025-07-15",
+      "last_seen": "2025-07-23",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2429871527399440/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2436603086726284/"
+      ]
+    },
+    {
+      "id": "FP165",
+      "category": "Học lại, nợ môn & cải thiện điểm",
+      "canonical_question": "Thi kết thúc học phần xong bao lâu thì bắt đầu học lại, học luôn trong tháng 1 hay sau Tết mới học?",
+      "frequency": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "comment_count_max": 1,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2928025217584066/"
+      ]
+    },
+    {
+      "id": "FP166",
+      "category": "Học lại, nợ môn & cải thiện điểm",
+      "canonical_question": "Trượt môn Giáo dục thể chất thì phải học lại/thi lại như thế nào?",
+      "frequency": 1,
+      "first_seen": "2026-11-16",
+      "last_seen": "2026-11-16",
+      "comment_count_max": 43,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2892429141143674/"
+      ]
+    },
+    {
+      "id": "FP167",
+      "category": "Học lại, nợ môn & cải thiện điểm",
+      "canonical_question": "Nợ nhiều môn ở năm nhất: đăng ký học lại được không, đăng ký ở đâu và như thế nào, có học hè để trả nợ môn được không, ảnh hưởng thế nào đến tín chỉ và bằng tốt nghiệp?",
+      "frequency": 1,
+      "first_seen": "2026-07-23",
+      "last_seen": "2026-07-23",
+      "comment_count_max": 14,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2771024563284133/"
+      ]
+    },
+    {
+      "id": "FP168",
+      "category": "Học lại, nợ môn & cải thiện điểm",
+      "canonical_question": "Đăng ký học lại nhiều môn cùng kỳ thì lịch thi có bị trùng không?",
+      "frequency": 1,
+      "first_seen": "2025-12-30",
+      "last_seen": "2025-12-30",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2582656398787618/"
+      ]
+    },
+    {
+      "id": "FP169",
+      "category": "Học lại, nợ môn & cải thiện điểm",
+      "canonical_question": "Không thi lại được (lỡ đợt thi lại) thì có cách nào khác không hay phải học lại, nhất là khi nợ nhiều môn?",
+      "frequency": 1,
+      "first_seen": "2025-12-23",
+      "last_seen": "2025-12-23",
+      "comment_count_max": 1,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2576625999390658/"
+      ]
+    },
+    {
+      "id": "FP170",
+      "category": "Học lại, nợ môn & cải thiện điểm",
+      "canonical_question": "Học phần bị điểm F thì có bắt buộc đăng ký học lại không?",
+      "frequency": 1,
+      "first_seen": "2025-06-29",
+      "last_seen": "2025-06-29",
+      "comment_count_max": 9,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2416240652095861/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 3",
+          "clauses": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP171",
+      "category": "Thi & phúc khảo",
+      "canonical_question": "Thi học phần được mang tài liệu gì vào phòng thi?",
+      "frequency": 4,
+      "first_seen": "2025-10-28",
+      "last_seen": "2026-11-29",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2527483554304903/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2554642908255634/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2804834066569849/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2909304036122851/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 5",
+          "clauses": [
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP172",
+      "category": "Thi & phúc khảo",
+      "canonical_question": "Môn học thi theo hình thức nào (trắc nghiệm/thực hành/vấn đáp, bao nhiêu câu), đề cương ôn có giống đề thi không, bảo vệ bài tập lớn thầy cô hỏi nội dung gì, xin kinh nghiệm thi?",
+      "frequency": 4,
+      "first_seen": "2025-01-12",
+      "last_seen": "2025-12-22",
+      "comment_count_max": 77,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2272263759826885/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2559327291120529/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2568781593508432/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2576329592753632/"
+      ]
+    },
+    {
+      "id": "FP173",
+      "category": "Thi & phúc khảo",
+      "canonical_question": "Thi vấn đáp ngoại ngữ cơ sở có khó không, hình thức thi như thế nào?",
+      "frequency": 3,
+      "first_seen": "2025-12-23",
+      "last_seen": "2026-12-02",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2576831906036734/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2747517262301530/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2912668145786440/"
+      ]
+    },
+    {
+      "id": "FP174",
+      "category": "Thi & phúc khảo",
+      "canonical_question": "Mất CCCD (chưa có thẻ sinh viên) thì đi thi dùng CCCD trên VNeID được không?",
+      "frequency": 2,
+      "first_seen": "2026-12-05",
+      "last_seen": "2026-12-10",
+      "comment_count_max": 1,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2916355935417661/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2922890161430905/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 5",
+          "clauses": [
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP175",
+      "category": "Thi & phúc khảo",
+      "canonical_question": "Lịch thi của khóa/học kỳ phụ diễn ra khi nào, có chia phòng thi không?",
+      "frequency": 2,
+      "first_seen": "2025-05-30",
+      "last_seen": "2026-11-08",
+      "comment_count_max": 5,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2390133694706557/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2881212032265385/"
+      ]
+    },
+    {
+      "id": "FP176",
+      "category": "Thi & phúc khảo",
+      "canonical_question": "Học phần Pháp luật đại cương thi theo hình thức trắc nghiệm phải không?",
+      "frequency": 1,
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "comment_count_max": 7,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2922982931421628/"
+      ]
+    },
+    {
+      "id": "FP177",
+      "category": "Thi & phúc khảo",
+      "canonical_question": "Thi kết thúc học phần diễn ra trong bao lâu?",
+      "frequency": 1,
+      "first_seen": "2026-12-09",
+      "last_seen": "2026-12-09",
+      "comment_count_max": 1,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2921666104886644/"
+      ]
+    },
+    {
+      "id": "FP178",
+      "category": "Thi & phúc khảo",
+      "canonical_question": "Khi thi tiếng Anh có phải ghi mã đề không, quên ghi thì sao?",
+      "frequency": 1,
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-08",
+      "comment_count_max": 16,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2920041975049057/"
+      ]
+    },
+    {
+      "id": "FP179",
+      "category": "Thi & phúc khảo",
+      "canonical_question": "Đăng ký thi lại rồi bao giờ có lịch thi lại?",
+      "frequency": 1,
+      "first_seen": "2026-09-08",
+      "last_seen": "2026-09-08",
+      "comment_count_max": 1,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2817317011988221/"
+      ]
+    },
+    {
+      "id": "FP180",
+      "category": "Thi & phúc khảo",
+      "canonical_question": "Bảng quy đổi điểm thang 4 (GPA) xem ở đâu, quy đổi như thế nào?",
+      "frequency": 1,
+      "first_seen": "2026-06-27",
+      "last_seen": "2026-06-27",
+      "comment_count_max": 8,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2746980832355173/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 5",
+          "clauses": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP181",
+      "category": "Thi & phúc khảo",
+      "canonical_question": "Đề thi Tiếng Anh 2 (đọc-viết) hình thức thế nào, ôn tập ra sao?",
+      "frequency": 1,
+      "first_seen": "2026-06-17",
+      "last_seen": "2026-06-17",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2737575923295664/"
+      ]
+    },
+    {
+      "id": "FP182",
+      "category": "Thi & phúc khảo",
+      "canonical_question": "Thi tiếng Anh năm nhất chia nhóm 1/nhóm 2 thì đề thi là đề chung cho tất cả hay chia theo nhóm/khoa?",
+      "frequency": 1,
+      "first_seen": "2025-12-06",
+      "last_seen": "2025-12-06",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2562826430770615/"
+      ]
+    },
+    {
+      "id": "FP183",
+      "category": "Thi & phúc khảo",
+      "canonical_question": "Muốn tham khảo đề kiểm tra của khóa trước thì tìm ở đâu?",
+      "frequency": 1,
+      "first_seen": "2025-11-23",
+      "last_seen": "2025-11-23",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2551996785186913/"
+      ]
+    },
+    {
+      "id": "FP184",
+      "category": "Thi & phúc khảo",
+      "canonical_question": "Thi Olympic Toán (giải tích/đại số) hình thức thế nào, nên chọn môn nào?",
+      "frequency": 1,
+      "first_seen": "2025-09-15",
+      "last_seen": "2025-09-15",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2485387665181159/"
+      ]
+    },
+    {
+      "id": "FP185",
+      "category": "Thi & phúc khảo",
+      "canonical_question": "Sắp thi mà trên web không hiện chỗ ngồi/phòng thi thì phải làm sao?",
+      "frequency": 1,
+      "first_seen": "2025-01-10",
+      "last_seen": "2025-01-10",
+      "comment_count_max": 18,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2270998036620124/"
+      ]
+    },
+    {
+      "id": "FP186",
+      "category": "Thi & phúc khảo",
+      "canonical_question": "Điểm chuyên cần/điều kiện như thế nào thì đủ điều kiện dự thi/đỗ?",
+      "frequency": 1,
+      "first_seen": "2025-01-07",
+      "last_seen": "2025-01-07",
+      "comment_count_max": 21,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2268766810176580/"
+      ]
+    },
+    {
+      "id": "FP187",
+      "category": "Ký túc xá & đời sống",
+      "canonical_question": "Đăng ký ở ký túc xá như thế nào, khi nào đăng ký được và cần đăng ký trước bao nhiêu ngày?",
+      "frequency": 8,
+      "first_seen": "2025-08-27",
+      "last_seen": "2026-10-15",
+      "comment_count_max": 13,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2468570926862833/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2472014476518478/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2473611546358771/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2478043155915610/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2647949918924932/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2794635557589700/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2796920520694537/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2855540221499233/"
+      ]
+    },
+    {
+      "id": "FP188",
+      "category": "Ký túc xá & đời sống",
+      "canonical_question": "Vé/thẻ gửi xe tháng đăng ký, gia hạn hoặc làm lại khi mất ở đâu, chi phí bao nhiêu?",
+      "frequency": 4,
+      "first_seen": "2025-10-19",
+      "last_seen": "2026-11-11",
+      "comment_count_max": 10,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2518350158551576/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2813757869010802/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2845891692464086/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2885924645127457/"
+      ]
+    },
+    {
+      "id": "FP189",
+      "category": "Ký túc xá & đời sống",
+      "canonical_question": "Ký túc xá các khu (K1, K2) cơ sở vật chất như thế nào, khi vào ở cần chuẩn bị/bổ sung những gì?",
+      "frequency": 3,
+      "first_seen": "2025-08-23",
+      "last_seen": "2025-08-25",
+      "comment_count_max": 27,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2465027990550460/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2465893373797255/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2467058943680698/"
+      ]
+    },
+    {
+      "id": "FP190",
+      "category": "Ký túc xá & đời sống",
+      "canonical_question": "Ở ký túc xá quên đăng ký gửi xe, đăng ký bổ sung có được không?",
+      "frequency": 1,
+      "first_seen": "2026-09-16",
+      "last_seen": "2026-09-16",
+      "comment_count_max": 7,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2825121181207804/"
+      ]
+    },
+    {
+      "id": "FP191",
+      "category": "Ký túc xá & đời sống",
+      "canonical_question": "Đăng ký ký túc xá chỉ để ngủ trưa có được không?",
+      "frequency": 1,
+      "first_seen": "2026-09-09",
+      "last_seen": "2026-09-09",
+      "comment_count_max": 3,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2818562661863656/"
+      ]
+    },
+    {
+      "id": "FP192",
+      "category": "Ký túc xá & đời sống",
+      "canonical_question": "Hành lang ký túc xá có camera không?",
+      "frequency": 1,
+      "first_seen": "2026-08-28",
+      "last_seen": "2026-08-28",
+      "comment_count_max": 3,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2806837883036134/"
+      ]
+    },
+    {
+      "id": "FP193",
+      "category": "Ký túc xá & đời sống",
+      "canonical_question": "Trường có cấm sinh viên nhuộm tóc không?",
+      "frequency": 1,
+      "first_seen": "2026-08-19",
+      "last_seen": "2026-08-19",
+      "comment_count_max": 3,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2797011184018804/"
+      ]
+    },
+    {
+      "id": "FP194",
+      "category": "Ký túc xá & đời sống",
+      "canonical_question": "Gửi xe máy qua Tết ở đâu?",
+      "frequency": 1,
+      "first_seen": "2026-02-05",
+      "last_seen": "2026-02-05",
+      "comment_count_max": 7,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2614806095572648/"
+      ]
+    },
+    {
+      "id": "FP195",
+      "category": "Ký túc xá & đời sống",
+      "canonical_question": "Làm sao để đi xe vào trong sân trường?",
+      "frequency": 1,
+      "first_seen": "2025-12-23",
+      "last_seen": "2025-12-23",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2576915952694996/"
+      ]
+    },
+    {
+      "id": "FP196",
+      "category": "Ký túc xá & đời sống",
+      "canonical_question": "Trường có chỗ nào để sạc xe điện không?",
+      "frequency": 1,
+      "first_seen": "2025-09-20",
+      "last_seen": "2025-09-20",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2489391018114157/"
+      ]
+    },
+    {
+      "id": "FP197",
+      "category": "Ký túc xá & đời sống",
+      "canonical_question": "Có tuyến xe buýt nào đi từ nội thành sang trường không, giờ giấc và giá vé thế nào?",
+      "frequency": 1,
+      "first_seen": "2025-09-16",
+      "last_seen": "2025-09-16",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2486139591772633/"
+      ]
+    },
+    {
+      "id": "FP198",
+      "category": "Ký túc xá & đời sống",
+      "canonical_question": "Buổi tối (khoảng 8h) trường/ký túc xá còn cho ra vào để dọn đồ vào ở không?",
+      "frequency": 1,
+      "first_seen": "2025-09-14",
+      "last_seen": "2025-09-14",
+      "comment_count_max": 8,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2484393628613896/"
+      ]
+    },
+    {
+      "id": "FP199",
+      "category": "Ký túc xá & đời sống",
+      "canonical_question": "Shipper có được vào ký túc xá giao hàng không?",
+      "frequency": 1,
+      "first_seen": "2025-09-06",
+      "last_seen": "2025-09-06",
+      "comment_count_max": 7,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2477184099334849/"
+      ]
+    },
+    {
+      "id": "FP200",
+      "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+      "canonical_question": "Sắp có đợt xét tốt nghiệp chưa, khi nào xét?",
+      "frequency": 2,
+      "first_seen": "2026-08-18",
+      "last_seen": "2026-11-16",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2796548850731704/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2891805727872682/"
+      ]
+    },
+    {
+      "id": "FP201",
+      "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+      "canonical_question": "Đã tốt nghiệp (kể cả khóa cũ chưa lấy bằng) thì lấy bằng ở đâu, cần mang giấy tờ gì, có gửi bưu chính hoặc nhờ người lấy hộ được không?",
+      "frequency": 2,
+      "first_seen": "2026-05-06",
+      "last_seen": "2026-11-04",
+      "comment_count_max": 4,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2697203167332940/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2877311362655452/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-CCDR-HPU-2026",
+          "aid": "Điều 4",
+          "clauses": [
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP202",
+      "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+      "canonical_question": "Điểm tốt nghiệp được tính như thế nào để xét xếp loại bằng (xuất sắc, giỏi, khá)?",
+      "frequency": 1,
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "comment_count_max": 1,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2928853230834598/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-TTTN-HPU-2026",
+          "aid": "Điều 5",
+          "clauses": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP203",
+      "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+      "canonical_question": "Bằng Sư phạm của trường có dạy được cấp 3 không hay chỉ dạy được cấp 2?",
+      "frequency": 1,
+      "first_seen": "2026-07-08",
+      "last_seen": "2026-07-08",
+      "comment_count_max": 264,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2757676724618917/"
+      ]
+    },
+    {
+      "id": "FP204",
+      "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+      "canonical_question": "Trượt/học lại quá 5% tổng số tín chỉ có bị hạ xếp loại bằng tốt nghiệp không?",
+      "frequency": 1,
+      "first_seen": "2026-01-08",
+      "last_seen": "2026-01-08",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2590277504692174/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-TTTN-HPU-2026",
+          "aid": "Điều 5",
+          "clauses": [
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP205",
+      "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+      "canonical_question": "Có tên trong danh sách làm khóa luận, đã chốt danh sách rồi nhưng không muốn làm thì xin rút được không?",
+      "frequency": 1,
+      "first_seen": "2025-09-25",
+      "last_seen": "2025-09-25",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2495084974211428/"
+      ]
+    },
+    {
+      "id": "FP206",
+      "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+      "canonical_question": "Đi thực tập có đổi sang trường/địa điểm thực tập khác được không?",
+      "frequency": 1,
+      "first_seen": "2024-12-30",
+      "last_seen": "2024-12-30",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2262575714129023/"
+      ]
+    },
+    {
+      "id": "FP207",
+      "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+      "canonical_question": "Thời gian tối đa để ra trường (4 năm) tính từ khi nhập học hay từ đợt xét tốt nghiệp đầu tiên?",
+      "frequency": 1,
+      "first_seen": "2024-07-16",
+      "last_seen": "2024-07-16",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2127746467611949/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-DKHP-HPU-2026",
+          "aid": "Điều 4",
+          "clauses": [
+            "2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP208",
+      "category": "Quân sự (GDQP-AN)",
+      "canonical_question": "Học quân sự ở trường diễn ra như thế nào, điều kiện sinh hoạt và thầy cô ra sao?",
+      "frequency": 2,
+      "first_seen": "2026-10-29",
+      "last_seen": "2026-11-10",
+      "comment_count_max": 68,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2869795736740348/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2884280481958540/"
+      ]
+    },
+    {
+      "id": "FP209",
+      "category": "Quân sự (GDQP-AN)",
+      "canonical_question": "Học quân sự phải đóng bao nhiêu tiền, gồm những khoản nào (tiền ăn theo ngày)?",
+      "frequency": 2,
+      "first_seen": "2026-10-08",
+      "last_seen": "2026-10-14",
+      "comment_count_max": 33,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2847550012298254/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2854609094925679/"
+      ]
+    },
+    {
+      "id": "FP210",
+      "category": "Quân sự (GDQP-AN)",
+      "canonical_question": "Lịch học quân sự của khóa/ngành diễn ra khi nào, có bị chuyển thời gian không?",
+      "frequency": 1,
+      "first_seen": "2026-11-10",
+      "last_seen": "2026-11-10",
+      "comment_count_max": 7,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2884189851967603/"
+      ]
+    },
+    {
+      "id": "FP211",
+      "category": "Quân sự (GDQP-AN)",
+      "canonical_question": "Quá thời hạn nhận giấy hoãn nghĩa vụ quân sự thì hôm nào đến lấy được?",
+      "frequency": 1,
+      "first_seen": "2026-09-22",
+      "last_seen": "2026-09-22",
+      "comment_count_max": 1,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2831090517277537/"
+      ]
+    },
+    {
+      "id": "FP212",
+      "category": "Quân sự (GDQP-AN)",
+      "canonical_question": "Khi nào được trả giấy giới thiệu nghĩa vụ quân sự?",
+      "frequency": 1,
+      "first_seen": "2026-08-25",
+      "last_seen": "2026-08-25",
+      "comment_count_max": 0,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2803974109989178/"
+      ]
+    },
+    {
+      "id": "FP213",
+      "category": "Quân sự (GDQP-AN)",
+      "canonical_question": "Giấy luân chuyển nghĩa vụ quân sự khi nhập học xin như thế nào, cần giấy tờ gì để được tạm hoãn?",
+      "frequency": 1,
+      "first_seen": "2024-09-17",
+      "last_seen": "2024-09-17",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2177870422599553/"
+      ]
+    },
+    {
+      "id": "FP214",
+      "category": "Học bổng & hỗ trợ",
+      "canonical_question": "Danh sách học bổng theo kỳ của khoa xem ở đâu?",
+      "frequency": 2,
+      "first_seen": "2026-07-17",
+      "last_seen": "2026-11-29",
+      "comment_count_max": 9,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2766116477108275/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2909136342806287/"
+      ],
+      "gold_citations": [
+        {
+          "rid": "QD-HBHT-HPU-2026",
+          "aid": "Điều 6",
+          "clauses": [
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FP215",
+      "category": "Học bổng & hỗ trợ",
+      "canonical_question": "Có tips/kinh nghiệm gì để dễ lấy học bổng không?",
+      "frequency": 2,
+      "first_seen": "2025-09-12",
+      "last_seen": "2025-09-12",
+      "comment_count_max": 1,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2482411068812152/",
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2482610962125496/"
+      ]
+    },
+    {
+      "id": "FP216",
+      "category": "Học bổng & hỗ trợ",
+      "canonical_question": "Chương trình học bổng du học/chuyển tiếp nước ngoài (ví dụ LITEON × ĐH Minh Truyền Đài Loan) điều kiện thế nào?",
+      "frequency": 1,
+      "first_seen": "2026-06-18",
+      "last_seen": "2026-06-18",
+      "comment_count_max": 4,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2738067166579873/"
+      ]
+    },
+    {
+      "id": "FP217",
+      "category": "Học bổng & hỗ trợ",
+      "canonical_question": "Đăng ký bảo hiểm tự nguyện của trường thì được hưởng quyền lợi gì?",
+      "frequency": 1,
+      "first_seen": "2025-08-31",
+      "last_seen": "2025-08-31",
+      "comment_count_max": 2,
+      "source_links": [
+        "https://facebook.com/groups/sinhvien.dhhp/permalink/2472106503175942/"
+      ]
+    }
+  ],
+  "ethics_and_privacy_note": "Dữ liệu chỉ tổng hợp câu hỏi học vụ chuẩn hóa, tần suất, mốc xuất hiện và liên kết bài đăng công khai trên nhóm Facebook để đối chiếu nguồn; không thu thập tên tài khoản, mã định danh cá nhân hay nội dung bình luận riêng tư."
+}

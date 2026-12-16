@@ -4,8 +4,8 @@ HocVu AI is a Vietnamese, grounded voice assistant for looking up academic regul
 
 ## Tính năng nổi bật (Bản nộp sản phẩm)
 
-- **Hội thoại giọng nói rảnh tay (Live Voice Mode & Sân khấu thoại):** Chu trình liên tục *STT (`vi-VN`) → RAG có trích dẫn → Edge-TTS Neural (dự phòng giọng trình duyệt) → Chống vọng âm loa (Echo Guard) → Tự mở micro lượt tiếp theo*, hỗ trợ ngắt lời (barge-in), chọn giọng Hoài My / Nam Minh, tốc độ đọc và tự chuẩn hóa thuật ngữ học vụ (`TOEIC`, `IELTS`, `GPA`, `ĐRL`, `tín chỉ`, `bảo lưu`).
-- **RAG minh bạch & kiểm chứng căn cứ:** Truy xuất lai *BM25 có dấu tiếng Việt + Multilingual-E5*, cổng kiểm chứng điều khoản & chống ảo giác (đạt **100%** trên cả 4 nhóm thực nghiệm A/B/C/D trong `run_exp.py`), hiển thị chi tiết đường ống RAG (độ trễ từng bước, độ phủ, top đoạn xếp hạng), tô sáng từ khóa trong nguồn trích dẫn và gợi ý câu hỏi tiếp nối có căn cứ.
+- **Hội thoại giọng nói rảnh tay (Live Voice Mode & VoiceStageModal):** Chu trình liên tục *STT (`vi-VN`) → RAG có trích dẫn → Edge-TTS Neural (cache đĩa MD5, dự phòng giọng trình duyệt) → Bộ lọc dội âm loa (Echo Guard) → Tự mở micro lượt tiếp theo*, hỗ trợ ngắt lời (Barge-in), chọn giọng Hoài My / Nam Minh, tốc độ đọc và tự chuẩn hóa lỗi đồng âm thuật ngữ học vụ (`TOEIC`, `IELTS`, `VSTEP`, `MOS`, `VNeID`, `GPA`, `ĐRL`, `tín chỉ`, `bảo lưu`).
+- **RAG bảo thủ & kiểm chứng căn cứ:** Truy xuất *BM25 kép (có dấu + không dấu) kết hợp tùy chọn Multilingual-E5*, đặc trưng tiền tính toán `ChunkFeatures`, cổng kiểm chứng căn cứ & lọc lệch chủ đề, hiển thị bảng truy vết RAG Trace (độ trễ từng bước, độ phủ, top đoạn xếp hạng), tô sáng từ khóa trong nguồn trích dẫn và gợi ý câu hỏi tiếp nối.
 - **Trang Kiến trúc & Đánh giá (`/insights`):** Trực quan hóa đường ống 6 tầng RAG + Voice, biểu đồ phân bố kho văn bản và bảng điểm đánh giá tự động trực tiếp từ động cơ đang chạy (`/api/system-overview`, `/api/evaluation`).
 - **Thư viện công khai (`/library`) & Quản trị tài liệu bảo mật (`/documents`):** Lọc văn bản theo lĩnh vực/hiệu lực, tải lên hàng loạt PDF/DOCX/ảnh kèm OCR tiếng Việt cục bộ, sao lưu dữ liệu và bảo vệ riêng quyền sở hữu hội thoại theo trình duyệt (`X-HocVu-Owner`).
 
@@ -277,23 +277,15 @@ Chạy lại lệnh rà soát để biết số tài liệu còn cần xác nh�
 
 ## Single-server hosting
 
-The existing Python server serves both the `ui/` pages and `/api/*` routes
-from the same origin. In Replit, use the **Start application** workflow:
+The Python server serves the compiled React SPA (`artifacts/hocvu/dist/public/`, falling back to `ui/` if absent) and `/api/*` routes from the same origin:
 
 ```sh
-python manage.py serve --host 0.0.0.0 --port 5000
+python manage.py serve --host 0.0.0.0 --port 8000
 ```
 
-There is no separate frontend deployment, frontend build step, or token-injecting
-proxy. Keep `HV_API_TOKEN` on the server; never copy it into browser JavaScript.
-The UI uses relative API URLs. Leave `HV_TRUSTED_ORIGINS` empty for this normal
-setup; existing authentication, rate limits and cross-site protections still apply.
+There is no separate frontend proxy or token-injecting middleware. Keep `HV_API_TOKEN` on the server; never copy it into browser JavaScript. The UI uses relative API URLs. Leave `HV_TRUSTED_ORIGINS` empty for same-origin hosting; existing authentication, rate limits and cross-site protections still apply.
 
-For Replit publishing, use the persistent storage backend described in
-[`docs/persistent-storage.md`](docs/persistent-storage.md): App Storage keeps
-originals and extracted text, PostgreSQL keeps metadata/history, and local
-indexes are rebuilt when missing. Local SQLite mode remains available for
-offline development, but is rejected inside a published app.
+For multi-instance or container deployments, use the persistent storage backend described in [`docs/persistent-storage.md`](docs/persistent-storage.md): object storage or a mounted volume keeps originals and extracted text, PostgreSQL keeps metadata/history, and local indexes are rebuilt when missing. Local SQLite WAL mode is the default for single-machine deployments.
 
 ## Research workflow
 

@@ -1,0 +1,406 @@
+{
+  "environment": {
+    "python": "3.14.8",
+    "node": "v26.13.1",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD"
+  },
+  "temporal_holdout": {
+    "split_type": "post_hoc_chronological_split",
+    "cutoff_date": "2026-07-01",
+    "leakage_disclosure": "Toàn bộ 500 bài đăng (217 câu chuẩn hóa) đã được khảo sát trước khi bổ sung 2 văn bản mô phỏng QD-DKHP-HPU-2026, QD-CCDR-HPU-2026 và bộ lọc _off_topic_guard_violated. Do đó, phép chia theo mốc first_seen 01/07/2026 chỉ nhằm kiểm tra tính ổn định phân phối theo thời gian, không phải tập hold-out mù tiền đăng ký.",
+    "pre_cutoff": {
+      "label": "Nhóm xuất hiện trước mốc 2026-07-01 (first_seen < 2026-07-01)",
+      "total_questions": 138,
+      "total_posts": 383,
+      "enrolled_questions": 68,
+      "enrolled_posts": 138,
+      "enrolled_answered_questions": 17,
+      "enrolled_answered_posts": 54,
+      "enrolled_post_coverage_pct": 39.1,
+      "gold_answerable_questions": 17,
+      "gold_article_exact_questions": 17,
+      "gold_clause_exact_questions": 16,
+      "oos_questions": 70,
+      "oos_posts": 245,
+      "oos_false_positive_questions": 0,
+      "oos_false_positive_pct": 0.0
+    },
+    "post_cutoff": {
+      "label": "Nhóm xuất hiện từ mốc 2026-07-01 trở đi (first_seen >= 2026-07-01)",
+      "total_questions": 79,
+      "total_posts": 117,
+      "enrolled_questions": 37,
+      "enrolled_posts": 50,
+      "enrolled_answered_questions": 12,
+      "enrolled_answered_posts": 22,
+      "enrolled_post_coverage_pct": 44.0,
+      "gold_answerable_questions": 12,
+      "gold_article_exact_questions": 12,
+      "gold_clause_exact_questions": 11,
+      "oos_questions": 42,
+      "oos_posts": 67,
+      "oos_false_positive_questions": 0,
+      "oos_false_positive_pct": 0.0
+    }
+  },
+  "extended_queries_and_hot_ingest": {
+    "query_set_note": "Nhóm F gồm 20 câu kiểm thử mở rộng do nhóm nghiên cứu biên soạn ngoài tập build_qa và ngoài tệp fanpage_sinhvien_dhhp.json (không gọi là tập mù độc lập vì cùng nhóm tác giả soạn).",
+    "synthetic_pdf_fixture": true,
+    "synthetic_pdf_disclosure": "Tệp Thong_bao_185_TB_DHHP_Hoc_phi_Tuyen_sinh_2026.pdf (2 trang) được sinh tự động bằng PyMuPDF với use_ocr=False và số liệu giả định để kiểm thử cơ chế nạp trực tuyến (hot-ingest), không phải văn bản thật.",
+    "in_scope_total": 10,
+    "in_scope_correct": 10,
+    "in_scope_primary_citation_correct": 10,
+    "in_scope_accuracy_pct": 100.0,
+    "dynamic_pdf_filename": "Thong_bao_185_TB_DHHP_Hoc_phi_Tuyen_sinh_2026.pdf",
+    "dynamic_pdf_size_bytes": 1227241,
+    "dynamic_pdf_ingest_runs_ms": [
+      945.31,
+      503.0,
+      519.09,
+      531.61,
+      509.7
+    ],
+    "dynamic_pdf_ingest_median_ms": 519.09,
+    "dynamic_pdf_queries_total": 3,
+    "dynamic_pdf_refused_before_upload": 3,
+    "dynamic_pdf_grounded_after_upload": 3,
+    "always_oos_total": 7,
+    "always_oos_refused_before_upload": 7,
+    "always_oos_refused_after_upload": 7,
+    "pdf_answers_sample": [
+      {
+        "id": "PDF01",
+        "question": "Mức thu học phí chương trình CLC ngành Công nghệ thông tin là bao nhiêu đồng trên một tín chỉ?",
+        "refused": false,
+        "answer": "Đơn giá học phí tín chỉ theo chương trình đào tạo\nĐối với chương trình chất lượng cao ngành Công nghệ thông tin và Kinh tế, mức thu học phí là 680.000 đồng trên một tín chỉ học tập"
+      },
+      {
+        "id": "PDF02",
+        "question": "Hệ GDTX xét tuyển học bạ trung học phổ thông cần bao nhiêu điểm?",
+        "refused": false,
+        "answer": "Phương thức xét tuyển học bạ hệ Giáo dục thường xuyên và liên thông\nHệ Giáo dục thường xuyên tổ chức xét tuyển theo học bạ trung học phổ thông dựa trên tổng điểm trung bình 3 môn t"
+      },
+      {
+        "id": "PDF03",
+        "question": "Đóng học phí qua mã QR ngân hàng đã trừ tiền nhưng cổng sinh viên chưa gạch nợ thì làm sao?",
+        "refused": false,
+        "answer": "Quy trình đối soát khi thanh toán học phí trực tuyến qua mã QR\nSinh viên đóng học phí qua mã QR ngân hàng nếu tài khoản đã trừ tiền nhưng cổng sinh viên chưa gạch nợ thì không chuy"
+      }
+    ]
+  },
+  "voice_text_simulation": {
+    "evaluation_mode": "text_level_homophone_and_disfluency_simulation",
+    "evaluated_implementation": "artifacts/hocvu/src/lib/format.ts :: normalizeSpeechTranscript (executed via Node.js)",
+    "gold_standard_source": "human_annotated_gold_rid_aid_pairs",
+    "simulation_disclosure": "Đánh giá cấp văn bản trên 20 cặp phát ngôn mô phỏng lỗi đồng âm học vụ kèm nhiễu hội thoại/phương ngữ phổ thông; chưa thu âm micro người dùng thật và không mô phỏng giả lập tệp MP3 cho Edge-TTS.",
+    "utterances": 20,
+    "reference_words": 231,
+    "raw_edits": 56,
+    "normalized_edits": 19,
+    "raw_wer_pct": 24.24,
+    "normalized_wer_pct": 8.23,
+    "wer_relative_reduction_pct": 66.1,
+    "academic_terms_total": 22,
+    "raw_term_misses": 21,
+    "normalized_term_misses": 0,
+    "raw_term_error_rate_pct": 95.5,
+    "normalized_term_error_rate_pct": 0.0,
+    "raw_e2e_rag_correct": 10,
+    "normalized_e2e_rag_correct": 14,
+    "raw_e2e_rag_accuracy_pct": 50.0,
+    "normalized_e2e_rag_accuracy_pct": 70.0,
+    "ts_normalize_batch_20_ms": 42.833,
+    "ts_speech_text_batch_5_ms": 71.349,
+    "py_tts_clean_and_md5_key_batch_5_ms": 0.762,
+    "sample_md5_cache_filenames": [
+      "reply_8388dc129c2c.mp3",
+      "reply_6744ab3b8509.mp3"
+    ],
+    "tts_audio_latency_note": "Độ trễ tổng hợp âm thanh Edge-TTS trực tuyến (TTFA) và điểm MOS phụ thuộc kết nối WebSocket tới máy chủ Microsoft và người nghe thật; không dùng tệp MP3 giả lập để đo, mà đưa vào giao thức Mục 4.4 / Phụ lục C.",
+    "rows": [
+      {
+        "id": "VU01",
+        "reference": "Điểm TOEIC tối thiểu để học tiếng Anh chuyên ngành là bao nhiêu?",
+        "raw_noisy": "ờ điểm tô ích tối thiểu để học tiếng Anh chuyên nghành là bao nhiêu?",
+        "ts_normalized": "ờ điểm TOEIC tối thiểu để học tiếng Anh chuyên nghành là bao nhiêu?",
+        "target_terms": [
+          "TOEIC"
+        ],
+        "gold": "QD-DTDC-HPU-2026 Điều 2",
+        "raw_edits": 4,
+        "normalized_edits": 2,
+        "raw_rag_match_gold": false,
+        "normalized_rag_match_gold": false
+      },
+      {
+        "id": "VU02",
+        "reference": "IELTS 5.5 được quy đổi như thế nào?",
+        "raw_noisy": "ờ ai eo 5.5 được quy đổi như thế nào?",
+        "ts_normalized": "ờ IELTS 5.5 được quy đổi như thế nào?",
+        "target_terms": [
+          "IELTS"
+        ],
+        "gold": "QD-DTDC-HPU-2026 Điều 2",
+        "raw_edits": 3,
+        "normalized_edits": 1,
+        "raw_rag_match_gold": false,
+        "normalized_rag_match_gold": false
+      },
+      {
+        "id": "VU03",
+        "reference": "Chứng chỉ MOS bao nhiêu điểm thì quy đổi được chuẩn đầu ra Tin học?",
+        "raw_noisy": "chứng chỉ mốt bao nhiêu điểm thì quy đổi được chuẩn đầu ra Tin học ạ?",
+        "ts_normalized": "chứng chỉ MOS bao nhiêu điểm thì quy đổi được chuẩn đầu ra Tin học ạ?",
+        "target_terms": [
+          "MOS"
+        ],
+        "gold": "QD-CCDR-HPU-2026 Điều 3",
+        "raw_edits": 2,
+        "normalized_edits": 1,
+        "raw_rag_match_gold": true,
+        "normalized_rag_match_gold": true
+      },
+      {
+        "id": "VU04",
+        "reference": "Có chứng chỉ VSTEP nộp xét duyệt miễn thi đầu vào và chuẩn đầu ra khi nào?",
+        "raw_noisy": "có chứng chỉ vê ét tép lộp xét duyệt miễn thi đầu vào và chuẩn đầu ra khi nào?",
+        "ts_normalized": "có chứng chỉ VSTEP lộp xét duyệt miễn thi đầu vào và chuẩn đầu ra khi nào?",
+        "target_terms": [
+          "VSTEP"
+        ],
+        "gold": "QD-CCDR-HPU-2026 Điều 2",
+        "raw_edits": 4,
+        "normalized_edits": 1,
+        "raw_rag_match_gold": false,
+        "normalized_rag_match_gold": false
+      },
+      {
+        "id": "VU05",
+        "reference": "Mất CCCD chưa có thẻ sinh viên đi thi dùng VNeID được không?",
+        "raw_noisy": "mất CCCD chưa có thẻ sinh viên đi thi dùng vi en e ai đi được ko?",
+        "ts_normalized": "mất CCCD chưa có thẻ sinh viên đi thi dùng VNeID được ko?",
+        "target_terms": [
+          "VNeID"
+        ],
+        "gold": "QD-DKHP-HPU-2026 Điều 5",
+        "raw_edits": 6,
+        "normalized_edits": 1,
+        "raw_rag_match_gold": false,
+        "normalized_rag_match_gold": true
+      },
+      {
+        "id": "VU06",
+        "reference": "GPA bao nhiêu thì được học thêm ngành thứ hai?",
+        "raw_noisy": "ờ gi pi ây bao nhiêu thì được học thêm ngành thứ hai?",
+        "ts_normalized": "ờ GPA bao nhiêu thì được học thêm ngành thứ hai?",
+        "target_terms": [
+          "GPA"
+        ],
+        "gold": "QD-DTDC-HPU-2026 Điều 6",
+        "raw_edits": 4,
+        "normalized_edits": 1,
+        "raw_rag_match_gold": false,
+        "normalized_rag_match_gold": true
+      },
+      {
+        "id": "VU07",
+        "reference": "Sinh viên cần bao nhiêu tín chỉ đại cương?",
+        "raw_noisy": "sinh viên cần bao nhiêu tính chỉ đại cương nhỉ?",
+        "ts_normalized": "sinh viên cần bao nhiêu tín chỉ đại cương nhỉ?",
+        "target_terms": [
+          "tín chỉ"
+        ],
+        "gold": "QD-DTDC-HPU-2026 Điều 1",
+        "raw_edits": 2,
+        "normalized_edits": 1,
+        "raw_rag_match_gold": false,
+        "normalized_rag_match_gold": false
+      },
+      {
+        "id": "VU08",
+        "reference": "Đăng ký 12 tín chỉ trong học kỳ có được xét học bổng không?",
+        "raw_noisy": "đăng ký 12 tín chị trong học kì có được xét học bỗng không?",
+        "ts_normalized": "đăng ký 12 tín chỉ trong học kì có được xét học bổng không?",
+        "target_terms": [
+          "tín chỉ",
+          "học bổng"
+        ],
+        "gold": "QD-HBHT-HPU-2026 Điều 2",
+        "raw_edits": 3,
+        "normalized_edits": 1,
+        "raw_rag_match_gold": true,
+        "normalized_rag_match_gold": true
+      },
+      {
+        "id": "VU09",
+        "reference": "Sinh viên được bảo lưu tối đa bao nhiêu học kỳ?",
+        "raw_noisy": "sinh viên được bảo lu tối đa bao nhiêu học kì?",
+        "ts_normalized": "sinh viên được bảo lưu tối đa bao nhiêu học kì?",
+        "target_terms": [
+          "bảo lưu"
+        ],
+        "gold": "QD-DTDC-HPU-2026 Điều 5",
+        "raw_edits": 2,
+        "normalized_edits": 1,
+        "raw_rag_match_gold": true,
+        "normalized_rag_match_gold": true
+      },
+      {
+        "id": "VU10",
+        "reference": "Bị cảnh báo học vụ bao nhiêu lần thì buộc thôi học?",
+        "raw_noisy": "ờ bị cảnh báo học vũ bao nhiêu lần thì buộc thôi học?",
+        "ts_normalized": "ờ bị cảnh báo học vụ bao nhiêu lần thì buộc thôi học?",
+        "target_terms": [
+          "cảnh báo học vụ"
+        ],
+        "gold": "QD-DTDC-HPU-2026 Điều 7",
+        "raw_edits": 2,
+        "normalized_edits": 1,
+        "raw_rag_match_gold": true,
+        "normalized_rag_match_gold": true
+      },
+      {
+        "id": "VU11",
+        "reference": "Điểm rèn luyện tối đa là bao nhiêu?",
+        "raw_noisy": "điểm rèn luyên tối đa là bao nhiêu ạ?",
+        "ts_normalized": "điểm rèn luyện tối đa là bao nhiêu ạ?",
+        "target_terms": [
+          "rèn luyện"
+        ],
+        "gold": "QD-RLSV-HPU-2026 Điều 2",
+        "raw_edits": 2,
+        "normalized_edits": 1,
+        "raw_rag_match_gold": true,
+        "normalized_rag_match_gold": true
+      },
+      {
+        "id": "VU12",
+        "reference": "Đăng ký học phần xong xem lịch học và phòng học ở đâu?",
+        "raw_noisy": "đăng kí học phàn xong xem lịch học và phòng học ở đâu?",
+        "ts_normalized": "đăng kí học phần xong xem lịch học và phòng học ở đâu?",
+        "target_terms": [
+          "học phần"
+        ],
+        "gold": "QD-DKHP-HPU-2026 Điều 1",
+        "raw_edits": 2,
+        "normalized_edits": 1,
+        "raw_rag_match_gold": true,
+        "normalized_rag_match_gold": true
+      },
+      {
+        "id": "VU13",
+        "reference": "Học bổng xuất sắc thưởng bao nhiêu tiền?",
+        "raw_noisy": "học bỗng xuất sắc thưởng bao nhiêu tiền nhỉ?",
+        "ts_normalized": "học bổng xuất sắc thưởng bao nhiêu tiền nhỉ?",
+        "target_terms": [
+          "học bổng"
+        ],
+        "gold": "QD-HBHT-HPU-2026 Điều 2",
+        "raw_edits": 2,
+        "normalized_edits": 1,
+        "raw_rag_match_gold": false,
+        "normalized_rag_match_gold": false
+      },
+      {
+        "id": "VU14",
+        "reference": "Chuẩn đầu ra tiếng Anh ngành không chuyên cần TOEIC bao nhiêu điểm?",
+        "raw_noisy": "chuẩn đầu ra tiếng Anh nghành không chuyên cần to ích bao nhiêu điểm?",
+        "ts_normalized": "chuẩn đầu ra tiếng Anh nghành không chuyên cần TOEIC bao nhiêu điểm?",
+        "target_terms": [
+          "TOEIC"
+        ],
+        "gold": "QD-CCDR-HPU-2026 Điều 2",
+        "raw_edits": 3,
+        "normalized_edits": 1,
+        "raw_rag_match_gold": true,
+        "normalized_rag_match_gold": true
+      },
+      {
+        "id": "VU15",
+        "reference": "Số tín chỉ tốt nghiệp hệ cử nhân là bao nhiêu?",
+        "raw_noisy": "số tính chỉ tốt nghiệp hệ cử nhân là bao nhiêu?",
+        "ts_normalized": "số tín chỉ tốt nghiệp hệ cử nhân là bao nhiêu?",
+        "target_terms": [
+          "tín chỉ"
+        ],
+        "gold": "QD-TTTN-HPU-2026 Điều 4",
+        "raw_edits": 1,
+        "normalized_edits": 0,
+        "raw_rag_match_gold": false,
+        "normalized_rag_match_gold": true
+      },
+      {
+        "id": "VU16",
+        "reference": "Tân sinh viên chưa học xong kỳ 1 có được bảo lưu không?",
+        "raw_noisy": "tân sinh viên chưa học xong kì 1 có được bảo lưuu không?",
+        "ts_normalized": "tân sinh viên chưa học xong kì 1 có được bảo lưu không?",
+        "target_terms": [
+          "bảo lưu"
+        ],
+        "gold": "QD-DTDC-HPU-2026 Điều 5",
+        "raw_edits": 2,
+        "normalized_edits": 1,
+        "raw_rag_match_gold": false,
+        "normalized_rag_match_gold": false
+      },
+      {
+        "id": "VU17",
+        "reference": "Học phần đạt điểm D có được đăng ký học cải thiện điểm không?",
+        "raw_noisy": "học phàn đạt điểm D có được đăng kí học cải thiện điểm không?",
+        "ts_normalized": "học phần đạt điểm D có được đăng kí học cải thiện điểm không?",
+        "target_terms": [
+          "học phần"
+        ],
+        "gold": "QD-DKHP-HPU-2026 Điều 3",
+        "raw_edits": 2,
+        "normalized_edits": 1,
+        "raw_rag_match_gold": true,
+        "normalized_rag_match_gold": true
+      },
+      {
+        "id": "VU18",
+        "reference": "75 điểm rèn luyện xếp loại gì?",
+        "raw_noisy": "75 điểm rèn luyên xếp loại gì ạ?",
+        "ts_normalized": "75 điểm rèn luyện xếp loại gì ạ?",
+        "target_terms": [
+          "rèn luyện"
+        ],
+        "gold": "QD-RLSV-HPU-2026 Điều 3",
+        "raw_edits": 2,
+        "normalized_edits": 1,
+        "raw_rag_match_gold": true,
+        "normalized_rag_match_gold": true
+      },
+      {
+        "id": "VU19",
+        "reference": "Điểm học tập 3.4, ĐRL 85 thì được học bổng loại gì?",
+        "raw_noisy": "điểm học tập 3.4, đê rờ lờ 85 thì được học bỗng loại gì?",
+        "ts_normalized": "điểm học tập 3.4, ĐRL 85 thì được học bổng loại gì?",
+        "target_terms": [
+          "ĐRL",
+          "học bổng"
+        ],
+        "gold": "QD-HBHT-HPU-2026 Điều 2",
+        "raw_edits": 4,
+        "normalized_edits": 0,
+        "raw_rag_match_gold": false,
+        "normalized_rag_match_gold": true
+      },
+      {
+        "id": "VU20",
+        "reference": "Quy trình đánh giá ĐRL gồm mấy bước?",
+        "raw_noisy": "ờ quy trình đánh giá đê lờ rờ gồm mấy bước?",
+        "ts_normalized": "ờ quy trình đánh giá ĐRL gồm mấy bước?",
+        "target_terms": [
+          "ĐRL"
+        ],
+        "gold": "QD-RLSV-HPU-2026 Điều 7",
+        "raw_edits": 4,
+        "normalized_edits": 1,
+        "raw_rag_match_gold": true,
+        "normalized_rag_match_gold": true
+      }
+    ]
+  }
+}

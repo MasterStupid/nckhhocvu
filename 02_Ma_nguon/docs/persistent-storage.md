@@ -37,7 +37,7 @@ publish làm nguồn dữ liệu chính. Nếu PostgreSQL/App Storage không ho�
    5–8 nếu chủ động nhập dữ liệu cũ. Không chạy bước 4 trước khi nhập backup:
    danh mục đã khởi tạo cũng được coi là đích có dữ liệu và sẽ bị từ chối nhập.
 
-4. **Kho mới, không nhập dữ liệu cũ:** chạy từ `artifacts/hocvu/app`:
+4. **Kho mới, không nhập dữ liệu cũ:** chạy từ thư mục gốc dự án:
 
    ```sh
    python manage.py init-empty-storage --confirm
@@ -47,7 +47,7 @@ publish làm nguồn dữ liệu chính. Nếu PostgreSQL/App Storage không ho�
    trống nếu chưa có. Chạy lại không ghi đè dữ liệu. Không đọc/nhập dữ liệu
    SQLite hay tài liệu local; chỉ dùng nhánh chuyển dữ liệu dưới đây khi người
    quản trị chủ động yêu cầu. Mọi lệnh `manage.py` trên trang này chạy từ
-   `artifacts/hocvu/app`.
+   thư mục gốc dự án.
 
    Tạo `HV_API_TOKEN` riêng qua **Tools → Secrets**, không gửi qua chat, không
    dùng lại `SESSION_SECRET`. Đặt `HV_STORAGE_BACKEND=replit` cho development
