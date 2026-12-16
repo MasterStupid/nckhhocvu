@@ -1,0 +1,21 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Word temporary lock files & local backup copy
+~$*
+* - Copy.docx
+
+# Runtime databases, caches & heavy model weights
+*.db
+*.db-wal
+*.db-shm
+*.pyc
+__pycache__/
+node_modules/
+.local/
+*.npz
+02_Ma_nguon/data/models/
+02_Ma_nguon/data/audio/*.mp3
+02_Ma_nguon/data/server.json

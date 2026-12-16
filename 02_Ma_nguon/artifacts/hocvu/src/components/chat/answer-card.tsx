@@ -1,0 +1,360 @@
+import { useMemo, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import {
+  Activity, BookMarked, CalendarClock, Check, ChevronDown, Copy,
+  FileText, Loader2, Repeat2, ScanSearch, Sparkles, Square, Volume2,
+} from 'lucide-react';
+import { RichText } from '@/components/chat/rich-text';
+import { answerMarkdown, citeLabel, type Answer } from '@/hooks/use-chat';
+import type { Grounding } from '@/lib/api';
+import { cn } from '@/lib/utils';
+import { formatDate, formatLatency, refusalLabel, retrievalLabel } from '@/lib/format';
+
+const NOTE_ICON = { calendar: CalendarClock, document: FileText, scope: ScanSearch, replace: Repeat2 } as const;
+
+const HIGHLIGHT_STOP = new Set([
+  'là', 'và', 'của', 'các', 'có', 'được', 'cho', 'trong', 'để', 'với', 'một', 'những',
+  'này', 'khi', 'tại', 'sẽ', 'đó', 'không', 'về', 'như', 'theo', 'từ', 'nếu', 'đã',
+  'thì', 'đến', 'hoặc', 'cũng', 'hay', 'phải', 'đang', 'nên', 'nào', 'mà', 'còn',
+  'bao', 'nhiêu', 'mấy', 'gì', 'sao', 'thế', 'sinh', 'viên', 'quy', 'định', 'học',
+]);
+
+function HighlightedExcerpt({ excerpt, query }: { excerpt: string; query?: string }) {
+  const terms = useMemo(() => {
+    if (!query) return [];
+    const words: string[] = query.toLocaleLowerCase('vi-VN').match(/[\p{L}\p{N}]+/gu) ?? [];
+    return [...new Set(words.filter((w) => w.length >= 2 && !HIGHLIGHT_STOP.has(w)))].slice(0, 12);
+  }, [query]);
+
+  if (!terms.length) return <>{excerpt}</>;
+  const escaped = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).sort((a, b) => b.length - a.length);
+  const regex = new RegExp(`(${escaped.join('|')})`, 'giu');
+  const parts = excerpt.split(regex);
+  return (
+    <>
+      {parts.map((part, idx) =>
+        idx % 2 === 1 ? <mark key={idx} className="rag-highlight">{part}</mark> : <span key={idx}>{part}</span>,
+      )}
+    </>
+  );
+}
+
+function GroundingMeter({ g }: { g?: Grounding }) {
+  const level = g?.level ?? 0;
+  const strong = level >= 4; const weak = level <= 2;
+  return (
+    <div className="flex items-center gap-2" aria-label={`Mức căn cứ ${level} trên 5, ${g?.label || 'yếu'}, ${g?.source_count ?? 0} nguồn`}>
+      <span className="flex gap-[3px] items-end h-4" aria-hidden="true">
+        {[1, 2, 3, 4, 5].map((s) => (
+          <motion.i key={s} initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: 0.08 * s, duration: 0.3 }}
+            style={{ height: `${6 + s * 2}px`, transformOrigin: 'bottom' }}
+            className={cn('block w-[5px] rounded-[1px]', s <= level ? (strong ? 'bg-jade' : weak ? 'bg-ochre' : 'bg-primary') : 'bg-border')} />
+        ))}
+      </span>
+      <span className="text-xs text-muted-foreground whitespace-nowrap">Căn cứ <b className="font-semibold text-foreground">{g?.label || 'yếu'}</b> · {g?.source_count ?? 0} nguồn</span>
+    </div>
+  );
+}
+
+function ModeLabel({ answer }: { answer: Answer }) {
+  const llm = answer.providers?.llm;
+  let text: string; let tone = '';
+  if (llm === 'on') text = 'AI diễn đạt lại từ nguồn đã truy xuất';
+  else if (llm === 'fallback') { text = 'AI không khả dụng · dùng câu trả lời trích xuất'; tone = 'text-ochre'; }
+  else if (llm === 'off') text = 'Trả lời trích xuất · không dùng AI';
+  else text = answer.restored ? 'Lượt đã lưu · không rõ chế độ diễn đạt' : 'Chế độ diễn đạt không xác định';
+  return <span className={cn('ml-auto pr-2 kicker', tone)} data-testid="text-answer-mode">{text}</span>;
+}
+
+function RagTracePanel({ answer }: { answer: Answer }) {
+  const meta = answer.metadata;
+  const timing = answer.timing;
+  const provider = answer.providers?.retrieval || meta?.retrieval_provider;
+  const topHits = meta?.top_hits || [];
+  const coverage = typeof meta?.lexical_coverage === 'number' ? Math.round(meta.lexical_coverage * 100) : null;
+  const conf = typeof answer.confidence === 'number' ? Math.round(answer.confidence * 100) : null;
+  const maxScore = Math.max(...topHits.map((h) => h.score), 0.001);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: -4 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="px-5 py-3.5 border-t border-border bg-muted/30 space-y-3 text-xs"
+      data-testid="panel-rag-trace"
+    >
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div className="rounded-md border border-border bg-paper px-3 py-2">
+          <p className="kicker text-[.6rem]">Phương thức</p>
+          <p className="font-medium mt-0.5 truncate">{retrievalLabel(provider)}</p>
+        </div>
+        <div className="rounded-md border border-border bg-paper px-3 py-2">
+          <p className="kicker text-[.6rem]">Thời gian RAG</p>
+          <p className="font-mono font-medium mt-0.5">{formatLatency(timing?.total_ms)}</p>
+        </div>
+        <div className="rounded-md border border-border bg-paper px-3 py-2">
+          <p className="kicker text-[.6rem]">Độ phủ / Tin cậy</p>
+          <p className="font-mono font-medium mt-0.5">
+            {coverage !== null ? `${coverage}%` : '—'}
+            {conf !== null && conf !== coverage ? ` · ${conf}%` : ''}
+          </p>
+        </div>
+        <div className="rounded-md border border-border bg-paper px-3 py-2">
+          <p className="kicker text-[.6rem]">Kho quét</p>
+          <p className="font-mono font-medium mt-0.5">
+            {meta?.chunks_searched ?? '—'} đoạn
+            {meta?.context_used ? ' · Đa lượt' : ''}
+          </p>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[.72rem] text-muted-foreground font-mono">
+        {timing?.retrieval_ms !== undefined && <span>Truy xuất: {formatLatency(timing.retrieval_ms)}</span>}
+        {timing?.generation_ms !== undefined && <span>Tạo phản hồi: {formatLatency(timing.generation_ms)}</span>}
+        {timing?.llm_ms !== undefined && timing.llm_ms > 0 && <span>AI diễn đạt: {formatLatency(timing.llm_ms)}</span>}
+        {meta?.ref_date && <span>Ngày hiệu lực: {formatDate(meta.ref_date)}</span>}
+        {meta?.context_used && <span className="text-jade font-semibold">✓ Đã nối ngữ cảnh hội thoại</span>}
+      </div>
+
+      {topHits.length > 0 && (
+        <div className="space-y-1.5">
+          <p className="kicker text-[.62rem]">Top đoạn ứng viên được xếp hạng</p>
+          <ol className="space-y-1.5">
+            {topHits.map((hit, i) => {
+              const pct = Math.max(8, Math.min(100, Math.round((hit.score / maxScore) * 100)));
+              return (
+                <li key={`${hit.rid}-${hit.aid}-${i}`} className="rounded border border-border/80 bg-paper px-3 py-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-medium truncate">
+                      {i + 1}. {hit.aid}{hit.art_heading ? ` — ${hit.art_heading}` : ''}
+                    </span>
+                    <span className="font-mono text-[.68rem] text-muted-foreground shrink-0">
+                      {hit.rid} · BM25 {hit.bm25.toFixed(1)}{hit.vec > 0 ? ` · Vec ${hit.vec.toFixed(2)}` : ''}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 h-1 rounded-full bg-muted overflow-hidden">
+                    <div className="h-full bg-seal/70 rounded-full" style={{ width: `${pct}%` }} />
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      )}
+    </motion.div>
+  );
+}
+
+interface Props {
+  answer: Answer;
+  question?: string;
+  index: number;
+  turnKey: string;
+  onFollowUp: (q: string) => void;
+  followUpDisabled: boolean;
+  speaker: {
+    activeKey: string | null;
+    phase: 'idle' | 'loading' | 'playing';
+    progress?: number;
+    speak: (k: string, t: string) => void;
+    stop: () => void;
+  };
+  speechText: string;
+  onCopied: (ok: boolean) => void;
+}
+
+export function AnswerCard({ answer, question, index, turnKey, onFollowUp, followUpDisabled, speaker, speechText, onCopied }: Props) {
+  const [sourcesOpen, setSourcesOpen] = useState(false);
+  const [traceOpen, setTraceOpen] = useState(false);
+  const [flash, setFlash] = useState<number | null>(null);
+  const [copied, setCopied] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const refs = answer.references;
+  const mine = speaker.activeKey === turnKey;
+  const hasTrace = Boolean(answer.timing?.total_ms !== undefined || answer.metadata?.top_hits?.length);
+
+  const copy = async () => {
+    const text = answer.presentation === 'answer' ? answerMarkdown(answer) : answer.text;
+    try { await navigator.clipboard.writeText(text); setCopied(true); onCopied(true); setTimeout(() => setCopied(false), 1600); }
+    catch { onCopied(false); }
+  };
+
+  const showSource = (n: number) => {
+    setSourcesOpen(true);
+    setFlash(n);
+    requestAnimationFrame(() => root.current?.querySelector(`[data-source="${n}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+    setTimeout(() => setFlash((f) => (f === n ? null : f)), 1800);
+  };
+
+  const listen = (
+    <button type="button" className="btn btn-ghost btn-sm" onClick={() => (mine ? speaker.stop() : speaker.speak(turnKey, speechText))}
+      aria-label={mine ? 'Dừng đọc' : 'Nghe câu trả lời'} data-testid={`button-listen-${turnKey}`}>
+      {mine && speaker.phase === 'loading' ? <Loader2 className="animate-spin" /> : mine ? <Square /> : <Volume2 />}
+      {mine ? (speaker.phase === 'loading' ? 'Đang tạo…' : 'Dừng') : 'Nghe'}
+    </button>
+  );
+  const copyBtn = (
+    <button type="button" className="btn btn-ghost btn-sm" onClick={copy} data-testid={`button-copy-${turnKey}`}>
+      {copied ? <Check className="text-jade" /> : <Copy />}{copied ? 'Đã chép' : answer.presentation === 'answer' ? 'Chép kèm nguồn' : 'Sao chép'}
+    </button>
+  );
+  const traceBtn = hasTrace ? (
+    <button
+      type="button"
+      className={cn('btn btn-ghost btn-sm', traceOpen && 'bg-foreground/5 text-seal')}
+      onClick={() => setTraceOpen((v) => !v)}
+      aria-expanded={traceOpen}
+      data-testid={`button-rag-trace-${turnKey}`}
+    >
+      <Activity className="w-3.5 h-3.5" />
+      <span>RAG</span>
+      {answer.timing?.total_ms !== undefined && (
+        <span className="font-mono text-[.7rem] text-muted-foreground">{formatLatency(answer.timing.total_ms)}</span>
+      )}
+    </button>
+  ) : null;
+
+  if (answer.presentation === 'greeting' || answer.presentation === 'legacy') {
+    return (
+      <div className="paper px-5 py-4">
+        <RichText text={answer.text} />
+        {answer.presentation === 'legacy' && <p className="kicker mt-3">Lượt đã lưu · chi tiết căn cứ không có trong bản lưu này</p>}
+        <div className="flex gap-1 mt-2 -ml-2">{copyBtn}{listen}</div>
+      </div>
+    );
+  }
+
+  if (answer.presentation === 'refusal') {
+    return (
+      <div className="paper border-ochre/50 overflow-hidden bg-[repeating-linear-gradient(135deg,transparent_0_10px,hsl(var(--ochre)/.04)_10px_20px)]">
+        <div className="px-5 py-4">
+          <div className="flex items-center justify-between gap-2">
+            <span className="kicker text-ochre">Không đủ căn cứ</span>
+            {answer.timing?.total_ms !== undefined && (
+              <span className="font-mono text-[.68rem] text-muted-foreground">{formatLatency(answer.timing.total_ms)}</span>
+            )}
+          </div>
+          <h3 className="font-serif text-xl mt-1">Chưa tìm thấy quy định phù hợp</h3>
+          <div className="mt-2 text-[.95rem]"><RichText text={answer.text} /></div>
+          {answer.refusalReason && <p className="text-xs text-muted-foreground mt-2">Lý do: {refusalLabel(answer.refusalReason)}</p>}
+          <p className="text-sm text-muted-foreground mt-3">
+            HocVu không đoán khi nguồn chưa rõ. {answer.card.suggestions?.length
+              ? 'Bạn có thể thử một câu hỏi có căn cứ:'
+              : 'Hãy bổ sung tên văn bản, điều khoản hoặc nội dung cụ thể cần tra cứu.'}
+          </p>
+          {!!answer.card.suggestions?.length && (
+            <div className="flex flex-wrap gap-2 mt-2.5">
+              {answer.card.suggestions.map((q, i) => (
+                <button key={i} type="button" className="chip" disabled={followUpDisabled} onClick={() => onFollowUp(q)} data-testid={`button-followup-${turnKey}-${i}`}>{q}</button>
+              ))}
+            </div>
+          )}
+          <div className="flex flex-wrap items-center gap-1 mt-3 -ml-2">{copyBtn}{listen}{traceBtn}</div>
+        </div>
+        {traceOpen && hasTrace && <RagTracePanel answer={answer} />}
+      </div>
+    );
+  }
+
+  const segments = answer.card.verdict_segments?.length ? answer.card.verdict_segments : [{ text: answer.text, cites: [] }];
+  const followUps = answer.card.follow_ups || [];
+  return (
+    <div ref={root} className="paper overflow-hidden shadow-sm">
+      <header className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b border-border bg-muted/40">
+        <div className="flex items-baseline gap-2.5 flex-wrap">
+          <span className="kicker">Phiếu tra cứu · Số {String(index).padStart(2, '0')}</span>
+          {answer.metadata?.context_used && (
+            <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[.62rem] font-mono uppercase bg-jade/12 text-jade">
+              Đa lượt
+            </span>
+          )}
+          {answer.restored && <span className="kicker text-ochre">Đã lưu</span>}
+        </div>
+        <GroundingMeter g={answer.card.grounding} />
+      </header>
+
+      {mine && speaker.phase === 'playing' && typeof speaker.progress === 'number' && speaker.progress > 0 && (
+        <div className="h-[3px] w-full bg-border/60" aria-hidden="true">
+          <div className="h-full bg-seal transition-[width] duration-150" style={{ width: `${Math.round(speaker.progress * 100)}%` }} />
+        </div>
+      )}
+
+      <div className="px-5 py-4 space-y-3 text-[.97rem] leading-[1.7]">
+        <h3 className="font-serif text-lg font-medium -mb-1">Kết luận</h3>
+        {segments.map((s, i) => (
+          <RichText key={i} text={s.text} tail={(s.cites || []).map((c) => (
+            <button key={c} type="button" className="cite" data-active={flash === c} onClick={() => showSource(c)} aria-label={`Xem nguồn ${c}`} data-testid={`button-cite-${turnKey}-${c}`}>{c}</button>
+          ))} />
+        ))}
+      </div>
+
+      {!!answer.card.notes?.length && (
+        <section className="mx-5 mb-4 rounded-md bg-ochre/8 border border-ochre/25 px-4 py-3">
+          <h4 className="kicker text-ochre mb-1.5">Lưu ý</h4>
+          <ul className="space-y-1.5 text-sm">
+            {answer.card.notes.map((n, i) => {
+              const Icon = NOTE_ICON[(n.icon || '') as keyof typeof NOTE_ICON] || FileText;
+              return <li key={i} className="flex gap-2"><Icon className="w-4 h-4 mt-0.5 text-ochre shrink-0" aria-hidden="true" /><span>{n.text}</span></li>;
+            })}
+          </ul>
+        </section>
+      )}
+
+      {refs.length > 0 && (
+        <section className="border-t border-border">
+          <button type="button" onClick={() => setSourcesOpen((v) => !v)} aria-expanded={sourcesOpen}
+            className="w-full flex items-center gap-2 px-5 py-3 text-sm hover:bg-muted/40 transition-colors" data-testid={`button-sources-${turnKey}`}>
+            <BookMarked className="w-4 h-4 text-seal" aria-hidden="true" />
+            <span className="font-medium">Nguồn tham khảo</span>
+            <span className="font-mono text-xs px-1.5 rounded bg-seal/10 text-seal">{refs.length}</span>
+            <ChevronDown className={cn('w-4 h-4 ml-auto transition-transform', sourcesOpen && 'rotate-180')} aria-hidden="true" />
+          </button>
+          {sourcesOpen && (
+            <motion.ol initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} className="px-5 pb-4 grid gap-2.5">
+              {refs.map((r, i) => (
+                <li key={i} data-source={i + 1} tabIndex={-1}
+                  className={cn('relative rounded-md border border-border bg-background/60 pl-12 pr-4 py-3', flash === i + 1 && 'source-flash')}>
+                  <span className="absolute left-3 top-3 w-6 h-6 grid place-items-center rounded-sm bg-seal text-paper font-mono text-xs">{i + 1}</span>
+                  <p className="text-sm font-semibold">{citeLabel(r)}</p>
+                  <p className="text-xs text-muted-foreground">{r.reg_title}{r.version ? ` · Bản ${r.version}` : ''}</p>
+                  {r.art_heading && <p className="text-xs mt-1 italic font-serif">{r.art_heading}</p>}
+                  <blockquote className="mt-2 text-[.85rem] leading-relaxed border-l-2 border-seal/40 pl-3 text-foreground/85 whitespace-pre-line">
+                    <HighlightedExcerpt excerpt={r.excerpt} query={question} />
+                  </blockquote>
+                </li>
+              ))}
+            </motion.ol>
+          )}
+        </section>
+      )}
+
+      {followUps.length > 0 && (
+        <section className="px-5 py-3 border-t border-border bg-muted/20">
+          <p className="kicker text-[.64rem] mb-2 flex items-center gap-1.5">
+            <Sparkles className="w-3 h-3 text-seal" aria-hidden="true" /> Hỏi tiếp theo quy định này
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {followUps.map((q, i) => (
+              <button
+                key={i}
+                type="button"
+                className="chip !text-xs !py-1.5 !px-3"
+                disabled={followUpDisabled}
+                onClick={() => onFollowUp(q)}
+                data-testid={`button-grounded-followup-${turnKey}-${i}`}
+              >
+                {q}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {traceOpen && hasTrace && <RagTracePanel answer={answer} />}
+
+      <footer className="flex flex-wrap items-center gap-1 px-3 py-2 border-t border-border">
+        {copyBtn}{listen}{traceBtn}
+        <ModeLabel answer={answer} />
+      </footer>
+    </div>
+  );
+}
