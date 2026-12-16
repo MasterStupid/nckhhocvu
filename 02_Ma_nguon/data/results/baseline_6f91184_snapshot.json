@@ -1,0 +1,53 @@
+{
+  "snapshot_title": "Đối chứng số liệu Baseline trước nâng cấp (Commit 6f91184 & Baseline 314 câu dhhp_real)",
+  "reproducibility_disclosure": "Bản cơ sở commit 6f91184 thuộc lịch sử kho nguyên mẫu trước khi tách kho bàn giao nckhhocvu (kho 5 văn bản [MOCK] gốc, chưa có QD-DKHP-HPU-2026, QD-CCDR-HPU-2026, ChunkFeatures và cổng _off_topic_guard_violated). Tệp này lưu nguyên văn kết quả chụp tại 6f91184 để hội đồng đối chiếu trực tiếp, đồng thời kịch bản scripts/evaluate_demand_library.py tái lập trực tiếp cấu hình 5 văn bản [MOCK] + tắt _off_topic_guard_violated (stage0_keyword_gate_5_mock) từ chính kho hiện tại.",
+  "commit_6f91184_ab_cd_snapshot": {
+    "corpus_documents": 5,
+    "corpus_chunks": 58,
+    "ref_date": "2026-10-20",
+    "retrieval_mode": "BM25-only (HV_SEMANTIC=0, HV_LLM=local, lexical_coverage_floor=0.50)",
+    "group_a": {
+      "in_scope_total": 43,
+      "document_exact": "43/43",
+      "article_exact": "43/43",
+      "primary_article_exact": "43/43",
+      "out_of_scope_refusal": "10/10",
+      "false_refusal": "0/43"
+    },
+    "group_b": {
+      "total": 20,
+      "article_exact": "16/20",
+      "ranking_hit_at_1": "17/20",
+      "ranking_hit_at_3": "19/20"
+    },
+    "group_c": {
+      "total": 8,
+      "turn2_correct": "6/8",
+      "turn2_alone_refused": "8/8"
+    },
+    "group_d": {
+      "total": 10,
+      "correct": "8/10"
+    },
+    "fanpage_217_probe_at_6f91184": {
+      "questions_total": 217,
+      "posts_total": 500,
+      "answered_total_questions": 18,
+      "on_topic_questions": 5,
+      "on_topic_posts": 9,
+      "off_topic_questions": 13,
+      "off_topic_posts": 15
+    }
+  },
+  "baseline_314_dhhp_real_reconciliation_note": {
+    "dataset": "314 câu hỏi chuẩn dhhp_real (832 bài hỏi thật trên sinhvien.dhhp 2019–2026)",
+    "our_automated_stage0_measurement": {
+      "script": "python scripts/evaluate_demand_library.py (stage0_keyword_gate_5_mock)",
+      "ref_date": "2026-12-16",
+      "answered_total": 25,
+      "on_topic_binary": 5,
+      "off_topic_binary": 20
+    },
+    "reconciliation_with_independent_audit_4_1_18": "Sự chênh lệch nhỏ giữa phép chấm tự động nhị phân trong kịch bản của nhóm (25 câu trả lời = 5 đúng ý + 20 sai chủ đề, đo tại ref_date=2026-12-16 trên bộ đồng nghĩa NLP hiện tại với _off_topic_guard_violated tắt) và số đo kiểm toán độc lập trên bản 5-MOCK gốc (23 câu trả lời = 4 đúng ý + 1 đúng một phần + 18 sai chủ đề) đến từ 02 nguyên nhân cụ thể và minh bạch: (1) Thang chấm nhị phân vs. 3 mức: Câu hỏi nhiều vế về thi/phúc khảo chỉ được kho 5 văn bản trả lời đúng một vế — kiểm toán độc lập xếp riêng thành 1 câu nửa đúng, trong khi hàm chấm tự động theo tập Điều hợp lệ (valid_ta_5) gộp vào 5 câu có trích dẫn Điều liên quan; (2) Mở rộng đồng nghĩa trong core/nlp.py giữa 6f91184 và HEAD: khi mô phỏng lại stage0 từ kho hiện tại bằng cách cắt về 5 văn bản và tắt _off_topic_guard_violated, bảng đồng nghĩa mở rộng trong nlp.py giúp vượt ngưỡng 0,50 thêm 2 câu ngoài phạm vi (nâng số ca sai chủ đề từ 18 lên 20). Cả hai cách đo đều cho cùng kết luận định lượng: ở baseline 5-MOCK cũ, gần 80% số câu hệ thống dám trả lời trên tập 314 câu thật là trả lời sai chủ đề (18/23 = 78,3% theo đo độc lập; 20/25 = 80,0% theo stage0 tự động)."
+  }
+}

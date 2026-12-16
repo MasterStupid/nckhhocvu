@@ -14,7 +14,7 @@
       "title": "Quy định Đào tạo Đại cương",
       "category": "Đào tạo",
       "version": "2026",
-      "issuer": "Đại học Hải Phòng",
+      "issuer": "[MOCK] Bộ quy chế mô phỏng phục vụ kiểm thử (chờ thay văn bản thật)",
       "issued_date": "2026-09-01",
       "valid_from": "2026-09-01",
       "valid_until": null,
@@ -146,7 +146,7 @@
       "title": "Quy định Thực tập và Tốt nghiệp",
       "category": "Tốt nghiệp",
       "version": "2026",
-      "issuer": "Đại học Hải Phòng",
+      "issuer": "[MOCK] Bộ quy chế mô phỏng phục vụ kiểm thử (chờ thay văn bản thật)",
       "issued_date": "2026-01-01",
       "valid_from": "2026-01-01",
       "valid_until": null,
@@ -246,7 +246,7 @@
       "title": "Quy định Học bổng và Hỗ trợ tài chính",
       "category": "Tài chính",
       "version": "2026",
-      "issuer": "Đại học Hải Phòng",
+      "issuer": "[MOCK] Bộ quy chế mô phỏng phục vụ kiểm thử (chờ thay văn bản thật)",
       "issued_date": "2026-08-15",
       "valid_from": "2026-08-15",
       "valid_until": null,
@@ -342,7 +342,7 @@
       "title": "Quy định Rèn luyện Sinh viên",
       "category": "Đánh giá",
       "version": "2026",
-      "issuer": "Đại học Hải Phòng",
+      "issuer": "[MOCK] Bộ quy chế mô phỏng phục vụ kiểm thử (chờ thay văn bản thật)",
       "issued_date": "2026-08-01",
       "valid_from": "2026-08-01",
       "valid_until": null,
@@ -452,7 +452,7 @@
       "title": "Quy định Đào tạo Đại cương (Phiên bản cũ)",
       "category": "Đào tạo",
       "version": "2024",
-      "issuer": "Đại học Hải Phòng",
+      "issuer": "[MOCK] Bộ quy chế mô phỏng phục vụ kiểm thử (chờ thay văn bản thật)",
       "issued_date": "2024-09-01",
       "valid_from": "2024-09-01",
       "valid_until": "2026-08-31",
@@ -518,7 +518,7 @@
       "title": "Quy định Đăng ký học phần, Học vượt, Học kỳ phụ và Chuyển ngành",
       "category": "Đào tạo",
       "version": "2026",
-      "issuer": "Đại học Hải Phòng",
+      "issuer": "[MOCK] Bộ quy chế mô phỏng phục vụ kiểm thử (chờ thay văn bản thật)",
       "issued_date": "2026-08-01",
       "valid_from": "2026-08-01",
       "valid_until": null,
@@ -600,7 +600,7 @@
       "title": "Quy định Kiểm tra đầu vào và Chuẩn đầu ra Ngoại ngữ, Tin học",
       "category": "Chuẩn đầu ra",
       "version": "2026",
-      "issuer": "Đại học Hải Phòng",
+      "issuer": "[MOCK] Bộ quy chế mô phỏng phục vụ kiểm thử (chờ thay văn bản thật)",
       "issued_date": "2026-08-01",
       "valid_from": "2026-08-01",
       "valid_until": null,
@@ -695,9 +695,33 @@
       "confidence_tier": "B",
       "source_title": "Quy tắc quy đổi điểm tương đương (62517), Quy định Điểm ưu tiên khu vực, đối tượng và điểm cộng (62516) ngày 26/03/2026 & Công cụ quy đổi 2026 — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62516.html",
+      "source_urls": [
+        "https://dhhp.edu.vn/post/tin-tuyen-sinh-62516.html",
+        "https://dhhp.edu.vn/post/tin-tuyen-sinh-62517.html",
+        "https://tuyensinh.dhhp.edu.vn/tool/conversion/score/2026"
+      ],
+      "sources": [
+        {
+          "title": "Quy định Điểm ưu tiên khu vực, đối tượng và điểm cộng năm 2026 (bài đăng 62516)",
+          "url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62516.html",
+          "published_date": "2026-03-26"
+        },
+        {
+          "title": "Quy tắc quy đổi độ lệch điểm ngưỡng đầu vào và điểm trúng tuyển năm 2026 (bài đăng 62517)",
+          "url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62517.html",
+          "published_date": "2026-03-26"
+        },
+        {
+          "title": "Công cụ quy đổi điểm tương đương tuyển sinh đại học 2026 — ĐHHP",
+          "url": "https://tuyensinh.dhhp.edu.vn/tool/conversion/score/2026",
+          "published_date": "2026-07-10"
+        }
+      ],
       "source_published_date": "2026-03-26",
+      "valid_from": "2026-03-26",
+      "valid_until": "2027-03-25",
       "verified_date": "2026-12-16",
-      "review_deadline": "2027-08-31",
+      "review_deadline": "2027-03-25",
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
@@ -740,9 +764,27 @@
       "confidence_tier": "B",
       "source_title": "Đối tượng, điều kiện và phương thức xét tuyển Đại học chính quy năm 2026 (62511) & Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+      "source_urls": [
+        "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+        "https://dhhp.edu.vn/post/p-75949.html"
+      ],
+      "sources": [
+        {
+          "title": "Đối tượng, điều kiện và phương thức xét tuyển Đại học chính quy năm 2026 (bài đăng 62511)",
+          "url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+          "published_date": "2026-03-26"
+        },
+        {
+          "title": "Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 về hồ sơ và lệ phí xét tuyển ĐHCQ 2026 (bài đăng 75949)",
+          "url": "https://dhhp.edu.vn/post/p-75949.html",
+          "published_date": "2026-08-26"
+        }
+      ],
       "source_published_date": "2026-03-26",
+      "valid_from": "2026-03-26",
+      "valid_until": "2027-03-25",
       "verified_date": "2026-12-16",
-      "review_deadline": "2027-08-31",
+      "review_deadline": "2027-03-25",
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
@@ -769,11 +811,29 @@
       ],
       "answer": "Theo Thông báo Ngành/chuyên ngành/chương trình tuyển sinh đại học chính quy năm 2026 (bài đăng 62515 ngày 26/03/2026) và Mục 2.2 Thông tin phương thức xét tuyển năm 2026 (bài đăng 62511) của Trường Đại học Hải Phòng: (1) Các ngành KHÔNG xét tuyển bằng học bạ THPT (không áp dụng PT2 và PT3.2) gồm: các ngành đào tạo giáo viên/sư phạm (như Sư phạm Tiếng Anh, Giáo dục Tiểu học, Giáo dục Mầm non, Sư phạm Toán học, Sư phạm Ngữ văn — TRỪ ngành Giáo dục thể chất), ngành Ngôn ngữ Anh, ngành Ngôn ngữ Trung Quốc và ngành Đông phương học (Nhật Bản học). (2) Các ngành CÓ xét tuyển bằng học bạ THPT (áp dụng PT2) gồm: ngành Công nghệ thông tin (gồm cả Trí tuệ nhân tạo & Khoa học dữ liệu, Thiết kế game & Multimedia CLC), Kinh tế, Logistics và vận tải đa phương thức, Quản trị kinh doanh, Marketing, Thương mại điện tử, Tài chính - Ngân hàng, Kế toán, Luật, Văn học, Tâm lý học giáo dục, Công tác xã hội, Quản trị dịch vụ du lịch và lữ hành, Công nghệ kỹ thuật xây dựng, Công nghệ chế tạo máy, Công nghệ kỹ thuật cơ điện tử, Công nghệ kỹ thuật điện - điện tử, Kiến trúc và ngành Giáo dục thể chất.",
       "confidence_tier": "B",
-      "source_title": "Ngành/chuyên ngành/chương trình tuyển sinh đại học chính quy năm 2026 (62515) ngày 26/03/2026 — Trường Đại học Hải Phòng",
+      "source_title": "Ngành/chuyên ngành/chương trình tuyển sinh đại học chính quy năm 2026 (62515) & Phương thức xét tuyển 2026 (62511) ngày 26/03/2026 — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62515.html",
+      "source_urls": [
+        "https://dhhp.edu.vn/post/tin-tuyen-sinh-62515.html",
+        "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html"
+      ],
+      "sources": [
+        {
+          "title": "Ngành/chuyên ngành/chương trình tuyển sinh đại học chính quy năm 2026 (bài đăng 62515)",
+          "url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62515.html",
+          "published_date": "2026-03-26"
+        },
+        {
+          "title": "Đối tượng, điều kiện và phương thức xét tuyển Đại học chính quy năm 2026 (bài đăng 62511)",
+          "url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+          "published_date": "2026-03-26"
+        }
+      ],
       "source_published_date": "2026-03-26",
+      "valid_from": "2026-03-26",
+      "valid_until": "2027-03-25",
       "verified_date": "2026-12-16",
-      "review_deadline": "2027-08-31",
+      "review_deadline": "2027-03-25",
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
@@ -803,15 +863,27 @@
       ],
       "answer": "Theo Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 của Hiệu trưởng Trường Đại học Hải Phòng về việc Xét tuyển bổ sung đại học chính quy năm 2026: (1) Thời gian nhận đăng ký xét tuyển bổ sung: thí sinh nộp trực tiếp tại Trường từ ngày 27/08/2026 đến 17h00 ngày 15/09/2026 (trong giờ hành chính các ngày trong tuần, trừ ngày lễ, Thứ bảy và Chủ nhật) tại Phòng Khảo thí và Đảm bảo chất lượng – Nhà C2, Số 171 Phan Đăng Lưu, phường Phù Liễn, Hải Phòng. (2) Các ngành còn chỉ tiêu xét bổ sung năm 2026 (tổng 62 chỉ tiêu): - Quản trị kinh doanh (chương trình Kinh doanh số và đổi mới sáng tạo – Chất lượng cao, mã 734010120): 17 chỉ tiêu, xét PT1, PT2, PT3, PT4, mức điểm nhận hồ sơ PT1 là 22,00 điểm (tổ hợp A00, A01, C01, C03, C04, D01); - Đông phương học (chuyên ngành Nhật Bản học, mã 731060801): 45 chỉ tiêu, xét PT1 và PT3.1, mức điểm nhận hồ sơ PT1 là 17,00 điểm (tổ hợp C00, D01, D04, D06, DD2). (3) Hồ sơ đăng ký: với PT1 gồm Phiếu đăng ký xét tuyển theo mẫu và bản sao chứng thực CCCD; với PT2 (học bạ) nộp thêm bản sao chứng thực học bạ THPT, bản sao chứng thực bằng tốt nghiệp THPT (hoặc tương đương) và giấy tờ ưu tiên (nếu có); với PT3 nộp Phiếu đăng ký quy đổi chứng chỉ ngoại ngữ, bản sao chứng thực CCCD và bản sao chứng chỉ ngoại ngữ. Lệ phí xét tuyển là 50.000 đồng/hồ sơ (PT1, PT2, PT4) và 100.000 đồng/hồ sơ đối với xét điểm cộng hoặc quy đổi chứng chỉ ngoại ngữ.",
       "confidence_tier": "B",
-      "source_title": "Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 về việc Xét tuyển bổ sung đại học chính quy năm 2026 — Trường Đại học Hải Phòng",
+      "source_title": "Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 về việc Xét tuyển bổ sung đại học chính quy năm 2026 (hết hạn nhận hồ sơ 15/09/2026) — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/p-75949.html",
+      "source_urls": [
+        "https://dhhp.edu.vn/post/p-75949.html"
+      ],
+      "sources": [
+        {
+          "title": "Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 về việc Xét tuyển bổ sung đại học chính quy năm 2026 (bài đăng 75949)",
+          "url": "https://dhhp.edu.vn/post/p-75949.html",
+          "published_date": "2026-08-26"
+        }
+      ],
       "source_published_date": "2026-08-26",
+      "valid_from": "2026-08-26",
+      "valid_until": "2026-09-15",
       "verified_date": "2026-12-16",
-      "review_deadline": "2027-08-31",
+      "review_deadline": "2026-09-15",
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
-      "notes": ""
+      "notes": "Thông báo theo đợt có thời hạn nộp hồ sơ đến hết 17h00 ngày 15/09/2026 (valid_until=2026-09-15): còn hiệu lực khi tra cứu trong khoảng 26/08–15/09/2026, tự động hạ nhãn xuống qua_han_ra_soat sau ngày 15/09/2026 (kể cả tại ngày 16/12/2026)."
     },
     {
       "entry_id": "TB-HPU-005",
@@ -842,11 +914,29 @@
       ],
       "answer": "Theo Thông báo Điểm trúng tuyển đại học chính quy năm 2026 ngày 09/08/2026 (bài đăng 75916) và Cổng tra cứu trúng tuyển chính thức của Trường Đại học Hải Phòng: Trường công bố bảng điểm chuẩn trúng tuyển trên cổng thông tin https://dhhp.edu.vn/post/tin-tuyen-sinh-75916.html đồng thời mở cổng tra cứu kết quả trúng tuyển cá nhân (cho tất cả các phương thức đã lọc ảo chung, bao gồm xét học bạ) từ ngày 15/08/2026 tại địa chỉ https://tuyensinh.dhhp.edu.vn/lookup. Thí sinh nhập đầy đủ 12 chữ số Căn cước công dân (CCCD) hoặc Số báo danh vào ô tìm kiếm trên trang https://tuyensinh.dhhp.edu.vn/lookup để kiểm tra kết quả trúng tuyển của mình, đồng thời đăng nhập Hệ thống tuyển sinh chung của Bộ GD&ĐT (https://thisinh.thitotnghiepthpt.edu.vn) để đối chiếu và thực hiện xác nhận nhập học trực tuyến theo quy định.",
       "confidence_tier": "B",
-      "source_title": "Cổng tra cứu trúng tuyển Đại học chính quy năm 2026 (tuyensinh.dhhp.edu.vn/lookup) & Thông báo điểm trúng tuyển ngày 09/08/2026 — Trường Đại học Hải Phòng",
-      "source_url": "https://tuyensinh.dhhp.edu.vn/lookup",
+      "source_title": "Thông báo Điểm trúng tuyển ĐHCQ năm 2026 ngày 09/08/2026 (75916) & Cổng tra cứu trúng tuyển (tuyensinh.dhhp.edu.vn/lookup) — Trường Đại học Hải Phòng",
+      "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-75916.html",
+      "source_urls": [
+        "https://dhhp.edu.vn/post/tin-tuyen-sinh-75916.html",
+        "https://tuyensinh.dhhp.edu.vn/lookup"
+      ],
+      "sources": [
+        {
+          "title": "Thông báo Điểm trúng tuyển đại học chính quy năm 2026 (bài đăng 75916)",
+          "url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-75916.html",
+          "published_date": "2026-08-09"
+        },
+        {
+          "title": "Cổng tra cứu kết quả trúng tuyển bằng CCCD/SBD — Trường ĐH Hải Phòng",
+          "url": "https://tuyensinh.dhhp.edu.vn/lookup",
+          "published_date": "2026-08-15"
+        }
+      ],
       "source_published_date": "2026-08-09",
+      "valid_from": "2026-08-09",
+      "valid_until": "2027-07-31",
       "verified_date": "2026-12-16",
-      "review_deadline": "2027-08-31",
+      "review_deadline": "2027-07-31",
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
@@ -875,11 +965,35 @@
       ],
       "answer": "Theo hướng dẫn hỗ trợ thí sinh trên Cổng thông tin tuyển sinh (https://tuyensinh.dhhp.edu.vn) và Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 của Trường Đại học Hải Phòng: (1) Khi gặp sự cố kỹ thuật trên hệ thống đăng ký xét tuyển của Trường (https://dkxt.dhhp.edu.vn) hoặc vướng mắc khi đăng ký nguyện vọng, thanh toán lệ phí, OTP, thí sinh liên hệ trực tiếp bộ phận thường trực tuyển sinh của Trường qua Hotline 0398.171.171 / 0773.171.171 hoặc email tuyensinh@dhhp.edu.vn để được kiểm tra và hỗ trợ xử lý. (2) Về việc nộp hồ sơ trực tiếp tại Trường: trong đợt xét tuyển chung đợt 1, thí sinh bắt buộc phải đăng ký nguyện vọng thành công trên Hệ thống tuyển sinh chung của Bộ GD&ĐT (https://thisinh.thitotnghiepthpt.edu.vn) theo quy chế của Bộ; còn trong các đợt Trường thông báo thu hồ sơ trực tiếp (như đợt xét tuyển bổ sung theo Thông báo 3650/TB-ĐHHP từ 27/08/2026 đến 15/09/2026), thí sinh được nộp hồ sơ trực tiếp trong giờ hành chính (thứ Hai đến thứ Sáu) tại Phòng Khảo thí và Đảm bảo chất lượng – Nhà C2, Số 171 Phan Đăng Lưu, phường Phù Liễn, Hải Phòng.",
       "confidence_tier": "B",
-      "source_title": "Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 và Kênh hỗ trợ Cổng thông tin tuyển sinh — Trường Đại học Hải Phòng",
-      "source_url": "https://tuyensinh.dhhp.edu.vn",
+      "source_title": "Thông tin phương thức đăng ký xét tuyển 2026 (62511), Thông báo số 3650/TB-ĐHHP (75949) & Kênh hỗ trợ Cổng tuyển sinh — Trường Đại học Hải Phòng",
+      "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+      "source_urls": [
+        "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+        "https://dhhp.edu.vn/post/p-75949.html",
+        "https://tuyensinh.dhhp.edu.vn"
+      ],
+      "sources": [
+        {
+          "title": "Đối tượng, điều kiện và phương thức xét tuyển ĐHCQ năm 2026 (bài đăng 62511)",
+          "url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+          "published_date": "2026-03-26"
+        },
+        {
+          "title": "Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 (địa điểm thu hồ sơ trực tiếp Nhà C2)",
+          "url": "https://dhhp.edu.vn/post/p-75949.html",
+          "published_date": "2026-08-26"
+        },
+        {
+          "title": "Cổng thông tin tuyển sinh ĐHHP (Hotline hỗ trợ thí sinh 0398.171.171 / 0773.171.171)",
+          "url": "https://tuyensinh.dhhp.edu.vn",
+          "published_date": "2026-03-26"
+        }
+      ],
       "source_published_date": "2026-08-26",
+      "valid_from": "2026-03-26",
+      "valid_until": "2027-03-25",
       "verified_date": "2026-12-16",
-      "review_deadline": "2027-08-31",
+      "review_deadline": "2027-03-25",
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
@@ -908,9 +1022,33 @@
       "confidence_tier": "B",
       "source_title": "Thông báo ngưỡng bảo đảm chất lượng đầu vào năm 2026 (73811) ngày 10/07/2026 & Quy tắc xét tuyển (62516, 62517) — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-73811.html",
+      "source_urls": [
+        "https://dhhp.edu.vn/post/tin-tuyen-sinh-73811.html",
+        "https://dhhp.edu.vn/post/tin-tuyen-sinh-62516.html",
+        "https://dhhp.edu.vn/post/tin-tuyen-sinh-62517.html"
+      ],
+      "sources": [
+        {
+          "title": "Thông báo ngưỡng bảo đảm chất lượng đầu vào đại học chính quy năm 2026 (bài đăng 73811)",
+          "url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-73811.html",
+          "published_date": "2026-07-10"
+        },
+        {
+          "title": "Quy định Điểm ưu tiên khu vực, đối tượng và điểm cộng năm 2026 (bài đăng 62516)",
+          "url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62516.html",
+          "published_date": "2026-03-26"
+        },
+        {
+          "title": "Quy tắc quy đổi độ lệch điểm ngưỡng đầu vào năm 2026 (bài đăng 62517)",
+          "url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62517.html",
+          "published_date": "2026-03-26"
+        }
+      ],
       "source_published_date": "2026-07-10",
+      "valid_from": "2026-03-26",
+      "valid_until": "2027-03-25",
       "verified_date": "2026-12-16",
-      "review_deadline": "2027-08-31",
+      "review_deadline": "2027-03-25",
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
@@ -939,9 +1077,39 @@
       "confidence_tier": "B",
       "source_title": "Thông báo nhập học K27 (75926 ngày 17/08/2026), Tuần sinh hoạt công dân (75951 ngày 26/08/2026), Lễ Khai giảng & TKB HK I K27 (75970, 75971 ngày 05/09/2026) — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/thoi-khoa-bieu-hoc-ky-i-nam-hoc-2026-2027-ap-dung-doi-voi-sinh-vien-dai-hoc-chinh-quy-khoa-27-75970.html",
+      "source_urls": [
+        "https://dhhp.edu.vn/post/p-75926.html",
+        "https://dhhp.edu.vn/post/p-75951.html",
+        "https://dhhp.edu.vn/post/p-75971.html",
+        "https://dhhp.edu.vn/post/thoi-khoa-bieu-hoc-ky-i-nam-hoc-2026-2027-ap-dung-doi-voi-sinh-vien-dai-hoc-chinh-quy-khoa-27-75970.html"
+      ],
+      "sources": [
+        {
+          "title": "Hướng dẫn nhập học đối với thí sinh trúng tuyển ĐHCQ năm 2026 Khóa 27 (bài đăng 75926)",
+          "url": "https://dhhp.edu.vn/post/p-75926.html",
+          "published_date": "2026-08-17"
+        },
+        {
+          "title": "Tuần sinh hoạt công dân sinh viên đầu khóa năm học 2026-2027 (bài đăng 75951)",
+          "url": "https://dhhp.edu.vn/post/p-75951.html",
+          "published_date": "2026-08-26"
+        },
+        {
+          "title": "Lễ Khai giảng năm học 2026-2027 (bài đăng 75971)",
+          "url": "https://dhhp.edu.vn/post/p-75971.html",
+          "published_date": "2026-09-05"
+        },
+        {
+          "title": "Thời khóa biểu Học kỳ I năm học 2026-2027 đối với SV ĐHCQ Khóa 27 (bài đăng 75970)",
+          "url": "https://dhhp.edu.vn/post/thoi-khoa-bieu-hoc-ky-i-nam-hoc-2026-2027-ap-dung-doi-voi-sinh-vien-dai-hoc-chinh-quy-khoa-27-75970.html",
+          "published_date": "2026-09-05"
+        }
+      ],
       "source_published_date": "2026-09-05",
+      "valid_from": "2026-08-17",
+      "valid_until": "2027-08-15",
       "verified_date": "2026-12-16",
-      "review_deadline": "2027-08-31",
+      "review_deadline": "2027-08-15",
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
@@ -977,9 +1145,21 @@
       "confidence_tier": "B",
       "source_title": "Mục 1.1 & 1.2 Thông tin Đối tượng, điều kiện và phương thức xét tuyển Đại học chính quy năm 2026 (62511) — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+      "source_urls": [
+        "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html"
+      ],
+      "sources": [
+        {
+          "title": "Mục 1.1 & 1.2 Thông tin Đối tượng, điều kiện và phương thức xét tuyển ĐHCQ năm 2026 (bài đăng 62511)",
+          "url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+          "published_date": "2026-03-26"
+        }
+      ],
       "source_published_date": "2026-03-26",
+      "valid_from": "2026-03-26",
+      "valid_until": "2027-03-25",
       "verified_date": "2026-12-16",
-      "review_deadline": "2027-08-31",
+      "review_deadline": "2027-03-25",
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
@@ -1008,11 +1188,35 @@
       ],
       "answer": "Theo Mục 2.3 Thông tin phương thức xét tuyển năm 2026 (bài đăng 62511), Thông báo việc quy đổi chứng chỉ ngoại ngữ trong xét tuyển ngày 13/07/2026 (bài đăng 73819) và Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 của Trường Đại học Hải Phòng: Thí sinh sử dụng chứng chỉ ngoại ngữ quốc tế (Tiếng Anh: IELTS, TOEFL iBT, TOEIC; Tiếng Trung: HSK; Tiếng Nhật: JLPT, cấp từ ngày 01/06/2024 đến khi kết thúc đăng ký PT3) thực hiện đăng ký xét quy đổi trên Hệ thống tuyển sinh trực tuyến của Trường tại https://dkxt.dhhp.edu.vn (hoặc nộp trực tiếp tại Phòng Khảo thí và Đảm bảo chất lượng – Nhà C2 trong đợt nhận trực tiếp). Hồ sơ cần nộp gồm: Phiếu đăng ký quy đổi chứng chỉ ngoại ngữ (theo mẫu), bản sao chứng thực CCCD và bản sao chứng chỉ ngoại ngữ (lệ phí xét quy đổi: 100.000 đồng/hồ sơ; nếu có nhiều chứng chỉ cùng một ngoại ngữ chỉ chọn 01 chứng chỉ có điểm quy đổi cao nhất). Bảng quy đổi sang thang điểm 10 thay thế môn Ngoại ngữ trong tổ hợp xét tuyển năm 2026: IELTS 5.0 (TOEIC 700–775, HSK3, JLPT N4) = 8,0 điểm; IELTS 5.5 (TOEIC 780–805) = 8,5 điểm; IELTS 6.0 (TOEIC 810–840, HSK4, JLPT N3) = 9,0 điểm; IELTS 6.5 (TOEIC 845–875) = 9,5 điểm; IELTS 7.0–9.0 (TOEIC 880–990, HSK5–6, JLPT N1–N2) = 10,0 điểm.",
       "confidence_tier": "B",
-      "source_title": "Thông báo việc quy đổi chứng chỉ ngoại ngữ trong xét tuyển ĐHCQ năm 2026 (73819 ngày 13/07/2026) & Thông tin xét tuyển 2026 (62511) — Trường Đại học Hải Phòng",
+      "source_title": "Thông báo việc quy đổi chứng chỉ ngoại ngữ trong xét tuyển ĐHCQ năm 2026 (73819 ngày 13/07/2026), Thông tin xét tuyển 2026 (62511) & Thông báo 3650/TB-ĐHHP — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+      "source_urls": [
+        "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+        "https://dhhp.edu.vn/post/p-73819.html",
+        "https://dhhp.edu.vn/post/p-75949.html"
+      ],
+      "sources": [
+        {
+          "title": "Mục 2.3 Thông tin phương thức xét tuyển ĐHCQ năm 2026 (bài đăng 62511)",
+          "url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+          "published_date": "2026-03-26"
+        },
+        {
+          "title": "Thông báo việc quy đổi chứng chỉ ngoại ngữ trong xét tuyển ĐHCQ năm 2026 (bài đăng 73819)",
+          "url": "https://dhhp.edu.vn/post/p-73819.html",
+          "published_date": "2026-07-13"
+        },
+        {
+          "title": "Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 (lệ phí quy đổi chứng chỉ 100.000đ/hồ sơ)",
+          "url": "https://dhhp.edu.vn/post/p-75949.html",
+          "published_date": "2026-08-26"
+        }
+      ],
       "source_published_date": "2026-07-13",
+      "valid_from": "2026-03-26",
+      "valid_until": "2027-03-25",
       "verified_date": "2026-12-16",
-      "review_deadline": "2027-08-31",
+      "review_deadline": "2027-03-25",
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
@@ -1051,10 +1255,28 @@
       "answer": "Căn cứ Quy chế tuyển sinh đại học của Bộ Giáo dục và Đào tạo (Thông tư số 08/2022/TT-BGDĐT, sửa đổi, bổ sung bởi Thông tư số 06/2025/TT-BGDĐT — Điều 8, Điều 17, Điều 18) kết hợp Mục 1.1 và Mục 2 Thông tin xét tuyển năm 2026 của Trường Đại học Hải Phòng (bài đăng 62511 ngày 26/03/2026): (1) Thí sinh được đăng ký không giới hạn số lượng nguyện vọng vào nhiều ngành khác nhau trên Hệ thống tuyển sinh chung của Bộ GD&ĐT (riêng các ngành đào tạo giáo viên tại Trường Đại học Hải Phòng chỉ xét tuyển thí sinh đăng ký ở các nguyện vọng có thứ tự từ 01 đến 05). (2) Các nguyện vọng phải được xếp theo thứ tự ưu tiên giảm dần từ trên xuống dưới (nguyện vọng 1 là nguyện vọng ưu tiên cao nhất); hệ thống lọc ảo chung chỉ công nhận thí sinh trúng tuyển vào 01 nguyện vọng có thứ tự ưu tiên cao nhất trong số các nguyện vọng đủ điều kiện đỗ (thí sinh không chọn lại ngành thấp hơn sau khi đã đỗ nguyện vọng cao hơn). (3) Trường Đại học Hải Phòng xét đồng thời các phương thức tuyển sinh (PT1 điểm thi THPT, PT2 học bạ, PT3 chứng chỉ ngoại ngữ kết hợp, PT4 ĐGNL/ĐGTD, PT5 xét tuyển thẳng) và quy đổi điểm tương đương về cùng thang điểm PT1; vì vậy thí sinh đáp ứng điều kiện của phương thức nào đã đăng ký hợp lệ đều được hệ thống xét tối ưu theo quy chế lọc ảo chung.",
       "confidence_tier": "A",
       "source_title": "Thông tư 08/2022/TT-BGDĐT (sửa đổi bởi Thông tư 06/2025/TT-BGDĐT) của Bộ GD&ĐT & Thông tin xét tuyển ĐHCQ năm 2026 (62511) — Trường Đại học Hải Phòng",
-      "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+      "source_url": "https://vbpl.vn/bogiaoducdaotao/Pages/vbpq-toanvan.aspx?ItemID=154233",
+      "source_urls": [
+        "https://vbpl.vn/bogiaoducdaotao/Pages/vbpq-toanvan.aspx?ItemID=154233",
+        "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html"
+      ],
+      "sources": [
+        {
+          "title": "Thông tư số 08/2022/TT-BGDĐT ngày 06/06/2022 ban hành Quy chế tuyển sinh đại học (Điều 8, 17, 18)",
+          "url": "https://vbpl.vn/bogiaoducdaotao/Pages/vbpq-toanvan.aspx?ItemID=154233",
+          "published_date": "2022-06-06"
+        },
+        {
+          "title": "Mục 1.1 & Mục 2 Thông tin xét tuyển ĐHCQ năm 2026 của Trường ĐH Hải Phòng (bài đăng 62511)",
+          "url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+          "published_date": "2026-03-26"
+        }
+      ],
       "source_published_date": "2026-03-26",
+      "valid_from": "2026-03-26",
+      "valid_until": null,
       "verified_date": "2026-12-16",
-      "review_deadline": "2027-08-31",
+      "review_deadline": "2027-03-25",
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "Điều 8, Điều 17, Điều 18 Thông tư 08/2022/TT-BGDĐT",
@@ -1086,11 +1308,29 @@
       ],
       "answer": "Theo Thông báo về việc đăng ký học cùng lúc hai chương trình học kỳ II, năm học 2026–2027 đăng ngày 01/12/2026 (căn cứ Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học của Trường Đại học Hải Phòng): (1) Trường Đại học Hải Phòng CÓ tổ chức cho sinh viên đại học chính quy đăng ký học cùng lúc hai chương trình (song ngành, được cấp hai văn bằng khi tốt nghiệp). (2) Điều kiện đăng ký: tại thời điểm đăng ký, sinh viên đã được xếp trình độ năm thứ hai của chương trình thứ nhất và phải đáp ứng 01 trong 02 điều kiện học lực: (a) Điểm trung bình tích lũy xếp loại Khá trở lên và đáp ứng ngưỡng bảo đảm chất lượng của chương trình thứ hai trong năm tuyển sinh; hoặc (b) Điểm trung bình tích lũy xếp loại Trung bình và đáp ứng điều kiện trúng tuyển của chương trình thứ hai trong năm tuyển sinh (lưu ý theo Điều 18 Thông tư 08/2021/TT-BGDĐT, nếu đang thuộc diện cảnh báo học tập hoặc điểm trung bình tích lũy chương trình thứ nhất dưới Trung bình thì không đủ điều kiện theo học chương trình thứ hai; Nhà trường không đưa ra lời khuyên chủ quan giữa đổi ngành và học song ngành). (3) Quy trình đăng ký và học phí: Bước 1 đăng ký trực tuyến trên Cổng eHPUni (https://sv.dhhp.edu.vn → Đăng ký học phần → Đăng ký học CT2); Bước 2 nộp hồ sơ giấy (Đơn đăng ký, minh chứng kết quả thi THPT, bản photo học bạ THPT) tại Phòng Quản lý đào tạo – phòng 104 nhà A2. Mức thu học phí của chương trình thứ hai tính theo tổng số tín chỉ đăng ký và bằng 90% mức học phí theo tín chỉ của chương trình thứ hai.",
       "confidence_tier": "B",
-      "source_title": "Thông báo về việc đăng ký học cùng lúc hai chương trình học kỳ II, năm học 2026-2027 ngày 01/12/2026 (bài đăng 76223) — Trường Đại học Hải Phòng",
+      "source_title": "Thông báo về việc đăng ký học cùng lúc hai chương trình học kỳ II, năm học 2026-2027 ngày 01/12/2026 (76223) & Điều 18 Thông tư 08/2021/TT-BGDĐT — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/ve-viec-dang-ky-hoc-cung-luc-hai-chuong-trinh-hoc-ky-ii-nam-hoc-2026-2027-76223.html",
+      "source_urls": [
+        "https://dhhp.edu.vn/post/ve-viec-dang-ky-hoc-cung-luc-hai-chuong-trinh-hoc-ky-ii-nam-hoc-2026-2027-76223.html",
+        "https://vbpl.vn/bogiaoducdaotao/Pages/vbpq-toanvan.aspx?ItemID=147767"
+      ],
+      "sources": [
+        {
+          "title": "Thông báo đăng ký học cùng lúc hai chương trình HK II năm học 2026-2027 ngày 01/12/2026 (dẫn chiếu 5205/VBHN-ĐHHP; hạn đăng ký đợt HK II đến 25/12/2026)",
+          "url": "https://dhhp.edu.vn/post/ve-viec-dang-ky-hoc-cung-luc-hai-chuong-trinh-hoc-ky-ii-nam-hoc-2026-2027-76223.html",
+          "published_date": "2026-12-01"
+        },
+        {
+          "title": "Thông tư số 08/2021/TT-BGDĐT ngày 18/03/2021 của Bộ GD&ĐT (Điều 18)",
+          "url": "https://vbpl.vn/bogiaoducdaotao/Pages/vbpq-toanvan.aspx?ItemID=147767",
+          "published_date": "2021-03-18"
+        }
+      ],
       "source_published_date": "2026-12-01",
+      "valid_from": "2026-12-01",
+      "valid_until": "2026-12-25",
       "verified_date": "2026-12-16",
-      "review_deadline": "2027-06-30",
+      "review_deadline": "2026-12-25",
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
@@ -1120,11 +1360,35 @@
         "thầy cô nào dạy thêm theo nhóm",
         "mất gốc"
       ],
-      "answer": "Theo Trang thông tin chính thức về Trung tâm Ngoại ngữ, Tin học và Đào tạo, Bồi dưỡng (thành lập theo Quyết định số 5790/QĐ-ĐHHP ngày 28/10/2024) và Báo cáo thường niên năm 2025 số 2358/BC-ĐHHP ngày 18/06/2026 của Trường Đại học Hải Phòng: Trực thuộc Trường Đại học Hải Phòng có đơn vị đào tạo, bồi dưỡng chính thức là Trung tâm Ngoại ngữ, Tin học và Đào tạo, Bồi dưỡng (hoạt động tại Trụ sở chính của Trường số 171 Phan Đăng Lưu, phường Phù Liễn và các cơ sở của Trung tâm tại Số 49 Trần Phú, phường Gia Viên và Số 246A Đà Nẵng, phường Ngô Quyền, TP. Hải Phòng). Trung tâm được Trường giao nhiệm vụ tổ chức ôn tập, thi chuẩn đầu ra Ngoại ngữ, Tin học cho sinh viên; bồi dưỡng, luyện thi các chứng chỉ ngoại ngữ (tiếng Anh, tiếng Trung, tiếng Hàn, tiếng Nhật, tiếng Đức) và bồi dưỡng, sát hạch chứng chỉ Tin học. Đối với các lớp ôn tập chuẩn đầu ra Ngoại ngữ, Tin học theo đợt của Trường, sinh viên đăng ký trực tuyến chính thức tại cổng https://exam.dhhp.edu.vn (Nhà trường không giới thiệu hay xác nhận chất lượng các trung tâm tư nhân tự phát bên ngoài Trường).",
+      "answer": "Theo Trang thông tin chính thức về Trung tâm Ngoại ngữ, Tin học và Đào tạo, Bồi dưỡng (thành lập theo Quyết định số 5790/QĐ-ĐHHP ngày 28/10/2024, bài đăng 38811) và Thông báo số 4622/TB-ĐHHP ngày 16/10/2026 của Trường Đại học Hải Phòng: Trực thuộc Trường Đại học Hải Phòng có đơn vị đào tạo, bồi dưỡng chính thức là Trung tâm Ngoại ngữ, Tin học và Đào tạo, Bồi dưỡng (hoạt động tại Trụ sở chính của Trường số 171 Phan Đăng Lưu, phường Phù Liễn, thành phố Hải Phòng). Trung tâm được Trường giao nhiệm vụ tổ chức ôn tập, thi chuẩn đầu ra Ngoại ngữ, Tin học cho sinh viên; bồi dưỡng, luyện thi các chứng chỉ ngoại ngữ (tiếng Anh, tiếng Trung, tiếng Hàn, tiếng Nhật, tiếng Đức) và bồi dưỡng, sát hạch chứng chỉ Tin học. Đối với các lớp ôn tập chuẩn đầu ra Ngoại ngữ, Tin học theo đợt của Trường, sinh viên đăng ký trực tuyến chính thức tại cổng https://exam.dhhp.edu.vn (Nhà trường không giới thiệu hay xác nhận chất lượng các trung tâm tư nhân tự phát bên ngoài Trường).",
       "confidence_tier": "B",
-      "source_title": "Giới thiệu Trung tâm Ngoại ngữ, Tin học và Đào tạo, Bồi dưỡng (QĐ 5790/QĐ-ĐHHP ngày 28/10/2024) & Báo cáo thường niên số 2358/BC-ĐHHP ngày 18/06/2026 — Trường Đại học Hải Phòng",
+      "source_title": "Giới thiệu Trung tâm Ngoại ngữ, Tin học và Đào tạo, Bồi dưỡng (QĐ 5790/QĐ-ĐHHP ngày 28/10/2024, bài đăng 38811) & Thông báo số 4622/TB-ĐHHP — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/trung-tam-ngoai-ngu-tin-hoc-va-dao-tao-thuong-xuyen-38811.html",
-      "source_published_date": "2026-06-18",
+      "source_urls": [
+        "https://dhhp.edu.vn/post/trung-tam-ngoai-ngu-tin-hoc-va-dao-tao-thuong-xuyen-38811.html",
+        "https://dhhp.edu.vn/post/to-chuc-on-tap-va-thi-chuan-dau-ra-ngoai-ngu-tin-hoc-cho-sinh-vien-dai-hoc-he-chinh-quy-dot-2-nam-hoc-2026-2027-76027.html",
+        "https://exam.dhhp.edu.vn"
+      ],
+      "sources": [
+        {
+          "title": "Giới thiệu Trung tâm Ngoại ngữ, Tin học và Đào tạo, Bồi dưỡng (QĐ 5790/QĐ-ĐHHP ngày 28/10/2024)",
+          "url": "https://dhhp.edu.vn/post/trung-tam-ngoai-ngu-tin-hoc-va-dao-tao-thuong-xuyen-38811.html",
+          "published_date": "2024-10-28"
+        },
+        {
+          "title": "Thông báo số 4622/TB-ĐHHP ngày 16/10/2026 về ôn tập và thi chuẩn đầu ra Ngoại ngữ, Tin học",
+          "url": "https://dhhp.edu.vn/post/to-chuc-on-tap-va-thi-chuan-dau-ra-ngoai-ngu-tin-hoc-cho-sinh-vien-dai-hoc-he-chinh-quy-dot-2-nam-hoc-2026-2027-76027.html",
+          "published_date": "2026-10-16"
+        },
+        {
+          "title": "Cổng đăng ký ôn tập và thi chuẩn đầu ra trực tuyến — ĐHHP",
+          "url": "https://exam.dhhp.edu.vn",
+          "published_date": "2026-10-16"
+        }
+      ],
+      "source_published_date": "2024-10-28",
+      "valid_from": "2024-10-28",
+      "valid_until": null,
       "verified_date": "2026-12-16",
       "review_deadline": "2027-12-31",
       "is_mock": false,
@@ -1166,9 +1430,27 @@
       "confidence_tier": "B",
       "source_title": "Thông báo số 4622/TB-ĐHHP ngày 16/10/2026 về việc tổ chức ôn tập và thi chuẩn đầu ra Ngoại ngữ, Tin học đợt 2 năm học 2026-2027 — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/to-chuc-on-tap-va-thi-chuan-dau-ra-ngoai-ngu-tin-hoc-cho-sinh-vien-dai-hoc-he-chinh-quy-dot-2-nam-hoc-2026-2027-76027.html",
+      "source_urls": [
+        "https://dhhp.edu.vn/post/to-chuc-on-tap-va-thi-chuan-dau-ra-ngoai-ngu-tin-hoc-cho-sinh-vien-dai-hoc-he-chinh-quy-dot-2-nam-hoc-2026-2027-76027.html",
+        "https://exam.dhhp.edu.vn"
+      ],
+      "sources": [
+        {
+          "title": "Thông báo số 4622/TB-ĐHHP ngày 16/10/2026 (kèm Phụ lục I & II cấu trúc đề thi Ngoại ngữ, Tin học; đợt 2 thi ngày 09/01/2027)",
+          "url": "https://dhhp.edu.vn/post/to-chuc-on-tap-va-thi-chuan-dau-ra-ngoai-ngu-tin-hoc-cho-sinh-vien-dai-hoc-he-chinh-quy-dot-2-nam-hoc-2026-2027-76027.html",
+          "published_date": "2026-10-16"
+        },
+        {
+          "title": "Cổng đăng ký và thi thử chuẩn đầu ra trực tuyến — Trường ĐH Hải Phòng",
+          "url": "https://exam.dhhp.edu.vn",
+          "published_date": "2026-10-16"
+        }
+      ],
       "source_published_date": "2026-10-16",
+      "valid_from": "2026-10-16",
+      "valid_until": "2027-01-10",
       "verified_date": "2026-12-16",
-      "review_deadline": "2027-06-30",
+      "review_deadline": "2027-01-10",
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
@@ -1209,11 +1491,41 @@
       ],
       "answer": "Theo Thông báo tổ chức học lại, học cải thiện điểm Học kỳ I năm học 2026–2027 ngày 12/09/2026 (bài đăng 75979), Thông báo Thời khóa biểu và kế hoạch đăng ký học bổ sung học kỳ phụ ngày 24/06/2026 (bài đăng 73769, căn cứ Thông báo số 1748/TB-ĐHHP ngày 14/05/2026) và chuyên mục Thời khóa biểu của Trường Đại học Hải Phòng: (1) Xem lịch học sau khi đăng ký học phần: sinh viên đăng nhập Cổng thông tin sinh viên eHPUni tại địa chỉ https://sv.dhhp.edu.vn để kiểm tra thời khóa biểu cá nhân, đồng thời theo dõi văn bản Thời khóa biểu chính thức từng khóa/đợt học do Phòng Quản lý đào tạo ban hành tại chuyên mục Đào tạo - Khảo thí → Thời khóa biểu (https://dhhp.edu.vn/category/details/8). (2) Về đợt đăng ký học lại, học cải thiện điểm và học kỳ phụ: Phòng Quản lý đào tạo mở cổng đăng ký trực tuyến trên https://sv.dhhp.edu.vn theo thông báo kế hoạch từng học kỳ chính và học kỳ phụ (quy trình gồm: Khoa chuyên môn tổng hợp nhu cầu học phần → Phòng Quản lý đào tạo mở lớp và lập thời khóa biểu dự kiến → Sinh viên đăng ký trực tuyến trên Cổng eHPUni đúng khung ngày thông báo, ví dụ đợt học kỳ phụ 2025–2026 đăng ký trên eHPUni từ 08/06/2026 đến 21/06/2026 và bổ sung ngày 24/06/2026; đợt học lại/cải thiện HK I 2026–2027 cho SV từ K24 trở về trước đăng ký trên eHPUni từ 23/09/2026 đến 30/09/2026).",
       "confidence_tier": "B",
-      "source_title": "Thông báo tổ chức học lại, cải thiện điểm HK I 2026-2027 ngày 12/09/2026 (75979), Thông báo học kỳ phụ ngày 24/06/2026 (73769) & Cổng eHPUni (sv.dhhp.edu.vn) — Trường Đại học Hải Phòng",
+      "source_title": "Thông báo tổ chức học lại, cải thiện điểm HK I 2026-2027 ngày 12/09/2026 (75979), Thông báo học kỳ phụ ngày 24/06/2026 (73769) & Chuyên mục Thời khóa biểu / Cổng eHPUni — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
+      "source_urls": [
+        "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
+        "https://dhhp.edu.vn/post/p-73769.html",
+        "https://dhhp.edu.vn/category/details/8",
+        "https://sv.dhhp.edu.vn"
+      ],
+      "sources": [
+        {
+          "title": "Thông báo tổ chức học lại, học cải thiện điểm HK I năm học 2026-2027 ngày 12/09/2026 (bài đăng 75979)",
+          "url": "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
+          "published_date": "2026-09-12"
+        },
+        {
+          "title": "Thông báo Thời khóa biểu và kế hoạch đăng ký học bổ sung học kỳ phụ ngày 24/06/2026 (bài đăng 73769)",
+          "url": "https://dhhp.edu.vn/post/p-73769.html",
+          "published_date": "2026-06-24"
+        },
+        {
+          "title": "Chuyên mục Đào tạo - Khảo thí → Thời khóa biểu — Cổng ĐHHP",
+          "url": "https://dhhp.edu.vn/category/details/8",
+          "published_date": "2026-09-05"
+        },
+        {
+          "title": "Cổng thông tin sinh viên trực tuyến eHPUni — ĐHHP",
+          "url": "https://sv.dhhp.edu.vn",
+          "published_date": "2026-09-12"
+        }
+      ],
       "source_published_date": "2026-09-12",
+      "valid_from": "2026-06-24",
+      "valid_until": "2027-01-31",
       "verified_date": "2026-12-16",
-      "review_deadline": "2027-06-30",
+      "review_deadline": "2027-01-31",
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
@@ -1242,8 +1554,26 @@
       "answer": "Căn cứ Điều 9 và Điều 10 Quy chế đào tạo trình độ đại học ban hành kèm theo Thông tư số 08/2021/TT-BGDĐT ngày 18/03/2021 của Bộ Giáo dục và Đào tạo (được Trường Đại học Hải Phòng triển khai tại Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 và các thông báo tổ chức học lại trên Cổng eHPUni https://sv.dhhp.edu.vn): Học phần bị điểm F là học phần không đạt và không được tính tích lũy tín chỉ. Sinh viên BẮT BUỘC phải đăng ký học lại đối với học phần bắt buộc bị điểm F cho đến khi đạt điểm tích lũy theo quy định; đối với học phần tự chọn bị điểm F, sinh viên phải đăng ký học lại học phần đó hoặc đổi sang học một học phần tự chọn khác tương đương theo quy định của chương trình đào tạo.",
       "confidence_tier": "A",
       "source_title": "Thông tư số 08/2021/TT-BGDĐT ngày 18/03/2021 của Bộ Giáo dục và Đào tạo (Điều 9, Điều 10) & Thông báo học lại ngày 12/09/2026 của Trường Đại học Hải Phòng",
-      "source_url": "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
+      "source_url": "https://vbpl.vn/bogiaoducdaotao/Pages/vbpq-toanvan.aspx?ItemID=147767",
+      "source_urls": [
+        "https://vbpl.vn/bogiaoducdaotao/Pages/vbpq-toanvan.aspx?ItemID=147767",
+        "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html"
+      ],
+      "sources": [
+        {
+          "title": "Thông tư số 08/2021/TT-BGDĐT ngày 18/03/2021 ban hành Quy chế đào tạo trình độ đại học (Điều 9, Điều 10)",
+          "url": "https://vbpl.vn/bogiaoducdaotao/Pages/vbpq-toanvan.aspx?ItemID=147767",
+          "published_date": "2021-03-18"
+        },
+        {
+          "title": "Thông báo tổ chức học lại, học cải thiện điểm HK I 2026-2027 ngày 12/09/2026 — ĐHHP (bài đăng 75979)",
+          "url": "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
+          "published_date": "2026-09-12"
+        }
+      ],
       "source_published_date": "2021-03-18",
+      "valid_from": "2021-05-03",
+      "valid_until": null,
       "verified_date": "2026-12-16",
       "review_deadline": "2027-12-31",
       "is_mock": false,
@@ -1278,9 +1608,27 @@
       "confidence_tier": "B",
       "source_title": "Chức năng khôi phục lại mật khẩu của sinh viên — Cổng thông tin sinh viên eHPUni Trường Đại học Hải Phòng (sv.dhhp.edu.vn/help?repass=1)",
       "source_url": "https://sv.dhhp.edu.vn/help?repass=1",
+      "source_urls": [
+        "https://sv.dhhp.edu.vn/help?repass=1",
+        "https://dhhp.edu.vn/post/ve-viec-dang-ky-hoc-cung-luc-hai-chuong-trinh-hoc-ky-ii-nam-hoc-2026-2027-76223.html"
+      ],
+      "sources": [
+        {
+          "title": "Trang khôi phục mật khẩu sinh viên Cổng eHPUni (5 trường xác minh cá nhân)",
+          "url": "https://sv.dhhp.edu.vn/help?repass=1",
+          "published_date": "2026-01-01"
+        },
+        {
+          "title": "Thông báo học vụ ngày 01/12/2026 (Phòng Quản lý đào tạo — Phòng 104 nhà A2)",
+          "url": "https://dhhp.edu.vn/post/ve-viec-dang-ky-hoc-cung-luc-hai-chuong-trinh-hoc-ky-ii-nam-hoc-2026-2027-76223.html",
+          "published_date": "2026-12-01"
+        }
+      ],
       "source_published_date": "2026-01-01",
+      "valid_from": "2026-01-01",
+      "valid_until": null,
       "verified_date": "2026-12-16",
-      "review_deadline": "2027-12-31",
+      "review_deadline": "2027-08-31",
       "is_mock": false,
       "status": "verified",
       "statutory_clause": "",
@@ -1306,11 +1654,35 @@
       "forbidden_terms": [
         "thứ bảy"
       ],
-      "answer": "Theo Báo cáo thường niên năm 2025 số 2358/BC-ĐHHP ngày 18/06/2026, Trang giới thiệu Phòng Quản lý đào tạo (bài đăng 38801) và Thông báo học vụ ngày 01/12/2026 (bài đăng 76223) của Trường Đại học Hải Phòng: Từ ngày 06/03/2025 (theo Nghị quyết số 65/NQ-HĐTĐHHP), Phòng Đào tạo và Phòng Quản lý sau đại học được hợp nhất thành Phòng Quản lý đào tạo. Sinh viên liên hệ giải quyết thủ tục học vụ trực tiếp tại Phòng Quản lý đào tạo — Phòng 104, Nhà A2, Trụ sở chính Trường Đại học Hải Phòng (Số 171 Phan Đăng Lưu, phường Phù Liễn, thành phố Hải Phòng). Các kênh liên hệ chính thức công khai của Nhà trường: Điện thoại cố định 0225.3876338; Hotline hỗ trợ chung 0773.171.171 – 0398.171.171; Email info@dhhp.edu.vn; Cổng thông tin điện tử https://dhhp.edu.vn.",
+      "answer": "Theo Trang giới thiệu Phòng Quản lý đào tạo (bài đăng 38801), Thông báo học vụ ngày 12/09/2026 (bài đăng 75979) và Thông báo học vụ ngày 01/12/2026 (bài đăng 76223) trên Cổng thông tin điện tử Trường Đại học Hải Phòng: Từ ngày 06/03/2025 (theo Nghị quyết số 65/NQ-HĐTĐHHP của Hội đồng Trường), Phòng Đào tạo và Phòng Quản lý sau đại học được hợp nhất thành Phòng Quản lý đào tạo. Sinh viên liên hệ giải quyết thủ tục học vụ trực tiếp tại Phòng Quản lý đào tạo — Phòng 104, Nhà A2, Trụ sở chính Trường Đại học Hải Phòng (Số 171 Phan Đăng Lưu, phường Phù Liễn, thành phố Hải Phòng). Các kênh liên hệ chính thức công khai trên Cổng thông tin điện tử Nhà trường (https://dhhp.edu.vn): Hotline 0773.171.171 – 0398.171.171 và Email info@dhhp.edu.vn (đối với từng đợt đăng ký học phần/học lại cụ thể, thông báo của Phòng Quản lý đào tạo ghi rõ họ tên và số điện thoại chuyên viên phụ trách từng đợt tại cuối văn bản).",
       "confidence_tier": "B",
-      "source_title": "Báo cáo thường niên năm 2025 số 2358/BC-ĐHHP ngày 18/06/2026 & Thông tin Phòng Quản lý đào tạo (38801, 76223) — Trường Đại học Hải Phòng",
+      "source_title": "Trang giới thiệu Phòng Quản lý đào tạo (38801) & Thông báo học vụ (75979 ngày 12/09/2026, 76223 ngày 01/12/2026) — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/phong-dao-tao-38801.html",
-      "source_published_date": "2026-06-18",
+      "source_urls": [
+        "https://dhhp.edu.vn/post/phong-dao-tao-38801.html",
+        "https://dhhp.edu.vn/post/ve-viec-dang-ky-hoc-cung-luc-hai-chuong-trinh-hoc-ky-ii-nam-hoc-2026-2027-76223.html",
+        "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html"
+      ],
+      "sources": [
+        {
+          "title": "Trang giới thiệu Phòng Quản lý đào tạo (NQ 65/NQ-HĐTĐHHP ngày 06/03/2025 & Hotline chân trang dhhp.edu.vn)",
+          "url": "https://dhhp.edu.vn/post/phong-dao-tao-38801.html",
+          "published_date": "2025-03-06"
+        },
+        {
+          "title": "Thông báo học cùng lúc hai chương trình ngày 01/12/2026 (địa điểm Phòng 104 nhà A2)",
+          "url": "https://dhhp.edu.vn/post/ve-viec-dang-ky-hoc-cung-luc-hai-chuong-trinh-hoc-ky-ii-nam-hoc-2026-2027-76223.html",
+          "published_date": "2026-12-01"
+        },
+        {
+          "title": "Thông báo tổ chức học lại, học cải thiện điểm HK I 2026-2027 ngày 12/09/2026 (bài đăng 75979)",
+          "url": "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
+          "published_date": "2026-09-12"
+        }
+      ],
+      "source_published_date": "2025-03-06",
+      "valid_from": "2025-03-06",
+      "valid_until": null,
       "verified_date": "2026-12-16",
       "review_deadline": "2027-12-31",
       "is_mock": false,
@@ -1341,8 +1713,20 @@
       "answer": "Căn cứ Điều 4 Nghị định số 116/2020/NĐ-CP ngày 25/09/2020 của Chính phủ quy định về chính sách hỗ trợ tiền đóng học phí, chi phí sinh hoạt đối với sinh viên sư phạm: Sinh viên ngành đào tạo giáo viên (sư phạm) hệ chính quy thuộc chỉ tiêu được giao và nộp đơn đề nghị hưởng chính sách, cam kết phục vụ trong ngành giáo dục (hoặc bồi hoàn kinh phí nếu không thực hiện đúng cam kết) được Nhà nước hỗ trợ: (1) Hỗ trợ tiền đóng học phí bằng mức thu học phí của cơ sở đào tạo giáo viên nơi theo học; và (2) Hỗ trợ 3,63 triệu đồng/tháng để chi trả chi phí sinh hoạt trong thời gian học tập tại trường (theo số tháng thực học, tối đa không quá 10 tháng/năm học và không vượt quá thời gian đào tạo chuẩn của chương trình). Thời điểm nộp hồ sơ đăng ký và đợt giải ngân cụ thể từng học kỳ tại Trường Đại học Hải Phòng thực hiện theo thông báo của Phòng Chính trị – Công tác sinh viên và Phòng Kế hoạch – Tài chính trên cơ sở dự toán kinh phí cơ quan chủ quản giao.",
       "confidence_tier": "A",
       "source_title": "Nghị định số 116/2020/NĐ-CP ngày 25/09/2020 của Chính phủ quy định về chính sách hỗ trợ tiền đóng học phí, chi phí sinh hoạt đối với sinh viên sư phạm (Điều 4)",
-      "source_url": "https://vanban.chinhphu.vn/?pageid=27160&docid=201130",
+      "source_url": "https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=144061",
+      "source_urls": [
+        "https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=144061"
+      ],
+      "sources": [
+        {
+          "title": "Nghị định số 116/2020/NĐ-CP ngày 25/09/2020 của Chính phủ (Điều 4)",
+          "url": "https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=144061",
+          "published_date": "2020-09-25"
+        }
+      ],
       "source_published_date": "2020-09-25",
+      "valid_from": "2020-11-15",
+      "valid_until": null,
       "verified_date": "2026-12-16",
       "review_deadline": "2027-12-31",
       "is_mock": false,
@@ -1372,8 +1756,20 @@
       "answer": "Căn cứ điểm g khoản 1 Điều 41 Luật Nghĩa vụ quân sự số 78/2015/QH13 ngày 19/06/2015 (được sửa đổi, bổ sung năm 2019): Công dân đang được đào tạo trình độ đại học hệ chính quy thuộc cơ sở giáo dục đại học được TẠM HOÃN gọi nhập ngũ trong thời gian một khóa đào tạo của một trình độ đào tạo. (1) Về giấy di chuyển/đăng ký nghĩa vụ quân sự khi nhập học: nam thí sinh trúng tuyển mang Giấy báo trúng tuyển/nhập học và giấy tờ tùy thân đến Ban Chỉ huy quân sự cấp xã/phường nơi cư trú để xin Giấy chứng nhận đăng ký nghĩa vụ quân sự và Giấy giới thiệu di chuyển nghĩa vụ quân sự nộp theo hướng dẫn nhập học của Phòng Chính trị – Công tác sinh viên Trường Đại học Hải Phòng. (2) Về hồ sơ xin tạm hoãn gọi nhập ngũ hằng năm tại địa phương: sinh viên xin Giấy xác nhận đang là sinh viên đại học hệ chính quy của Trường Đại học Hải Phòng (kèm bản sao quyết định/giấy báo nhập học đối với tân sinh viên) nộp về Ban Chỉ huy quân sự cấp xã/phường nơi cư trú để Hội đồng Nghĩa vụ quân sự xem xét quyết định tạm hoãn theo quy định.",
       "confidence_tier": "A",
       "source_title": "Luật Nghĩa vụ quân sự số 78/2015/QH13 ngày 19/06/2015 (sửa đổi, bổ sung năm 2019), Điều 41 khoản 1 điểm g",
-      "source_url": "https://chinhphu.vn",
+      "source_url": "https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=70858",
+      "source_urls": [
+        "https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=70858"
+      ],
+      "sources": [
+        {
+          "title": "Luật Nghĩa vụ quân sự số 78/2015/QH13 ngày 19/06/2015 — Cơ sở dữ liệu quốc gia về VBPL (Điều 41 khoản 1 điểm g)",
+          "url": "https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=70858",
+          "published_date": "2015-06-19"
+        }
+      ],
       "source_published_date": "2015-06-19",
+      "valid_from": "2016-01-01",
+      "valid_until": null,
       "verified_date": "2026-12-16",
       "review_deadline": "2027-12-31",
       "is_mock": false,
@@ -1404,7 +1800,19 @@
       "confidence_tier": "B",
       "source_title": "Điểm trúng tuyển đại học chính quy giai đoạn 2023-2025 (bài đăng 62539 ngày 01/04/2026) — Trường Đại học Hải Phòng",
       "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62539.html",
+      "source_urls": [
+        "https://dhhp.edu.vn/post/tin-tuyen-sinh-62539.html"
+      ],
+      "sources": [
+        {
+          "title": "Điểm trúng tuyển đại học chính quy giai đoạn 2023-2025 (bài đăng 62539)",
+          "url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62539.html",
+          "published_date": "2026-04-01"
+        }
+      ],
       "source_published_date": "2026-04-01",
+      "valid_from": "2026-04-01",
+      "valid_until": "2026-08-31",
       "verified_date": "2026-04-15",
       "review_deadline": "2026-08-31",
       "is_mock": false,
@@ -1435,7 +1843,19 @@
       "confidence_tier": "C",
       "source_title": "Tổng hợp thảo luận cộng đồng nhóm sinhvien.dhhp (chưa có thông báo chính thức của Trường/Sở Xây dựng - GTVT)",
       "source_url": "https://facebook.com/groups/sinhvien.dhhp",
+      "source_urls": [
+        "https://facebook.com/groups/sinhvien.dhhp"
+      ],
+      "sources": [
+        {
+          "title": "Thảo luận cộng đồng chưa kiểm chứng trên nhóm sinhvien.dhhp",
+          "url": "https://facebook.com/groups/sinhvien.dhhp",
+          "published_date": "2026-08-01"
+        }
+      ],
       "source_published_date": "2026-08-01",
+      "valid_from": "2026-08-01",
+      "valid_until": null,
       "verified_date": "2026-12-16",
       "review_deadline": "2027-06-30",
       "is_mock": false,

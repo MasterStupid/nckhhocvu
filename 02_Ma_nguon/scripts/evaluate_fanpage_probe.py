@@ -74,6 +74,13 @@ def run_probe(*, semantic: bool = False, ref_date: str = "2026-10-20") -> dict:
         gold_primary_article_q = 0
         gold_clause_exact_q = 0
         gold_clause_exact_p = 0
+        total_predicted_article_refs = 0
+        matched_predicted_article_refs = 0
+        total_predicted_clause_refs = 0
+        matched_predicted_clause_refs = 0
+        extra_article_citation_q = 0
+        extra_clause_citation_q = 0
+        extra_citation_items: list[dict] = []
         partial_clause_items: list[dict] = []
         ungrounded_false_positives: list[dict] = []
 
@@ -145,6 +152,24 @@ def run_probe(*, semantic: bool = False, ref_date: str = "2026-10-20") -> dict:
                 if answered:
                     gold_answered_q += 1
                     gold_answered_p += freq
+                    total_predicted_article_refs += len(pred_articles)
+                    matched_predicted_article_refs += len(pred_articles & req_articles)
+                    total_predicted_clause_refs += len(pred_clauses)
+                    matched_predicted_clause_refs += len(pred_clauses & req_clauses)
+                    extra_arts = sorted(f"{r} {a}" for (r, a) in (pred_articles - req_articles))
+                    extra_cls = sorted(f"{r} {a} Khoản {c}" for (r, a, c) in (pred_clauses - req_clauses))
+                    if extra_arts:
+                        extra_article_citation_q += 1
+                    if extra_cls:
+                        extra_clause_citation_q += 1
+                    if extra_arts or extra_cls:
+                        extra_citation_items.append({
+                            "id": item["id"],
+                            "frequency": freq,
+                            "question": item["canonical_question"],
+                            "extra_articles": extra_arts,
+                            "extra_clauses": extra_cls,
+                        })
                 if article_exact:
                     gold_article_exact_q += 1
                     gold_article_exact_p += freq
@@ -278,11 +303,18 @@ def run_probe(*, semantic: bool = False, ref_date: str = "2026-10-20") -> dict:
                 "safe_refusal_question_rate": round((oos_q_total - oos_q_ans) / max(1, oos_q_total), 4),
                 "safe_refusal_post_rate": round((oos_p_total - oos_p_ans) / max(1, oos_p_total), 4),
             },
+            "gold_annotation_protocol": {
+                "annotator_type": "Nhóm tác giả đề tài tự rà soát và gán nhãn nội bộ (2 thành viên rà soát độc lập, thảo luận thống nhất khi có khác biệt; KHÔNG phải người gán độc lập mù bên ngoài nhóm).",
+                "corpus_scope": "73 đoạn (41 Điều) của 7 văn bản quy chế mô phỏng [MOCK] trong core/corpus.py tại ngày tham chiếu 2026-10-20.",
+                "inclusion_rule": "Một câu hỏi được gán gold_citations khi và chỉ khi tồn tại ít nhất một Khoản trong 6 văn bản [MOCK] còn hiệu lực quy định trực tiếp mệnh đề được hỏi; các câu hỏi xin lời khuyên cảm tính, hỏi lịch/biểu phí theo đợt hoặc đề thi môn lẻ được gán gold_citations = [] (kỳ vọng từ chối).",
+                "methodological_limitation": "Do cùng nhóm nghiên cứu vừa thiết kế 2 văn bản bổ sung (QD-DKHP, QD-CCDR) vừa gán nhãn vàng, bộ nhãn này đóng vai trò kiểm định độ khớp Điều/Khoản nội bộ, chưa thay thế đánh giá mù bởi chuyên gia khảo thí độc lập.",
+            },
             "gold_evaluation": {
                 "gold_answerable_questions": gold_q_total,
                 "gold_answerable_posts": gold_p_total,
                 "gold_answered_questions": gold_answered_q,
                 "gold_answered_posts": gold_answered_p,
+                "article_recall_questions": gold_article_exact_q,
                 "article_exact_questions": gold_article_exact_q,
                 "article_exact_posts": gold_article_exact_p,
                 "article_exact_question_rate": round(gold_article_exact_q / max(1, gold_q_total), 4),
@@ -292,6 +324,27 @@ def run_probe(*, semantic: bool = False, ref_date: str = "2026-10-20") -> dict:
                 "strict_clause_exact_posts": gold_clause_exact_p,
                 "strict_clause_exact_question_rate": round(gold_clause_exact_q / max(1, gold_q_total), 4),
                 "strict_clause_exact_post_rate": round(gold_clause_exact_p / max(1, gold_p_total), 4),
+                "citation_precision": {
+                    "predicted_article_citations_total": total_predicted_article_refs,
+                    "matched_article_citations": matched_predicted_article_refs,
+                    "micro_article_precision": round(
+                        matched_predicted_article_refs / max(1, total_predicted_article_refs), 4
+                    ),
+                    "questions_with_extra_article_citations": extra_article_citation_q,
+                    "extra_article_citation_question_rate": round(
+                        extra_article_citation_q / max(1, gold_answered_q), 4
+                    ),
+                    "predicted_clause_citations_total": total_predicted_clause_refs,
+                    "matched_clause_citations": matched_predicted_clause_refs,
+                    "micro_clause_precision": round(
+                        matched_predicted_clause_refs / max(1, total_predicted_clause_refs), 4
+                    ),
+                    "questions_with_extra_clause_citations": extra_clause_citation_q,
+                    "extra_clause_citation_question_rate": round(
+                        extra_clause_citation_q / max(1, gold_answered_q), 4
+                    ),
+                    "extra_citation_items": extra_citation_items,
+                },
                 "partial_clause_items": partial_clause_items,
                 "unanswerable_questions_total": ungrounded_total_q,
                 "unanswerable_posts_total": ungrounded_total_p,

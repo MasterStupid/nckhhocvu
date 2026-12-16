@@ -5,35 +5,41 @@ HocVu AI is a Vietnamese, grounded voice assistant for looking up academic regul
 ## Tính năng nổi bật (Bản nộp sản phẩm)
 
 - **Kiến trúc Tri thức Hướng nhu cầu (Hai thư viện + Cầu nối — Demand-Driven Dual-Library + Bridge):**
-  - **Thư viện 1 — Nhu cầu (`data/library_1_demand.json`):** `500` câu hỏi chuẩn hóa thuộc 12 chủ đề, tách bạch tuyệt đối nhãn nguồn gốc `provenance`: **`314` câu `dhhp_real`** (`832` bài hỏi thật trên nhóm Facebook công khai `sinhvien.dhhp` giai đoạn 2019–2026), **`71` câu `other_university_real`** (`frequency = 0`), **`115` câu `synthetic`** (`frequency = 0`); chỉ lưu câu hỏi và liên kết bài gốc để truy vết, không chứa câu trả lời (`contains_answers: false`), 0 thông tin định danh cá nhân (PII).
-  - **Thư viện 2 — Căn cứ (`data/library_2_grounding.json`):** Gồm **Tầng A (`tier_a_regulations`)** cắt theo Điều/Khoản có gắn nhãn tường minh `is_mock: true` (`[MOCK]`) cho 7 văn bản mô phỏng mặc định, và **Tầng B (`tier_b_compiled_answers`)** biên soạn từ các thông báo/văn bản chính thức công khai thật của Trường ĐH Hải Phòng & Bộ GD&ĐT (`dhhp.edu.vn`, `tuyensinh.dhhp.edu.vn`, `sv.dhhp.edu.vn`, `exam.dhhp.edu.vn`, `Luật NVQS 2015`, `NĐ 116/2020/NĐ-CP`, `TT 08/2021/TT-BGDĐT`, `TT 08/2022/TT-BGDĐT`) kèm mức tin cậy (`A` / `B` / `C`), `verified_date` và `review_deadline`.
-  - **Cầu nối & Hàng chờ biên soạn (`data/library_bridge_mapping.json`, `data/authoring_queue_seed.json`, SQLite `runtime_authoring_queue`):** Ánh xạ 500 câu hỏi tới căn cứ Tầng B / Tầng A, tự động hạ câu trả lời quá `review_deadline` xuống `qua_han_ra_soat`, chặn nguồn cộng đồng mức `C`, ghi câu hỏi bị từ chối (đã ẩn PII qua `redact_student_pii`) vào hàng chờ biên soạn xếp giảm dần theo tần suất (`GET /api/knowledge/stats`, `GET /api/admin/authoring-queue`).
+  - **Thư viện 1 — Nhu cầu (`data/library_1_demand.json`):** `500` câu hỏi chuẩn hóa thuộc 12 chủ đề, tách bạch nhất quán nhãn nguồn gốc `provenance`: **`314` câu `dhhp_real`** (`832` bài hỏi thật trên nhóm Facebook công khai `sinhvien.dhhp` giai đoạn 2019–2026), **`71` câu `other_university_real`** (`frequency = 0`), **`115` câu `synthetic`** (`frequency = 0`); chỉ lưu câu hỏi và liên kết bài gốc công khai (`permalink`) để đối chiếu truy vết nguồn, không chứa câu trả lời (`contains_answers: false`), không trích xuất hay lưu trường họ tên, tên tài khoản, mã sinh viên, CCCD, số điện thoại hoặc email (xem thêm phân tách giấy phép mã nguồn MIT và dữ liệu nghiên cứu tại [`DATA_LICENSE.md`](./DATA_LICENSE.md)).
+  - **Thư viện 2 — Căn cứ (`data/library_2_grounding.json`):** Gồm **Tầng A (`tier_a_regulations`)** cắt theo Điều/Khoản có gắn nhãn tường minh `is_mock: true` (`[MOCK]`) ở cả tiêu đề lẫn `issuer` cho 7 văn bản mô phỏng mặc định, và **Tầng B (`tier_b_compiled_answers`)** biên soạn đối chiếu từ các thông báo/văn bản chính thức công khai của Trường ĐH Hải Phòng & Bộ GD&ĐT (`dhhp.edu.vn`, `tuyensinh.dhhp.edu.vn`, `sv.dhhp.edu.vn`, `exam.dhhp.edu.vn`, `Luật NVQS 2015`, `NĐ 116/2020/NĐ-CP`, `TT 08/2021/TT-BGDĐT`, `TT 08/2022/TT-BGDĐT`) kèm mức tin cậy (`A` / `B` / `C`), danh sách đầy đủ `sources` / `source_urls`, `verified_date`, ngày hết hiệu lực riêng theo từng thông báo `valid_until` và hạn rà soát `review_deadline`.
+  - **Cầu nối & Hàng chờ biên soạn (`data/library_bridge_mapping.json`, `data/authoring_queue_seed.json`, SQLite `runtime_authoring_queue`):** Ánh xạ 500 câu hỏi tới căn cứ Tầng B / Tầng A, tự động hạ câu trả lời quá `valid_until` hoặc `review_deadline` xuống `qua_han_ra_soat` (ví dụ `Thông báo 3650/TB-ĐHHP` tự động hạ nhãn sau hạn nộp `2026-09-15`), chặn nguồn cộng đồng mức `C`, ghi câu hỏi bị từ chối (đã lọc thông tin cá nhân qua `redact_student_pii`) vào hàng chờ biên soạn xếp giảm dần theo tần suất (`GET /api/knowledge/stats`, `GET /api/admin/authoring-queue`).
 - **Hội thoại giọng nói rảnh tay (Live Voice Mode & VoiceStageModal):** Chu trình liên tục *STT (`vi-VN`) → RAG có trích dẫn → Edge-TTS Neural (cache đĩa MD5, dự phòng giọng trình duyệt) → Bộ lọc dội âm loa (Echo Guard) → Tự mở micro lượt tiếp theo*, hỗ trợ ngắt lời (Barge-in), chọn giọng Hoài My / Nam Minh, tốc độ đọc và tự chuẩn hóa lỗi đồng âm thuật ngữ học vụ (`TOEIC`, `IELTS`, `VSTEP`, `MOS`, `VNeID`, `GPA`, `ĐRL`, `tín chỉ`, `bảo lưu`).
-- **RAG bảo thủ & Cổng kiểm chứng liên quan câu trả lời (`Answer-Relevance Gate`):** Truy xuất *BM25 kép (có dấu + không dấu) kết hợp tùy chọn Multilingual-E5*, đặc trưng tiền tính toán `ChunkFeatures`, cổng kiểm chứng liên quan câu trả lời (`_off_topic_guard_violated` + `has_specific_evidence` — triệt tiêu tỷ lệ trả lời sai chủ đề trên 314 câu `dhhp_real` xuống `0,0%`), hiển thị huy hiệu mức tin cậy (`Tin cậy A`, `Tin cậy B`, `[MOCK] Quy chế mô phỏng`), ngày kiểm chứng, hạn rà soát, bảng truy vết RAG Trace và tô sáng từ khóa.
+- **RAG bảo thủ & Cổng kiểm chứng liên quan câu trả lời (`Answer-Relevance Gate`):** Truy xuất *BM25 kép (có dấu + không dấu) kết hợp tùy chọn Multilingual-E5*, đặc trưng tiền tính toán `ChunkFeatures`, cổng kiểm chứng liên quan câu trả lời (`_off_topic_guard_violated` + `has_specific_evidence` — giảm tỷ lệ trả lời sai chủ đề xuống `0/59` trên tập 314 câu chuẩn đã xem và giảm từ `11/30 [36,7%]` xuống `2/30 [6,7%]` trên tập bẫy Hold-out mới), hiển thị huy hiệu mức tin cậy (`Tin cậy A`, `Tin cậy B`, `[MOCK] Quy chế mô phỏng`), toàn bộ danh sách liên kết nguồn, ngày kiểm chứng, ngày hết hiệu lực `valid_until`, bảng truy vết RAG Trace và tô sáng từ khóa.
 - **Trang Kiến trúc & Đánh giá (`/insights`):** Trực quan hóa đường ống RAG + Kiến trúc 2 thư viện, biểu đồ phân bố kho văn bản và bảng điểm đánh giá tự động trực tiếp từ động cơ đang chạy (`/api/system-overview`, `/api/knowledge/stats`, `/api/evaluation`).
 - **Thư viện công khai (`/library`) & Quản trị tài liệu + Hàng chờ biên soạn (`/documents`):** Lọc văn bản theo lĩnh vực/hiệu lực (gắn rõ huy hiệu `[MOCK]` cho kho mô phỏng), xem **Hàng chờ biên soạn** xếp theo tần suất hỏi thật ĐHHP giảm dần với bộ lọc tách bạch `provenance`, tải lên hàng loạt PDF/DOCX/ảnh kèm OCR tiếng Việt cục bộ, sao lưu dữ liệu và bảo vệ riêng quyền sở hữu hội thoại theo trình duyệt (`X-HocVu-Owner`).
 
-## Tái lập Kiến trúc Hai thư viện + Cầu nối & Đo độ phủ Trước/Sau (Clone mới)
+## Tái lập Kiến trúc Hai thư viện + Cầu nối, Đo độ phủ & Đánh giá Khái quát hóa (Clone mới)
 
-Toàn bộ dữ liệu hai thư viện, bảng cầu nối, hàng chờ biên soạn và báo cáo đo độ phủ trước/sau trên **314 câu `dhhp_real` (832 bài hỏi thật, chế độ `BM25-only`, `HV_SEMANTIC=0`, `HV_LLM=local`, `ref_date=2026-12-16`)** được tái lập độc lập bằng 3 lệnh sau:
+Toàn bộ dữ liệu hai thư viện, bảng cầu nối, hàng chờ biên soạn, phép đo **độ phủ theo cấu tạo** trên **314 câu `dhhp_real` (832 bài hỏi thật, chế độ `BM25-only`, `HV_SEMANTIC=0`, `HV_LLM=local`, `ref_date=2026-12-16`)** và phép đo **khái quát hóa Paraphrase & Hold-out độc lập (`105` câu viết mới ngoài tập chuẩn)** được tái lập bằng các lệnh sau:
 
 ```powershell
+$env:HV_SEMANTIC = "0"
+
 # 1. Tái tạo Thư viện 1 (Nhu cầu), Thư viện 2 (Căn cứ Tầng A [MOCK] + Tầng B nguồn thật), Cầu nối & Hàng chờ
 python scripts/build_knowledge_libraries.py
 
-# 2. Chạy đánh giá độ phủ trước/sau trên 314 câu dhhp_real -> xuất JSON thô & báo cáo Markdown + tự chấm 100 điểm
+# 2. Đánh giá khái quát hóa Paraphrase Tầng B (allow_exact=False) & Hold-out độc lập cho cổng Answer-Relevance (105 câu ngoài tập chuẩn)
+python scripts/evaluate_generalization_holdout.py --out data/results/generalization_holdout_eval.json
+
+# 3. Đánh giá độ phủ trước/sau trên 314 câu chuẩn dhhp_real -> xuất JSON thô & báo cáo Markdown
 python scripts/evaluate_demand_library.py --out-json data/results/demand_library_eval.json --out-md docs/demand_coverage_report.md
 
-# 3. Chạy toàn bộ bộ kiểm thử tự động Python unittest (bao gồm tests/test_demand_knowledge_library.py)
-$env:HV_SEMANTIC = "0"
+# 4. Chạy bộ kiểm thử tự động: 647 đạt + 17 skipped / 664 bài kiểm thử khai báo (577 Python unittest + 87 Vitest, 0 lỗi)
 python -m unittest discover -s tests -p "test_*.py"
+npx.cmd --prefix artifacts/hocvu vitest run
 ```
 
-Tệp kết quả sinh ra:
-- `data/library_1_demand.json` — Thư viện 1 (500 câu hỏi chuẩn, `contains_answers: false`, tách bạch `dhhp_real` / `other_university_real` / `synthetic`).
-- `data/library_2_grounding.json` — Thư viện 2 (Tầng A: 7 văn bản `[MOCK]`; Tầng B: các câu trả lời biên soạn từ nguồn chính thức công khai thật kèm `confidence_tier`, `source_url`, `verified_date`, `review_deadline`).
-- `data/library_bridge_mapping.json` & `data/authoring_queue_seed.json` — Bảng ánh xạ câu hỏi ↔ căn cứ và hàng chờ biên soạn xếp theo `frequency` giảm dần.
-- `data/results/demand_library_eval.json` & `docs/demand_coverage_report.md` — Kết quả đo độ phủ trước/sau kèm điều kiện đo và bảng tự chấm điểm 100 điểm.
+Tệp kết quả và quản trị dữ liệu đi kèm:
+- [`LICENSE`](./LICENSE) & [`DATA_LICENSE.md`](./DATA_LICENSE.md) — Tách riêng giấy phép MIT cho mã nguồn phần mềm và điều khoản nghiên cứu phi thương mại cho bộ dữ liệu câu hỏi / trích đoạn thông báo chính thức.
+- `data/library_1_demand.json` — Thư viện 1 (500 câu hỏi chuẩn, `contains_answers: false`, tách bạch `dhhp_real` / `other_university_real` / `synthetic`, giữ `permalink` công khai để truy vết, không lưu trường họ tên/MSSV/SĐT/email).
+- `data/library_2_grounding.json` — Thư viện 2 (Tầng A: 7 văn bản `[MOCK]` gắn `[MOCK]` cả ở `issuer`; Tầng B: các câu trả lời biên soạn từ nguồn chính thức công khai kèm `confidence_tier`, danh sách `sources`/`source_urls`, `verified_date`, `valid_until`, `review_deadline`).
+- `data/library_bridge_mapping.json` & `data/authoring_queue_seed.json` — Bảng ánh xạ câu hỏi ↔ căn cứ và hàng chờ biên soạn 461 mục (tách rõ 252 câu trắng dữ liệu, 3 câu hết hạn/mức C, 23 câu dùng tạm `[MOCK]` và 183 câu trường khác/tổng hợp).
+- `data/results/generalization_holdout_eval.json`, `data/results/demand_library_eval.json`, `data/results/baseline_6f91184_snapshot.json` & `docs/demand_coverage_report.md` — Tách riêng kết quả khái quát hóa ngoài tập chuẩn, độ phủ theo cấu tạo, snapshot đối chứng `6f91184` và danh sách tự kiểm định kỹ thuật nội bộ (có trừ điểm trung thực cho các hạn chế còn tồn tại).
 
 ## Run locally
 

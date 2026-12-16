@@ -13,7 +13,7 @@ _MOCK_DATA = [
         "version": "2026",
         "valid_from": "2026-09-01",
         "valid_until": None,
-        "issuer": "Đại học Hải Phòng",
+        "issuer": "[MOCK] Bộ quy chế mô phỏng phục vụ kiểm thử (chờ thay văn bản thật)",
         "articles": [
             {
                 "aid": "Điều 1",
@@ -89,7 +89,7 @@ _MOCK_DATA = [
         "version": "2026",
         "valid_from": "2026-01-01",
         "valid_until": None,
-        "issuer": "Đại học Hải Phòng",
+        "issuer": "[MOCK] Bộ quy chế mô phỏng phục vụ kiểm thử (chờ thay văn bản thật)",
         "articles": [
             {
                 "aid": "Điều 1",
@@ -148,7 +148,7 @@ _MOCK_DATA = [
         "version": "2026",
         "valid_from": "2026-08-15",
         "valid_until": None,
-        "issuer": "Đại học Hải Phòng",
+        "issuer": "[MOCK] Bộ quy chế mô phỏng phục vụ kiểm thử (chờ thay văn bản thật)",
         "articles": [
             {
                 "aid": "Điều 1",
@@ -206,7 +206,7 @@ _MOCK_DATA = [
         "version": "2026",
         "valid_from": "2026-08-01",
         "valid_until": None,
-        "issuer": "Đại học Hải Phòng",
+        "issuer": "[MOCK] Bộ quy chế mô phỏng phục vụ kiểm thử (chờ thay văn bản thật)",
         "articles": [
             {
                 "aid": "Điều 1",
@@ -272,7 +272,7 @@ _MOCK_DATA = [
         "version": "2024",
         "valid_from": "2024-09-01",
         "valid_until": "2026-08-31",
-        "issuer": "Đại học Hải Phòng",
+        "issuer": "[MOCK] Bộ quy chế mô phỏng phục vụ kiểm thử (chờ thay văn bản thật)",
         "articles": [
             {
                 "aid": "Điều 1",
@@ -318,7 +318,7 @@ _MOCK_DATA = [
         "version": "2026",
         "valid_from": "2026-08-01",
         "valid_until": None,
-        "issuer": "Đại học Hải Phòng",
+        "issuer": "[MOCK] Bộ quy chế mô phỏng phục vụ kiểm thử (chờ thay văn bản thật)",
         "articles": [
             {
                 "aid": "Điều 1",
@@ -368,7 +368,7 @@ _MOCK_DATA = [
         "version": "2026",
         "valid_from": "2026-08-01",
         "valid_until": None,
-        "issuer": "Đại học Hải Phòng",
+        "issuer": "[MOCK] Bộ quy chế mô phỏng phục vụ kiểm thử (chờ thay văn bản thật)",
         "articles": [
             {
                 "aid": "Điều 1",

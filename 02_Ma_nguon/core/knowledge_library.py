@@ -160,16 +160,44 @@ class TierBCompiledEntry:
     source_published_date: str
     verified_date: str
     review_deadline: str
+    valid_from: str = ""
+    valid_until: str | None = None
+    sources: list[dict[str, str]] = field(default_factory=list)
+    source_urls: list[str] = field(default_factory=list)
     is_mock: bool = False
-    status: str = "verified"      # "verified" | "qua_han_ra_soat" | "unverified_community"
+    status: str = "verified"      # "verified" | "qua_han_ra_soat" | "qua_han_hieu_luc" | "unverified_community"
     statutory_clause: str = ""
     notes: str = ""
+
+    def effective_expiry_date(self) -> str:
+        """Return the earliest applicable expiry/review cutoff date (ISO YYYY-MM-DD)."""
+        dates = [d for d in (self.valid_until, self.review_deadline) if d]
+        return min(dates) if dates else ""
+
+    def is_expired_at(self, at_date) -> bool:
+        if self.status in {"qua_han_ra_soat", "qua_han_hieu_luc"}:
+            return True
+        if at_date is None:
+            return False
+        vu = _parse_iso_date(self.valid_until)
+        if vu is not None and at_date > vu:
+            return True
+        dl = _parse_iso_date(self.review_deadline)
+        if dl is not None and at_date > dl:
+            return True
+        return False
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> TierBCompiledEntry:
+        raw_sources = [dict(s) for s in (d.get("sources") or [])]
+        raw_urls = list(d.get("source_urls") or [])
+        if not raw_urls and raw_sources:
+            raw_urls = [s["url"] for s in raw_sources if s.get("url")]
+        if not raw_urls and d.get("source_url"):
+            raw_urls = [d["source_url"]]
         return cls(
             entry_id=d["entry_id"],
             category=d["category"],
@@ -184,6 +212,10 @@ class TierBCompiledEntry:
             source_published_date=d.get("source_published_date", ""),
             verified_date=d["verified_date"],
             review_deadline=d["review_deadline"],
+            valid_from=d.get("valid_from", d.get("source_published_date", "")),
+            valid_until=d.get("valid_until"),
+            sources=raw_sources,
+            source_urls=raw_urls,
             is_mock=bool(d.get("is_mock", False)),
             status=d.get("status", "verified"),
             statutory_clause=d.get("statutory_clause", ""),
@@ -277,12 +309,20 @@ class KnowledgeLibrary:
         if entry.confidence_tier == "C" or entry.status == "unverified_community":
             return TierBMatchResult(outcome="blocked_tier_c", entry=entry, score=score, matched_exact=matched_exact)
         at = _parse_iso_date(ref_date)
-        deadline = _parse_iso_date(entry.review_deadline)
-        if entry.status == "qua_han_ra_soat" or (at is not None and deadline is not None and at > deadline):
+        vf = _parse_iso_date(entry.valid_from)
+        if at is not None and vf is not None and at < vf:
+            return TierBMatchResult(outcome="none")
+        if entry.is_expired_at(at):
             return TierBMatchResult(outcome="expired", entry=entry, score=score, matched_exact=matched_exact)
         return TierBMatchResult(outcome="matched", entry=entry, score=score, matched_exact=matched_exact)
 
-    def match_tier_b(self, question: str, ref_date: str | None = None) -> TierBMatchResult:
+    def match_tier_b(
+        self,
+        question: str,
+        ref_date: str | None = None,
+        *,
+        allow_exact: bool = True,
+    ) -> TierBMatchResult:
         """Match a student question against Tier B compiled answers with strict relevance & expiry gates."""
         if not question or not self.tier_b_entries:
             return TierBMatchResult(outcome="none")
@@ -292,18 +332,19 @@ class KnowledgeLibrary:
         q_has_acc = has_diacritics(raw_norm)
         q_ascii = strip_accents(raw_norm)
 
-        # 1. Exact canonical/variant match
-        key_acc = _norm_question_key(raw_cased, keep_accents=True)
-        if key_acc in self._tier_b_exact_acc:
-            return self._evaluate_entry_lifecycle(
-                self._tier_b_exact_acc[key_acc], ref_date, score=1.0, matched_exact=True,
-            )
-        if not q_has_acc:
-            key_asc = _norm_question_key(raw_cased, keep_accents=False)
-            if key_asc in self._tier_b_exact_asc:
+        # 1. Exact canonical/variant match (disabled in paraphrase generalization tests via allow_exact=False)
+        if allow_exact:
+            key_acc = _norm_question_key(raw_cased, keep_accents=True)
+            if key_acc in self._tier_b_exact_acc:
                 return self._evaluate_entry_lifecycle(
-                    self._tier_b_exact_asc[key_asc], ref_date, score=0.98, matched_exact=True,
+                    self._tier_b_exact_acc[key_acc], ref_date, score=1.0, matched_exact=True,
                 )
+            if not q_has_acc:
+                key_asc = _norm_question_key(raw_cased, keep_accents=False)
+                if key_asc in self._tier_b_exact_asc:
+                    return self._evaluate_entry_lifecycle(
+                        self._tier_b_exact_asc[key_asc], ref_date, score=0.98, matched_exact=True,
+                    )
 
         # 2. High-precision anchor + specific-term coverage paraphrase match
         q_forms = _specific_forms(raw_cased, use_accents=q_has_acc)
@@ -349,25 +390,33 @@ class KnowledgeLibrary:
             if not anchors_ok:
                 continue
 
-            # Compute specific-term coverage against closest target variant
+            # Compute specific-term coverage against closest target variant AND compiled answer evidence
+            ans_forms = _specific_forms(entry.answer, use_accents=q_has_acc)
             variant_peak = 0.0
             for variant in [entry.canonical_target, *entry.match_questions]:
                 v_forms = _specific_forms(variant, use_accents=q_has_acc)
                 if not v_forms:
                     continue
-                q_cov = len(q_forms & v_forms) / len(q_forms)
+                q_cov_var = len(q_forms & v_forms) / len(q_forms)
+                q_cov_ans = len(q_forms & (v_forms | ans_forms)) / len(q_forms)
                 v_cov = len(q_forms & v_forms) / len(v_forms)
-                # Require strong coverage of the student's specific query terms so extra unsupported asks don't slip in
-                if q_cov >= 0.65 and v_cov >= 0.45:
-                    blended = 0.65 * q_cov + 0.35 * v_cov
-                    if blended > variant_peak:
-                        variant_peak = blended
+                # Require strong support of the student's specific query terms in the entry's verified answer
+                # plus substantive overlap with the entry's question frame so unrelated sub-topics don't slip in.
+                cand_score = 0.0
+                if q_cov_var >= 0.65 and v_cov >= 0.45:
+                    cand_score = 0.65 * q_cov_var + 0.35 * v_cov
+                if q_cov_ans >= 0.68 and q_cov_var >= 0.35 and v_cov >= 0.28:
+                    ans_blended = 0.65 * (0.90 * q_cov_ans) + 0.35 * max(v_cov, q_cov_var)
+                    if ans_blended > cand_score:
+                        cand_score = ans_blended
+                if cand_score > variant_peak:
+                    variant_peak = cand_score
 
             if variant_peak > best_score:
                 best_score = variant_peak
                 best_entry = entry
 
-        if best_entry is not None and best_score >= 0.62:
+        if best_entry is not None and best_score >= 0.64:
             return self._evaluate_entry_lifecycle(
                 best_entry, ref_date, score=round(min(0.97, best_score), 4), matched_exact=False,
             )
@@ -415,8 +464,10 @@ class KnowledgeLibrary:
                 if ent.confidence_tier == "C" or ent.status == "unverified_community":
                     tier_c_only = True
                     continue
-                dl = _parse_iso_date(ent.review_deadline)
-                if ent.status == "qua_han_ra_soat" or (at and dl and at > dl):
+                vf = _parse_iso_date(ent.valid_from)
+                if at and vf and at < vf:
+                    continue
+                if ent.is_expired_at(at):
                     expired_tb = True
                 else:
                     active_tb = True
@@ -504,8 +555,10 @@ class KnowledgeLibrary:
                 if ent.confidence_tier == "C" or ent.status == "unverified_community":
                     status = "unverified_tier_c"
                     continue
-                dl = _parse_iso_date(ent.review_deadline)
-                if ent.status == "qua_han_ra_soat" or (at and dl and at > dl):
+                vf = _parse_iso_date(ent.valid_from)
+                if at and vf and at < vf:
+                    continue
+                if ent.is_expired_at(at):
                     status = "qua_han_ra_soat"
                 else:
                     active_tb = True
@@ -559,13 +612,28 @@ class KnowledgeLibrary:
         ))
 
         dhhp_gaps = [it for it in queue_items if it["provenance"] == "dhhp_real"]
+        non_dhhp = [it for it in queue_items if it["provenance"] in {"other_university_real", "synthetic"}]
         return {
             "ref_date": ref_date,
             "total_queue_items": len(queue_items),
+            "queue_composition_note": (
+                "Tổng mục trong tệp hàng chờ gồm: (1) câu hỏi thật ĐHHP chưa có nguồn chính thức (chua_co_du_lieu + "
+                "qua_han_ra_soat + unverified_tier_c), (2) câu hỏi thật ĐHHP đang dùng tạm quy chế [MOCK] chờ thay bằng "
+                "văn bản thật (grounded_tier_a_mock), và (3) câu hỏi mở rộng từ trường khác / tổng hợp (frequency = 0)."
+            ),
             "dhhp_real_ungrounded_questions": sum(1 for it in dhhp_gaps if it["status"] != "grounded_tier_a_mock"),
             "dhhp_real_ungrounded_posts": sum(it["frequency"] for it in dhhp_gaps if it["status"] != "grounded_tier_a_mock"),
+            "dhhp_real_white_gap_questions": sum(1 for it in dhhp_gaps if it["status"] == "chua_co_du_lieu"),
+            "dhhp_real_white_gap_posts": sum(it["frequency"] for it in dhhp_gaps if it["status"] == "chua_co_du_lieu"),
+            "dhhp_real_expired_or_tier_c_questions": sum(
+                1 for it in dhhp_gaps if it["status"] in {"qua_han_ra_soat", "unverified_tier_c"}
+            ),
+            "dhhp_real_expired_or_tier_c_posts": sum(
+                it["frequency"] for it in dhhp_gaps if it["status"] in {"qua_han_ra_soat", "unverified_tier_c"}
+            ),
             "dhhp_real_mock_only_questions": sum(1 for it in dhhp_gaps if it["status"] == "grounded_tier_a_mock"),
             "dhhp_real_mock_only_posts": sum(it["frequency"] for it in dhhp_gaps if it["status"] == "grounded_tier_a_mock"),
+            "non_dhhp_zero_freq_questions": len(non_dhhp),
             "runtime_live_questions": len(standalone_runtime),
             "items": queue_items,
         }

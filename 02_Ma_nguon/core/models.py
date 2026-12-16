@@ -153,7 +153,10 @@ class Reference:
     confidence_tier: str = ""
     verified_date: str = ""
     review_deadline: str = ""
+    valid_from: str = ""
+    valid_until: str = ""
     source_url: str = ""
+    source_urls: list[str] = field(default_factory=list)
     is_mock: bool | None = None
     grounding_layer: str = ""
 
@@ -172,8 +175,14 @@ class Reference:
             result["verified_date"] = self.verified_date
         if self.review_deadline:
             result["review_deadline"] = self.review_deadline
+        if self.valid_from:
+            result["valid_from"] = self.valid_from
+        if self.valid_until:
+            result["valid_until"] = self.valid_until
         if self.source_url:
             result["source_url"] = self.source_url
+        if self.source_urls:
+            result["source_urls"] = list(self.source_urls)
         if self.is_mock is not None:
             result["is_mock"] = self.is_mock
         if self.grounding_layer:

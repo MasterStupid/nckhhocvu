@@ -18,7 +18,10 @@ export interface Reference {
   confidence_tier?: string;
   verified_date?: string;
   review_deadline?: string;
+  valid_from?: string;
+  valid_until?: string;
   source_url?: string;
+  source_urls?: string[];
   is_mock?: boolean;
   grounding_layer?: string;
 }
@@ -35,7 +38,9 @@ export interface AnswerCard {
   confidence_tier?: string;
   verified_date?: string;
   review_deadline?: string;
+  valid_until?: string;
   source_url?: string;
+  source_urls?: string[];
   is_mock?: boolean;
   [key: string]: unknown;
 }
@@ -54,7 +59,9 @@ export interface AskMetadata {
   confidence_tier?: string | null;
   verified_date?: string | null;
   review_deadline?: string | null;
+  valid_until?: string | null;
   source_url?: string | null;
+  source_urls?: string[] | null;
   is_mock?: boolean;
   tier_c_blocked?: boolean;
   ai_mode?: string;

@@ -13,7 +13,7 @@
     "primary_article": "58/58",
     "refusal": "10/10",
     "false_refusal": "0/58",
-    "seconds": 4.91,
+    "seconds": 6.05,
     "rows": [
       {
         "qid": "Q059",
@@ -901,10 +901,10 @@
   ],
   "timing": {
     "n": 340,
-    "mean_ms": 73.05,
-    "median_ms": 67.79,
-    "p95_ms": 124.97,
-    "min_ms": 40.35,
-    "max_ms": 175.65
+    "mean_ms": 87.12,
+    "median_ms": 79.05,
+    "p95_ms": 155.85,
+    "min_ms": 44.44,
+    "max_ms": 250.09
   }
 }

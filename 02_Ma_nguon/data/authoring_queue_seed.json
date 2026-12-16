@@ -1,10 +1,16 @@
 {
   "ref_date": "2026-12-16",
   "total_queue_items": 461,
-  "dhhp_real_ungrounded_questions": 254,
-  "dhhp_real_ungrounded_posts": 512,
+  "queue_composition_note": "Tổng mục trong tệp hàng chờ gồm: (1) câu hỏi thật ĐHHP chưa có nguồn chính thức (chua_co_du_lieu + qua_han_ra_soat + unverified_tier_c), (2) câu hỏi thật ĐHHP đang dùng tạm quy chế [MOCK] chờ thay bằng văn bản thật (grounded_tier_a_mock), và (3) câu hỏi mở rộng từ trường khác / tổng hợp (frequency = 0).",
+  "dhhp_real_ungrounded_questions": 255,
+  "dhhp_real_ungrounded_posts": 528,
+  "dhhp_real_white_gap_questions": 252,
+  "dhhp_real_white_gap_posts": 509,
+  "dhhp_real_expired_or_tier_c_questions": 3,
+  "dhhp_real_expired_or_tier_c_posts": 19,
   "dhhp_real_mock_only_questions": 23,
   "dhhp_real_mock_only_posts": 95,
+  "non_dhhp_zero_freq_questions": 183,
   "runtime_live_questions": 0,
   "items": [
     {
@@ -30,6 +36,18 @@
       "needed_document": "Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng",
       "source_links_count": 31,
       "last_asked_at": "2026-08-19"
+    },
+    {
+      "question_id": "Q0005",
+      "category": "Tuyển sinh & nhập học",
+      "question": "Đợt xét tuyển bổ sung/đợt 2 khi nào, còn tuyển ngành nào, đăng ký cần hồ sơ gì?",
+      "provenance": "dhhp_real",
+      "frequency": 16,
+      "runtime_hits": 0,
+      "status": "qua_han_ra_soat",
+      "needed_document": "Cần cập nhật thông báo mới thay thế nguồn đã hết hạn (2026-09-15): Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 về việc Xét tuyển bổ sung đại học chính quy năm 2026 (hết hạn nhận hồ sơ 15/09/2026) — Trường Đại học Hải Phòng",
+      "source_links_count": 16,
+      "last_asked_at": "2026-08-28"
     },
     {
       "question_id": "Q0004",
@@ -3315,7 +3333,7 @@
       "frequency": 0,
       "runtime_hits": 0,
       "status": "qua_han_ra_soat",
-      "needed_document": "Cần rà soát, cập nhật lại nguồn đã quá hạn (2026-08-31): Điểm trúng tuyển đại học chính quy giai đoạn 2023-2025 (bài đăng 62539 ngày 01/04/2026) — Trường Đại học Hải Phòng",
+      "needed_document": "Cần cập nhật thông báo mới thay thế nguồn đã hết hạn (2026-08-31): Điểm trúng tuyển đại học chính quy giai đoạn 2023-2025 (bài đăng 62539 ngày 01/04/2026) — Trường Đại học Hải Phòng",
       "source_links_count": 0,
       "last_asked_at": "2025-07-16"
     },
@@ -3347,18 +3365,6 @@
       "question_id": "Q0103",
       "category": "Tuyển sinh & nhập học",
       "question": "Có chứng chỉ SAT, ACT hoặc A-Level thì được cộng điểm thưởng/xét tuyển như thế nào?",
-      "provenance": "other_university_real",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0104",
-      "category": "Tuyển sinh & nhập học",
-      "question": "Có được đăng ký đồng thời hai phương thức xét tuyển học bạ và điểm thi THPT không?",
       "provenance": "other_university_real",
       "frequency": 0,
       "runtime_hits": 0,

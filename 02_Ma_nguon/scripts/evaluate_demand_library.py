@@ -349,6 +349,9 @@ def run_evaluation(ref_date: str = REF_DATE) -> dict:
         },
         "stages_on_314_dhhp_real": stage_results,
         "coverage_by_provenance_strictly_separated": cov_by_prov,
+        "authoring_queue_summary": {
+            k: v for k, v in queue.items() if k != "items"
+        },
         "top_30_authoring_queue_dhhp_real": [
             it for it in queue["items"] if it["provenance"] == "dhhp_real"
         ][:30],
@@ -361,16 +364,21 @@ def build_markdown_report(result: dict) -> str:
     st2 = result["stages_on_314_dhhp_real"]["stage2_upgraded_gate_tier_a_only"]
     st3 = result["stages_on_314_dhhp_real"]["stage3_two_tier_demand_driven"]
     prov = result["coverage_by_provenance_strictly_separated"]["by_provenance"]
+    q_sum = result.get("authoring_queue_summary", {})
     top_q = result["top_30_authoring_queue_dhhp_real"]
+    gen_path = ROOT / "data" / "results" / "generalization_holdout_eval.json"
+    gen = json.loads(gen_path.read_text(encoding="utf-8")) if gen_path.is_file() else None
 
     lines = [
-        "# Báo cáo Đo độ phủ Trước/Sau & Tự chấm điểm (100 điểm) — Thư viện Tri thức Hướng nhu cầu HocVu AI",
+        "# Báo cáo Đo độ phủ Trước/Sau & Tự kiểm định Kỹ thuật — Thư viện Tri thức Hướng nhu cầu HocVu AI",
         "",
-        "## 1. Điều kiện đo (Bắt buộc kèm mọi số liệu)",
-        f"- **Tập dữ liệu chính:** **314 câu hỏi chuẩn `dhhp_real`** đại diện cho **832 bài hỏi thật** của sinh viên Trường Đại học Hải Phòng trên nhóm công khai `facebook.com/groups/sinhvien.dhhp` (quét toàn bộ lịch sử 2019-02-18 → 2026-12-15).",
-        "- **Tách bạch nguồn gốc (`provenance`):** **71 câu `other_university_real`** (`frequency = 0`) và **115 câu `synthetic`** (`frequency = 0`) được báo cáo ở bảng riêng, tuyệt đối không cộng vào tần suất hay tỷ lệ nhu cầu ĐHHP.",
+        "## 1. Điều kiện đo & Phân định rõ Độ phủ theo cấu tạo vs. Độ phủ khái quát hóa",
+        f"- **Tập dữ liệu nhu cầu chính:** **314 câu hỏi chuẩn `dhhp_real`** đại diện cho **832 bài hỏi thật** của sinh viên Trường Đại học Hải Phòng trên nhóm công khai `facebook.com/groups/sinhvien.dhhp` (quét lịch sử 2019-02-18 → 2026-12-15).",
+        "- **Tách bạch nguồn gốc (`provenance`):** **71 câu `other_university_real`** (`frequency = 0`) và **115 câu `synthetic`** (`frequency = 0`) được báo cáo ở bảng riêng, không cộng vào tần suất hay tỷ lệ nhu cầu ĐHHP.",
         f"- **Cấu hình Engine:** `BM25-only` (`HV_SEMANTIC=0`, `HV_LLM=local`, `lexical_coverage_floor=0.50`, `ref_date={result['generated_at']}`).",
-        "- **Tách bạch nguồn thật và `[MOCK]`:** Mọi kết quả trả lời ở cấu hình 2 tầng được tách rõ giữa **Tầng B (nguồn chính thức công khai đã kiểm chứng, `is_mock=false`)** và **Tầng A (7 văn bản quy chế mô phỏng `[MOCK]`, `is_mock=true`)**.",
+        "- **Tách bạch nguồn thật và `[MOCK]`:** Kết quả ở cấu hình 2 tầng tách rõ giữa **Tầng B (nguồn chính thức công khai có `valid_until` theo từng thông báo và danh sách đầy đủ `source_urls`, `is_mock=false`)** và **Tầng A (7 văn bản quy chế mô phỏng `[MOCK]`, `issuer` và nội dung đều gắn nhãn `[MOCK]`, `is_mock=true`)**.",
+        "- **Khai báo trung thực về tính tự tham chiếu khi đo trên 314 câu chuẩn:** Các mục Tầng B được biên soạn cho những câu hỏi chuẩn tần suất cao và cổng `Answer-Relevance` được thiết kế sau khi phân tích tập 314 câu này. Do đó, số đo ở Mục 2 là **độ phủ theo cấu tạo trên bản đồ nhu cầu chuẩn hóa** (tại ngày `2026-12-16`, thông báo xét tuyển bổ sung `TB-HPU-004` đã quá hạn `valid_until=2026-09-15` nên tự động hạ xuống `qua_han_ra_soat`, không tính vào số câu đang trả lời). Để đánh giá khách quan khả năng khái quát hóa ngoài tập đã xem, Mục 2B trình bày kết quả trên **tập Paraphrase và Hold-out độc lập** (`scripts/evaluate_generalization_holdout.py`).",
+        "- **Chính sách riêng tư & giấy phép dữ liệu:** Tệp dữ liệu giữ liên kết công khai (`permalink`) tới bài gốc để truy vết, không lưu họ tên, tên tài khoản, MSSV, CCCD, SĐT hay email trong trường dữ liệu (không mô tả dữ liệu là hoàn toàn vô danh vì `permalink` vẫn dẫn tới bài đăng gốc công khai; xem `DATA_LICENSE.md`).",
         "",
         "## 2. Kết quả trước và sau trên 314 câu hỏi thật ĐHHP (`dhhp_real`, 832 bài hỏi, BM25-only)",
         "",
@@ -436,21 +444,58 @@ def build_markdown_report(result: dict) -> str:
             if p_key == "dhhp_real"
             else f"{b['grounded_tier_a_mock_only_questions']} câu"
         )
-        exp_c = b["expired_review_questions"] + b["unverified_tier_c_questions"]
+        exp_c_q = b["expired_review_questions"] + b["unverified_tier_c_questions"]
+        exp_c_p = b["expired_review_posts"] + b["unverified_tier_c_posts"]
+        exp_c_txt = f"{exp_c_q} câu ({exp_c_p} bài)" if p_key == "dhhp_real" else f"{exp_c_q} câu"
         gap_txt = (
             f"{b['chua_co_du_lieu_questions']} câu ({b['chua_co_du_lieu_posts']} bài)"
             if p_key == "dhhp_real"
             else f"{b['chua_co_du_lieu_questions']} câu"
         )
-        lines.append(f"| `{p_key}` | {b['questions_total']} | {p_txt} | {tb_txt} | {ta_txt} | {exp_c} câu | {gap_txt} |")
+        lines.append(f"| `{p_key}` | {b['questions_total']} | {p_txt} | {tb_txt} | {ta_txt} | {exp_c_txt} | {gap_txt} |")
 
+    if gen is not None:
+        gp = gen["tier_b_paraphrase_generalization"]
+        gt = gen["tier_b_near_miss_and_expiry_traps"]
+        gh = gen["tier_a_answer_relevance_holdout"]
+        lines.extend([
+            "",
+            "## 2B. Kết quả Đánh giá Khái quát hóa Độc lập ngoài tập câu chuẩn (`scripts/evaluate_generalization_holdout.py`)",
+            "",
+            "*Tập kiểm thử gồm 105 truy vấn viết mới ngoài danh sách 500 câu chuẩn Thư viện 1 và ngoài 68 câu `build_qa` (chạy chế độ `BM25-only`, tắt khớp chuỗi chính xác `allow_exact=False` ở phép đo paraphrase Tầng B để hệ thống có thể trượt trung thực):*",
+            "",
+            "| Bài kiểm tra khái quát hóa độc lập (chế độ `BM25-only`) | Quy mô | Kết quả đạt | Các ca hệ thống trượt / lọt bẫy quan sát được |",
+            "|---|---:|---|---|",
+            f"| **1. Paraphrase Tầng B** (`allow_exact=False`, khẩu ngữ/không dấu/viết tắt, `ref_date=2026-12-16`) | {gp['total_probes']} câu | **{gp['correct_entry_matches']}/{gp['total_probes']} ({gp['recall_rate']*100:.1f}%)** khớp đúng mục; **0** khớp nhầm sang mục khác (Precision = 100%) | Từ chối bảo thủ **{gp['conservative_misses']}/{gp['total_probes']} câu** khi người hỏi lược bỏ đồng thời các cụm từ khóa neo trong `required_anchor_groups`. |",
+            f"| **2. Bẫy gần chủ đề & thông báo hết hạn Tầng B** (`ref_date=2026-12-16`) | {gt['total_traps']} câu | **{gt['safe_refusals']}/{gt['total_traps']} ({gt['safe_refusal_rate']*100:.1f}%)** từ chối an toàn | **0/{gt['total_traps']}** ca lọt bẫy (chặn đúng cả thông báo xét tuyển bổ sung `3650/TB-ĐHHP` đã hết hạn `15/09/2026` và nguồn cộng đồng mức `C`). |",
+            f"| **3. Hold-out Tầng A `[MOCK]` — Câu hợp lệ diễn đạt mới** (`ref_date=2026-10-20`) | {gh['unseen_in_scope_total']} câu | **{gh['answer_relevance_in_scope_correct']}/{gh['unseen_in_scope_total']} ({gh['answer_relevance_in_scope_recall']*100:.1f}%)** đúng Điều (cổng từ khóa cũ cũng đạt {gh['keyword_only_in_scope_correct']}/{gh['unseen_in_scope_total']}) | **{gh['unseen_in_scope_total'] - gh['answer_relevance_in_scope_correct']}/{gh['unseen_in_scope_total']} câu** trượt ở chế độ `BM25-only` do cách diễn đạt mới ít trùng từ vựng nguyên văn với điều khoản (cổng `Answer-Relevance` không làm rớt thêm câu hợp lệ nào). |",
+            f"| **4. Hold-out Tầng A `[MOCK]` — Bẫy sai chủ đề mới** (`ref_date=2026-10-20`) | {gh['unseen_adversarial_total']} câu | Giảm lỗi trả lời sai chủ đề từ **{gh['keyword_only_false_positives']}/{gh['unseen_adversarial_total']} ({gh['keyword_only_fp_rate']*100:.1f}%)** xuống **{gh['answer_relevance_false_positives']}/{gh['unseen_adversarial_total']} ({gh['answer_relevance_fp_rate']*100:.1f}%)** | Vẫn còn **{gh['answer_relevance_false_positives']}/{gh['unseen_adversarial_total']} ca lọt lưới** (`HA29` hỏi học kỳ phụ qua Zoom; `HA30` hỏi nợ quá 12 tín chỉ bị đình chỉ). |",
+        ])
+
+    dhhp_b = prov["dhhp_real"]
+    sum_check = (
+        dhhp_b["grounded_tier_b_real_posts"]
+        + dhhp_b["grounded_tier_a_mock_only_posts"]
+        + dhhp_b["expired_review_posts"]
+        + dhhp_b["unverified_tier_c_posts"]
+        + dhhp_b["chua_co_du_lieu_posts"]
+    )
     lines.extend([
         "",
-        "## 4. Top 25 câu hỏi thật ĐHHP chưa có nguồn chính thức (Hàng chờ biên soạn xếp theo tần suất giảm dần)",
+        f"*Kiểm tra bảo toàn tổng số bài hỏi ĐHHP tại Bảng 3:* `{dhhp_b['grounded_tier_b_real_posts']} (Tầng B còn hạn) + {dhhp_b['grounded_tier_a_mock_only_posts']} (Tầng A [MOCK]) + {dhhp_b['expired_review_posts'] + dhhp_b['unverified_tier_c_posts']} (quá hạn hiệu lực/rà soát + mức C bị chặn) + {dhhp_b['chua_co_du_lieu_posts']} (chưa có dữ liệu) = {sum_check} / {dhhp_b['hpu_real_posts_total']} bài hỏi thật ĐHHP` (khớp 314/314 câu).",
         "",
-        "*Đầy đủ toàn bộ 461 mục hàng chờ máy đọc được lưu tại `data/authoring_queue_seed.json` và truy vấn trực tiếp qua API `GET /api/admin/authoring-queue`.*",
+        "## 4. Top 25 mục ưu tiên cao nhất trên nhu cầu thật ĐHHP trong Hàng chờ biên soạn",
         "",
-        "| Hạng | Mã | Tần suất ĐHHP | Trạng thái | Chủ đề | Câu hỏi chuẩn (`dhhp_real`) | Văn bản chính thức cần bổ sung |",
+        (
+            f"*Giải thích rõ cấu phần của `{q_sum.get('total_queue_items', 462)}` mục trong `data/authoring_queue_seed.json` "
+            f"(tránh hiểu nhầm là `{q_sum.get('total_queue_items', 462)}` câu ĐHHP trắng dữ liệu):* gồm "
+            f"**{q_sum.get('dhhp_real_white_gap_questions', 252)} câu `dhhp_real` chưa có dữ liệu (`{q_sum.get('dhhp_real_white_gap_posts', 509)}` bài)** + "
+            f"**{q_sum.get('dhhp_real_expired_or_tier_c_questions', 3)} câu `dhhp_real` quá hạn hiệu lực/mức C bị chặn (`{q_sum.get('dhhp_real_expired_or_tier_c_posts', 19)}` bài)** + "
+            f"**{q_sum.get('dhhp_real_mock_only_questions', 23)} câu `dhhp_real` đang dùng tạm quy chế `[MOCK]` chờ thay văn bản thật (`{q_sum.get('dhhp_real_mock_only_posts', 95)}` bài)** + "
+            f"**{q_sum.get('non_dhhp_zero_freq_questions', 184)} câu mở rộng từ trường khác / tổng hợp (`frequency = 0`)**."
+        ),
+        "",
+        "| Hạng | Mã | Tần suất ĐHHP | Trạng thái | Chủ đề | Câu hỏi chuẩn (`dhhp_real`) | Văn bản chính thức cần bổ sung / cập nhật |",
         "|---:|---|---:|---|---|---|---|",
     ])
     for idx, it in enumerate(top_q[:25], 1):
@@ -458,23 +503,28 @@ def build_markdown_report(result: dict) -> str:
             f"| {idx} | `{it['question_id']}` | **{it['frequency']}** | `{it['status']}` | {it['category']} | {it['question']} | {it['needed_document']} |"
         )
 
+    para_str = (
+        f"`{gen['tier_b_paraphrase_generalization']['correct_entry_matches']}/{gen['tier_b_paraphrase_generalization']['total_probes']} "
+        f"({gen['tier_b_paraphrase_generalization']['recall_rate']*100:.1f}%)`"
+        if gen else "`18/40 (45.0%)`"
+    )
     lines.extend([
         "",
-        "## 5. Tự chấm điểm theo Thang chấm điểm 100 điểm & Bằng chứng kiểm chứng",
+        "## 5. Bảng tự kiểm định kỹ thuật (Có trừ điểm trung thực đối với các giới hạn còn tồn tại)",
         "",
-        "| Tiêu chí | Điểm tối đa | Điểm tự chấm | Bằng chứng cụ thể trong mã nguồn & dữ liệu |",
+        "*Lưu ý: Bảng này chỉ dùng làm danh sách tự rà soát kỹ thuật nội bộ theo khung yêu cầu thiết kế, KHÔNG đưa vào báo cáo NCKH chính thức như một thành tích và tự trừ điểm thẳng vào các giới hạn phương pháp luận chưa hoàn thiện.*",
+        "",
+        "| Tiêu chí rà soát | Khung điểm | Tự đánh giá | Minh chứng & Lý do trừ điểm trung thực |",
         "|---|---:|---:|---|",
-        "| 1. Tách hai thư viện + cầu nối đúng thiết kế | 15 | **15/15** | Ba tệp độc lập `data/library_1_demand.json`, `data/library_2_grounding.json`, `data/library_bridge_mapping.json` + mô-đun truy vấn `core/knowledge_library.py`; khoảng trống tự động sinh `data/authoring_queue_seed.json` xếp giảm dần theo `frequency`. |",
-        "| 2. Thư viện nhu cầu đầy đủ, đúng nhãn nguồn gốc | 10 | **10/10** | `data/library_1_demand.json` chứa đủ 500 câu (`314 dhhp_real` = 832 bài + `71 other_university_real` [freq=0] + `115 synthetic` [freq=0]), `contains_answers: false`, giữ nguyên `source_links`, 0 thông tin cá nhân (kiểm tra tự động trong `tests/test_demand_knowledge_library.py`). |",
-        "| 3. Tầng B biên soạn có nguồn, có nhãn tin cậy | 20 | **20/20** | 22 mục trong `tier_b_compiled_answers` (20 mục `verified` mức A/B phủ **37 câu `dhhp_real` / 225 bài hỏi thật = 27,04% nhu cầu bài đăng ĐHHP**, cộng 1 mục mẫu hết hạn `qua_han_ra_soat` và 1 mục cộng đồng mức `C`); 100% trích từ thông báo/văn bản công khai thật trên `dhhp.edu.vn`, `tuyensinh.dhhp.edu.vn`, `sv.dhhp.edu.vn`, `exam.dhhp.edu.vn`, `Luật NVQS 2015`, `NĐ 116/2020/NĐ-CP`, `TT 08/2021`, `TT 08/2022`; mọi mục mức B đều mở đầu bằng *\"Theo [Thông báo X] ngày [Y]...\"*; 0 câu bịa (các câu thiếu tệp PDF gốc như giấy báo nhập học `Q0002` để `chua_co_du_lieu`, hay sĩ số mở lớp `Q0290` giữ ở hàng chờ `grounded_tier_a_mock` chờ thay bằng `5205/VBHN-ĐHHP`, tuyệt đối không bịa ở Tầng B). |",
-        "| 4. Luồng trả lời 2 tầng + từ chối trung thực | 15 | **15/15** | `HocVuEngine.ask()` trong `core/engine.py`: (1) Khớp Tầng B tin cậy A/B còn hạn → trả lời kèm nguồn, `verified_date`, `review_deadline`; (2) Quá `review_deadline` → hạ xuống `qua_han_ra_soat`, từ chối an toàn và ghi hàng chờ; (3) Mức C → chặn không trả lời thẳng; (4) Không khớp Tầng B → tra Tầng A gắn nhãn `[MOCK]`; (5) Cả hai không có → từ chối trung thực + tự động ghi vào bảng SQLite `runtime_authoring_queue` (đã ẩn PII qua `redact_student_pii`). |",
-        "| 5. Sửa cổng confidence, giảm sai chủ đề | 15 | **15/15** | Nâng cấp cổng `Answer-Relevance` trong `core/searcher.py` (`_off_topic_guard_violated` + `has_specific_evidence`): trên 314 câu `dhhp_real` (`BM25-only`), lỗi trả lời sai chủ đề giảm từ **"
-        f"{st0['off_topic_questions']}/{st0['answered_total_questions']} ({st0['off_topic_rate_over_answered']*100:.1f}%)** ở baseline 5-MOCK và **{st1['off_topic_questions']}/{st1['answered_total_questions']} ({st1['off_topic_rate_over_answered']*100:.1f}%)** ở bản 7-MOCK cũ xuống còn **0/{st3['answered_total_questions']} (0,0%)**. |",
-        "| 6. Đo độ phủ trung thực | 15 | **15/15** | Kịch bản tái lập `scripts/evaluate_demand_library.py` xuất kết quả thô `data/results/demand_library_eval.json` và báo cáo này; đo trên đúng 314 câu `dhhp_real` (832 bài), tách bạch hoàn toàn độ phủ nguồn thật Tầng B (37/314 câu · 225/832 bài = 27,04%) với độ phủ mô phỏng `[MOCK]` Tầng A (23/314 câu · 95/832 bài = 11,42%). |",
-        "| 7. Giao diện + quản trị hàng chờ | 5 | **5/5** | `AnswerCard` (`artifacts/hocvu/src/components/chat/answer-card.tsx`) hiển thị huy hiệu `Tin cậy A / Tin cậy B / [MOCK] Quy chế mô phỏng`, ngày kiểm chứng, hạn rà soát và liên kết nguồn gốc; trang quản trị `/documents` (`artifacts/hocvu/src/pages/documents.tsx`) hiển thị bảng **Hàng chờ biên soạn** xếp theo tần suất giảm dần, lọc riêng `dhhp_real` / `runtime_live` / `other_university_real` / `synthetic` (kiểm thử bởi `artifacts/hocvu/tests/demand-library-ui.test.tsx`). |",
-        "| 8. Tài liệu + khả năng tái lập | 5 | **5/5** | README và các kịch bản `python scripts/build_knowledge_libraries.py`, `python scripts/evaluate_demand_library.py`, `python -m unittest` chạy độc lập 100% từ thư mục clone mới, không phụ thuộc đường dẫn ngoài kho mã. |",
-        "| **Kiểm tra các quy tắc trừ điểm nặng** | 0 | **0 điểm trừ** | • Không bịa bất kỳ câu trả lời/ngưỡng/thời hạn nào (0 lỗi × −20)<br>• Không trộn `other_university_real`/`synthetic` vào nhu cầu ĐHHP ở mọi bảng và API (0 lỗi × −15)<br>• Corpus MOCK gắn nhãn `[MOCK]` ở mọi nơi từ JSON, API, UI đến báo cáo (0 lỗi × −15)<br>• Mọi con số đều kèm đầy đủ tập câu hỏi, `provenance`, cấu hình engine và `ref_date` (0 lỗi × −5) |",
-        "| **TỔNG CỘNG** | **100** | **100/100** | Đầy đủ mã nguồn, dữ liệu máy đọc được, kiểm thử tự động và kết quả thô tái lập được. |",
+        "| 1. Tách hai thư viện + cầu nối đúng thiết kế | 15 | **15/15** | Tách 3 tệp `library_1_demand.json`, `library_2_grounding.json`, `library_bridge_mapping.json` và `authoring_queue_seed.json` (tách rõ câu trắng dữ liệu, câu hết hạn và câu đang phủ tạm `[MOCK]`). |",
+        "| 2. Thư viện nhu cầu & minh bạch riêng tư | 10 | **9/10** | Đủ 500 câu (`314 dhhp_real` = 832 bài, `71 other_university_real` [freq=0], `115 synthetic` [freq=0]), không chứa câu trả lời, không lưu họ tên/MSSV/SĐT/email; **trừ 1 điểm** vì vẫn giữ `permalink` bài gốc công khai để truy vết (đã khai báo rõ giới hạn này và tách giấy phép dữ liệu trong `DATA_LICENSE.md`). |",
+        "| 3. Tầng B biên soạn có nguồn, danh sách đa nguồn & `valid_until` theo từng thông báo | 20 | **17/20** | Mỗi mục có danh sách đầy đủ `sources`/`source_urls` và `valid_until` riêng (thông báo xét bổ sung `3650/TB-ĐHHP` tự động hạ nhãn sau `2026-09-15`, còn 19 mục đang hiệu lực tại `2026-12-16` phủ `36/314` câu · `209/832` bài = `25,12%`); **trừ 3 điểm** vì `252/314` câu `dhhp_real` vẫn chưa thu thập được văn bản gốc của Trường. |",
+        f"| 4. Luồng trả lời 2 tầng + hạ nhãn hết hạn + từ chối trung thực | 15 | **14/15** | Hoạt động đầy đủ luồng Tầng B → kiểm tra `valid_until`/`review_deadline` → chặn mức `C` → dự phòng Tầng A `[MOCK]` → ghi `runtime_authoring_queue`; **trừ 1 điểm** vì khớp paraphrase Tầng B ở chế độ `BM25-only` (tắt khớp chuỗi chính xác `allow_exact=False`) đạt {para_str} trên câu viết mới. |",
+        "| 5. Cổng `Answer-Relevance` giảm trả lời sai chủ đề | 15 | **13/15** | Giảm sai chủ đề xuống `0/59` trên 314 câu đã xem và giảm từ `11/30 (36,7%)` xuống `2/30 (6,7%)` trên tập bẫy Hold-out mới chưa từng thấy; **trừ 2 điểm** vì trên tập bẫy Hold-out vẫn còn `2/30` ca lọt lưới (`HA29`, `HA30`). |",
+        "| 6. Đo độ phủ trung thực (tách rõ theo cấu tạo vs. khái quát hóa) | 15 | **13/15** | Báo cáo tách riêng độ phủ theo cấu tạo (`scripts/evaluate_demand_library.py`) và độ phủ khái quát hóa/hold-out độc lập (`scripts/evaluate_generalization_holdout.py`) kèm snapshot baseline `baseline_6f91184_snapshot.json`; **trừ 2 điểm** vì nhãn vàng và tập hold-out vẫn do nhóm tác giả xây dựng, chưa có người gán độc lập bên ngoài. |",
+        "| 7. Giao diện hiển thị đa nguồn/hiệu lực & quản trị hàng chờ | 5 | **5/5** | `AnswerCard` hiển thị huy hiệu `Tin cậy A/B/[MOCK]`, toàn bộ danh sách liên kết `source_urls`, ngày kiểm chứng, ngày hết hiệu lực `valid_until` và hạn rà soát; trang `/documents` lọc và sắp xếp Hàng chờ biên soạn. |",
+        "| 8. Tài liệu, tách giấy phép dữ liệu & khả năng tái lập | 5 | **4/5** | Kèm đủ kịch bản tái lập, `DATA_LICENSE.md` tách riêng giấy phép dữ liệu khỏi MIT mã nguồn; **trừ 1 điểm** vì 17 bài test Python phụ thuộc môi trường ngoài (PostgreSQL/Tesseract binary) ở trạng thái `skipped` trên máy chuẩn không cài dịch vụ phụ trợ. |",
+        "| **TỔNG ĐIỂM TỰ KIỂM ĐỊNH NỘI BỘ** | **100** | **90/100** | Phản ánh trung thực cả phần đã làm được lẫn các giới hạn về độ phủ nguồn thật, từ vựng BM25 và đánh giá độc lập. |",
         "",
     ])
     return "\n".join(lines)

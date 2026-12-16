@@ -224,7 +224,7 @@ export function AnswerCard({ answer, question, index, turnKey, onFollowUp, follo
   }
 
   if (answer.presentation === 'refusal') {
-    const expiredReview = answer.refusalReason === 'Expired review deadline';
+    const expiredReview = answer.refusalReason === 'Expired review deadline' || answer.refusalReason === 'Expired notice validity';
     return (
       <div className="paper border-ochre/50 overflow-hidden bg-[repeating-linear-gradient(135deg,transparent_0_10px,hsl(var(--ochre)/.04)_10px_20px)]">
         <div className="px-5 py-4">
@@ -372,23 +372,25 @@ export function AnswerCard({ answer, question, index, turnKey, onFollowUp, follo
                           Mức tin cậy {r.confidence_tier}
                         </span>
                       ) : null}
-                      {r.source_url && (
+                      {(r.source_urls?.length ? r.source_urls : r.source_url ? [r.source_url] : []).map((u, uIdx) => (
                         <a
-                          href={r.source_url}
+                          key={u}
+                          href={u}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-xs font-medium text-seal hover:underline"
-                          data-testid={`link-source-url-${turnKey}-${i + 1}`}
+                          data-testid={uIdx === 0 ? `link-source-url-${turnKey}-${i + 1}` : `link-source-url-${turnKey}-${i + 1}-${uIdx + 1}`}
                         >
-                          Nguồn gốc <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                          {(r.source_urls?.length ?? 0) > 1 ? `Nguồn ${uIdx + 1}` : 'Nguồn gốc'} <ExternalLink className="w-3 h-3" aria-hidden="true" />
                         </a>
-                      )}
+                      ))}
                     </div>
                   </div>
                   <p className="text-xs text-muted-foreground">{r.reg_title}{r.version ? ` · Bản ${r.version}` : ''}</p>
                   {r.verified_date && (
                     <p className="text-[.7rem] font-mono text-muted-foreground mt-0.5">
                       Ngày kiểm chứng: {formatDate(r.verified_date)}
+                      {r.valid_until ? ` · Hiệu lực đến: ${formatDate(r.valid_until)}` : ''}
                       {r.review_deadline ? ` · Hạn rà soát: ${formatDate(r.review_deadline)}` : ''}
                     </p>
                   )}

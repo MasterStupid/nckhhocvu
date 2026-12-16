@@ -181,7 +181,9 @@ class HocVuEngine:
         confidence_tier = ""
         verified_date = ""
         review_deadline = ""
+        valid_until = ""
         source_url = ""
+        source_urls: list[str] = []
         is_mock_grounding = False
         tier_c_blocked = False
         tier_b_handled = False
@@ -202,10 +204,13 @@ class HocVuEngine:
                 retrieval_ms = (time.perf_counter() - t_tb) * 1000
                 t_gen = time.perf_counter()
                 aid_lbl = entry.statutory_clause or f"Thông báo chính thức (Mức {entry.confidence_tier})"
+                eff_end = entry.valid_until or entry.review_deadline
                 heading_lbl = (
                     f"Mức tin cậy {entry.confidence_tier} · Kiểm chứng {_fmt_vn_date(entry.verified_date)}"
-                    f" · Hạn rà soát {_fmt_vn_date(entry.review_deadline)}"
+                    f" · Hiệu lực/rà soát đến {_fmt_vn_date(eff_end)}"
                 )
+                urls_list = list(entry.source_urls or ([entry.source_url] if entry.source_url else []))
+                urls_joined = "\n".join(f"- {u}" for u in urls_list) if len(urls_list) > 1 else entry.source_url
                 references = [
                     Reference(
                         rid=entry.entry_id,
@@ -213,11 +218,14 @@ class HocVuEngine:
                         aid=aid_lbl,
                         art_heading=heading_lbl,
                         clause_ids=[],
-                        excerpt=f"{entry.answer}\nNguồn tra cứu chính thức: {entry.source_url}",
+                        excerpt=f"{entry.answer}\nNguồn tra cứu chính thức:\n{urls_joined}" if len(urls_list) > 1 else f"{entry.answer}\nNguồn tra cứu chính thức: {entry.source_url}",
                         confidence_tier=entry.confidence_tier,
                         verified_date=entry.verified_date,
                         review_deadline=entry.review_deadline,
+                        valid_from=entry.valid_from,
+                        valid_until=entry.valid_until or "",
                         source_url=entry.source_url,
+                        source_urls=urls_list,
                         is_mock=False,
                         grounding_layer="tier_b",
                     )
@@ -229,7 +237,9 @@ class HocVuEngine:
                 confidence_tier = entry.confidence_tier
                 verified_date = entry.verified_date
                 review_deadline = entry.review_deadline
+                valid_until = entry.valid_until or ""
                 source_url = entry.source_url
+                source_urls = urls_list
                 is_mock_grounding = False
                 if use_ai:
                     t_llm = time.perf_counter()
@@ -246,18 +256,23 @@ class HocVuEngine:
                 entry = tb_res.entry
                 retrieval_ms = (time.perf_counter() - t_tb) * 1000
                 refused = True
-                reason = "Expired review deadline"
+                eff_cutoff = entry.effective_expiry_date() or entry.review_deadline
+                expired_by_validity = bool(entry.valid_until and today_str > entry.valid_until)
+                reason = "Expired notice validity" if expired_by_validity else "Expired review deadline"
+                cutoff_kind = "đã hết thời hạn áp dụng theo đợt" if expired_by_validity else "đã quá hạn rà soát định kỳ"
                 answer = (
-                    f"Câu trả lời đã biên soạn từ nguồn “{entry.source_title}” đã quá hạn rà soát định kỳ "
-                    f"(hạn rà soát: {_fmt_vn_date(entry.review_deadline)}, ngày tra cứu: {_fmt_vn_date(today_str)}). "
+                    f"Câu trả lời đã biên soạn từ nguồn “{entry.source_title}” {cutoff_kind} "
+                    f"(mốc hết hạn: {_fmt_vn_date(eff_cutoff)}, ngày tra cứu: {_fmt_vn_date(today_str)}). "
                     "Hệ thống tự động hạ trạng thái xuống chưa kiểm chứng (qua_han_ra_soat), không trả lời như thông tin hiện hành "
-                    "và đã chuyển câu hỏi vào hàng chờ biên soạn để cập nhật văn bản mới nhất."
+                    "và đã chuyển câu hỏi vào hàng chờ biên soạn để cập nhật thông báo mới."
                 )
                 grounding_layer = "expired_tier_b"
                 confidence_tier = "UNVERIFIED_EXPIRED"
                 verified_date = entry.verified_date
                 review_deadline = entry.review_deadline
+                valid_until = entry.valid_until or ""
                 source_url = entry.source_url
+                source_urls = list(entry.source_urls or ([entry.source_url] if entry.source_url else []))
                 tier_b_handled = True
                 if record_session and hasattr(self.session, "record_authoring_gap"):
                     dq = self.knowledge.match_demand_question(question)
@@ -266,7 +281,7 @@ class HocVuEngine:
                         matched_question_id=dq.question_id if dq else "",
                         category=dq.category if dq else entry.category,
                         status="qua_han_ra_soat",
-                        needed_document=f"Cần rà soát, cập nhật lại nguồn đã quá hạn ({entry.review_deadline}): {entry.source_title}",
+                        needed_document=f"Cần cập nhật thông báo mới thay thế nguồn đã hết hạn ({eff_cutoff}): {entry.source_title}",
                     )
             elif tb_res.outcome == "blocked_tier_c":
                 tier_c_blocked = True
@@ -608,7 +623,9 @@ class HocVuEngine:
                 "confidence_tier": confidence_tier or None,
                 "verified_date": verified_date or None,
                 "review_deadline": review_deadline or None,
+                "valid_until": valid_until or None,
                 "source_url": source_url or None,
+                "source_urls": source_urls or None,
                 "is_mock": is_mock_grounding,
                 "tier_c_blocked": tier_c_blocked,
                 "ai_mode": ai_status,
@@ -629,8 +646,12 @@ class HocVuEngine:
             response.card["verified_date"] = verified_date
         if review_deadline:
             response.card["review_deadline"] = review_deadline
+        if valid_until:
+            response.card["valid_until"] = valid_until
         if source_url:
             response.card["source_url"] = source_url
+        if source_urls:
+            response.card["source_urls"] = source_urls
         response.card["is_mock"] = is_mock_grounding
         if references and not refused:
             # Saved with the card so a restored answer shows how it was worded.

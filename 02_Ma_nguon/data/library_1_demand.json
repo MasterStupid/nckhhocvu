@@ -3,7 +3,7 @@
   "library_name": "Thư viện 1 — Nhu cầu câu hỏi sinh viên (Demand Library)",
   "contains_answers": false,
   "source_description": "Quét toàn bộ lịch sử nhóm Facebook công khai sinhvien.dhhp (~49.000 thành viên, 2019-02-18 → 2026-12-15, 832 bài hỏi thật ĐHHP quy về 314 câu hỏi chuẩn dhhp_real), kết hợp 71 câu hỏi FAQ công khai từ các trường đại học khác (other_university_real, frequency=0) và 115 câu hỏi tổng hợp mở rộng góc hỏi (synthetic, frequency=0).",
-  "privacy_policy": "Giữ nguyên liên kết bài đăng gốc để truy vết; không lưu họ tên, mã sinh viên, số điện thoại hoặc email cá nhân.",
+  "privacy_policy": "Giữ nguyên liên kết công khai (permalink) tới bài đăng gốc trên nhóm Facebook sinhvien.dhhp để phục vụ truy vết nguồn; không trích xuất hay lưu họ tên, tên tài khoản, mã sinh viên, CCCD, số điện thoại hoặc email cá nhân vào các trường dữ liệu. Lưu ý trung thực về ranh giới riêng tư: permalink là liên kết dẫn tới bài đăng gốc công khai (nơi người truy cập Facebook vẫn có thể thấy tài khoản đăng bài nếu bài chưa xóa), do đó dự án không tuyên bố '0 PII' tuyệt đối mà áp dụng chính sách tối thiểu hóa trường dữ liệu định danh và gỡ liên kết khi có yêu cầu.",
   "provenance_summary": {
     "total_canonical_questions": 500,
     "dhhp_real": {

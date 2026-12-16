@@ -66,11 +66,17 @@ class DemandKnowledgeLibraryTests(unittest.TestCase):
         tier_b = raw2["tier_b_compiled_answers"]
         self.assertEqual(len(tier_a), 7)
         self.assertTrue(all(reg["is_mock"] is True for reg in tier_a))
+        self.assertTrue(all("[MOCK]" in reg["issuer"] for reg in tier_a))
         self.assertGreaterEqual(len(tier_b), 20)
+        distinct_valid_until = {e["valid_until"] for e in tier_b if e.get("valid_until")}
+        self.assertGreaterEqual(len(distinct_valid_until), 6)
+        self.assertIn("2026-09-15", distinct_valid_until)
         for entry in tier_b:
             self.assertIn(entry["confidence_tier"], {"A", "B", "C"})
             self.assertTrue(entry["source_title"])
             self.assertTrue(entry["source_url"])
+            self.assertGreaterEqual(len(entry.get("source_urls") or []), 1)
+            self.assertIn("valid_until", entry)
             self.assertTrue(entry["verified_date"])
             self.assertTrue(entry["review_deadline"])
             self.assertFalse(entry["is_mock"])
@@ -95,32 +101,55 @@ class DemandKnowledgeLibraryTests(unittest.TestCase):
         self.assertEqual(freqs[0], 35)  # Q0290 demand-class headcount question
 
     def test_two_tier_flow_tier_b_first_then_tier_a_mock_then_refusal_queue(self):
-        # 1. Tier B verified match (official HPU supplementary admission notice 3650/TB-ĐHHP)
-        r_tb = self.engine.ask(
-            "Đợt xét tuyển bổ sung/đợt 2 khi nào, còn tuyển ngành nào, đăng ký cần hồ sơ gì?",
-            session_id="s-tb",
+        # 1. Active multi-source Tier B verified match on 2026-12-16
+        r_active = self.engine.ask(
+            "Điểm quy đổi học bạ cao hơn điểm chuẩn thì có đỗ không, điểm ưu tiên khu vực được cộng như thế nào?",
+            session_id="s-tb-active",
             ref_date="2026-12-16",
             record_session=True,
         )
-        self.assertFalse(r_tb.refused)
-        self.assertEqual(r_tb.metadata["grounding_layer"], "tier_b")
-        self.assertEqual(r_tb.metadata["confidence_tier"], "B")
-        self.assertFalse(r_tb.metadata["is_mock"])
-        self.assertEqual(r_tb.metadata["verified_date"], "2026-12-16")
-        self.assertEqual(r_tb.metadata["review_deadline"], "2027-08-31")
-        self.assertIn("3650/TB-ĐHHP", r_tb.answer)
+        self.assertFalse(r_active.refused)
+        self.assertEqual(r_active.metadata["grounding_layer"], "tier_b")
+        self.assertEqual(r_active.metadata["confidence_tier"], "B")
+        self.assertFalse(r_active.metadata["is_mock"])
+        self.assertEqual(r_active.metadata["verified_date"], "2026-12-16")
+        self.assertEqual(r_active.metadata["valid_until"], "2027-03-25")
+        self.assertGreaterEqual(len(r_active.metadata["source_urls"]), 3)
+        self.assertGreaterEqual(len(r_active.references[0].source_urls), 3)
 
-        # 2. Tier B past review_deadline -> downgraded to qua_han_ra_soat, refused safely
+        # 2a. Supplementary admission notice 3650/TB-ĐHHP (valid_until = 2026-09-15) is active BEFORE 2026-09-15
+        r_tb_valid = self.engine.ask(
+            "Đợt xét tuyển bổ sung/đợt 2 khi nào, còn tuyển ngành nào, đăng ký cần hồ sơ gì?",
+            session_id="s-tb-valid",
+            ref_date="2026-09-10",
+            record_session=True,
+        )
+        self.assertFalse(r_tb_valid.refused)
+        self.assertEqual(r_tb_valid.metadata["grounding_layer"], "tier_b")
+        self.assertEqual(r_tb_valid.metadata["valid_until"], "2026-09-15")
+        self.assertIn("3650/TB-ĐHHP", r_tb_valid.answer)
+
+        # 2b. On 2026-12-16 (past valid_until = 2026-09-15), 3650/TB-ĐHHP automatically downgrades to qua_han_ra_soat!
         r_exp = self.engine.ask(
             "Đợt xét tuyển bổ sung/đợt 2 khi nào, còn tuyển ngành nào, đăng ký cần hồ sơ gì?",
             session_id="s-exp",
-            ref_date="2027-09-15",  # after 2027-08-31 review_deadline!
+            ref_date="2026-12-16",
             record_session=True,
         )
         self.assertTrue(r_exp.refused)
-        self.assertEqual(r_exp.refusal_reason, "Expired review deadline")
+        self.assertEqual(r_exp.refusal_reason, "Expired notice validity")
         self.assertEqual(r_exp.metadata["confidence_tier"], "UNVERIFIED_EXPIRED")
         self.assertIn("qua_han_ra_soat", r_exp.answer)
+
+        # 2c. Paraphrase matching without exact canonical lookup (allow_exact=False)
+        para_match = self.kb.match_tier_b(
+            "Tra cứu kết quả trúng tuyển đại học chính quy năm nay trên trang nào của trường?",
+            ref_date="2026-12-16",
+            allow_exact=False,
+        )
+        self.assertEqual(para_match.outcome, "matched")
+        self.assertFalse(para_match.matched_exact)
+        self.assertEqual(para_match.entry.entry_id, "TB-HPU-005")
 
         # 3. Tier C community source -> blocked from direct answering
         r_tc = self.engine.ask(

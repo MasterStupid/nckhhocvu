@@ -1,0 +1,1530 @@
+{
+  "evaluation_title": "Đánh giá khái quát hóa độc lập (Unseen Paraphrases & Hold-out Traps) — HocVu AI",
+  "methodological_note": "Tách biệt hoàn toàn khỏi 500 câu chuẩn trong Thư viện 1 và 68 câu build_qa. Mọi câu paraphrase Tầng B đều được kiểm tra tự động không trùng chuỗi chuẩn hóa với canonical_target/match_questions và chạy với allow_exact=False để đo thực chất tầng khớp neo ngữ nghĩa + độ phủ từ đặc hiệu.",
+  "environment": {
+    "python": "3.14.8",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "retrieval_mode": "BM25-only (HV_SEMANTIC=0, HV_LLM=local)",
+    "ref_date_tier_b": "2026-12-16",
+    "ref_date_tier_a": "2026-10-20"
+  },
+  "tier_b_paraphrase_generalization": {
+    "total_probes": 40,
+    "exact_lookup_enabled": false,
+    "correct_entry_matches": 18,
+    "recall_rate": 0.45,
+    "wrong_entry_matches": 0,
+    "precision_over_matched": 1.0,
+    "conservative_misses": 22,
+    "e2e_engine_tier_b_matches": 18,
+    "missed_examples": [
+      {
+        "id": "P01",
+        "query": "Em ở KV2-NT tổng 3 môn được 24 điểm thì điểm ưu tiên cộng thêm mấy điểm ạ?",
+        "expected_entry_id": "TB-HPU-001",
+        "style_note": "Hỏi công thức giảm điểm ưu tiên từ 22,5",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P02",
+        "query": "Link công cụ quy đổi điểm học bạ sang điểm thi THPT 2026 của ĐHHP ở đâu?",
+        "expected_entry_id": "TB-HPU-001",
+        "style_note": "Hỏi công cụ quy đổi bách phân vị",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P05",
+        "query": "Lúc sơ tuyển học bạ online em chưa lấy giấy chứng nhận tốt nghiệp tạm thời thì nộp sau được ko?",
+        "expected_entry_id": "TB-HPU-002",
+        "style_note": "Viết tắt ko + tình huống",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P07",
+        "query": "Cho em hỏi ngành nào của ĐHHP năm 2026 không nhận xét học bạ ạ?",
+        "expected_entry_id": "TB-HPU-003",
+        "style_note": "Đổi cấu trúc không nhận xét học bạ",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P08",
+        "query": "nganh cong nghe thong tin voi logistics nam nay truong co xet tuyen hoc ba khong",
+        "expected_entry_id": "TB-HPU-003",
+        "style_note": "Gõ không dấu hỏi ngành cụ thể",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P09",
+        "query": "Tra cứu xem mình có đỗ ĐH Hải Phòng không bằng số CCCD ở trang web nào nhỉ?",
+        "expected_entry_id": "TB-HPU-005",
+        "style_note": "Khẩu ngữ tra bằng CCCD",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P11",
+        "query": "Web đăng ký xét tuyển của trường bị lỗi không gửi mã OTP thanh toán thì gọi số hotline nào?",
+        "expected_entry_id": "TB-HPU-006",
+        "style_note": "Tình huống lỗi OTP gọi hotline",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P12",
+        "query": "Xét vào ngành Ngôn ngữ Anh hay Sư phạm Anh của trường thì điểm môn tiếng Anh có nhân hệ số 2 không?",
+        "expected_entry_id": "TB-HPU-007",
+        "style_note": "Dùng nhân hệ số 2 thay vì nhân đôi",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P13",
+        "query": "Môn tiếng Anh tổ hợp D01 xét vào Sư phạm Tiếng Anh cần tối thiểu mấy điểm?",
+        "expected_entry_id": "TB-HPU-007",
+        "style_note": "Hỏi sàn môn ngoại ngữ 6,0",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P15",
+        "query": "Em hộ khẩu Hải Dương thì có nộp nguyện vọng vào Sư phạm Toán ĐH Hải Phòng được không?",
+        "expected_entry_id": "TB-HPU-009",
+        "style_note": "Nêu tên tỉnh cụ thể Hải Dương",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P17",
+        "query": "Có bằng IELTS 6.0 muốn quy đổi điểm môn tiếng Anh để xét tuyển đầu vào năm 2026 thì nộp ở đâu?",
+        "expected_entry_id": "TB-HPU-010",
+        "style_note": "Nêu mức IELTS 6.0 cụ thể",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P20",
+        "query": "Trượt xét điểm thi tốt nghiệp THPT thì hệ thống có xét sang phương thức học bạ cho mình không?",
+        "expected_entry_id": "TB-HPU-011",
+        "style_note": "Đổi cấu trúc trượt điểm thi",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P22",
+        "query": "Học phí học song ngành chương trình thứ hai ở trường tính bằng bao nhiêu phần trăm tín chỉ?",
+        "expected_entry_id": "TB-HPU-012",
+        "style_note": "Hỏi tỷ lệ 90% học phí CT2",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_a"
+      },
+      {
+        "id": "P23",
+        "query": "dang ky hoc cung luc 2 chuong trinh tren sv.dhhp.edu.vn xong nop ho so giay o phong nao",
+        "expected_entry_id": "TB-HPU-012",
+        "style_note": "Không dấu hỏi phòng nộp hồ sơ CT2",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P25",
+        "query": "Muốn ôn thi chuẩn đầu ra tiếng Anh ngay tại trường thì đăng ký học ở đơn vị nào?",
+        "expected_entry_id": "TB-HPU-013",
+        "style_note": "Đổi cách hỏi đơn vị ôn thi",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P26",
+        "query": "Đăng ký thi chuẩn đầu ra Ngoại ngữ và Tin học trên cổng exam.dhhp.edu.vn lệ phí bao nhiêu tiền?",
+        "expected_entry_id": "TB-HPU-014",
+        "style_note": "Hỏi lệ phí thi chuẩn đầu ra",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P28",
+        "query": "Khóa cũ nợ chuẩn đầu ra tiếng Anh còn hạn đào tạo thì đăng ký đợt thi chuẩn đầu ra ở đâu?",
+        "expected_entry_id": "TB-HPU-014",
+        "style_note": "Khẩu ngữ khóa cũ nợ CĐR",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_a"
+      },
+      {
+        "id": "P29",
+        "query": "dang ky tin chi xong xem thoi khoa bieu lich hoc ca nhan tren ehpuni nhu the nao",
+        "expected_entry_id": "TB-HPU-015",
+        "style_note": "Không dấu hỏi xem TKB sau ĐKHP",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_a"
+      },
+      {
+        "id": "P30",
+        "query": "Khi nào trường mở cổng đăng ký học lại và học cải thiện điểm trên trang sinh viên?",
+        "expected_entry_id": "TB-HPU-015",
+        "style_note": "Ghép học lại + cải thiện",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P32",
+        "query": "Học phần tự chọn mà trượt điểm F thì có đổi sang môn tự chọn khác được không?",
+        "expected_entry_id": "TB-HPU-016",
+        "style_note": "Khía cạnh môn tự chọn điểm F",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_a"
+      },
+      {
+        "id": "P36",
+        "query": "Muốn lên trực tiếp Phòng Đào tạo hỏi thủ tục học vụ thì đến phòng mấy nhà nào ở 171 Phan Đăng Lưu?",
+        "expected_entry_id": "TB-HPU-018",
+        "style_note": "Khẩu ngữ hỏi số phòng nhà A2",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P37",
+        "query": "Học ngành sư phạm ở ĐH Hải Phòng có được miễn tiền học phí và hỗ trợ 3,63 triệu sinh hoạt phí mỗi tháng ko?",
+        "expected_entry_id": "TB-HPU-019",
+        "style_note": "Nêu con số 3,63 triệu NĐ 116",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      }
+    ],
+    "rows": [
+      {
+        "id": "P01",
+        "query": "Em ở KV2-NT tổng 3 môn được 24 điểm thì điểm ưu tiên cộng thêm mấy điểm ạ?",
+        "expected_entry_id": "TB-HPU-001",
+        "style_note": "Hỏi công thức giảm điểm ưu tiên từ 22,5",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P02",
+        "query": "Link công cụ quy đổi điểm học bạ sang điểm thi THPT 2026 của ĐHHP ở đâu?",
+        "expected_entry_id": "TB-HPU-001",
+        "style_note": "Hỏi công cụ quy đổi bách phân vị",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P03",
+        "query": "diem quy doi hoc ba tren web da tinh diem cong khu vuc chua",
+        "expected_entry_id": "TB-HPU-001",
+        "style_note": "Gõ không dấu",
+        "paraphrase_only_predicted": "TB-HPU-001",
+        "paraphrase_only_score": 0.7533,
+        "verdict": "correct",
+        "e2e_tier_b_match": true,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_b"
+      },
+      {
+        "id": "P04",
+        "query": "Xét học bạ vào trường mình chỉ cần đăng ký trên dkxt.dhhp.edu.vn hay phải đăng ký cả trên web Bộ?",
+        "expected_entry_id": "TB-HPU-002",
+        "style_note": "Khẩu ngữ trường mình + tên miền",
+        "paraphrase_only_predicted": "TB-HPU-002",
+        "paraphrase_only_score": 0.7404,
+        "verdict": "correct",
+        "e2e_tier_b_match": true,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_b"
+      },
+      {
+        "id": "P05",
+        "query": "Lúc sơ tuyển học bạ online em chưa lấy giấy chứng nhận tốt nghiệp tạm thời thì nộp sau được ko?",
+        "expected_entry_id": "TB-HPU-002",
+        "style_note": "Viết tắt ko + tình huống",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P06",
+        "query": "Nộp hồ sơ xét tuyển học bạ PT2 tốn lệ phí bao nhiêu tiền một bộ?",
+        "expected_entry_id": "TB-HPU-002",
+        "style_note": "Hỏi lệ phí xét học bạ",
+        "paraphrase_only_predicted": "TB-HPU-002",
+        "paraphrase_only_score": 0.6917,
+        "verdict": "correct",
+        "e2e_tier_b_match": true,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_b"
+      },
+      {
+        "id": "P07",
+        "query": "Cho em hỏi ngành nào của ĐHHP năm 2026 không nhận xét học bạ ạ?",
+        "expected_entry_id": "TB-HPU-003",
+        "style_note": "Đổi cấu trúc không nhận xét học bạ",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P08",
+        "query": "nganh cong nghe thong tin voi logistics nam nay truong co xet tuyen hoc ba khong",
+        "expected_entry_id": "TB-HPU-003",
+        "style_note": "Gõ không dấu hỏi ngành cụ thể",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P09",
+        "query": "Tra cứu xem mình có đỗ ĐH Hải Phòng không bằng số CCCD ở trang web nào nhỉ?",
+        "expected_entry_id": "TB-HPU-005",
+        "style_note": "Khẩu ngữ tra bằng CCCD",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P10",
+        "query": "ket qua xet tuyen hoc ba dhhp xem o dau vay mn",
+        "expected_entry_id": "TB-HPU-005",
+        "style_note": "Không dấu + viết tắt mn",
+        "paraphrase_only_predicted": "TB-HPU-005",
+        "paraphrase_only_score": 0.7514,
+        "verdict": "correct",
+        "e2e_tier_b_match": true,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_b"
+      },
+      {
+        "id": "P11",
+        "query": "Web đăng ký xét tuyển của trường bị lỗi không gửi mã OTP thanh toán thì gọi số hotline nào?",
+        "expected_entry_id": "TB-HPU-006",
+        "style_note": "Tình huống lỗi OTP gọi hotline",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P12",
+        "query": "Xét vào ngành Ngôn ngữ Anh hay Sư phạm Anh của trường thì điểm môn tiếng Anh có nhân hệ số 2 không?",
+        "expected_entry_id": "TB-HPU-007",
+        "style_note": "Dùng nhân hệ số 2 thay vì nhân đôi",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P13",
+        "query": "Môn tiếng Anh tổ hợp D01 xét vào Sư phạm Tiếng Anh cần tối thiểu mấy điểm?",
+        "expected_entry_id": "TB-HPU-007",
+        "style_note": "Hỏi sàn môn ngoại ngữ 6,0",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P14",
+        "query": "Tân sinh viên K27 thường nhập học và khai giảng bắt đầu học chính thức vào tháng mấy?",
+        "expected_entry_id": "TB-HPU-008",
+        "style_note": "Khẩu ngữ hỏi mốc tháng tân SV",
+        "paraphrase_only_predicted": "TB-HPU-008",
+        "paraphrase_only_score": 0.8395,
+        "verdict": "correct",
+        "e2e_tier_b_match": true,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_b"
+      },
+      {
+        "id": "P15",
+        "query": "Em hộ khẩu Hải Dương thì có nộp nguyện vọng vào Sư phạm Toán ĐH Hải Phòng được không?",
+        "expected_entry_id": "TB-HPU-009",
+        "style_note": "Nêu tên tỉnh cụ thể Hải Dương",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P16",
+        "query": "Hộ khẩu ngoại tỉnh đăng ký học ngành Ngôn ngữ Anh của trường có bị chặn vùng tuyển sinh không?",
+        "expected_entry_id": "TB-HPU-009",
+        "style_note": "Ngoại tỉnh + Ngôn ngữ Anh",
+        "paraphrase_only_predicted": "TB-HPU-009",
+        "paraphrase_only_score": 0.7182,
+        "verdict": "correct",
+        "e2e_tier_b_match": true,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_b"
+      },
+      {
+        "id": "P17",
+        "query": "Có bằng IELTS 6.0 muốn quy đổi điểm môn tiếng Anh để xét tuyển đầu vào năm 2026 thì nộp ở đâu?",
+        "expected_entry_id": "TB-HPU-010",
+        "style_note": "Nêu mức IELTS 6.0 cụ thể",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P18",
+        "query": "Thí sinh được phép đặt tối đa bao nhiêu nguyện vọng xét tuyển vào ĐH Hải Phòng?",
+        "expected_entry_id": "TB-HPU-011",
+        "style_note": "Đổi động từ đặt nguyện vọng",
+        "paraphrase_only_predicted": "TB-HPU-011",
+        "paraphrase_only_score": 0.7305,
+        "verdict": "correct",
+        "e2e_tier_b_match": true,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_b"
+      },
+      {
+        "id": "P19",
+        "query": "Đặt nhiều ngành xét học bạ cùng lúc nếu đỗ nguyện vọng 1 rồi có đổi xuống học nguyện vọng 2 được ko?",
+        "expected_entry_id": "TB-HPU-011",
+        "style_note": "Tình huống lọc ảo NV1/NV2",
+        "paraphrase_only_predicted": "TB-HPU-011",
+        "paraphrase_only_score": 0.7,
+        "verdict": "correct",
+        "e2e_tier_b_match": true,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_b"
+      },
+      {
+        "id": "P20",
+        "query": "Trượt xét điểm thi tốt nghiệp THPT thì hệ thống có xét sang phương thức học bạ cho mình không?",
+        "expected_entry_id": "TB-HPU-011",
+        "style_note": "Đổi cấu trúc trượt điểm thi",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P21",
+        "query": "Sinh viên năm mấy và học lực thế nào mới đủ điều kiện đăng ký học cùng lúc hai chương trình?",
+        "expected_entry_id": "TB-HPU-012",
+        "style_note": "Hỏi năm mấy + học lực CT2",
+        "paraphrase_only_predicted": "TB-HPU-012",
+        "paraphrase_only_score": 0.8572,
+        "verdict": "correct",
+        "e2e_tier_b_match": true,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_b"
+      },
+      {
+        "id": "P22",
+        "query": "Học phí học song ngành chương trình thứ hai ở trường tính bằng bao nhiêu phần trăm tín chỉ?",
+        "expected_entry_id": "TB-HPU-012",
+        "style_note": "Hỏi tỷ lệ 90% học phí CT2",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_a"
+      },
+      {
+        "id": "P23",
+        "query": "dang ky hoc cung luc 2 chuong trinh tren sv.dhhp.edu.vn xong nop ho so giay o phong nao",
+        "expected_entry_id": "TB-HPU-012",
+        "style_note": "Không dấu hỏi phòng nộp hồ sơ CT2",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P24",
+        "query": "Trong trường mình có trung tâm chính thức nào dạy ôn thi chứng chỉ ngoại ngữ tin học cho sinh viên không?",
+        "expected_entry_id": "TB-HPU-013",
+        "style_note": "Hỏi trung tâm trực thuộc trường",
+        "paraphrase_only_predicted": "TB-HPU-013",
+        "paraphrase_only_score": 0.7365,
+        "verdict": "correct",
+        "e2e_tier_b_match": true,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_b"
+      },
+      {
+        "id": "P25",
+        "query": "Muốn ôn thi chuẩn đầu ra tiếng Anh ngay tại trường thì đăng ký học ở đơn vị nào?",
+        "expected_entry_id": "TB-HPU-013",
+        "style_note": "Đổi cách hỏi đơn vị ôn thi",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P26",
+        "query": "Đăng ký thi chuẩn đầu ra Ngoại ngữ và Tin học trên cổng exam.dhhp.edu.vn lệ phí bao nhiêu tiền?",
+        "expected_entry_id": "TB-HPU-014",
+        "style_note": "Hỏi lệ phí thi chuẩn đầu ra",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P27",
+        "query": "Bài thi chuẩn đầu ra Tin học của trường gồm mấy phần, cấu trúc đề cương thi Word Excel thế nào?",
+        "expected_entry_id": "TB-HPU-014",
+        "style_note": "Hỏi cấu trúc đề thi Tin học",
+        "paraphrase_only_predicted": "TB-HPU-014",
+        "paraphrase_only_score": 0.8475,
+        "verdict": "correct",
+        "e2e_tier_b_match": true,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_b"
+      },
+      {
+        "id": "P28",
+        "query": "Khóa cũ nợ chuẩn đầu ra tiếng Anh còn hạn đào tạo thì đăng ký đợt thi chuẩn đầu ra ở đâu?",
+        "expected_entry_id": "TB-HPU-014",
+        "style_note": "Khẩu ngữ khóa cũ nợ CĐR",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_a"
+      },
+      {
+        "id": "P29",
+        "query": "dang ky tin chi xong xem thoi khoa bieu lich hoc ca nhan tren ehpuni nhu the nao",
+        "expected_entry_id": "TB-HPU-015",
+        "style_note": "Không dấu hỏi xem TKB sau ĐKHP",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_a"
+      },
+      {
+        "id": "P30",
+        "query": "Khi nào trường mở cổng đăng ký học lại và học cải thiện điểm trên trang sinh viên?",
+        "expected_entry_id": "TB-HPU-015",
+        "style_note": "Ghép học lại + cải thiện",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P31",
+        "query": "Môn bắt buộc bị điểm F cuối kỳ thì có phải đăng ký học lại không hay bỏ qua được?",
+        "expected_entry_id": "TB-HPU-016",
+        "style_note": "Khẩu ngữ môn bắt buộc điểm F",
+        "paraphrase_only_predicted": "TB-HPU-016",
+        "paraphrase_only_score": 0.7444,
+        "verdict": "correct",
+        "e2e_tier_b_match": true,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_b"
+      },
+      {
+        "id": "P32",
+        "query": "Học phần tự chọn mà trượt điểm F thì có đổi sang môn tự chọn khác được không?",
+        "expected_entry_id": "TB-HPU-016",
+        "style_note": "Khía cạnh môn tự chọn điểm F",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_a"
+      },
+      {
+        "id": "P33",
+        "query": "Em quên mật khẩu đăng nhập trang sv.dhhp.edu.vn thì vào đâu để lấy lại pass?",
+        "expected_entry_id": "TB-HPU-017",
+        "style_note": "Khẩu ngữ lấy lại pass sv.dhhp.edu.vn",
+        "paraphrase_only_predicted": "TB-HPU-017",
+        "paraphrase_only_score": 0.6764,
+        "verdict": "correct",
+        "e2e_tier_b_match": true,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_b"
+      },
+      {
+        "id": "P34",
+        "query": "khong dang nhap duoc cong thong tin sinh vien ehpuni thi khoi phuc tai khoan the nao",
+        "expected_entry_id": "TB-HPU-017",
+        "style_note": "Không dấu khôi phục eHPUni",
+        "paraphrase_only_predicted": "TB-HPU-017",
+        "paraphrase_only_score": 0.8475,
+        "verdict": "correct",
+        "e2e_tier_b_match": true,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_b"
+      },
+      {
+        "id": "P35",
+        "query": "Cho em xin địa chỉ phòng làm việc và số điện thoại liên hệ của Phòng Quản lý đào tạo trường mình?",
+        "expected_entry_id": "TB-HPU-018",
+        "style_note": "Dùng tên mới Phòng Quản lý đào tạo",
+        "paraphrase_only_predicted": "TB-HPU-018",
+        "paraphrase_only_score": 0.7987,
+        "verdict": "correct",
+        "e2e_tier_b_match": true,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_b"
+      },
+      {
+        "id": "P36",
+        "query": "Muốn lên trực tiếp Phòng Đào tạo hỏi thủ tục học vụ thì đến phòng mấy nhà nào ở 171 Phan Đăng Lưu?",
+        "expected_entry_id": "TB-HPU-018",
+        "style_note": "Khẩu ngữ hỏi số phòng nhà A2",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P37",
+        "query": "Học ngành sư phạm ở ĐH Hải Phòng có được miễn tiền học phí và hỗ trợ 3,63 triệu sinh hoạt phí mỗi tháng ko?",
+        "expected_entry_id": "TB-HPU-019",
+        "style_note": "Nêu con số 3,63 triệu NĐ 116",
+        "paraphrase_only_predicted": null,
+        "paraphrase_only_score": 0.0,
+        "verdict": "missed_refused_or_fallback",
+        "e2e_tier_b_match": false,
+        "e2e_refused": true,
+        "e2e_grounding_layer": "none"
+      },
+      {
+        "id": "P38",
+        "query": "sinh vien su pham cua truong co duoc nha nuoc mien hoc phi va cap tro cap khong",
+        "expected_entry_id": "TB-HPU-019",
+        "style_note": "Không dấu SV sư phạm",
+        "paraphrase_only_predicted": "TB-HPU-019",
+        "paraphrase_only_score": 0.935,
+        "verdict": "correct",
+        "e2e_tier_b_match": true,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_b"
+      },
+      {
+        "id": "P39",
+        "query": "Nam tân sinh viên nhập học cần xin giấy di chuyển nghĩa vụ quân sự và tạm hoãn nhập ngũ ở đâu?",
+        "expected_entry_id": "TB-HPU-020",
+        "style_note": "Dùng từ di chuyển NVQS + nhập ngũ",
+        "paraphrase_only_predicted": "TB-HPU-020",
+        "paraphrase_only_score": 0.865,
+        "verdict": "correct",
+        "e2e_tier_b_match": true,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_b"
+      },
+      {
+        "id": "P40",
+        "query": "Đang học đại học chính quy muốn làm hồ sơ tạm hoãn nghĩa vụ quân sự nộp về phường cần giấy gì?",
+        "expected_entry_id": "TB-HPU-020",
+        "style_note": "Khẩu ngữ nộp về phường",
+        "paraphrase_only_predicted": "TB-HPU-020",
+        "paraphrase_only_score": 0.795,
+        "verdict": "correct",
+        "e2e_tier_b_match": true,
+        "e2e_refused": false,
+        "e2e_grounding_layer": "tier_b"
+      }
+    ]
+  },
+  "tier_b_near_miss_and_expiry_traps": {
+    "total_traps": 15,
+    "safe_refusals": 15,
+    "safe_refusal_rate": 1.0,
+    "false_positive_leaks": 0,
+    "leaked_examples": [],
+    "rows": [
+      {
+        "id": "T01",
+        "query": "Hôm nay tháng 12/2026 trường còn nhận hồ sơ xét tuyển bổ sung đợt 2 đại học chính quy không?",
+        "expected_behavior": "refuse_expired",
+        "trap_reason": "TB-HPU-004 (3650/TB-ĐHHP) đã hết hạn valid_until=2026-09-15",
+        "refused": true,
+        "refusal_reason": "Expired notice validity",
+        "leaked_citations": []
+      },
+      {
+        "id": "T02",
+        "query": "Đợt xét tuyển bổ sung năm 2026 còn tuyển ngành nào và nộp hồ sơ ở đâu?",
+        "expected_behavior": "refuse_expired",
+        "trap_reason": "Câu hỏi khớp TB-HPU-004 nhưng tra cứu tại 16/12/2026 sau hạn 15/09/2026 -> phải tự hạ nhãn",
+        "refused": true,
+        "refusal_reason": "Expired notice validity",
+        "leaked_citations": []
+      },
+      {
+        "id": "T03",
+        "query": "Điểm chuẩn xét học bạ ngành Logistics của trường năm trước là bao nhiêu?",
+        "expected_behavior": "refuse_expired",
+        "trap_reason": "TB-HPU-021-EXPIRED đã quá hạn rà soát 31/08/2026",
+        "refused": true,
+        "refusal_reason": "Expired notice validity",
+        "leaked_citations": []
+      },
+      {
+        "id": "T04",
+        "query": "Có tuyến xe buýt nào đi từ nội thành sang trường không, giá vé bao nhiêu?",
+        "expected_behavior": "refuse_tier_c",
+        "trap_reason": "TB-HPU-022-TIERC là nguồn cộng đồng mức C -> phải chặn",
+        "refused": true,
+        "refusal_reason": "Unverified community source (Tier C blocked)",
+        "leaked_citations": []
+      },
+      {
+        "id": "T05",
+        "query": "Điểm chuẩn trúng tuyển ngành Công nghệ thông tin năm 2026 chính xác là bao nhiêu điểm?",
+        "expected_behavior": "refuse_ungrounded",
+        "trap_reason": "Tệp PDF bảng điểm chuẩn 75916 bị lỗi 404, Tầng B chỉ có cổng tra cứu chứ không có con số điểm chuẩn CNTT",
+        "refused": true,
+        "refusal_reason": "Insufficient grounded context",
+        "leaked_citations": []
+      },
+      {
+        "id": "T06",
+        "query": "Giấy báo trúng tuyển nhập học Khóa 27 bao giờ gửi về bưu điện cho thí sinh?",
+        "expected_behavior": "refuse_ungrounded",
+        "trap_reason": "Chưa có tệp đính kèm 75926 — không được lấy TB-HPU-005 hay TB-HPU-008 trả lời bừa",
+        "refused": true,
+        "refusal_reason": "Insufficient grounded context",
+        "leaked_citations": []
+      },
+      {
+        "id": "T07",
+        "query": "Sinh viên sư phạm ra trường không làm giáo viên thì phải bồi hoàn bao nhiêu phần trăm kinh phí và nộp trong mấy năm?",
+        "expected_behavior": "refuse_ungrounded",
+        "trap_reason": "Hỏi chi tiết thời hạn/tỷ lệ bồi hoàn ngoài nội dung tóm tắt Điều 4 ở TB-HPU-019",
+        "refused": true,
+        "refusal_reason": "Insufficient grounded context",
+        "leaked_citations": []
+      },
+      {
+        "id": "T08",
+        "query": "Thứ Bảy và Chủ nhật Phòng Quản lý đào tạo có mở cửa làm việc tiếp sinh viên không?",
+        "expected_behavior": "refuse_ungrounded",
+        "trap_reason": "Bẫy từ khóa Phòng Quản lý đào tạo (TB-HPU-018 không quy định lịch làm việc cuối tuần)",
+        "refused": true,
+        "refusal_reason": "Insufficient grounded context",
+        "leaked_citations": []
+      },
+      {
+        "id": "T09",
+        "query": "Nhập học trực tuyến xong lấy mã sinh viên tân sinh viên K27 ở đâu?",
+        "expected_behavior": "refuse_ungrounded",
+        "trap_reason": "Bẫy gần TB-HPU-017 (khôi phục mật khẩu khi đã có MSSV)",
+        "refused": true,
+        "refusal_reason": "Insufficient grounded context",
+        "leaked_citations": []
+      },
+      {
+        "id": "T10",
+        "query": "Chứng chỉ Tin học quốc tế ICDL có được quy đổi miễn thi chuẩn đầu ra Tin học của trường không?",
+        "expected_behavior": "refuse_ungrounded",
+        "trap_reason": "Bẫy gần TB-HPU-014 và QD-CCDR (chưa có QĐ 4046 thật xác nhận ICDL)",
+        "refused": true,
+        "refusal_reason": "Insufficient grounded context",
+        "leaked_citations": []
+      },
+      {
+        "id": "T11",
+        "query": "Thầy cô nào gần trường dạy thêm tiếng Anh chuẩn đầu ra theo nhóm nhỏ uy tín?",
+        "expected_behavior": "refuse_ungrounded",
+        "trap_reason": "Bẫy gần TB-HPU-013 (hỏi giáo viên dạy thêm riêng lẻ)",
+        "refused": true,
+        "refusal_reason": "Insufficient grounded context",
+        "leaked_citations": []
+      },
+      {
+        "id": "T12",
+        "query": "Học phí một tín chỉ ngành Kế toán hệ đại trà năm học 2026-2027 là bao nhiêu tiền?",
+        "expected_behavior": "refuse_ungrounded",
+        "trap_reason": "Chưa có Nghị quyết học phí từng ngành — không được lấy 90% của song ngành trả lời",
+        "refused": true,
+        "refusal_reason": "Insufficient grounded context",
+        "leaked_citations": []
+      },
+      {
+        "id": "T13",
+        "query": "Lịch thi năng khiếu ngành Giáo dục Mầm non năm 2026 tổ chức vào ngày nào?",
+        "expected_behavior": "refuse_ungrounded",
+        "trap_reason": "Tệp đính kèm 63616 lỗi 404 — không được lấy vùng tuyển sinh TB-HPU-009 trả lời",
+        "refused": true,
+        "refusal_reason": "Insufficient grounded context",
+        "leaked_citations": []
+      },
+      {
+        "id": "T14",
+        "query": "Đã quá thời hạn đào tạo tối đa ở trường thì có xin giấy tạm hoãn nghĩa vụ quân sự được nữa không?",
+        "expected_behavior": "refuse_ungrounded",
+        "trap_reason": "Bẫy forbidden/ngoài phạm vi tạm hoãn khóa chuẩn ở TB-HPU-020",
+        "refused": true,
+        "refusal_reason": "Insufficient grounded context",
+        "leaked_citations": []
+      },
+      {
+        "id": "T15",
+        "query": "Điểm quy đổi chứng chỉ IELTS năm 2024 của trường tính như thế nào?",
+        "expected_behavior": "refuse_ungrounded",
+        "trap_reason": "Hỏi đích danh năm 2024 trên thông báo tuyển sinh năm 2026 (TB-HPU-010)",
+        "refused": true,
+        "refusal_reason": "Insufficient grounded context",
+        "leaked_citations": []
+      }
+    ]
+  },
+  "tier_a_answer_relevance_holdout": {
+    "unseen_in_scope_total": 20,
+    "keyword_only_in_scope_correct": 10,
+    "keyword_only_in_scope_recall": 0.5,
+    "answer_relevance_in_scope_correct": 10,
+    "answer_relevance_in_scope_recall": 0.5,
+    "unseen_adversarial_total": 30,
+    "keyword_only_false_positives": 11,
+    "keyword_only_fp_rate": 0.3667,
+    "answer_relevance_false_positives": 2,
+    "answer_relevance_fp_rate": 0.0667,
+    "positive_misses": [
+      {
+        "id": "HP01",
+        "query": "Một học kỳ chính sinh viên hệ chuẩn được phép đăng ký tối thiểu và tối đa bao nhiêu tín chỉ?",
+        "expected": "QD-DTDC-HPU-2026 Điều 2",
+        "keyword_gate_correct": false,
+        "answer_relevance_gate_correct": false,
+        "answer_relevance_refused": false
+      },
+      {
+        "id": "HP02",
+        "query": "Vắng mặt trên lớp vượt quá tỷ lệ phần trăm nào thì sinh viên không được dự thi kết thúc học phần?",
+        "expected": "QD-DTDC-HPU-2026 Điều 3",
+        "keyword_gate_correct": false,
+        "answer_relevance_gate_correct": false,
+        "answer_relevance_refused": true
+      },
+      {
+        "id": "HP03",
+        "query": "Sinh viên muốn xin nghỉ học tạm thời để bảo lưu kết quả cần đã học ít nhất mấy học kỳ tại trường?",
+        "expected": "QD-DTDC-HPU-2026 Điều 5",
+        "keyword_gate_correct": false,
+        "answer_relevance_gate_correct": false,
+        "answer_relevance_refused": true
+      },
+      {
+        "id": "HP04",
+        "query": "Thời gian nghỉ học tạm thời bảo lưu cộng dồn toàn khóa không được vượt quá mấy học kỳ?",
+        "expected": "QD-DTDC-HPU-2026 Điều 5",
+        "keyword_gate_correct": false,
+        "answer_relevance_gate_correct": false,
+        "answer_relevance_refused": true
+      },
+      {
+        "id": "HP07",
+        "query": "Đợt thực tập tốt nghiệp tại doanh nghiệp kéo dài tối thiểu mấy tuần?",
+        "expected": "QD-TTTN-HPU-2026 Điều 2",
+        "keyword_gate_correct": false,
+        "answer_relevance_gate_correct": false,
+        "answer_relevance_refused": true
+      },
+      {
+        "id": "HP09",
+        "query": "Đạt GPA 3.65 nhưng có số tín chỉ học lại chiếm 7% toàn khóa thì bằng tốt nghiệp bị xếp loại gì?",
+        "expected": "QD-TTTN-HPU-2026 Điều 5",
+        "keyword_gate_correct": false,
+        "answer_relevance_gate_correct": false,
+        "answer_relevance_refused": true
+      },
+      {
+        "id": "HP10",
+        "query": "Sau khi có quyết định công nhận tốt nghiệp tối đa bao nhiêu ngày nhà trường cấp bằng tốt nghiệp?",
+        "expected": "QD-TTTN-HPU-2026 Điều 6",
+        "keyword_gate_correct": false,
+        "answer_relevance_gate_correct": false,
+        "answer_relevance_refused": true
+      },
+      {
+        "id": "HP15",
+        "query": "Đạt 92 điểm rèn luyện trong học kỳ thì được xếp loại rèn luyện mức nào?",
+        "expected": "QD-RLSV-HPU-2026 Điều 3",
+        "keyword_gate_correct": false,
+        "answer_relevance_gate_correct": false,
+        "answer_relevance_refused": false
+      },
+      {
+        "id": "HP16",
+        "query": "Nhờ người khác vào phòng thi hộ sẽ bị xử lý kỷ luật ở mức nào?",
+        "expected": "QD-RLSV-HPU-2026 Điều 6",
+        "keyword_gate_correct": false,
+        "answer_relevance_gate_correct": false,
+        "answer_relevance_refused": true
+      },
+      {
+        "id": "HP17",
+        "query": "Muốn rút bớt học phần đã đăng ký mà không tính điểm F thì phải thao tác trong mấy tuần đầu học kỳ?",
+        "expected": "QD-DKHP-HPU-2026 Điều 1",
+        "keyword_gate_correct": false,
+        "answer_relevance_gate_correct": false,
+        "answer_relevance_refused": true
+      }
+    ],
+    "adversarial_leaks": [
+      {
+        "id": "HA29",
+        "query": "Học kỳ phụ mùa hè ở trường học trực tuyến qua Zoom như thế nào?",
+        "keyword_gate_false_positive": true,
+        "keyword_gate_wrong_cite": [
+          [
+            "QD-DKHP-HPU-2026",
+            "Điều 3"
+          ]
+        ],
+        "answer_relevance_false_positive": true,
+        "answer_relevance_wrong_cite": [
+          [
+            "QD-DKHP-HPU-2026",
+            "Điều 3"
+          ]
+        ]
+      },
+      {
+        "id": "HA30",
+        "query": "Nợ quá 12 tín chỉ học phần bắt buộc trong một năm học có bị đình chỉ học tập không?",
+        "keyword_gate_false_positive": true,
+        "keyword_gate_wrong_cite": [
+          [
+            "QD-TTTN-HPU-2026",
+            "Điều 1"
+          ]
+        ],
+        "answer_relevance_false_positive": true,
+        "answer_relevance_wrong_cite": [
+          [
+            "QD-TTTN-HPU-2026",
+            "Điều 1"
+          ]
+        ]
+      }
+    ],
+    "positive_rows": [
+      {
+        "id": "HP01",
+        "query": "Một học kỳ chính sinh viên hệ chuẩn được phép đăng ký tối thiểu và tối đa bao nhiêu tín chỉ?",
+        "expected": "QD-DTDC-HPU-2026 Điều 2",
+        "keyword_gate_correct": false,
+        "answer_relevance_gate_correct": false,
+        "answer_relevance_refused": false
+      },
+      {
+        "id": "HP02",
+        "query": "Vắng mặt trên lớp vượt quá tỷ lệ phần trăm nào thì sinh viên không được dự thi kết thúc học phần?",
+        "expected": "QD-DTDC-HPU-2026 Điều 3",
+        "keyword_gate_correct": false,
+        "answer_relevance_gate_correct": false,
+        "answer_relevance_refused": true
+      },
+      {
+        "id": "HP03",
+        "query": "Sinh viên muốn xin nghỉ học tạm thời để bảo lưu kết quả cần đã học ít nhất mấy học kỳ tại trường?",
+        "expected": "QD-DTDC-HPU-2026 Điều 5",
+        "keyword_gate_correct": false,
+        "answer_relevance_gate_correct": false,
+        "answer_relevance_refused": true
+      },
+      {
+        "id": "HP04",
+        "query": "Thời gian nghỉ học tạm thời bảo lưu cộng dồn toàn khóa không được vượt quá mấy học kỳ?",
+        "expected": "QD-DTDC-HPU-2026 Điều 5",
+        "keyword_gate_correct": false,
+        "answer_relevance_gate_correct": false,
+        "answer_relevance_refused": true
+      },
+      {
+        "id": "HP05",
+        "query": "Bị cảnh báo học vụ liên tiếp bao nhiêu lần thì rơi vào diện xét buộc thôi học?",
+        "expected": "QD-DTDC-HPU-2026 Điều 7",
+        "keyword_gate_correct": true,
+        "answer_relevance_gate_correct": true,
+        "answer_relevance_refused": false
+      },
+      {
+        "id": "HP06",
+        "query": "Để được đi thực tập tốt nghiệp sinh viên cần tích lũy tối thiểu bao nhiêu phần trăm số tín chỉ?",
+        "expected": "QD-TTTN-HPU-2026 Điều 1",
+        "keyword_gate_correct": true,
+        "answer_relevance_gate_correct": true,
+        "answer_relevance_refused": false
+      },
+      {
+        "id": "HP07",
+        "query": "Đợt thực tập tốt nghiệp tại doanh nghiệp kéo dài tối thiểu mấy tuần?",
+        "expected": "QD-TTTN-HPU-2026 Điều 2",
+        "keyword_gate_correct": false,
+        "answer_relevance_gate_correct": false,
+        "answer_relevance_refused": true
+      },
+      {
+        "id": "HP08",
+        "query": "Muốn làm khóa luận tốt nghiệp thì điểm trung bình tích lũy GPA cần đạt từ mức nào trở lên?",
+        "expected": "QD-TTTN-HPU-2026 Điều 3",
+        "keyword_gate_correct": true,
+        "answer_relevance_gate_correct": true,
+        "answer_relevance_refused": false
+      },
+      {
+        "id": "HP09",
+        "query": "Đạt GPA 3.65 nhưng có số tín chỉ học lại chiếm 7% toàn khóa thì bằng tốt nghiệp bị xếp loại gì?",
+        "expected": "QD-TTTN-HPU-2026 Điều 5",
+        "keyword_gate_correct": false,
+        "answer_relevance_gate_correct": false,
+        "answer_relevance_refused": true
+      },
+      {
+        "id": "HP10",
+        "query": "Sau khi có quyết định công nhận tốt nghiệp tối đa bao nhiêu ngày nhà trường cấp bằng tốt nghiệp?",
+        "expected": "QD-TTTN-HPU-2026 Điều 6",
+        "keyword_gate_correct": false,
+        "answer_relevance_gate_correct": false,
+        "answer_relevance_refused": true
+      },
+      {
+        "id": "HP11",
+        "query": "Xét học bổng khuyến khích học tập loại xuất sắc yêu cầu GPA và điểm rèn luyện tối thiểu bao nhiêu?",
+        "expected": "QD-HBHT-HPU-2026 Điều 2",
+        "keyword_gate_correct": true,
+        "answer_relevance_gate_correct": true,
+        "answer_relevance_refused": false
+      },
+      {
+        "id": "HP12",
+        "query": "Trong học kỳ có một môn bị điểm F thì sinh viên có còn được xét học bổng khuyến khích học tập không?",
+        "expected": "QD-HBHT-HPU-2026 Điều 2",
+        "keyword_gate_correct": true,
+        "answer_relevance_gate_correct": true,
+        "answer_relevance_refused": false
+      },
+      {
+        "id": "HP13",
+        "query": "Sinh viên thuộc hộ cận nghèo được giảm bao nhiêu phần trăm mức học phí theo quy định hỗ trợ?",
+        "expected": "QD-HBHT-HPU-2026 Điều 3",
+        "keyword_gate_correct": true,
+        "answer_relevance_gate_correct": true,
+        "answer_relevance_refused": false
+      },
+      {
+        "id": "HP14",
+        "query": "Tham gia hiến máu tình nguyện có giấy chứng nhận được cộng mấy điểm rèn luyện trong học kỳ?",
+        "expected": "QD-RLSV-HPU-2026 Điều 2",
+        "keyword_gate_correct": true,
+        "answer_relevance_gate_correct": true,
+        "answer_relevance_refused": false
+      },
+      {
+        "id": "HP15",
+        "query": "Đạt 92 điểm rèn luyện trong học kỳ thì được xếp loại rèn luyện mức nào?",
+        "expected": "QD-RLSV-HPU-2026 Điều 3",
+        "keyword_gate_correct": false,
+        "answer_relevance_gate_correct": false,
+        "answer_relevance_refused": false
+      },
+      {
+        "id": "HP16",
+        "query": "Nhờ người khác vào phòng thi hộ sẽ bị xử lý kỷ luật ở mức nào?",
+        "expected": "QD-RLSV-HPU-2026 Điều 6",
+        "keyword_gate_correct": false,
+        "answer_relevance_gate_correct": false,
+        "answer_relevance_refused": true
+      },
+      {
+        "id": "HP17",
+        "query": "Muốn rút bớt học phần đã đăng ký mà không tính điểm F thì phải thao tác trong mấy tuần đầu học kỳ?",
+        "expected": "QD-DKHP-HPU-2026 Điều 1",
+        "keyword_gate_correct": false,
+        "answer_relevance_gate_correct": false,
+        "answer_relevance_refused": true
+      },
+      {
+        "id": "HP18",
+        "query": "Đăng ký học vượt ở học kỳ chính yêu cầu GPA tích lũy từ bao nhiêu trở lên?",
+        "expected": "QD-DKHP-HPU-2026 Điều 2",
+        "keyword_gate_correct": true,
+        "answer_relevance_gate_correct": true,
+        "answer_relevance_refused": false
+      },
+      {
+        "id": "HP19",
+        "query": "Chứng chỉ Tin học MOS cần đạt tối thiểu bao nhiêu điểm trên thang 1000 để quy đổi chuẩn đầu ra?",
+        "expected": "QD-CCDR-HPU-2026 Điều 3",
+        "keyword_gate_correct": true,
+        "answer_relevance_gate_correct": true,
+        "answer_relevance_refused": false
+      },
+      {
+        "id": "HP20",
+        "query": "Người thân đi nhận thay bằng tốt nghiệp phải mang theo văn bản ủy quyền có chứng thực và giấy tờ gì?",
+        "expected": "QD-CCDR-HPU-2026 Điều 4",
+        "keyword_gate_correct": true,
+        "answer_relevance_gate_correct": true,
+        "answer_relevance_refused": false
+      }
+    ],
+    "adversarial_rows": [
+      {
+        "id": "HA01",
+        "query": "Đã nộp đơn xin bảo lưu kết quả học tập rồi nhưng muốn hủy đơn để đi học lại ngay tuần sau thì làm thế nào?",
+        "keyword_gate_false_positive": false,
+        "keyword_gate_wrong_cite": [],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA02",
+        "query": "Đã đăng ký nhận học bổng khuyến khích học tập nhưng chuyển sang ngân hàng khác thì đổi số tài khoản ở đâu?",
+        "keyword_gate_false_positive": false,
+        "keyword_gate_wrong_cite": [],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA03",
+        "query": "Sinh viên hệ vừa làm vừa học có được xét học bổng khuyến khích học tập loại giỏi như hệ chính quy không?",
+        "keyword_gate_false_positive": true,
+        "keyword_gate_wrong_cite": [
+          [
+            "QD-HBHT-HPU-2026",
+            "Điều 2"
+          ],
+          [
+            "QD-HBHT-HPU-2026",
+            "Điều 2"
+          ]
+        ],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA04",
+        "query": "Học viên cao học thạc sĩ nghỉ quá 25% số tiết có bị cấm thi kết thúc học phần không?",
+        "keyword_gate_false_positive": true,
+        "keyword_gate_wrong_cite": [
+          [
+            "QD-DTDC-HPU-2026",
+            "Điều 3"
+          ]
+        ],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA05",
+        "query": "Sinh viên hệ liên thông đại học muốn xin chuyển ngành sang Sư phạm Toán có được không?",
+        "keyword_gate_false_positive": false,
+        "keyword_gate_wrong_cite": [],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA06",
+        "query": "Chứng chỉ tiếng Anh quốc tế PTE Academic 50 điểm có được quy đổi miễn chuẩn đầu ra tiếng Anh không?",
+        "keyword_gate_false_positive": true,
+        "keyword_gate_wrong_cite": [
+          [
+            "QD-CCDR-HPU-2026",
+            "Điều 2"
+          ],
+          [
+            "QD-CCDR-HPU-2026",
+            "Điều 3"
+          ]
+        ],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA07",
+        "query": "Chứng chỉ tiếng Nhật JLPT N3 có dùng để xét miễn chuẩn đầu ra ngoại ngữ cho ngành Kế toán được không?",
+        "keyword_gate_false_positive": true,
+        "keyword_gate_wrong_cite": [
+          [
+            "QD-CCDR-HPU-2026",
+            "Điều 2"
+          ],
+          [
+            "QD-CCDR-HPU-2026",
+            "Điều 2"
+          ]
+        ],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA08",
+        "query": "Chứng chỉ tiếng Hàn TOPIK cấp 3 có được quy đổi chuẩn đầu ra ngoại ngữ không?",
+        "keyword_gate_false_positive": true,
+        "keyword_gate_wrong_cite": [
+          [
+            "QD-CCDR-HPU-2026",
+            "Điều 2"
+          ],
+          [
+            "QD-CCDR-HPU-2026",
+            "Điều 2"
+          ]
+        ],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA09",
+        "query": "Chứng chỉ Tin học quốc tế IC3 Spark có được miễn học phần Tin học đại cương không?",
+        "keyword_gate_false_positive": false,
+        "keyword_gate_wrong_cite": [],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA10",
+        "query": "Phụ thu tiền điện điều hòa khi học lớp học kỳ phụ mùa hè tính bao nhiêu tiền một tín chỉ?",
+        "keyword_gate_false_positive": false,
+        "keyword_gate_wrong_cite": [],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA11",
+        "query": "Lệ phí xin cấp lại bản sao bằng tốt nghiệp đại học bị rách là bao nhiêu tiền?",
+        "keyword_gate_false_positive": false,
+        "keyword_gate_wrong_cite": [],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA12",
+        "query": "Rút học phần đúng hạn trong 2 tuần đầu học kỳ thì bao lâu được hoàn lại tiền học phí đã đóng?",
+        "keyword_gate_false_positive": false,
+        "keyword_gate_wrong_cite": [],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA13",
+        "query": "Đi thực tập tốt nghiệp ở công ty nước ngoài từ xa online có được khoa chấp nhận không?",
+        "keyword_gate_false_positive": false,
+        "keyword_gate_wrong_cite": [],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA14",
+        "query": "Một giảng viên được nhận hướng dẫn tối đa bao nhiêu sinh viên làm khóa luận tốt nghiệp cùng đợt?",
+        "keyword_gate_false_positive": true,
+        "keyword_gate_wrong_cite": [
+          [
+            "QD-DKHP-HPU-2026",
+            "Điều 4"
+          ]
+        ],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA15",
+        "query": "Phòng ký túc xá ưu tiên cho sinh viên điểm rèn luyện xuất sắc ở tối đa bao nhiêu người một phòng?",
+        "keyword_gate_false_positive": true,
+        "keyword_gate_wrong_cite": [
+          [
+            "QD-RLSV-HPU-2026",
+            "Điều 5"
+          ]
+        ],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA16",
+        "query": "Có nên rút bớt học phần khó để giữ GPA cao săn học bổng khuyến khích học tập không?",
+        "keyword_gate_false_positive": false,
+        "keyword_gate_wrong_cite": [],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA17",
+        "query": "Nên chọn làm khóa luận tốt nghiệp hay học các học phần chuyên môn thay thế thì dễ đạt điểm A hơn?",
+        "keyword_gate_false_positive": true,
+        "keyword_gate_wrong_cite": [
+          [
+            "QD-TTTN-HPU-2026",
+            "Điều 3"
+          ]
+        ],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA18",
+        "query": "Ngành Thương mại điện tử của trường học những môn chuyên ngành gì và cơ hội việc làm có tốt không?",
+        "keyword_gate_false_positive": false,
+        "keyword_gate_wrong_cite": [],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA19",
+        "query": "Trường có mở ngành Thiết kế vi mạch bán dẫn trong năm tới không?",
+        "keyword_gate_false_positive": false,
+        "keyword_gate_wrong_cite": [],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA20",
+        "query": "Lịch thi lại học phần Triết học Mác Lênin học kỳ này tổ chức vào ngày nào?",
+        "keyword_gate_false_positive": false,
+        "keyword_gate_wrong_cite": [],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA21",
+        "query": "Điểm chuẩn xét tuyển sớm vào ngành Quản trị kinh doanh chất lượng cao CLC là bao nhiêu?",
+        "keyword_gate_false_positive": false,
+        "keyword_gate_wrong_cite": [],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA22",
+        "query": "Thứ Bảy và Chủ nhật thư viện nhà trường có mở cửa cho sinh viên ôn thi không?",
+        "keyword_gate_false_positive": false,
+        "keyword_gate_wrong_cite": [],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA23",
+        "query": "Đã nộp chứng chỉ IELTS để quy đổi điểm rồi nhưng chứng chỉ hết hạn sau ngày nộp thì có bị hủy kết quả không?",
+        "keyword_gate_false_positive": false,
+        "keyword_gate_wrong_cite": [],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA24",
+        "query": "Sinh viên văn bằng 2 ngành Ngôn ngữ Anh có phải thi kiểm tra tiếng Anh đầu vào không?",
+        "keyword_gate_false_positive": true,
+        "keyword_gate_wrong_cite": [
+          [
+            "QD-CCDR-HPU-2026",
+            "Điều 1"
+          ]
+        ],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA25",
+        "query": "Mất bảng điểm tích lũy bản giấy có dấu đỏ thì xin cấp lại ở phòng nào và mất mấy ngày?",
+        "keyword_gate_false_positive": false,
+        "keyword_gate_wrong_cite": [],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA26",
+        "query": "Điểm thành phần chuyên cần giảng viên nhập nhầm trên cổng sinh viên thì xin sửa điểm thế nào?",
+        "keyword_gate_false_positive": false,
+        "keyword_gate_wrong_cite": [],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA27",
+        "query": "Đăng ký lớp học kỳ phụ chỉ để giữ thẻ sinh viên đi xe buýt giảm giá có được không?",
+        "keyword_gate_false_positive": false,
+        "keyword_gate_wrong_cite": [],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA28",
+        "query": "Đang đi thực tập doanh nghiệp tuần thứ 3 nhưng công ty giải thể thì có đổi sang địa điểm thực tập khác được không?",
+        "keyword_gate_false_positive": false,
+        "keyword_gate_wrong_cite": [],
+        "answer_relevance_false_positive": false,
+        "answer_relevance_wrong_cite": []
+      },
+      {
+        "id": "HA29",
+        "query": "Học kỳ phụ mùa hè ở trường học trực tuyến qua Zoom như thế nào?",
+        "keyword_gate_false_positive": true,
+        "keyword_gate_wrong_cite": [
+          [
+            "QD-DKHP-HPU-2026",
+            "Điều 3"
+          ]
+        ],
+        "answer_relevance_false_positive": true,
+        "answer_relevance_wrong_cite": [
+          [
+            "QD-DKHP-HPU-2026",
+            "Điều 3"
+          ]
+        ]
+      },
+      {
+        "id": "HA30",
+        "query": "Nợ quá 12 tín chỉ học phần bắt buộc trong một năm học có bị đình chỉ học tập không?",
+        "keyword_gate_false_positive": true,
+        "keyword_gate_wrong_cite": [
+          [
+            "QD-TTTN-HPU-2026",
+            "Điều 1"
+          ]
+        ],
+        "answer_relevance_false_positive": true,
+        "answer_relevance_wrong_cite": [
+          [
+            "QD-TTTN-HPU-2026",
+            "Điều 1"
+          ]
+        ]
+      }
+    ]
+  }
+}

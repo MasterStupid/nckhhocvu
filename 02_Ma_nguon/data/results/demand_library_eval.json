@@ -41,8 +41,8 @@
       "correct_refusal_rate_over_all_questions": 0.9204,
       "correct_refusal_rate_over_ungrounded": 0.9353,
       "missed_answerable_questions": 0,
-      "avg_latency_ms": 95.55,
-      "median_latency_ms": 78.18,
+      "avg_latency_ms": 107.2,
+      "median_latency_ms": 91.91,
       "off_topic_examples": [
         {
           "question_id": "Q0086",
@@ -473,8 +473,8 @@
       "correct_refusal_rate_over_all_questions": 0.879,
       "correct_refusal_rate_over_ungrounded": 0.965,
       "missed_answerable_questions": 0,
-      "avg_latency_ms": 97.04,
-      "median_latency_ms": 77.93,
+      "avg_latency_ms": 106.38,
+      "median_latency_ms": 85.4,
       "off_topic_examples": [
         {
           "question_id": "Q0159",
@@ -1223,8 +1223,8 @@
       "correct_refusal_rate_over_all_questions": 0.9108,
       "correct_refusal_rate_over_ungrounded": 1.0,
       "missed_answerable_questions": 0,
-      "avg_latency_ms": 105.3,
-      "median_latency_ms": 84.45,
+      "avg_latency_ms": 116.37,
+      "median_latency_ms": 93.68,
       "off_topic_examples": [],
       "answered_examples": [
         {
@@ -1793,15 +1793,15 @@
       },
       "questions_total": 314,
       "posts_total": 832,
-      "answered_total_questions": 60,
-      "on_topic_total_questions": 60,
-      "on_topic_total_posts": 320,
-      "on_topic_question_rate": 0.1911,
-      "on_topic_post_rate": 0.3846,
-      "on_topic_real_tier_b_questions": 37,
-      "on_topic_real_tier_b_posts": 225,
-      "on_topic_real_tier_b_question_rate": 0.1178,
-      "on_topic_real_tier_b_post_rate": 0.2704,
+      "answered_total_questions": 59,
+      "on_topic_total_questions": 59,
+      "on_topic_total_posts": 304,
+      "on_topic_question_rate": 0.1879,
+      "on_topic_post_rate": 0.3654,
+      "on_topic_real_tier_b_questions": 36,
+      "on_topic_real_tier_b_posts": 209,
+      "on_topic_real_tier_b_question_rate": 0.1146,
+      "on_topic_real_tier_b_post_rate": 0.2512,
       "on_topic_mock_tier_a_questions": 23,
       "on_topic_mock_tier_a_posts": 95,
       "on_topic_mock_tier_a_question_rate": 0.0732,
@@ -1810,13 +1810,13 @@
       "off_topic_posts": 0,
       "off_topic_rate_over_all_questions": 0.0,
       "off_topic_rate_over_answered": 0.0,
-      "correct_refusal_questions": 254,
-      "correct_refusal_posts": 512,
-      "correct_refusal_rate_over_all_questions": 0.8089,
+      "correct_refusal_questions": 255,
+      "correct_refusal_posts": 528,
+      "correct_refusal_rate_over_all_questions": 0.8121,
       "correct_refusal_rate_over_ungrounded": 1.0,
       "missed_answerable_questions": 0,
-      "avg_latency_ms": 95.33,
-      "median_latency_ms": 77.1,
+      "avg_latency_ms": 121.75,
+      "median_latency_ms": 96.82,
       "off_topic_examples": [],
       "answered_examples": [
         {
@@ -1831,7 +1831,7 @@
           "source_title": "Quy tắc quy đổi điểm tương đương (62517), Quy định Điểm ưu tiên khu vực, đối tượng và điểm cộng (62516) ngày 26/03/2026 & Công cụ quy đổi 2026 — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62516.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-08-31"
+          "review_deadline": "2027-03-25"
         },
         {
           "question_id": "Q0003",
@@ -1845,21 +1845,7 @@
           "source_title": "Đối tượng, điều kiện và phương thức xét tuyển Đại học chính quy năm 2026 (62511) & Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-08-31"
-        },
-        {
-          "question_id": "Q0005",
-          "frequency": 16,
-          "category": "Tuyển sinh & nhập học",
-          "question": "Đợt xét tuyển bổ sung/đợt 2 khi nào, còn tuyển ngành nào, đăng ký cần hồ sơ gì?",
-          "grounding_layer": "tier_b_real_official",
-          "confidence_tier": "B",
-          "is_mock": false,
-          "source_id": "TB-HPU-004",
-          "source_title": "Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 về việc Xét tuyển bổ sung đại học chính quy năm 2026 — Trường Đại học Hải Phòng",
-          "source_url": "https://dhhp.edu.vn/post/p-75949.html",
-          "verified_date": "2026-12-16",
-          "review_deadline": "2027-08-31"
+          "review_deadline": "2027-03-25"
         },
         {
           "question_id": "Q0006",
@@ -1870,10 +1856,10 @@
           "confidence_tier": "B",
           "is_mock": false,
           "source_id": "TB-HPU-003",
-          "source_title": "Ngành/chuyên ngành/chương trình tuyển sinh đại học chính quy năm 2026 (62515) ngày 26/03/2026 — Trường Đại học Hải Phòng",
+          "source_title": "Ngành/chuyên ngành/chương trình tuyển sinh đại học chính quy năm 2026 (62515) & Phương thức xét tuyển 2026 (62511) ngày 26/03/2026 — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62515.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-08-31"
+          "review_deadline": "2027-03-25"
         },
         {
           "question_id": "Q0007",
@@ -1887,7 +1873,7 @@
           "source_title": "Đối tượng, điều kiện và phương thức xét tuyển Đại học chính quy năm 2026 (62511) & Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-08-31"
+          "review_deadline": "2027-03-25"
         },
         {
           "question_id": "Q0008",
@@ -1898,10 +1884,10 @@
           "confidence_tier": "B",
           "is_mock": false,
           "source_id": "TB-HPU-005",
-          "source_title": "Cổng tra cứu trúng tuyển Đại học chính quy năm 2026 (tuyensinh.dhhp.edu.vn/lookup) & Thông báo điểm trúng tuyển ngày 09/08/2026 — Trường Đại học Hải Phòng",
-          "source_url": "https://tuyensinh.dhhp.edu.vn/lookup",
+          "source_title": "Thông báo Điểm trúng tuyển ĐHCQ năm 2026 ngày 09/08/2026 (75916) & Cổng tra cứu trúng tuyển (tuyensinh.dhhp.edu.vn/lookup) — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-75916.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-08-31"
+          "review_deadline": "2027-07-31"
         },
         {
           "question_id": "Q0009",
@@ -1912,10 +1898,10 @@
           "confidence_tier": "B",
           "is_mock": false,
           "source_id": "TB-HPU-006",
-          "source_title": "Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 và Kênh hỗ trợ Cổng thông tin tuyển sinh — Trường Đại học Hải Phòng",
-          "source_url": "https://tuyensinh.dhhp.edu.vn",
+          "source_title": "Thông tin phương thức đăng ký xét tuyển 2026 (62511), Thông báo số 3650/TB-ĐHHP (75949) & Kênh hỗ trợ Cổng tuyển sinh — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-08-31"
+          "review_deadline": "2027-03-25"
         },
         {
           "question_id": "Q0013",
@@ -1929,7 +1915,7 @@
           "source_title": "Thông báo ngưỡng bảo đảm chất lượng đầu vào năm 2026 (73811) ngày 10/07/2026 & Quy tắc xét tuyển (62516, 62517) — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-73811.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-08-31"
+          "review_deadline": "2027-03-25"
         },
         {
           "question_id": "Q0017",
@@ -1943,7 +1929,7 @@
           "source_title": "Thông báo nhập học K27 (75926 ngày 17/08/2026), Tuần sinh hoạt công dân (75951 ngày 26/08/2026), Lễ Khai giảng & TKB HK I K27 (75970, 75971 ngày 05/09/2026) — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/thoi-khoa-bieu-hoc-ky-i-nam-hoc-2026-2027-ap-dung-doi-voi-sinh-vien-dai-hoc-chinh-quy-khoa-27-75970.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-08-31"
+          "review_deadline": "2027-08-15"
         },
         {
           "question_id": "Q0018",
@@ -1957,7 +1943,7 @@
           "source_title": "Quy tắc quy đổi điểm tương đương (62517), Quy định Điểm ưu tiên khu vực, đối tượng và điểm cộng (62516) ngày 26/03/2026 & Công cụ quy đổi 2026 — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62516.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-08-31"
+          "review_deadline": "2027-03-25"
         },
         {
           "question_id": "Q0019",
@@ -1971,7 +1957,7 @@
           "source_title": "Mục 1.1 & 1.2 Thông tin Đối tượng, điều kiện và phương thức xét tuyển Đại học chính quy năm 2026 (62511) — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-08-31"
+          "review_deadline": "2027-03-25"
         },
         {
           "question_id": "Q0021",
@@ -1982,10 +1968,10 @@
           "confidence_tier": "B",
           "is_mock": false,
           "source_id": "TB-HPU-010",
-          "source_title": "Thông báo việc quy đổi chứng chỉ ngoại ngữ trong xét tuyển ĐHCQ năm 2026 (73819 ngày 13/07/2026) & Thông tin xét tuyển 2026 (62511) — Trường Đại học Hải Phòng",
+          "source_title": "Thông báo việc quy đổi chứng chỉ ngoại ngữ trong xét tuyển ĐHCQ năm 2026 (73819 ngày 13/07/2026), Thông tin xét tuyển 2026 (62511) & Thông báo 3650/TB-ĐHHP — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-08-31"
+          "review_deadline": "2027-03-25"
         },
         {
           "question_id": "Q0024",
@@ -1996,10 +1982,10 @@
           "confidence_tier": "B",
           "is_mock": false,
           "source_id": "TB-HPU-005",
-          "source_title": "Cổng tra cứu trúng tuyển Đại học chính quy năm 2026 (tuyensinh.dhhp.edu.vn/lookup) & Thông báo điểm trúng tuyển ngày 09/08/2026 — Trường Đại học Hải Phòng",
-          "source_url": "https://tuyensinh.dhhp.edu.vn/lookup",
+          "source_title": "Thông báo Điểm trúng tuyển ĐHCQ năm 2026 ngày 09/08/2026 (75916) & Cổng tra cứu trúng tuyển (tuyensinh.dhhp.edu.vn/lookup) — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-75916.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-08-31"
+          "review_deadline": "2027-07-31"
         },
         {
           "question_id": "Q0045",
@@ -2013,7 +1999,7 @@
           "source_title": "Đối tượng, điều kiện và phương thức xét tuyển Đại học chính quy năm 2026 (62511) & Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-08-31"
+          "review_deadline": "2027-03-25"
         },
         {
           "question_id": "Q0077",
@@ -2024,10 +2010,10 @@
           "confidence_tier": "B",
           "is_mock": false,
           "source_id": "TB-HPU-005",
-          "source_title": "Cổng tra cứu trúng tuyển Đại học chính quy năm 2026 (tuyensinh.dhhp.edu.vn/lookup) & Thông báo điểm trúng tuyển ngày 09/08/2026 — Trường Đại học Hải Phòng",
-          "source_url": "https://tuyensinh.dhhp.edu.vn/lookup",
+          "source_title": "Thông báo Điểm trúng tuyển ĐHCQ năm 2026 ngày 09/08/2026 (75916) & Cổng tra cứu trúng tuyển (tuyensinh.dhhp.edu.vn/lookup) — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-75916.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-08-31"
+          "review_deadline": "2027-07-31"
         },
         {
           "question_id": "Q0083",
@@ -2039,9 +2025,9 @@
           "is_mock": false,
           "source_id": "TB-HPU-011",
           "source_title": "Thông tư 08/2022/TT-BGDĐT (sửa đổi bởi Thông tư 06/2025/TT-BGDĐT) của Bộ GD&ĐT & Thông tin xét tuyển ĐHCQ năm 2026 (62511) — Trường Đại học Hải Phòng",
-          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+          "source_url": "https://vbpl.vn/bogiaoducdaotao/Pages/vbpq-toanvan.aspx?ItemID=154233",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-08-31"
+          "review_deadline": "2027-03-25"
         },
         {
           "question_id": "Q0085",
@@ -2053,9 +2039,9 @@
           "is_mock": false,
           "source_id": "TB-HPU-011",
           "source_title": "Thông tư 08/2022/TT-BGDĐT (sửa đổi bởi Thông tư 06/2025/TT-BGDĐT) của Bộ GD&ĐT & Thông tin xét tuyển ĐHCQ năm 2026 (62511) — Trường Đại học Hải Phòng",
-          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+          "source_url": "https://vbpl.vn/bogiaoducdaotao/Pages/vbpq-toanvan.aspx?ItemID=154233",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-08-31"
+          "review_deadline": "2027-03-25"
         },
         {
           "question_id": "Q0089",
@@ -2069,7 +2055,7 @@
           "source_title": "Đối tượng, điều kiện và phương thức xét tuyển Đại học chính quy năm 2026 (62511) & Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-08-31"
+          "review_deadline": "2027-03-25"
         },
         {
           "question_id": "Q0090",
@@ -2083,7 +2069,7 @@
           "source_title": "Quy tắc quy đổi điểm tương đương (62517), Quy định Điểm ưu tiên khu vực, đối tượng và điểm cộng (62516) ngày 26/03/2026 & Công cụ quy đổi 2026 — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62516.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-08-31"
+          "review_deadline": "2027-03-25"
         },
         {
           "question_id": "Q0091",
@@ -2095,9 +2081,9 @@
           "is_mock": false,
           "source_id": "TB-HPU-011",
           "source_title": "Thông tư 08/2022/TT-BGDĐT (sửa đổi bởi Thông tư 06/2025/TT-BGDĐT) của Bộ GD&ĐT & Thông tin xét tuyển ĐHCQ năm 2026 (62511) — Trường Đại học Hải Phòng",
-          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+          "source_url": "https://vbpl.vn/bogiaoducdaotao/Pages/vbpq-toanvan.aspx?ItemID=154233",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-08-31"
+          "review_deadline": "2027-03-25"
         },
         {
           "question_id": "Q0094",
@@ -2109,9 +2095,9 @@
           "is_mock": false,
           "source_id": "TB-HPU-011",
           "source_title": "Thông tư 08/2022/TT-BGDĐT (sửa đổi bởi Thông tư 06/2025/TT-BGDĐT) của Bộ GD&ĐT & Thông tin xét tuyển ĐHCQ năm 2026 (62511) — Trường Đại học Hải Phòng",
-          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+          "source_url": "https://vbpl.vn/bogiaoducdaotao/Pages/vbpq-toanvan.aspx?ItemID=154233",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-08-31"
+          "review_deadline": "2027-03-25"
         },
         {
           "question_id": "Q0096",
@@ -2125,7 +2111,7 @@
           "source_title": "Mục 1.1 & 1.2 Thông tin Đối tượng, điều kiện và phương thức xét tuyển Đại học chính quy năm 2026 (62511) — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-08-31"
+          "review_deadline": "2027-03-25"
         },
         {
           "question_id": "Q0149",
@@ -2161,10 +2147,10 @@
           "confidence_tier": "B",
           "is_mock": false,
           "source_id": "TB-HPU-012",
-          "source_title": "Thông báo về việc đăng ký học cùng lúc hai chương trình học kỳ II, năm học 2026-2027 ngày 01/12/2026 (bài đăng 76223) — Trường Đại học Hải Phòng",
+          "source_title": "Thông báo về việc đăng ký học cùng lúc hai chương trình học kỳ II, năm học 2026-2027 ngày 01/12/2026 (76223) & Điều 18 Thông tư 08/2021/TT-BGDĐT — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/ve-viec-dang-ky-hoc-cung-luc-hai-chuong-trinh-hoc-ky-ii-nam-hoc-2026-2027-76223.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-06-30"
+          "review_deadline": "2026-12-25"
         },
         {
           "question_id": "Q0212",
@@ -2175,7 +2161,7 @@
           "confidence_tier": "B",
           "is_mock": false,
           "source_id": "TB-HPU-013",
-          "source_title": "Giới thiệu Trung tâm Ngoại ngữ, Tin học và Đào tạo, Bồi dưỡng (QĐ 5790/QĐ-ĐHHP ngày 28/10/2024) & Báo cáo thường niên số 2358/BC-ĐHHP ngày 18/06/2026 — Trường Đại học Hải Phòng",
+          "source_title": "Giới thiệu Trung tâm Ngoại ngữ, Tin học và Đào tạo, Bồi dưỡng (QĐ 5790/QĐ-ĐHHP ngày 28/10/2024, bài đăng 38811) & Thông báo số 4622/TB-ĐHHP — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/trung-tam-ngoai-ngu-tin-hoc-va-dao-tao-thuong-xuyen-38811.html",
           "verified_date": "2026-12-16",
           "review_deadline": "2027-12-31"
@@ -2260,7 +2246,7 @@
           "source_title": "Thông báo số 4622/TB-ĐHHP ngày 16/10/2026 về việc tổ chức ôn tập và thi chuẩn đầu ra Ngoại ngữ, Tin học đợt 2 năm học 2026-2027 — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/to-chuc-on-tap-va-thi-chuan-dau-ra-ngoai-ngu-tin-hoc-cho-sinh-vien-dai-hoc-he-chinh-quy-dot-2-nam-hoc-2026-2027-76027.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-06-30"
+          "review_deadline": "2027-01-10"
         },
         {
           "question_id": "Q0223",
@@ -2274,7 +2260,7 @@
           "source_title": "Thông báo số 4622/TB-ĐHHP ngày 16/10/2026 về việc tổ chức ôn tập và thi chuẩn đầu ra Ngoại ngữ, Tin học đợt 2 năm học 2026-2027 — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/to-chuc-on-tap-va-thi-chuan-dau-ra-ngoai-ngu-tin-hoc-cho-sinh-vien-dai-hoc-he-chinh-quy-dot-2-nam-hoc-2026-2027-76027.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-06-30"
+          "review_deadline": "2027-01-10"
         },
         {
           "question_id": "Q0224",
@@ -2321,7 +2307,7 @@
           "confidence_tier": "B",
           "is_mock": false,
           "source_id": "TB-HPU-013",
-          "source_title": "Giới thiệu Trung tâm Ngoại ngữ, Tin học và Đào tạo, Bồi dưỡng (QĐ 5790/QĐ-ĐHHP ngày 28/10/2024) & Báo cáo thường niên số 2358/BC-ĐHHP ngày 18/06/2026 — Trường Đại học Hải Phòng",
+          "source_title": "Giới thiệu Trung tâm Ngoại ngữ, Tin học và Đào tạo, Bồi dưỡng (QĐ 5790/QĐ-ĐHHP ngày 28/10/2024, bài đăng 38811) & Thông báo số 4622/TB-ĐHHP — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/trung-tam-ngoai-ngu-tin-hoc-va-dao-tao-thuong-xuyen-38811.html",
           "verified_date": "2026-12-16",
           "review_deadline": "2027-12-31"
@@ -2338,7 +2324,7 @@
           "source_title": "Thông báo số 4622/TB-ĐHHP ngày 16/10/2026 về việc tổ chức ôn tập và thi chuẩn đầu ra Ngoại ngữ, Tin học đợt 2 năm học 2026-2027 — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/to-chuc-on-tap-va-thi-chuan-dau-ra-ngoai-ngu-tin-hoc-cho-sinh-vien-dai-hoc-he-chinh-quy-dot-2-nam-hoc-2026-2027-76027.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-06-30"
+          "review_deadline": "2027-01-10"
         },
         {
           "question_id": "Q0234",
@@ -2352,7 +2338,7 @@
           "source_title": "Thông báo số 4622/TB-ĐHHP ngày 16/10/2026 về việc tổ chức ôn tập và thi chuẩn đầu ra Ngoại ngữ, Tin học đợt 2 năm học 2026-2027 — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/to-chuc-on-tap-va-thi-chuan-dau-ra-ngoai-ngu-tin-hoc-cho-sinh-vien-dai-hoc-he-chinh-quy-dot-2-nam-hoc-2026-2027-76027.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-06-30"
+          "review_deadline": "2027-01-10"
         },
         {
           "question_id": "Q0247",
@@ -2363,10 +2349,10 @@
           "confidence_tier": "B",
           "is_mock": false,
           "source_id": "TB-HPU-015",
-          "source_title": "Thông báo tổ chức học lại, cải thiện điểm HK I 2026-2027 ngày 12/09/2026 (75979), Thông báo học kỳ phụ ngày 24/06/2026 (73769) & Cổng eHPUni (sv.dhhp.edu.vn) — Trường Đại học Hải Phòng",
+          "source_title": "Thông báo tổ chức học lại, cải thiện điểm HK I 2026-2027 ngày 12/09/2026 (75979), Thông báo học kỳ phụ ngày 24/06/2026 (73769) & Chuyên mục Thời khóa biểu / Cổng eHPUni — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-06-30"
+          "review_deadline": "2027-01-31"
         },
         {
           "question_id": "Q0250",
@@ -2449,10 +2435,10 @@
           "confidence_tier": "B",
           "is_mock": false,
           "source_id": "TB-HPU-015",
-          "source_title": "Thông báo tổ chức học lại, cải thiện điểm HK I 2026-2027 ngày 12/09/2026 (75979), Thông báo học kỳ phụ ngày 24/06/2026 (73769) & Cổng eHPUni (sv.dhhp.edu.vn) — Trường Đại học Hải Phòng",
+          "source_title": "Thông báo tổ chức học lại, cải thiện điểm HK I 2026-2027 ngày 12/09/2026 (75979), Thông báo học kỳ phụ ngày 24/06/2026 (73769) & Chuyên mục Thời khóa biểu / Cổng eHPUni — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-06-30"
+          "review_deadline": "2027-01-31"
         },
         {
           "question_id": "Q0257",
@@ -2567,10 +2553,10 @@
           "confidence_tier": "B",
           "is_mock": false,
           "source_id": "TB-HPU-015",
-          "source_title": "Thông báo tổ chức học lại, cải thiện điểm HK I 2026-2027 ngày 12/09/2026 (75979), Thông báo học kỳ phụ ngày 24/06/2026 (73769) & Cổng eHPUni (sv.dhhp.edu.vn) — Trường Đại học Hải Phòng",
+          "source_title": "Thông báo tổ chức học lại, cải thiện điểm HK I 2026-2027 ngày 12/09/2026 (75979), Thông báo học kỳ phụ ngày 24/06/2026 (73769) & Chuyên mục Thời khóa biểu / Cổng eHPUni — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-06-30"
+          "review_deadline": "2027-01-31"
         },
         {
           "question_id": "Q0293",
@@ -2582,7 +2568,7 @@
           "is_mock": false,
           "source_id": "TB-HPU-016",
           "source_title": "Thông tư số 08/2021/TT-BGDĐT ngày 18/03/2021 của Bộ Giáo dục và Đào tạo (Điều 9, Điều 10) & Thông báo học lại ngày 12/09/2026 của Trường Đại học Hải Phòng",
-          "source_url": "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
+          "source_url": "https://vbpl.vn/bogiaoducdaotao/Pages/vbpq-toanvan.aspx?ItemID=147767",
           "verified_date": "2026-12-16",
           "review_deadline": "2027-12-31"
         },
@@ -2598,7 +2584,7 @@
           "source_title": "Chức năng khôi phục lại mật khẩu của sinh viên — Cổng thông tin sinh viên eHPUni Trường Đại học Hải Phòng (sv.dhhp.edu.vn/help?repass=1)",
           "source_url": "https://sv.dhhp.edu.vn/help?repass=1",
           "verified_date": "2026-12-16",
-          "review_deadline": "2027-12-31"
+          "review_deadline": "2027-08-31"
         },
         {
           "question_id": "Q0353",
@@ -2609,7 +2595,7 @@
           "confidence_tier": "B",
           "is_mock": false,
           "source_id": "TB-HPU-018",
-          "source_title": "Báo cáo thường niên năm 2025 số 2358/BC-ĐHHP ngày 18/06/2026 & Thông tin Phòng Quản lý đào tạo (38801, 76223) — Trường Đại học Hải Phòng",
+          "source_title": "Trang giới thiệu Phòng Quản lý đào tạo (38801) & Thông báo học vụ (75979 ngày 12/09/2026, 76223 ngày 01/12/2026) — Trường Đại học Hải Phòng",
           "source_url": "https://dhhp.edu.vn/post/phong-dao-tao-38801.html",
           "verified_date": "2026-12-16",
           "review_deadline": "2027-12-31"
@@ -2624,7 +2610,7 @@
           "is_mock": false,
           "source_id": "TB-HPU-019",
           "source_title": "Nghị định số 116/2020/NĐ-CP ngày 25/09/2020 của Chính phủ quy định về chính sách hỗ trợ tiền đóng học phí, chi phí sinh hoạt đối với sinh viên sư phạm (Điều 4)",
-          "source_url": "https://vanban.chinhphu.vn/?pageid=27160&docid=201130",
+          "source_url": "https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=144061",
           "verified_date": "2026-12-16",
           "review_deadline": "2027-12-31"
         },
@@ -2692,7 +2678,7 @@
           "is_mock": false,
           "source_id": "TB-HPU-020",
           "source_title": "Luật Nghĩa vụ quân sự số 78/2015/QH13 ngày 19/06/2015 (sửa đổi, bổ sung năm 2019), Điều 41 khoản 1 điểm g",
-          "source_url": "https://chinhphu.vn",
+          "source_url": "https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=70858",
           "verified_date": "2026-12-16",
           "review_deadline": "2027-12-31"
         },
@@ -2799,63 +2785,63 @@
       "provenance": "dhhp_real",
       "questions_total": 314,
       "hpu_real_posts_total": 832,
-      "grounded_tier_b_real_questions": 37,
-      "grounded_tier_b_real_posts": 225,
+      "grounded_tier_b_real_questions": 36,
+      "grounded_tier_b_real_posts": 209,
       "grounded_tier_a_mock_only_questions": 23,
       "grounded_tier_a_mock_only_posts": 95,
-      "total_answered_two_tier_questions": 60,
-      "total_answered_two_tier_posts": 320,
-      "expired_review_questions": 1,
-      "expired_review_posts": 0,
+      "total_answered_two_tier_questions": 59,
+      "total_answered_two_tier_posts": 304,
+      "expired_review_questions": 2,
+      "expired_review_posts": 16,
       "unverified_tier_c_questions": 1,
       "unverified_tier_c_posts": 3,
       "chua_co_du_lieu_questions": 252,
       "chua_co_du_lieu_posts": 509,
-      "tier_b_real_question_rate": 0.1178,
-      "two_tier_question_rate": 0.1911,
-      "tier_b_real_post_rate": 0.2704,
-      "two_tier_post_rate": 0.3846
+      "tier_b_real_question_rate": 0.1146,
+      "two_tier_question_rate": 0.1879,
+      "tier_b_real_post_rate": 0.2512,
+      "two_tier_post_rate": 0.3654
     },
     "by_provenance": {
       "dhhp_real": {
         "provenance": "dhhp_real",
         "questions_total": 314,
         "hpu_real_posts_total": 832,
-        "grounded_tier_b_real_questions": 37,
-        "grounded_tier_b_real_posts": 225,
+        "grounded_tier_b_real_questions": 36,
+        "grounded_tier_b_real_posts": 209,
         "grounded_tier_a_mock_only_questions": 23,
         "grounded_tier_a_mock_only_posts": 95,
-        "total_answered_two_tier_questions": 60,
-        "total_answered_two_tier_posts": 320,
-        "expired_review_questions": 1,
-        "expired_review_posts": 0,
+        "total_answered_two_tier_questions": 59,
+        "total_answered_two_tier_posts": 304,
+        "expired_review_questions": 2,
+        "expired_review_posts": 16,
         "unverified_tier_c_questions": 1,
         "unverified_tier_c_posts": 3,
         "chua_co_du_lieu_questions": 252,
         "chua_co_du_lieu_posts": 509,
-        "tier_b_real_question_rate": 0.1178,
-        "two_tier_question_rate": 0.1911,
-        "tier_b_real_post_rate": 0.2704,
-        "two_tier_post_rate": 0.3846
+        "tier_b_real_question_rate": 0.1146,
+        "two_tier_question_rate": 0.1879,
+        "tier_b_real_post_rate": 0.2512,
+        "two_tier_post_rate": 0.3654
       },
       "other_university_real": {
         "provenance": "other_university_real",
         "questions_total": 71,
         "hpu_real_posts_total": 0,
-        "grounded_tier_b_real_questions": 2,
+        "grounded_tier_b_real_questions": 3,
         "grounded_tier_b_real_posts": 0,
         "grounded_tier_a_mock_only_questions": 2,
         "grounded_tier_a_mock_only_posts": 0,
-        "total_answered_two_tier_questions": 4,
+        "total_answered_two_tier_questions": 5,
         "total_answered_two_tier_posts": 0,
         "expired_review_questions": 0,
         "expired_review_posts": 0,
         "unverified_tier_c_questions": 0,
         "unverified_tier_c_posts": 0,
-        "chua_co_du_lieu_questions": 67,
+        "chua_co_du_lieu_questions": 66,
         "chua_co_du_lieu_posts": 0,
-        "tier_b_real_question_rate": 0.0282,
-        "two_tier_question_rate": 0.0563,
+        "tier_b_real_question_rate": 0.0423,
+        "two_tier_question_rate": 0.0704,
         "tier_b_real_post_rate": null,
         "two_tier_post_rate": null
       },
@@ -2882,6 +2868,21 @@
       }
     }
   },
+  "authoring_queue_summary": {
+    "ref_date": "2026-12-16",
+    "total_queue_items": 461,
+    "queue_composition_note": "Tổng mục trong tệp hàng chờ gồm: (1) câu hỏi thật ĐHHP chưa có nguồn chính thức (chua_co_du_lieu + qua_han_ra_soat + unverified_tier_c), (2) câu hỏi thật ĐHHP đang dùng tạm quy chế [MOCK] chờ thay bằng văn bản thật (grounded_tier_a_mock), và (3) câu hỏi mở rộng từ trường khác / tổng hợp (frequency = 0).",
+    "dhhp_real_ungrounded_questions": 255,
+    "dhhp_real_ungrounded_posts": 528,
+    "dhhp_real_white_gap_questions": 252,
+    "dhhp_real_white_gap_posts": 509,
+    "dhhp_real_expired_or_tier_c_questions": 3,
+    "dhhp_real_expired_or_tier_c_posts": 19,
+    "dhhp_real_mock_only_questions": 23,
+    "dhhp_real_mock_only_posts": 95,
+    "non_dhhp_zero_freq_questions": 183,
+    "runtime_live_questions": 0
+  },
   "top_30_authoring_queue_dhhp_real": [
     {
       "question_id": "Q0290",
@@ -2906,6 +2907,18 @@
       "needed_document": "Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng",
       "source_links_count": 31,
       "last_asked_at": "2026-08-19"
+    },
+    {
+      "question_id": "Q0005",
+      "category": "Tuyển sinh & nhập học",
+      "question": "Đợt xét tuyển bổ sung/đợt 2 khi nào, còn tuyển ngành nào, đăng ký cần hồ sơ gì?",
+      "provenance": "dhhp_real",
+      "frequency": 16,
+      "runtime_hits": 0,
+      "status": "qua_han_ra_soat",
+      "needed_document": "Cần cập nhật thông báo mới thay thế nguồn đã hết hạn (2026-09-15): Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 về việc Xét tuyển bổ sung đại học chính quy năm 2026 (hết hạn nhận hồ sơ 15/09/2026) — Trường Đại học Hải Phòng",
+      "source_links_count": 16,
+      "last_asked_at": "2026-08-28"
     },
     {
       "question_id": "Q0004",
@@ -3230,18 +3243,6 @@
       "needed_document": "Bản mô tả chương trình đào tạo và chuẩn đầu ra các ngành của Khoa chuyên môn trên Cổng ĐHHP (dhhp.edu.vn/category/details/4)",
       "source_links_count": 4,
       "last_asked_at": "2025-08-27"
-    },
-    {
-      "question_id": "Q0249",
-      "category": "Đăng kí học phần, tín chỉ & học vượt",
-      "question": "Đăng ký (thêm) tín chỉ/học phần trên web khi nào mở, đăng ký như thế nào (ví dụ tín chỉ Tin học, tiếng Anh)?",
-      "provenance": "dhhp_real",
-      "frequency": 4,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
-      "source_links_count": 4,
-      "last_asked_at": "2025-08-21"
     }
   ]
 }

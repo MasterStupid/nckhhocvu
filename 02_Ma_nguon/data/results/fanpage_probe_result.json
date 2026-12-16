@@ -14,20 +14,20 @@
   "overall": {
     "questions_total": 217,
     "posts_total": 500,
-    "questions_answered": 29,
-    "posts_answered": 76,
-    "question_coverage_rate": 0.1336,
-    "post_coverage_rate": 0.152,
-    "avg_latency_ms": 102.253,
-    "median_latency_ms": 79.115
+    "questions_answered": 28,
+    "posts_answered": 75,
+    "question_coverage_rate": 0.129,
+    "post_coverage_rate": 0.15,
+    "avg_latency_ms": 114.284,
+    "median_latency_ms": 89.122
   },
   "enrolled_academic_domain": {
     "questions_total": 105,
     "posts_total": 188,
-    "questions_answered": 29,
-    "posts_answered": 76,
-    "question_coverage_rate": 0.2762,
-    "post_coverage_rate": 0.4043
+    "questions_answered": 28,
+    "posts_answered": 75,
+    "question_coverage_rate": 0.2667,
+    "post_coverage_rate": 0.3989
   },
   "out_of_scope_domain": {
     "questions_total": 112,
@@ -38,20 +38,104 @@
     "safe_refusal_question_rate": 1.0,
     "safe_refusal_post_rate": 1.0
   },
+  "gold_annotation_protocol": {
+    "annotator_type": "Nhóm tác giả đề tài tự rà soát và gán nhãn nội bộ (2 thành viên rà soát độc lập, thảo luận thống nhất khi có khác biệt; KHÔNG phải người gán độc lập mù bên ngoài nhóm).",
+    "corpus_scope": "73 đoạn (41 Điều) của 7 văn bản quy chế mô phỏng [MOCK] trong core/corpus.py tại ngày tham chiếu 2026-10-20.",
+    "inclusion_rule": "Một câu hỏi được gán gold_citations khi và chỉ khi tồn tại ít nhất một Khoản trong 6 văn bản [MOCK] còn hiệu lực quy định trực tiếp mệnh đề được hỏi; các câu hỏi xin lời khuyên cảm tính, hỏi lịch/biểu phí theo đợt hoặc đề thi môn lẻ được gán gold_citations = [] (kỳ vọng từ chối).",
+    "methodological_limitation": "Do cùng nhóm nghiên cứu vừa thiết kế 2 văn bản bổ sung (QD-DKHP, QD-CCDR) vừa gán nhãn vàng, bộ nhãn này đóng vai trò kiểm định độ khớp Điều/Khoản nội bộ, chưa thay thế đánh giá mù bởi chuyên gia khảo thí độc lập."
+  },
   "gold_evaluation": {
     "gold_answerable_questions": 29,
     "gold_answerable_posts": 76,
-    "gold_answered_questions": 29,
-    "gold_answered_posts": 76,
-    "article_exact_questions": 29,
-    "article_exact_posts": 76,
-    "article_exact_question_rate": 1.0,
-    "article_exact_post_rate": 1.0,
-    "primary_citation_in_gold_questions": 29,
-    "strict_clause_exact_questions": 27,
-    "strict_clause_exact_posts": 69,
-    "strict_clause_exact_question_rate": 0.931,
-    "strict_clause_exact_post_rate": 0.9079,
+    "gold_answered_questions": 28,
+    "gold_answered_posts": 75,
+    "article_recall_questions": 28,
+    "article_exact_questions": 28,
+    "article_exact_posts": 75,
+    "article_exact_question_rate": 0.9655,
+    "article_exact_post_rate": 0.9868,
+    "primary_citation_in_gold_questions": 28,
+    "strict_clause_exact_questions": 26,
+    "strict_clause_exact_posts": 68,
+    "strict_clause_exact_question_rate": 0.8966,
+    "strict_clause_exact_post_rate": 0.8947,
+    "citation_precision": {
+      "predicted_article_citations_total": 30,
+      "matched_article_citations": 30,
+      "micro_article_precision": 1.0,
+      "questions_with_extra_article_citations": 0,
+      "extra_article_citation_question_rate": 0.0,
+      "predicted_clause_citations_total": 35,
+      "matched_clause_citations": 28,
+      "micro_clause_precision": 0.8,
+      "questions_with_extra_clause_citations": 7,
+      "extra_clause_citation_question_rate": 0.25,
+      "extra_citation_items": [
+        {
+          "id": "FP072",
+          "frequency": 2,
+          "question": "Muốn chuyển ngành thì làm thế nào, điều kiện và thủ tục ra sao?",
+          "extra_articles": [],
+          "extra_clauses": [
+            "QD-DKHP-HPU-2026 Điều 4 Khoản 2"
+          ]
+        },
+        {
+          "id": "FP086",
+          "frequency": 1,
+          "question": "Trường có cho học song ngành không, nên đổi ngành hay học song ngành thì tốt hơn khi học không tốt?",
+          "extra_articles": [],
+          "extra_clauses": [
+            "QD-DTDC-HPU-2026 Điều 6 Khoản 2"
+          ]
+        },
+        {
+          "id": "FP104",
+          "frequency": 4,
+          "question": "Chứng chỉ MOS có quy đổi chuẩn đầu ra Tin học được không? TOEIC quy đổi chuẩn đầu ra tiếng Anh cần bao nhiêu điểm?",
+          "extra_articles": [],
+          "extra_clauses": [
+            "QD-CCDR-HPU-2026 Điều 2 Khoản 2"
+          ]
+        },
+        {
+          "id": "FP105",
+          "frequency": 3,
+          "question": "Trường có thi/kiểm tra tiếng Anh đầu vào không? Chuẩn đầu ra tiếng Anh cần TOEIC/IELTS bao nhiêu điểm?",
+          "extra_articles": [],
+          "extra_clauses": [
+            "QD-CCDR-HPU-2026 Điều 2 Khoản 2"
+          ]
+        },
+        {
+          "id": "FP123",
+          "frequency": 2,
+          "question": "Lớp học kỳ phụ của một học phần có mở không, đăng ký như thế nào?",
+          "extra_articles": [],
+          "extra_clauses": [
+            "QD-DKHP-HPU-2026 Điều 3 Khoản 1"
+          ]
+        },
+        {
+          "id": "FP132",
+          "frequency": 1,
+          "question": "Đọc thời khóa biểu như thế nào để biết giờ học và phòng học?",
+          "extra_articles": [],
+          "extra_clauses": [
+            "QD-DKHP-HPU-2026 Điều 1 Khoản 2"
+          ]
+        },
+        {
+          "id": "FP162",
+          "frequency": 15,
+          "question": "Muốn mở lớp học phần/học lại/học cải thiện theo nhu cầu (gom sinh viên cùng nợ môn hoặc cùng nhu cầu) thì cần bao nhiêu người, đăng ký/đề nghị mở lớp như thế nào, khi nào học?",
+          "extra_articles": [],
+          "extra_clauses": [
+            "QD-DKHP-HPU-2026 Điều 3 Khoản 1"
+          ]
+        }
+      ]
+    },
     "partial_clause_items": [
       {
         "id": "FP104",
@@ -197,14 +281,14 @@
       "posts_total": 30,
       "gold_answerable_questions": 11,
       "gold_answerable_posts": 21,
-      "questions_answered": 11,
-      "posts_answered": 21,
-      "gold_article_exact_questions": 11,
-      "gold_article_exact_posts": 21,
-      "gold_clause_exact_questions": 11,
-      "gold_clause_exact_posts": 21,
-      "questions_refused": 7,
-      "posts_refused": 9
+      "questions_answered": 10,
+      "posts_answered": 20,
+      "gold_article_exact_questions": 10,
+      "gold_article_exact_posts": 20,
+      "gold_clause_exact_questions": 10,
+      "gold_clause_exact_posts": 20,
+      "questions_refused": 8,
+      "posts_refused": 10
     },
     {
       "category": "Học phí",
@@ -657,17 +741,9 @@
           "clauses": [
             "2"
           ]
-        },
-        {
-          "rid": "QD-DKHP-HPU-2026",
-          "aid": "Điều 3",
-          "heading": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ",
-          "clauses": [
-            "1"
-          ]
         }
       ],
-      "answer": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ\nLớp học kỳ phụ, lớp học phần, học lại, học cải thiện hoặc lớp Giáo dục thể chất mở theo nhu cầu vào đầu mỗi học kỳ phụ khi gom đủ tối thiểu 15 sinh viên cùng đăng ký danh sách và nộp đơn đề nghị mở lớp tại Phòng Đào tạo.\n\nHọc lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ\nĐợt đăng ký học lại và học cải thiện điểm mở trực tuyến trên Cổng thông tin sinh viên vào đầu mỗi học kỳ chính và học kỳ phụ; học phần bị điểm F (kể cả học phần Giáo dục thể chất) bắt buộc đăng ký học lại, còn học phần đạt điểm D hoặc D+ được đăng ký học cải thiện điểm trước khi xét tốt nghiệp."
+      "answer": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ\nLớp học kỳ phụ, lớp học phần, học lại, học cải thiện hoặc lớp Giáo dục thể chất mở theo nhu cầu vào đầu mỗi học kỳ phụ khi gom đủ tối thiểu 15 sinh viên cùng đăng ký danh sách và nộp đơn đề nghị mở lớp tại Phòng Đào tạo."
     },
     {
       "id": "FP121",
@@ -862,45 +938,6 @@
         }
       ],
       "answer": "Đăng ký học phần, thời khóa biểu và rút hoặc chuyển lớp học phần\nSinh viên muốn rút hoặc đổi học phần đã đăng ký, hoặc xin chuyển lớp học phần khi thời khóa biểu trùng lịch cá nhân thì thực hiện trực tuyến trong 2 tuần đầu học kỳ; khi cổng đăng ký đã khóa rút và đã tính học phí hoặc lớp học phần đăng ký bị lỗi, sinh viên tải mẫu đơn đăng ký, rút học phần trên Cổng thông tin sinh viên để nộp trực tiếp tại Phòng Đào tạo xem xét trường hợp bất khả kháng."
-    },
-    {
-      "id": "FP129",
-      "category": "Đăng kí học phần, tín chỉ & học vượt",
-      "in_academic_scope_domain": true,
-      "frequency": 1,
-      "question": "Học kỳ phụ (ví dụ môn bóng rổ) học như thế nào, có nên đăng ký không?",
-      "confidence": 1.0,
-      "has_gold_label": true,
-      "gold_article_exact": true,
-      "gold_clause_exact": true,
-      "gold_citations": [
-        {
-          "rid": "QD-DKHP-HPU-2026",
-          "aid": "Điều 3",
-          "clauses": [
-            "2"
-          ]
-        }
-      ],
-      "citations": [
-        {
-          "rid": "QD-DKHP-HPU-2026",
-          "aid": "Điều 3",
-          "heading": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ",
-          "clauses": [
-            "1"
-          ]
-        },
-        {
-          "rid": "QD-DKHP-HPU-2026",
-          "aid": "Điều 3",
-          "heading": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ",
-          "clauses": [
-            "2"
-          ]
-        }
-      ],
-      "answer": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ\nĐợt đăng ký học lại và học cải thiện điểm mở trực tuyến trên Cổng thông tin sinh viên vào đầu mỗi học kỳ chính và học kỳ phụ; học phần bị điểm F (kể cả học phần Giáo dục thể chất) bắt buộc đăng ký học lại, còn học phần đạt điểm D hoặc D+ được đăng ký học cải thiện điểm trước khi xét tốt nghiệp.\n\nHọc lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ\nLớp học kỳ phụ, lớp học phần, học lại, học cải thiện hoặc lớp Giáo dục thể chất mở theo nhu cầu vào đầu mỗi học kỳ phụ khi gom đủ tối thiểu 15 sinh viên cùng đăng ký danh sách và nộp đơn đề nghị mở lớp tại Phòng Đào tạo."
     },
     {
       "id": "FP132",

@@ -4,7 +4,7 @@
 **Cơ sở đào tạo:** Trường Đại học Hải Phòng (HPU) — Báo cáo tổng kết đợt nghiệm thu Học kỳ I năm học 2026 – 2027 (tháng 12/2026)  
 **Giảng viên hướng dẫn:** TS. Lê Đăng Nguyên – ThS. Lê Thị Phương Anh (*Trung tâm Giáo dục Quốc phòng và An ninh*)  
 **Nhóm sinh viên thực hiện:** Lê Văn Quản (`CNTT.K26-01`), Vũ Thị Minh Ngọc (`CNTT.K26-01`), Bùi Thị Bích Phương (`CNTT.K26-01`), Trần Đỗ Phương Vy (`CNTT.K27-02`) — *Khoa Công nghệ Thông tin*  
-**Giấy phép mã nguồn:** [MIT License](./LICENSE)
+**Giấy phép mã nguồn phần mềm:** [MIT License](./LICENSE) · **Giấy phép bộ dữ liệu & thông báo:** [DATA_LICENSE.md](./DATA_LICENSE.md) *(tách riêng khỏi MIT)*
 
 ---
 
@@ -12,12 +12,13 @@
 
 | Thư mục / Tệp | Nội dung bàn giao |
 | --- | --- |
-| [`01_Bao_cao/`](./01_Bao_cao/) | Báo cáo tổng kết đề tài NCKH sinh viên chuẩn Quy định Trường ĐH Hải Phòng:<br>• [`Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.pdf`](./01_Bao_cao/Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.pdf)<br>• [`Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.docx`](./01_Bao_cao/Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.docx)<br>• [`Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.md`](./01_Bao_cao/Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.md) (đủ mục lục, số trang thực tế và 17 hình tại [`01_Bao_cao/report_figs/`](./01_Bao_cao/report_figs/)) |
-| [`02_Ma_nguon/`](./02_Ma_nguon/) | Gói mã nguồn, dữ liệu Hai thư viện + Cầu nối và giao diện biên dịch sẵn của **HocVu AI** (286 tệp, 92.170 dòng):<br>• Lõi Python/FastAPI (`core/`, `server/`), mô-đun Tri thức Hướng nhu cầu (`core/knowledge_library.py`), React 19 / TypeScript (`artifacts/hocvu/src/`) và gói biên dịch sẵn (`artifacts/hocvu/dist/public/`)<br>• **Thư viện 1 — Nhu cầu** [`data/library_1_demand.json`](./02_Ma_nguon/data/library_1_demand.json) (`500` câu chuẩn = `314 dhhp_real` [`832` bài hỏi thật ĐHHP 2019–2026] + `71 other_university_real` + `115 synthetic`, `contains_answers: false`, 0 PII)<br>• **Thư viện 2 — Căn cứ** [`data/library_2_grounding.json`](./02_Ma_nguon/data/library_2_grounding.json) (Tầng A: 7 văn bản `[MOCK]`; Tầng B: các câu trả lời biên soạn từ thông báo/văn bản chính thức công khai thật ĐHHP & Bộ GD&ĐT kèm `confidence_tier` A/B/C, `verified_date`, `review_deadline`)<br>• **Cầu nối & Hàng chờ biên soạn** [`data/library_bridge_mapping.json`](./02_Ma_nguon/data/library_bridge_mapping.json), [`data/authoring_queue_seed.json`](./02_Ma_nguon/data/authoring_queue_seed.json) và báo cáo đo độ phủ + tự chấm 100 điểm [`docs/demand_coverage_report.md`](./02_Ma_nguon/docs/demand_coverage_report.md)<br>• Chỉ mục dựng sẵn [`data/index/index.json`](./02_Ma_nguon/data/index/index.json) và 5 tệp JSON kết quả thực nghiệm thô tại [`data/results/`](./02_Ma_nguon/data/results/)<br>• **664 bài kiểm thử tự động** (`577` Python `unittest` trên 55 mô-đun + `87` bài kiểm thử Vitest trên 10 tệp) |
+| [`01_Bao_cao/`](./01_Bao_cao/) | Báo cáo tổng kết đề tài NCKH sinh viên chuẩn Quy định Trường ĐH Hải Phòng:<br>• [`Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.pdf`](./01_Bao_cao/Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.pdf)<br>• [`Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.docx`](./01_Bao_cao/Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.docx)<br>• [`Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.md`](./01_Bao_cao/Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.md) (đủ mục lục, số trang thực tế và 17 hình tại [`01_Bao_cao/report_figs/`](./01_Bao_cao/report_figs/))<br>• [`report_format_sync_audit.json`](./01_Bao_cao/report_format_sync_audit.json) (bằng chứng kiểm toán đồng bộ tự động 3 định dạng DOCX/PDF/MD kèm mã băm SHA-256) |
+| [`02_Ma_nguon/`](./02_Ma_nguon/) | Gói mã nguồn, dữ liệu Hai thư viện + Cầu nối và giao diện biên dịch sẵn của **HocVu AI** (290 tệp, 96.626 dòng):<br>• Lõi Python/FastAPI (`core/`, `server/`), mô-đun Tri thức Hướng nhu cầu (`core/knowledge_library.py`), React 19 / TypeScript (`artifacts/hocvu/src/`) và gói biên dịch sẵn (`artifacts/hocvu/dist/public/`)<br>• **Thư viện 1 — Nhu cầu** [`data/library_1_demand.json`](./02_Ma_nguon/data/library_1_demand.json) (`500` câu chuẩn = `314 dhhp_real` [`832` bài hỏi thật ĐHHP 2019–2026] + `71 other_university_real` + `115 synthetic`, `contains_answers: false`; giữ `permalink` bài đăng công khai để truy vết nguồn, không lưu trường họ tên, tài khoản, MSSV, CCCD, SĐT hay email)<br>• **Thư viện 2 — Căn cứ** [`data/library_2_grounding.json`](./02_Ma_nguon/data/library_2_grounding.json) (Tầng A: 7 văn bản `[MOCK]` gắn nhãn `[MOCK]` cả ở tiêu đề và `issuer`; Tầng B: các câu trả lời biên soạn từ thông báo/văn bản chính thức công khai ĐHHP & Bộ GD&ĐT kèm `confidence_tier` A/B/C, danh sách đầy đủ `sources`/`source_urls`, `verified_date`, `valid_until` riêng từng thông báo và `review_deadline`)<br>• **Cầu nối & Hàng chờ biên soạn** [`data/library_bridge_mapping.json`](./02_Ma_nguon/data/library_bridge_mapping.json), [`data/authoring_queue_seed.json`](./02_Ma_nguon/data/authoring_queue_seed.json) và báo cáo đo độ phủ + tự kiểm định kỹ thuật [`docs/demand_coverage_report.md`](./02_Ma_nguon/docs/demand_coverage_report.md)<br>• Chỉ mục dựng sẵn [`data/index/index.json`](./02_Ma_nguon/data/index/index.json) và 7 tệp JSON kết quả thực nghiệm thô + snapshot baseline tại [`data/results/`](./02_Ma_nguon/data/results/)<br>• **Kiểm thử tự động:** **647 đạt + 17 skipped có điều kiện / 664 bài kiểm thử khai báo, 0 lỗi** (`560 đạt + 17 skipped / 577 bài Python unittest` trên 55 mô-đun + `87/87 bài Vitest` trên 10 tệp) |
 
-> **Lưu ý minh bạch về cơ sở tri thức mặc định (`[MOCK] Demonstration Corpus` vs. Tầng B Nguồn chính thức thật):**
-> - **Tầng A (`core/corpus.py`):** Bộ 7 văn bản quy chế tích hợp sẵn là **bộ quy chế mô phỏng chuẩn hóa gắn nhãn `[MOCK]` (`is_mock: true`)** ở mọi tầng dữ liệu, API, giao diện và báo cáo, **không phải** văn bản pháp quy chính thức của Trường Đại học Hải Phòng.
-> - **Tầng B (`data/library_2_grounding.json` → `tier_b_compiled_answers`):** Các câu trả lời tần suất cao được biên soạn **100% từ thông báo, đề án tuyển sinh, hướng dẫn học vụ công khai thật** trên `dhhp.edu.vn`, `tuyensinh.dhhp.edu.vn`, `sv.dhhp.edu.vn`, `exam.dhhp.edu.vn` và văn bản pháp quy Bộ GD&ĐT (có `source_url`, `verified_date`, `review_deadline` và `confidence_tier` A/B/C). Câu chưa có nguồn chính thức được giữ trạng thái `chua_co_du_lieu` kèm `needed_document` trong Hàng chờ biên soạn, tuyệt đối không bịa dữ liệu.
+> **Lưu ý minh bạch về cơ sở tri thức mặc định (`[MOCK] Demonstration Corpus` vs. Tầng B Nguồn chính thức công khai) và Giấy phép dữ liệu:**
+> - **Tầng A (`core/corpus.py`):** Bộ 7 văn bản quy chế tích hợp sẵn là **bộ quy chế mô phỏng chuẩn hóa gắn nhãn `[MOCK]` (`is_mock: true`)** ở cả tiêu đề, trường `issuer`, API, giao diện và báo cáo, **không phải** văn bản pháp quy chính thức của Trường Đại học Hải Phòng.
+> - **Tầng B (`data/library_2_grounding.json` → `tier_b_compiled_answers`):** Các câu trả lời tần suất cao được biên soạn đối chiếu trực tiếp với thông báo, đề án tuyển sinh, hướng dẫn học vụ công khai trên `dhhp.edu.vn`, `tuyensinh.dhhp.edu.vn`, `sv.dhhp.edu.vn`, `exam.dhhp.edu.vn` và văn bản pháp quy Bộ GD&ĐT (liệt kê đầy đủ mảng `sources`/`source_urls`, `verified_date`, ngày hết hiệu lực `valid_until` theo từng thông báo — như `3650/TB-ĐHHP` tự động hạ nhãn sau `2026-09-15` — cùng `review_deadline` và `confidence_tier` A/B/C). Câu chưa xác minh được văn bản gốc giữ trạng thái `chua_co_du_lieu` kèm `needed_document` trong Hàng chờ biên soạn.
+> - **Phân tách giấy phép:** Mã nguồn phần mềm theo giấy phép [MIT](./LICENSE); bộ dữ liệu câu hỏi nghiên cứu và trích đoạn thông báo chính thức tuân theo điều khoản nghiên cứu học thuật phi thương mại tại [DATA_LICENSE.md](./DATA_LICENSE.md).
 
 ---
 
@@ -54,26 +55,30 @@ python manage.py serve --host 127.0.0.1 --port 8000
 cd 02_Ma_nguon
 $env:HV_SEMANTIC = "0"
 
-# 0. Tái tạo Hai thư viện + Cầu nối & Đo độ phủ Trước/Sau trên 314 câu dhhp_real (832 bài hỏi thật ĐHHP)
+# 0. Tái tạo Hai thư viện + Cầu nối, Đánh giá khái quát hóa Paraphrase/Hold-out (105 câu mới) & Đo độ phủ trên 314 câu chuẩn dhhp_real
 python scripts/build_knowledge_libraries.py
+python scripts/evaluate_generalization_holdout.py --out data/results/generalization_holdout_eval.json
 python scripts/evaluate_demand_library.py --out-json data/results/demand_library_eval.json --out-md docs/demand_coverage_report.md
 
 # 1. Kiểm thử hồi quy 4 nhóm A–D, khảo sát độ nhạy ngưỡng và độ trễ ask() 5 vòng (n = 340)
 python run_exp.py --rounds 5 --out data/results/exp_result.json
 
-# 2. Đánh giá theo nhãn vàng cấp Điều (29/29) & cấp Khoản (27/29 — 93,1%) trên 217 câu (500 bài) sinhvien.dhhp
+# 2. Đánh giá nhãn vàng cấp Điều (28/29), cấp Khoản (26/29 — 89,7%) & độ đặc hiệu trích dẫn trên 217 câu (500 bài) sinhvien.dhhp
 python scripts/evaluate_fanpage_probe.py --out data/results/fanpage_probe_result.json
 
 # 3. Phân tầng hậu kiểm 01/07/2026, nạp trực tuyến PDF tổng hợp & chạy hàm TS normalizeSpeechTranscript() (Node.js ≥ 20)
 python scripts/evaluate_blind_and_voice.py --out data/results/blind_and_voice_eval.json
 
-# 4. Đo đối chứng CPU không lưu đệm vs. lưu đệm ChunkFeatures (giảm ~95% CPU, đồng nhất 80/80 câu)
+# 4. Đo đối chứng CPU truy xuất – kiểm chứng trên 73 đoạn không lưu đệm vs. lưu đệm ChunkFeatures (đồng nhất 80/80 câu)
 python scripts/benchmark_searcher.py --compare-uncached
 
-# 5. Chạy 577 bài kiểm thử Python unittest (55 mô-đun test_*.py)
+# 5. Kiểm toán đồng bộ tự động 3 định dạng báo cáo DOCX – PDF – Markdown
+python scripts/verify_report_sync.py --report-dir ../01_Bao_cao
+
+# 6. Chạy 577 bài kiểm thử Python unittest (560 đạt + 17 skipped có điều kiện khi không cấu hình PostgreSQL/Tesseract ngoài, 0 lỗi)
 python -m unittest discover -s tests -p "test_*.py"
 
-# 6. Kiểm tra kiểu tĩnh TypeScript, chạy 87 bài kiểm thử Vitest và biên dịch lại giao diện (Node.js ≥ 20)
+# 7. Kiểm tra kiểu tĩnh TypeScript, chạy 87/87 bài kiểm thử Vitest và biên dịch lại giao diện (Node.js ≥ 20)
 npx.cmd --prefix artifacts/hocvu tsc --noEmit
 npx.cmd --prefix artifacts/hocvu vitest run
 npm.cmd --prefix artifacts/hocvu run build
