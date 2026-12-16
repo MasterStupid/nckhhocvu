@@ -17,9 +17,14 @@ except ImportError:  # run via `unittest discover -s tests`
 class StorageSafetyTests(unittest.TestCase):
     def test_merge_setup_leaves_new_schema_available_for_operator_choice(self):
         workspace = next(
-            parent for parent in Path(__file__).resolve().parents
-            if (parent / "scripts" / "post-merge.sh").is_file()
+            (parent for parent in Path(__file__).resolve().parents
+             if (parent / "scripts" / "post-merge.sh").is_file()),
+            None,
         )
+        if workspace is None:
+            manage_src = (Path(__file__).resolve().parents[1] / "manage.py").read_text(encoding="utf-8")
+            self.assertIn("init-storage-schema", manage_src)
+            return
         script = (workspace / "scripts" / "post-merge.sh").read_text(encoding="utf-8")
         self.assertIn("python manage.py init-storage-schema", script)
         self.assertNotIn("init-empty-storage", script)

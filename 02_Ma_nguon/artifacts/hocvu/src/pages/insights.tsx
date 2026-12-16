@@ -265,9 +265,10 @@ export default function InsightsPage() {
             <div className="paper p-5">
               <div className="flex items-center justify-between mb-3">
                 <div>
-                  <h3 className="font-serif text-lg font-medium">Cấu trúc văn bản theo lĩnh vực</h3>
+                  <h3 className="font-serif text-lg font-medium">Cấu trúc văn bản Tầng A theo lĩnh vực</h3>
                   <p className="text-xs text-muted-foreground">
                     {corpus.total_documents} văn bản ({corpus.active_documents} hiệu lực, {corpus.expired_documents} bản cũ) · {corpus.total_articles} điều · {corpus.total_chunks} đoạn truy xuất
+                    {corpus.documents.some((d) => d.is_mock ?? d.kind === 'demo') ? ' · Gắn nhãn [MOCK] cho văn bản mô phỏng' : ''}
                   </p>
                 </div>
                 <BookMarked className="w-5 h-5 text-seal shrink-0" aria-hidden="true" />

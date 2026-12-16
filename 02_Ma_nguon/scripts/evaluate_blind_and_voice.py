@@ -280,7 +280,7 @@ def run_all(*, cutoff: str = "2026-07-01", ref_date: str = "2026-10-20") -> dict
         ]
         searcher = HybridSearcher(config)
         searcher.build(chunks)
-        engine = HocVuEngine(config, searcher)
+        engine = HocVuEngine(config, searcher, enable_tier_b=False)
 
         # 1. Phân tích hậu kiểm theo mốc xuất hiện first_seen (Post-hoc Chronological Split)
         dataset = json.loads((ROOT / "data" / "fanpage_sinhvien_dhhp.json").read_text(encoding="utf-8"))

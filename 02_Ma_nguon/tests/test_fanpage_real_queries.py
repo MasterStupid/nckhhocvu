@@ -42,7 +42,7 @@ class FanpageRealStudentQueriesTests(unittest.TestCase):
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.enterContext(patch("core.engine.SESSION_DB", root / "sessions.db"))
         self.enterContext(patch("core.engine.DOCS", root / "documents"))
-        self.engine = HocVuEngine(self.config, self.searcher)
+        self.engine = HocVuEngine(self.config, self.searcher, enable_tier_b=False)
 
     def ask(self, question: str):
         return self.engine.ask(

@@ -135,6 +135,29 @@ def build_notes(references: list[Reference], hits: list[RankedChunk]) -> list[di
     """Extract compact, source-derived context for the answer card."""
     notes: list[dict] = []
     seen: set[tuple[str, str]] = set()
+    for ref in references:
+        if getattr(ref, "grounding_layer", "") == "tier_b":
+            tier = getattr(ref, "confidence_tier", "B")
+            tier_desc = (
+                "Mức tin cậy A — Văn bản pháp quy có Điều/Khoản"
+                if tier == "A"
+                else f"Mức tin cậy {tier} — Thông báo/hướng dẫn chính thức của Trường"
+            )
+            if ("tier", tier_desc) not in seen:
+                notes.append({"icon": "document", "text": tier_desc})
+                seen.add(("tier", tier_desc))
+            v_date = getattr(ref, "verified_date", "")
+            r_dl = getattr(ref, "review_deadline", "")
+            if v_date and ("verified", v_date) not in seen:
+                dl_txt = f" · Hạn rà soát: {_display_date(r_dl)}" if r_dl else ""
+                notes.append({"icon": "calendar", "text": f"Kiểm chứng nguồn ngày {_display_date(v_date)}{dl_txt}"})
+                seen.add(("verified", v_date))
+        elif getattr(ref, "is_mock", False) and ("mock_warn", "mock") not in seen:
+            notes.append({
+                "icon": "scope",
+                "text": "Nguồn quy chế mô phỏng [MOCK] phục vụ kiểm thử kiến trúc điều khoản — chờ thay thế bằng văn bản chính thức của Trường ĐH Hải Phòng.",
+            })
+            seen.add(("mock_warn", "mock"))
     for chunk in _source_chunks(references, hits):
         if not chunk:
             continue

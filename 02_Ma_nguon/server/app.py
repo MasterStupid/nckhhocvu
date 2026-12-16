@@ -212,6 +212,7 @@ PUBLIC_CHAT_API = {
     ("GET", "/api/suggestions"),
     ("GET", "/api/system-overview"),
     ("GET", "/api/evaluation"),
+    ("GET", "/api/knowledge/stats"),
     ("POST", "/api/ask"),
     ("GET", "/api/history"),
     ("DELETE", "/api/history"),
@@ -436,9 +437,32 @@ def public_catalog():
     # The chat sidebar needs identity metadata, not upload filenames, extraction
     # details or repository administration fields.
     return [
-        {key: item.get(key, "") for key in ("rid", "title", "version")}
+        {
+            **{key: item.get(key, "") for key in ("rid", "title", "version")},
+            **({"is_mock": bool(item["is_mock"])} if "is_mock" in item else {}),
+        }
         for item in get_engine().list_documents()
     ]
+
+
+@app.get("/api/knowledge/stats", summary="Thống kê độ phủ hai thư viện tri thức tách theo nguồn gốc (provenance)")
+async def knowledge_stats(ref_date: Optional[str] = Query(None, description="Ngày kiểm tra hạn rà soát (YYYY-MM-DD)")):
+    return await run_in_threadpool(_call_engine, "knowledge_stats", ref_date)
+
+
+@app.get("/api/admin/authoring-queue", summary="Hàng chờ biên soạn xếp ưu tiên theo tần suất hỏi thật (chỉ quản trị)")
+async def admin_authoring_queue(
+    provenance: Optional[str] = Query(None, description="Lọc theo provenance (dhhp_real | runtime_live | other_university_real | synthetic)"),
+    include_mock_only: bool = Query(True, description="Bao gồm cả câu hiện mới chỉ có căn cứ [MOCK] chờ thay văn bản thật"),
+    ref_date: Optional[str] = Query(None, description="Ngày kiểm tra hạn rà soát (YYYY-MM-DD)"),
+):
+    return await run_in_threadpool(
+        _call_engine,
+        "authoring_queue",
+        provenance=provenance,
+        include_mock_only=include_mock_only,
+        ref_date=ref_date,
+    )
 
 
 @app.get("/api/admin/storage", summary="Trạng thái lưu trữ (chỉ quản trị)")

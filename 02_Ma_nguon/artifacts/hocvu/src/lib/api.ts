@@ -15,6 +15,12 @@ export interface Reference {
   clause_ids: string[];
   excerpt: string;
   version?: string;
+  confidence_tier?: string;
+  verified_date?: string;
+  review_deadline?: string;
+  source_url?: string;
+  is_mock?: boolean;
+  grounding_layer?: string;
 }
 export interface VerdictSegment { text: string; cites?: number[] }
 export interface Grounding { level: number; label: string; source_count: number }
@@ -25,6 +31,12 @@ export interface AnswerCard {
   notes?: CardNote[];
   suggestions?: string[];
   follow_ups?: string[];
+  grounding_layer?: string;
+  confidence_tier?: string;
+  verified_date?: string;
+  review_deadline?: string;
+  source_url?: string;
+  is_mock?: boolean;
   [key: string]: unknown;
 }
 export interface TopHit {
@@ -38,6 +50,13 @@ export interface TopHit {
 }
 export interface AskMetadata {
   grounded?: boolean;
+  grounding_layer?: string;
+  confidence_tier?: string | null;
+  verified_date?: string | null;
+  review_deadline?: string | null;
+  source_url?: string | null;
+  is_mock?: boolean;
+  tier_c_blocked?: boolean;
   ai_mode?: string;
   lexical_coverage?: number;
   retrieval_provider?: string;
@@ -109,6 +128,7 @@ export interface CatalogOverviewDoc {
   valid_until: string | null;
   active: boolean;
   kind: 'demo' | 'uploaded';
+  is_mock?: boolean;
   article_count: number;
   chunk_count: number;
 }
@@ -161,7 +181,7 @@ export interface EvaluationSummary {
   by_category: { category: string; total: number; correct: number; accuracy: number }[];
   notes: string[];
 }
-export interface CatalogItem { rid: string; title: string; version: string }
+export interface CatalogItem { rid: string; title: string; version: string; is_mock?: boolean }
 export interface SuggestionTopic { topic: string; questions: string[] }
 export interface DocumentItem {
   rid: string;
@@ -170,6 +190,7 @@ export interface DocumentItem {
   valid_from?: string;
   valid_until?: string | null;
   kind: 'demo' | 'uploaded' | string;
+  is_mock?: boolean;
   chunk_count?: number;
   id?: string;
   filename?: string;
@@ -190,6 +211,54 @@ export interface DeleteBatchResult { deleted: string[]; cleanup_pending?: string
 export interface ReindexResult { documents: number; chunks: number }
 export interface StorageStatus { backend?: string; persistent: boolean; document_revision?: unknown; [key: string]: unknown }
 export interface BackupResult { filename: string; documents?: number; turns?: number; persistent_copy: boolean; download_url?: string; path?: string }
+export interface AuthoringQueueItem {
+  question_id: string;
+  category: string;
+  question: string;
+  provenance: 'dhhp_real' | 'runtime_live' | 'other_university_real' | 'synthetic' | string;
+  frequency: number;
+  runtime_hits: number;
+  status: 'chua_co_du_lieu' | 'qua_han_ra_soat' | 'unverified_tier_c' | 'grounded_tier_a_mock' | string;
+  needed_document: string;
+  source_links_count?: number;
+  last_asked_at?: string | null;
+}
+export interface AuthoringQueueResponse {
+  ref_date: string;
+  total_queue_items: number;
+  dhhp_real_ungrounded_questions: number;
+  dhhp_real_ungrounded_posts: number;
+  dhhp_real_mock_only_questions: number;
+  dhhp_real_mock_only_posts: number;
+  runtime_live_questions: number;
+  items: AuthoringQueueItem[];
+}
+export interface KnowledgeProvenanceBucket {
+  provenance: string;
+  questions_total: number;
+  hpu_real_posts_total: number;
+  grounded_tier_b_real_questions: number;
+  grounded_tier_b_real_posts: number;
+  grounded_tier_a_mock_only_questions: number;
+  grounded_tier_a_mock_only_posts: number;
+  total_answered_two_tier_questions: number;
+  total_answered_two_tier_posts: number;
+  chua_co_du_lieu_questions: number;
+  chua_co_du_lieu_posts: number;
+  tier_b_real_question_rate: number;
+  tier_b_real_post_rate: number | null;
+  two_tier_question_rate: number;
+  two_tier_post_rate: number | null;
+}
+export interface KnowledgeStats {
+  ref_date: string;
+  measurement_note: string;
+  total_canonical_questions: number;
+  tier_b_entries_total: number;
+  tier_a_regulations_total: number;
+  headline_dhhp_real: KnowledgeProvenanceBucket;
+  by_provenance: Record<string, KnowledgeProvenanceBucket>;
+}
 
 /* ---------- Errors ---------- */
 export class ApiError extends Error {
@@ -336,6 +405,7 @@ export const api = {
   suggestions: (signal?: AbortSignal) => request<SuggestionTopic[]>('/api/suggestions', { signal }),
   systemOverview: (signal?: AbortSignal) => request<SystemOverview>('/api/system-overview', { signal }),
   evaluation: (signal?: AbortSignal) => request<EvaluationSummary>('/api/evaluation', { signal }),
+  knowledgeStats: (signal?: AbortSignal) => request<KnowledgeStats>('/api/knowledge/stats', { signal }),
 
   ask: (owner: string, body: AskRequest, signal?: AbortSignal) =>
     request<AskResponse>('/api/ask', { method: 'POST', json: body, owner, signal, fallback: 'Không nhận được câu trả lời.' }),
@@ -363,6 +433,8 @@ export const api = {
     request<DocumentItem>(`/api/documents/${enc(id)}/date`, { method: 'PATCH', json: { document_date }, token }),
   reindex: (token: string) => request<ReindexResult>('/api/documents/reindex', { method: 'POST', json: {}, token }),
   storage: (token: string, signal?: AbortSignal) => request<StorageStatus>('/api/admin/storage', { token, signal }),
+  authoringQueue: (token: string, signal?: AbortSignal) =>
+    request<AuthoringQueueResponse>('/api/admin/authoring-queue', { token, signal }),
   backup: (token: string) => request<BackupResult>('/api/admin/storage/backup', { method: 'POST', token }),
   backupBlob: (token: string, path: string) => requestBlob(path, { token }),
 };

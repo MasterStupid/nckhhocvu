@@ -14,8 +14,9 @@ from .documents import DocumentRepository
 from .document_overview import answer_overview, overview_card, overview_request
 from .generator import DECLINE_MSG, Generator
 from .index_version import index_fingerprint
+from .knowledge_library import KnowledgeLibrary, is_mock_regulation
 from .llm import GroundedLLM, LLMError
-from .models import Regulation, Response
+from .models import Reference, Regulation, Response
 from .question_focus import question_focus
 from .regulation_queries import answer_metadata
 from .searcher import HybridSearcher, StaleIndexError
@@ -73,10 +74,25 @@ def build_index(
     return (result, searcher) if return_searcher else result
 
 
+def _fmt_vn_date(iso_date: str) -> str:
+    parts = (iso_date or "").split("-")
+    return "/".join(reversed(parts)) if len(parts) == 3 else iso_date
+
+
 class HocVuEngine:
-    def __init__(self, config: AppConfig, searcher: HybridSearcher, *, documents=None):
+    def __init__(
+        self,
+        config: AppConfig,
+        searcher: HybridSearcher,
+        *,
+        documents=None,
+        enable_tier_b: bool = True,
+        knowledge: KnowledgeLibrary | None = None,
+    ):
         self.config = config
         self.searcher = searcher
+        self.enable_tier_b = enable_tier_b
+        self.knowledge = knowledge if knowledge is not None else KnowledgeLibrary()
         self.classifier = Classifier()
         self.generator = Generator(config)
         self.llm = GroundedLLM(config)
@@ -133,7 +149,17 @@ class HocVuEngine:
                     self.searcher = searcher
                     self._indexed_revision = repository.revision
 
-    def ask(self, question: str, session_id: str, ref_date: str | None = None, with_audio: bool = False, use_context: bool = True, use_ai: bool = False, record_session: bool = True) -> Response:
+    def ask(
+        self,
+        question: str,
+        session_id: str,
+        ref_date: str | None = None,
+        with_audio: bool = False,
+        use_context: bool = True,
+        use_ai: bool = False,
+        record_session: bool = True,
+        use_tier_b: bool | None = None,
+    ) -> Response:
         started = time.perf_counter()
         self._refresh_corpus()
         self.ensure_session_open(session_id)
@@ -150,7 +176,104 @@ class HocVuEngine:
         context_question = context_root = question
         unlinked = None
         repeated_follow_up = False
-        if not question:
+        tier_b_active = self.enable_tier_b if use_tier_b is None else bool(use_tier_b)
+        grounding_layer = "none"
+        confidence_tier = ""
+        verified_date = ""
+        review_deadline = ""
+        source_url = ""
+        is_mock_grounding = False
+        tier_c_blocked = False
+        tier_b_handled = False
+
+        if (
+            question
+            and intent == Intent.ACADEMIC_RULES
+            and tier_b_active
+            and not overview_request(question)
+            and not question_focus(question).kind.startswith("metadata_")
+            and not (use_context and is_contextual_follow_up(question) and is_context_dependent(question))
+            and not (use_context and is_conditional_follow_up(question))
+        ):
+            t_tb = time.perf_counter()
+            tb_res = self.knowledge.match_tier_b(question, ref_date=today_str)
+            if tb_res.outcome == "matched" and tb_res.entry is not None:
+                entry = tb_res.entry
+                retrieval_ms = (time.perf_counter() - t_tb) * 1000
+                t_gen = time.perf_counter()
+                aid_lbl = entry.statutory_clause or f"Thông báo chính thức (Mức {entry.confidence_tier})"
+                heading_lbl = (
+                    f"Mức tin cậy {entry.confidence_tier} · Kiểm chứng {_fmt_vn_date(entry.verified_date)}"
+                    f" · Hạn rà soát {_fmt_vn_date(entry.review_deadline)}"
+                )
+                references = [
+                    Reference(
+                        rid=entry.entry_id,
+                        reg_title=entry.source_title,
+                        aid=aid_lbl,
+                        art_heading=heading_lbl,
+                        clause_ids=[],
+                        excerpt=f"{entry.answer}\nNguồn tra cứu chính thức: {entry.source_url}",
+                        confidence_tier=entry.confidence_tier,
+                        verified_date=entry.verified_date,
+                        review_deadline=entry.review_deadline,
+                        source_url=entry.source_url,
+                        is_mock=False,
+                        grounding_layer="tier_b",
+                    )
+                ]
+                answer = entry.answer
+                confidence = tb_res.score
+                lexical_coverage = tb_res.score
+                grounding_layer = "tier_b"
+                confidence_tier = entry.confidence_tier
+                verified_date = entry.verified_date
+                review_deadline = entry.review_deadline
+                source_url = entry.source_url
+                is_mock_grounding = False
+                if use_ai:
+                    t_llm = time.perf_counter()
+                    try:
+                        answer = self.llm.rewrite(question, answer, references, hits=[])
+                        ai_status = "on"
+                    except LLMError as exc:
+                        ai_status = "fallback"
+                        reason = str(exc)
+                    llm_ms = (time.perf_counter() - t_llm) * 1000
+                generation_ms = max(0.0, (time.perf_counter() - t_gen) * 1000 - llm_ms)
+                tier_b_handled = True
+            elif tb_res.outcome == "expired" and tb_res.entry is not None:
+                entry = tb_res.entry
+                retrieval_ms = (time.perf_counter() - t_tb) * 1000
+                refused = True
+                reason = "Expired review deadline"
+                answer = (
+                    f"Câu trả lời đã biên soạn từ nguồn “{entry.source_title}” đã quá hạn rà soát định kỳ "
+                    f"(hạn rà soát: {_fmt_vn_date(entry.review_deadline)}, ngày tra cứu: {_fmt_vn_date(today_str)}). "
+                    "Hệ thống tự động hạ trạng thái xuống chưa kiểm chứng (qua_han_ra_soat), không trả lời như thông tin hiện hành "
+                    "và đã chuyển câu hỏi vào hàng chờ biên soạn để cập nhật văn bản mới nhất."
+                )
+                grounding_layer = "expired_tier_b"
+                confidence_tier = "UNVERIFIED_EXPIRED"
+                verified_date = entry.verified_date
+                review_deadline = entry.review_deadline
+                source_url = entry.source_url
+                tier_b_handled = True
+                if record_session and hasattr(self.session, "record_authoring_gap"):
+                    dq = self.knowledge.match_demand_question(question)
+                    self.session.record_authoring_gap(
+                        question,
+                        matched_question_id=dq.question_id if dq else "",
+                        category=dq.category if dq else entry.category,
+                        status="qua_han_ra_soat",
+                        needed_document=f"Cần rà soát, cập nhật lại nguồn đã quá hạn ({entry.review_deadline}): {entry.source_title}",
+                    )
+            elif tb_res.outcome == "blocked_tier_c":
+                tier_c_blocked = True
+
+        if tier_b_handled:
+            pass
+        elif not question:
             answer, refused, reason = "Bạn hãy nhập câu hỏi về quy chế đào tạo.", True, "Empty question"
         elif intent == Intent.GREETING:
             answer, confidence = "Chào bạn! Tôi hỗ trợ tra cứu quy chế đào tạo. Bạn có thể hỏi về tín chỉ, đăng ký học phần, bảo lưu, tốt nghiệp hoặc học vụ.", 1.0
@@ -409,6 +532,30 @@ class HocVuEngine:
                         if FOLLOW_UP_COMPLETE_NOTE.lower() not in answer.lower():
                             answer = f"{answer}\n\n{FOLLOW_UP_COMPLETE_NOTE}"
             generation_ms = max(0.0, (time.perf_counter() - t_gen) * 1000 - llm_ms)
+
+        if references and not refused and grounding_layer != "tier_b":
+            grounding_layer = "tier_a"
+            for ref in references:
+                mock_flag = is_mock_regulation(ref.rid)
+                ref.grounding_layer = "tier_a"
+                ref.is_mock = mock_flag
+                ref.confidence_tier = "MOCK" if mock_flag else "A"
+            is_mock_grounding = any(bool(r.is_mock) for r in references)
+            confidence_tier = "MOCK" if is_mock_grounding else "A"
+
+        if refused and question and intent == Intent.ACADEMIC_RULES and not tier_b_handled:
+            if tier_c_blocked:
+                reason = "Unverified community source (Tier C blocked)"
+            if record_session and hasattr(self.session, "record_authoring_gap"):
+                dq = self.knowledge.match_demand_question(question)
+                self.session.record_authoring_gap(
+                    question,
+                    matched_question_id=dq.question_id if dq else "",
+                    category=dq.category if dq else "",
+                    status="unverified_tier_c" if tier_c_blocked else "chua_co_du_lieu",
+                    needed_document="Cần kiểm chứng bằng thông báo/quy chế chính thức của Trường ĐH Hải Phòng",
+                )
+
         follow_ups = (
             build_follow_ups(question, references, self.searcher.chunks, self._qa_index)
             if references and not refused and intent == Intent.ACADEMIC_RULES and not overview_request(question)
@@ -427,7 +574,11 @@ class HocVuEngine:
             last_segment = card["verdict_segments"][-1]
             if last_segment.get("text") == FOLLOW_UP_COMPLETE_NOTE:
                 last_segment["cites"] = []
-        active_provider = "bm25" if hits and not using_semantic else self.searcher.provider
+        active_provider = (
+            "tier_b_verified"
+            if grounding_layer == "tier_b"
+            else ("bm25" if hits and not using_semantic else self.searcher.provider)
+        )
         top_hits = [
             {
                 "rid": hit.chunk.rid,
@@ -453,6 +604,13 @@ class HocVuEngine:
             timing=timing, session_id=session_id,
             metadata={
                 "grounded": bool(references),
+                "grounding_layer": grounding_layer,
+                "confidence_tier": confidence_tier or None,
+                "verified_date": verified_date or None,
+                "review_deadline": review_deadline or None,
+                "source_url": source_url or None,
+                "is_mock": is_mock_grounding,
+                "tier_c_blocked": tier_c_blocked,
                 "ai_mode": ai_status,
                 "lexical_coverage": round(lexical_coverage if 'lexical_coverage' in locals() else 0.0, 4),
                 "retrieval_provider": active_provider,
@@ -464,6 +622,16 @@ class HocVuEngine:
             },
             card=card,
         )
+        response.card["grounding_layer"] = grounding_layer
+        if confidence_tier:
+            response.card["confidence_tier"] = confidence_tier
+        if verified_date:
+            response.card["verified_date"] = verified_date
+        if review_deadline:
+            response.card["review_deadline"] = review_deadline
+        if source_url:
+            response.card["source_url"] = source_url
+        response.card["is_mock"] = is_mock_grounding
         if references and not refused:
             # Saved with the card so a restored answer shows how it was worded.
             response.card["answer_mode"] = ai_status
@@ -514,12 +682,16 @@ class HocVuEngine:
         chunk_counts = {}
         for chunk in self.searcher.chunks:
             chunk_counts[chunk.rid] = chunk_counts.get(chunk.rid, 0) + 1
-            docs.setdefault(chunk.rid, {"rid": chunk.rid, "title": chunk.reg_title, "version": chunk.version, "valid_from": chunk.valid_from, "valid_until": chunk.valid_until, "kind": "demo"})
+            docs.setdefault(chunk.rid, {
+                "rid": chunk.rid, "title": chunk.reg_title, "version": chunk.version,
+                "valid_from": chunk.valid_from, "valid_until": chunk.valid_until,
+                "kind": "demo", "is_mock": is_mock_regulation(chunk.rid),
+            })
         for rid, doc in docs.items():
             doc["chunk_count"] = chunk_counts.get(rid, 0)
         for item in self.documents.list():
             docs[item["rid"]] = {
-                **item, "kind": "uploaded",
+                **item, "kind": "uploaded", "is_mock": False,
                 "version": f"Quyết định {item['decision_number']}" if item.get("decision_number") else "Tải lên",
                 "valid_from": item.get("document_date") or item["uploaded_at"][:10],
                 "valid_until": None, "chunk_count": chunk_counts.get(item["rid"], 0),
@@ -639,6 +811,7 @@ class HocVuEngine:
                 "valid_until": valid_until,
                 "active": is_active,
                 "kind": "uploaded" if doc.get("kind") == "uploaded" else "demo",
+                "is_mock": bool(doc.get("is_mock", doc.get("kind") != "uploaded")),
                 "article_count": article_count,
                 "chunk_count": chunk_count,
             })
@@ -698,6 +871,7 @@ class HocVuEngine:
                 ref_date="2026-10-20",
                 use_context=False,
                 record_session=False,
+                use_tier_b=False,
             )
             latencies.append((time.perf_counter() - t0) * 1000)
             cat_bucket = by_category.setdefault(item.category, {"total": 0, "correct": 0})
@@ -765,3 +939,23 @@ class HocVuEngine:
 
     def history_status(self, session_id: str, *, owner: str | None = None) -> dict:
         return {"session_id": session_id, "closed": self.session.is_closed(session_id, owner=owner)}
+
+    def knowledge_stats(self, ref_date: str | None = None) -> dict:
+        """Public demand-library vs grounding-library coverage breakdown by provenance."""
+        return self.knowledge.coverage_summary(ref_date=ref_date or date.today().isoformat())
+
+    def authoring_queue(
+        self,
+        *,
+        provenance: str | None = None,
+        include_mock_only: bool = True,
+        ref_date: str | None = None,
+    ) -> dict:
+        """Return prioritized Authoring Queue (Library 1 gaps + live runtime unanswered queries)."""
+        runtime_rows = self.session.list_authoring_gaps() if hasattr(self.session, "list_authoring_gaps") else []
+        return self.knowledge.authoring_queue(
+            runtime_rows=runtime_rows,
+            provenance_filter=provenance or None,
+            include_mock_only=include_mock_only,
+            ref_date=ref_date or date.today().isoformat(),
+        )

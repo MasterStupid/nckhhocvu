@@ -59,7 +59,7 @@ def run_probe(*, semantic: bool = False, ref_date: str = "2026-10-20") -> dict:
         ]
         searcher = HybridSearcher(config)
         searcher.build(chunks)
-        engine = HocVuEngine(config, searcher)
+        engine = HocVuEngine(config, searcher, enable_tier_b=False)
 
         answered_items = []
         by_category: dict[str, dict] = {}

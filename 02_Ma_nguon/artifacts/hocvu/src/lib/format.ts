@@ -7,6 +7,8 @@ export function refusalLabel(reason?: string): string {
     'Insufficient grounded context': 'Nguồn hiện có chưa đủ rõ để kết luận cho câu hỏi này.',
     'Empty question': 'Bạn chưa nhập nội dung câu hỏi.',
     'Unsafe request': 'Câu hỏi không phù hợp với phạm vi tư vấn quy chế đào tạo.',
+    'Expired review deadline': 'Câu trả lời biên soạn đã quá hạn rà soát định kỳ, cần cập nhật lại nguồn chính thức.',
+    'Unverified community source (Tier C blocked)': 'Chỉ có thông tin cộng đồng chưa kiểm chứng (Mức C), hệ thống không dùng để trả lời trực tiếp.',
   };
   return reason ? labels[reason] || 'Chưa thể xác minh câu trả lời từ nguồn quy chế hiện có.' : '';
 }
@@ -47,6 +49,7 @@ export function formatDateTime(value: string | null | undefined): string {
 
 export const retrievalLabel = (p?: string) => {
   const key = String(p || '').toLowerCase();
+  if (key === 'tier_b_verified') return 'Tầng B (Nguồn chính thức đã kiểm chứng)';
   if (key === 'bm25+multilingual-e5' || key === 'hybrid') return 'Lai (BM25 + Multilingual-E5)';
   return ({ bm25: 'BM25 (từ khóa)', semantic: 'Ngữ nghĩa' } as Record<string, string>)[key] || p || 'Chưa rõ';
 };

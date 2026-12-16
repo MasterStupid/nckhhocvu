@@ -441,7 +441,8 @@ def build_corpus(seed: int = 42) -> List[Regulation]:
             valid_from=r_data["valid_from"],
             valid_until=r_data["valid_until"],
             issuer=r_data["issuer"],
-            articles=articles
+            articles=articles,
+            is_mock=True,
         ))
     
     return regulations

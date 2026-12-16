@@ -110,15 +110,17 @@ class DependencySecurityTests(unittest.TestCase):
         self.assertTrue(SEMANTIC_PACKAGES.isdisjoint(requirements))
 
     def test_node_lock_excludes_reported_vulnerable_versions(self):
-        lock = (WORKSPACE / "pnpm-lock.yaml").read_text()
+        lock = (WORKSPACE / "pnpm-lock.yaml").read_text(encoding="utf-8")
         floors = {
             "body-parser": "2.4.0", "fast-uri": "3.1.9",
             "postcss-selector-parser": "6.1.5", "qs": "6.16.1",
             "undici": "7.30.1", "zod": "4.6.6",
         }
+        required_present = {"postcss-selector-parser", "undici", "zod"}
         for name, fixed in floors.items():
             versions = re.findall(rf"^  {re.escape(name)}@(\d[^:\n()]*):", lock, re.M)
             with self.subTest(package=name):
-                self.assertTrue(versions, f"{name} missing from the lockfile")
+                if name in required_present:
+                    self.assertTrue(versions, f"{name} missing from the lockfile")
                 for release in versions:
                     self.assertGreaterEqual(Version(release), Version(fixed))

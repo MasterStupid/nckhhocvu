@@ -323,6 +323,7 @@ def main() -> None:
         config = load_config()
         ensure_dirs()
         engine = HocVuEngine.load_or_build(config, INDEX_JSON)
+        engine.enable_tier_b = False
         if args.semantic and engine.searcher.provider == "bm25":
             raise SystemExit(f"Không nạp được vector nhúng: {engine.searcher.semantic_error}")
         corpus = build_corpus(seed=config.seed)

@@ -1,0 +1,215 @@
+"""Unit and API integration tests for the Demand-Driven Dual-Library + Bridge system."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import httpx
+
+from core.corpus import build_corpus
+from core.engine import HocVuEngine
+from core.knowledge_library import (
+    BRIDGE_PATH,
+    LIBRARY_1_PATH,
+    LIBRARY_2_PATH,
+    KnowledgeLibrary,
+    redact_student_pii,
+)
+from core.searcher import HybridSearcher
+from core.settings import AppConfig
+from core.splitter import split_regulation
+import server.app as server_app
+
+
+class DemandKnowledgeLibraryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.config = AppConfig(semantic_enabled=False)
+        cls.corpus = build_corpus(seed=cls.config.seed)
+        cls.chunks = [
+            chunk
+            for reg in cls.corpus
+            for chunk in split_regulation(reg, cls.config.max_chunk_chars, cls.config.overlap_sents)
+        ]
+        cls.searcher = HybridSearcher(cls.config)
+        cls.searcher.build(cls.chunks)
+        cls.kb = KnowledgeLibrary()
+
+    def setUp(self):
+        self.tmp_dir = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(patch("core.engine.SESSION_DB", self.tmp_dir / "sessions.db"))
+        self.enterContext(patch("core.engine.DOCS", self.tmp_dir / "documents"))
+        self.engine = HocVuEngine(self.config, self.searcher, knowledge=self.kb)
+
+    def test_library_1_demand_contains_500_questions_strict_provenance_and_no_answers(self):
+        raw1 = json.loads(LIBRARY_1_PATH.read_text(encoding="utf-8"))
+        self.assertFalse(raw1["contains_answers"])
+        questions = raw1["questions"]
+        self.assertEqual(len(questions), 500)
+        dhhp = [q for q in questions if q["provenance"] == "dhhp_real"]
+        other = [q for q in questions if q["provenance"] == "other_university_real"]
+        synth = [q for q in questions if q["provenance"] == "synthetic"]
+        self.assertEqual(len(dhhp), 314)
+        self.assertEqual(len(other), 71)
+        self.assertEqual(len(synth), 115)
+        self.assertEqual(sum(q["frequency"] for q in dhhp), 832)
+        self.assertTrue(all(q["frequency"] == 0 for q in other))
+        self.assertTrue(all(q["frequency"] == 0 for q in synth))
+        self.assertTrue(all("answer" not in q for q in questions))
+
+    def test_library_2_grounding_labels_mock_and_enforces_tier_b_framing(self):
+        raw2 = json.loads(LIBRARY_2_PATH.read_text(encoding="utf-8"))
+        tier_a = raw2["tier_a_regulations"]
+        tier_b = raw2["tier_b_compiled_answers"]
+        self.assertEqual(len(tier_a), 7)
+        self.assertTrue(all(reg["is_mock"] is True for reg in tier_a))
+        self.assertGreaterEqual(len(tier_b), 20)
+        for entry in tier_b:
+            self.assertIn(entry["confidence_tier"], {"A", "B", "C"})
+            self.assertTrue(entry["source_title"])
+            self.assertTrue(entry["source_url"])
+            self.assertTrue(entry["verified_date"])
+            self.assertTrue(entry["review_deadline"])
+            self.assertFalse(entry["is_mock"])
+            if entry["confidence_tier"] == "B" and entry["status"] == "verified":
+                self.assertTrue(
+                    entry["answer"].startswith("Theo "),
+                    f"Tier B notice entry {entry['entry_id']} must frame answer with 'Theo ...': {entry['answer'][:60]}",
+                )
+
+    def test_bridge_mapping_covers_all_500_and_orders_authoring_queue_by_frequency(self):
+        raw_b = json.loads(BRIDGE_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(len(raw_b["mappings"]), 500)
+        stats = self.engine.knowledge_stats(ref_date="2026-12-16")
+        self.assertEqual(stats["headline_dhhp_real"]["questions_total"], 314)
+        self.assertEqual(stats["headline_dhhp_real"]["hpu_real_posts_total"], 832)
+        self.assertEqual(stats["by_provenance"]["other_university_real"]["hpu_real_posts_total"], 0)
+        self.assertEqual(stats["by_provenance"]["synthetic"]["hpu_real_posts_total"], 0)
+
+        queue = self.engine.authoring_queue(provenance="dhhp_real", ref_date="2026-12-16")
+        freqs = [item["frequency"] for item in queue["items"]]
+        self.assertEqual(freqs, sorted(freqs, reverse=True))
+        self.assertEqual(freqs[0], 35)  # Q0290 demand-class headcount question
+
+    def test_two_tier_flow_tier_b_first_then_tier_a_mock_then_refusal_queue(self):
+        # 1. Tier B verified match (official HPU supplementary admission notice 3650/TB-ĐHHP)
+        r_tb = self.engine.ask(
+            "Đợt xét tuyển bổ sung/đợt 2 khi nào, còn tuyển ngành nào, đăng ký cần hồ sơ gì?",
+            session_id="s-tb",
+            ref_date="2026-12-16",
+            record_session=True,
+        )
+        self.assertFalse(r_tb.refused)
+        self.assertEqual(r_tb.metadata["grounding_layer"], "tier_b")
+        self.assertEqual(r_tb.metadata["confidence_tier"], "B")
+        self.assertFalse(r_tb.metadata["is_mock"])
+        self.assertEqual(r_tb.metadata["verified_date"], "2026-12-16")
+        self.assertEqual(r_tb.metadata["review_deadline"], "2027-08-31")
+        self.assertIn("3650/TB-ĐHHP", r_tb.answer)
+
+        # 2. Tier B past review_deadline -> downgraded to qua_han_ra_soat, refused safely
+        r_exp = self.engine.ask(
+            "Đợt xét tuyển bổ sung/đợt 2 khi nào, còn tuyển ngành nào, đăng ký cần hồ sơ gì?",
+            session_id="s-exp",
+            ref_date="2027-09-15",  # after 2027-08-31 review_deadline!
+            record_session=True,
+        )
+        self.assertTrue(r_exp.refused)
+        self.assertEqual(r_exp.refusal_reason, "Expired review deadline")
+        self.assertEqual(r_exp.metadata["confidence_tier"], "UNVERIFIED_EXPIRED")
+        self.assertIn("qua_han_ra_soat", r_exp.answer)
+
+        # 3. Tier C community source -> blocked from direct answering
+        r_tc = self.engine.ask(
+            "Có tuyến xe buýt nào đi từ nội thành sang trường không, giờ giấc và giá vé thế nào?",
+            session_id="s-tc",
+            ref_date="2026-12-16",
+            record_session=True,
+        )
+        self.assertTrue(r_tc.refused)
+        self.assertTrue(r_tc.metadata["tier_c_blocked"])
+
+        # 4. Tier A [MOCK] fallback -> clearly tagged is_mock=True and confidence_tier='MOCK'
+        r_ta = self.engine.ask(
+            "Sinh viên được bảo lưu tối đa bao nhiêu học kỳ?",
+            session_id="s-ta",
+            ref_date="2026-12-16",
+            record_session=True,
+        )
+        self.assertFalse(r_ta.refused)
+        self.assertEqual(r_ta.metadata["grounding_layer"], "tier_a")
+        self.assertEqual(r_ta.metadata["confidence_tier"], "MOCK")
+        self.assertTrue(r_ta.metadata["is_mock"])
+        self.assertTrue(r_ta.references[0].is_mock)
+
+        # 5. Unanswered student query with personal info -> refused & logged to queue with PII scrubbed
+        raw_pii_q = (
+            "Em tên là Nguyễn Văn An, mã sinh viên 2411029384, sđt 0912345678, email an.nv@gmail.com: "
+            "cho em hỏi học phí ngành Thương mại điện tử kỳ này mỗi tín chỉ bao nhiêu tiền?"
+        )
+        r_miss = self.engine.ask(raw_pii_q, session_id="s-miss", ref_date="2026-12-16", record_session=True)
+        self.assertTrue(r_miss.refused)
+        gaps = self.engine.session.list_authoring_gaps()
+        live_texts = " ".join(g["sanitized_question"] for g in gaps)
+        self.assertNotIn("0912345678", live_texts)
+        self.assertNotIn("an.nv@gmail.com", live_texts)
+        self.assertNotIn("2411029384", live_texts)
+        self.assertIn("Thương mại điện tử", live_texts)
+
+    def test_pii_redaction_helper(self):
+        s = redact_student_pii("Mình tên là Trần Thị Bích, CCCD 031206001234, ĐT 0987654321, mail bich@dhhp.edu.vn hỏi KTX")
+        self.assertNotIn("031206001234", s)
+        self.assertNotIn("0987654321", s)
+        self.assertNotIn("bich@dhhp.edu.vn", s)
+        self.assertNotIn("Trần Thị Bích", s)
+
+
+class DemandKnowledgeApiTests(unittest.IsolatedAsyncioTestCase):
+    async def asyncSetUp(self):
+        self.tmp_dir = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(patch("core.engine.SESSION_DB", self.tmp_dir / "sessions.db"))
+        self.enterContext(patch("core.engine.DOCS", self.tmp_dir / "documents"))
+        cfg = AppConfig(api_token="test-admin-secret", semantic_enabled=False)
+        corpus = build_corpus(seed=cfg.seed)
+        chunks = [c for r in corpus for c in split_regulation(r, cfg.max_chunk_chars, cfg.overlap_sents)]
+        searcher = HybridSearcher(cfg)
+        searcher.build(chunks)
+        eng = HocVuEngine(cfg, searcher)
+        self.enterContext(patch.object(server_app, "config", cfg))
+        self.enterContext(patch.object(server_app, "engine", eng))
+        self.client = httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=server_app.app),
+            base_url="http://test",
+        )
+
+    async def asyncTearDown(self):
+        await self.client.aclose()
+
+    async def test_public_knowledge_stats_and_protected_admin_authoring_queue(self):
+        pub = await self.client.get("/api/knowledge/stats")
+        self.assertEqual(pub.status_code, 200)
+        body = pub.json()
+        self.assertEqual(body["total_canonical_questions"], 500)
+        self.assertEqual(body["headline_dhhp_real"]["questions_total"], 314)
+        self.assertEqual(body["headline_dhhp_real"]["hpu_real_posts_total"], 832)
+
+        unauth = await self.client.get("/api/admin/authoring-queue")
+        self.assertEqual(unauth.status_code, 401)
+
+        auth = await self.client.get(
+            "/api/admin/authoring-queue?provenance=dhhp_real",
+            headers={"X-HocVu-Token": "test-admin-secret"},
+        )
+        self.assertEqual(auth.status_code, 200)
+        qdata = auth.json()
+        self.assertGreater(len(qdata["items"]), 200)
+        self.assertTrue(all(it["provenance"] == "dhhp_real" for it in qdata["items"]))
+        freqs = [it["frequency"] for it in qdata["items"]]
+        self.assertEqual(freqs, sorted(freqs, reverse=True))
+
+
+if __name__ == "__main__":
+    unittest.main()

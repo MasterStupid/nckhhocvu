@@ -1,8 +1,8 @@
 import { useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
-  Activity, BookMarked, CalendarClock, Check, ChevronDown, Copy,
-  FileText, Loader2, Repeat2, ScanSearch, Sparkles, Square, Volume2,
+  Activity, BookMarked, CalendarClock, Check, ChevronDown, Copy, ExternalLink,
+  FileText, Loader2, Repeat2, ScanSearch, ShieldCheck, Sparkles, Square, Volume2,
 } from 'lucide-react';
 import { RichText } from '@/components/chat/rich-text';
 import { answerMarkdown, citeLabel, type Answer } from '@/hooks/use-chat';
@@ -224,16 +224,21 @@ export function AnswerCard({ answer, question, index, turnKey, onFollowUp, follo
   }
 
   if (answer.presentation === 'refusal') {
+    const expiredReview = answer.refusalReason === 'Expired review deadline';
     return (
       <div className="paper border-ochre/50 overflow-hidden bg-[repeating-linear-gradient(135deg,transparent_0_10px,hsl(var(--ochre)/.04)_10px_20px)]">
         <div className="px-5 py-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="kicker text-ochre">Không đủ căn cứ</span>
+            <span className="kicker text-ochre">
+              {expiredReview ? 'Quá hạn rà soát · Chưa kiểm chứng' : 'Không đủ căn cứ'}
+            </span>
             {answer.timing?.total_ms !== undefined && (
               <span className="font-mono text-[.68rem] text-muted-foreground">{formatLatency(answer.timing.total_ms)}</span>
             )}
           </div>
-          <h3 className="font-serif text-xl mt-1">Chưa tìm thấy quy định phù hợp</h3>
+          <h3 className="font-serif text-xl mt-1">
+            {expiredReview ? 'Thông tin đã quá hạn rà soát định kỳ' : 'Chưa tìm thấy quy định phù hợp'}
+          </h3>
           <div className="mt-2 text-[.95rem]"><RichText text={answer.text} /></div>
           {answer.refusalReason && <p className="text-xs text-muted-foreground mt-2">Lý do: {refusalLabel(answer.refusalReason)}</p>}
           <p className="text-sm text-muted-foreground mt-3">
@@ -257,11 +262,52 @@ export function AnswerCard({ answer, question, index, turnKey, onFollowUp, follo
 
   const segments = answer.card.verdict_segments?.length ? answer.card.verdict_segments : [{ text: answer.text, cites: [] }];
   const followUps = answer.card.follow_ups || [];
+  const primaryRef = refs[0];
+  const confTier = String(answer.card.confidence_tier || answer.metadata?.confidence_tier || primaryRef?.confidence_tier || '');
+  const isMock = Boolean(
+    answer.card.is_mock ?? answer.metadata?.is_mock ?? (refs.length > 0 && refs.some((r) => r.is_mock)),
+  );
+  const verifiedDate = String(answer.card.verified_date || answer.metadata?.verified_date || primaryRef?.verified_date || '');
+  const reviewDeadline = String(answer.card.review_deadline || answer.metadata?.review_deadline || primaryRef?.review_deadline || '');
+
   return (
     <div ref={root} className="paper overflow-hidden shadow-sm">
       <header className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b border-border bg-muted/40">
-        <div className="flex items-baseline gap-2.5 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap">
           <span className="kicker">Phiếu tra cứu · Số {String(index).padStart(2, '0')}</span>
+          {isMock || confTier === 'MOCK' ? (
+            <span
+              className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[.64rem] font-mono uppercase bg-ochre/15 text-ochre font-semibold"
+              data-testid="badge-confidence-tier"
+            >
+              [MOCK] Quy chế mô phỏng
+            </span>
+          ) : confTier === 'A' ? (
+            <span
+              className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[.64rem] font-mono bg-jade/12 text-jade font-semibold"
+              data-testid="badge-confidence-tier"
+            >
+              <ShieldCheck className="w-3 h-3" aria-hidden="true" />
+              Tin cậy A · Văn bản Điều/Khoản
+            </span>
+          ) : confTier === 'B' ? (
+            <span
+              className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[.64rem] font-mono bg-seal/12 text-seal font-semibold"
+              data-testid="badge-confidence-tier"
+            >
+              <ShieldCheck className="w-3 h-3" aria-hidden="true" />
+              Tin cậy B · Thông báo chính thức
+            </span>
+          ) : null}
+          {verifiedDate && (
+            <span
+              className="inline-flex items-center gap-1 rounded border border-border bg-paper px-1.5 py-0.5 text-[.64rem] font-mono text-muted-foreground"
+              data-testid="badge-verified-date"
+            >
+              Kiểm chứng {formatDate(verifiedDate)}
+              {reviewDeadline ? ` · Rà soát ${formatDate(reviewDeadline)}` : ''}
+            </span>
+          )}
           {answer.metadata?.context_used && (
             <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[.62rem] font-mono uppercase bg-jade/12 text-jade">
               Đa lượt
@@ -314,8 +360,38 @@ export function AnswerCard({ answer, question, index, turnKey, onFollowUp, follo
                 <li key={i} data-source={i + 1} tabIndex={-1}
                   className={cn('relative rounded-md border border-border bg-background/60 pl-12 pr-4 py-3', flash === i + 1 && 'source-flash')}>
                   <span className="absolute left-3 top-3 w-6 h-6 grid place-items-center rounded-sm bg-seal text-paper font-mono text-xs">{i + 1}</span>
-                  <p className="text-sm font-semibold">{citeLabel(r)}</p>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-sm font-semibold">{citeLabel(r)}</p>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {r.is_mock || r.confidence_tier === 'MOCK' ? (
+                        <span className="rounded bg-ochre/15 px-1.5 py-0.5 text-[.62rem] font-mono uppercase text-ochre font-semibold">
+                          [MOCK]
+                        </span>
+                      ) : r.confidence_tier ? (
+                        <span className="rounded bg-jade/12 px-1.5 py-0.5 text-[.62rem] font-mono text-jade font-semibold">
+                          Mức tin cậy {r.confidence_tier}
+                        </span>
+                      ) : null}
+                      {r.source_url && (
+                        <a
+                          href={r.source_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-seal hover:underline"
+                          data-testid={`link-source-url-${turnKey}-${i + 1}`}
+                        >
+                          Nguồn gốc <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
                   <p className="text-xs text-muted-foreground">{r.reg_title}{r.version ? ` · Bản ${r.version}` : ''}</p>
+                  {r.verified_date && (
+                    <p className="text-[.7rem] font-mono text-muted-foreground mt-0.5">
+                      Ngày kiểm chứng: {formatDate(r.verified_date)}
+                      {r.review_deadline ? ` · Hạn rà soát: ${formatDate(r.review_deadline)}` : ''}
+                    </p>
+                  )}
                   {r.art_heading && <p className="text-xs mt-1 italic font-serif">{r.art_heading}</p>}
                   <blockquote className="mt-2 text-[.85rem] leading-relaxed border-l-2 border-seal/40 pl-3 text-foreground/85 whitespace-pre-line">
                     <HighlightedExcerpt excerpt={r.excerpt} query={question} />

@@ -127,6 +127,19 @@ class SessionStore:
             """)
             cursor.execute("CREATE INDEX IF NOT EXISTS session_owner_idx ON session_owners(owner)")
             cursor.execute("CREATE INDEX IF NOT EXISTS turns_session_idx ON turns(session_id, id)")
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS runtime_authoring_queue (
+                    norm_key TEXT PRIMARY KEY NOT NULL,
+                    sanitized_question TEXT NOT NULL,
+                    matched_question_id TEXT NOT NULL DEFAULT '',
+                    category TEXT NOT NULL DEFAULT '',
+                    status TEXT NOT NULL DEFAULT 'chua_co_du_lieu',
+                    needed_document TEXT NOT NULL DEFAULT '',
+                    runtime_hits INTEGER NOT NULL DEFAULT 1,
+                    first_asked_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                    last_asked_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+                ) WITHOUT ROWID
+            """)
             conn.commit()
         except sqlite3.DatabaseError as exc:
             if _is_corrupt_sqlite(exc):
@@ -442,3 +455,57 @@ class SessionStore:
             tail = list(dict.fromkeys([*tail, question]))
             return " | ".join([root, *tail[-max(1, limit - 1):]]), root
         return question, ""
+
+    def record_authoring_gap(
+        self,
+        question: str,
+        *,
+        matched_question_id: str = "",
+        category: str = "",
+        status: str = "chua_co_du_lieu",
+        needed_document: str = "",
+    ) -> None:
+        """Persist an unanswered or review-expired student query with strict PII scrubbing."""
+        from .knowledge_library import _norm_question_key, redact_student_pii
+
+        sanitized = redact_student_pii(question)
+        norm_key = _norm_question_key(sanitized, keep_accents=True)
+        if not norm_key:
+            return
+        conn = self._connect()
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            conn.execute(
+                """
+                INSERT INTO runtime_authoring_queue (
+                    norm_key, sanitized_question, matched_question_id,
+                    category, status, needed_document, runtime_hits
+                ) VALUES (?, ?, ?, ?, ?, ?, 1)
+                ON CONFLICT(norm_key) DO UPDATE SET
+                    runtime_hits = runtime_authoring_queue.runtime_hits + 1,
+                    status = excluded.status,
+                    last_asked_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
+                """,
+                (norm_key, sanitized[:1000], matched_question_id, category, status, needed_document),
+            )
+            conn.commit()
+        finally:
+            conn.close()
+
+    def list_authoring_gaps(self) -> list[dict]:
+        """Return runtime unanswered student questions ordered by hit frequency descending."""
+        conn = self._connect()
+        conn.row_factory = sqlite3.Row
+        try:
+            rows = conn.execute(
+                """
+                SELECT norm_key, sanitized_question, matched_question_id,
+                       category, status, needed_document, runtime_hits,
+                       first_asked_at, last_asked_at
+                FROM runtime_authoring_queue
+                ORDER BY runtime_hits DESC, last_asked_at DESC
+                """
+            ).fetchall()
+            return [dict(r) for r in rows]
+        finally:
+            conn.close()

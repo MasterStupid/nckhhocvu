@@ -114,6 +114,11 @@ export default function LibraryPage() {
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="font-serif text-lg leading-snug">{d.title}</p>
+                    {(d.is_mock ?? meta?.is_mock ?? (meta ? meta.kind === 'demo' : false)) && (
+                      <span className="inline-flex items-center rounded px-1.5 py-0.5 text-[.64rem] font-mono uppercase tracking-wider bg-ochre/15 text-ochre font-semibold">
+                        [MOCK] Mô phỏng
+                      </span>
+                    )}
                     {meta && (
                       <span className={cn(
                         'inline-flex items-center rounded px-1.5 py-0.5 text-[.64rem] font-mono uppercase tracking-wider',

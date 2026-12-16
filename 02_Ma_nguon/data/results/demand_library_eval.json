@@ -1,0 +1,3247 @@
+{
+  "evaluation_title": "Đánh giá trước/sau Thư viện Kiến thức Hướng nhu cầu cho HocVu AI",
+  "generated_at": "2026-12-16",
+  "environment": {
+    "python": "3.14.8",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "engine_config": "FastAPI + BM25-only (HV_SEMANTIC=0, HV_LLM=local, lexical_coverage_floor=0.50)",
+    "ref_date": "2026-12-16"
+  },
+  "stages_on_314_dhhp_real": {
+    "stage0_keyword_gate_5_mock": {
+      "description": "Trước nâng cấp (5 văn bản [MOCK] gốc + cổng khớp từ khóa thuần túy, chưa có Tầng B)",
+      "measurement_conditions": {
+        "dataset": "314 câu hỏi chuẩn dhhp_real (832 bài hỏi thật trên group sinhvien.dhhp 2019–2026)",
+        "provenance_included": "dhhp_real ONLY (không trộn 71 other_university_real và 115 synthetic)",
+        "retrieval_mode": "BM25-only (HV_SEMANTIC=0, HV_LLM=local, lexical_coverage_floor=0.50)",
+        "ref_date": "2026-12-16",
+        "tier_b_enabled": false
+      },
+      "questions_total": 314,
+      "posts_total": 832,
+      "answered_total_questions": 25,
+      "on_topic_total_questions": 5,
+      "on_topic_total_posts": 6,
+      "on_topic_question_rate": 0.0159,
+      "on_topic_post_rate": 0.0072,
+      "on_topic_real_tier_b_questions": 0,
+      "on_topic_real_tier_b_posts": 0,
+      "on_topic_real_tier_b_question_rate": 0.0,
+      "on_topic_real_tier_b_post_rate": 0.0,
+      "on_topic_mock_tier_a_questions": 5,
+      "on_topic_mock_tier_a_posts": 6,
+      "on_topic_mock_tier_a_question_rate": 0.0159,
+      "on_topic_mock_tier_a_post_rate": 0.0072,
+      "off_topic_questions": 20,
+      "off_topic_posts": 38,
+      "off_topic_rate_over_all_questions": 0.0637,
+      "off_topic_rate_over_answered": 0.8,
+      "correct_refusal_questions": 289,
+      "correct_refusal_posts": 788,
+      "correct_refusal_rate_over_all_questions": 0.9204,
+      "correct_refusal_rate_over_ungrounded": 0.9353,
+      "missed_answerable_questions": 0,
+      "avg_latency_ms": 95.55,
+      "median_latency_ms": 78.18,
+      "off_topic_examples": [
+        {
+          "question_id": "Q0086",
+          "frequency": 1,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Điểm bằng đúng điểm chuẩn thì có phải xét tiêu chí phụ không?",
+          "wrong_citations": [
+            {
+              "rid": "QD-RLSV-HPU-2026",
+              "aid": "Điều 2",
+              "heading": "Thang điểm và tiêu chí"
+            }
+          ],
+          "answer_preview": "Thang điểm và tiêu chí\nÝ thức học tập và chuyên cần: Tối đa 30 điểm. Cộng 3 điểm nếu có chứng chỉ ngoại ngữ vượt chuẩn."
+        },
+        {
+          "question_id": "Q0148",
+          "frequency": 9,
+          "category": "Ngành, chuyển ngành & song ngành",
+          "question": "Ngành Ngôn ngữ Trung của trường học như thế nào?",
+          "wrong_citations": [
+            {
+              "rid": "QD-DTDC-HPU-2026",
+              "aid": "Điều 6",
+              "heading": "Học cùng lúc hai chương trình (Song ngành)"
+            },
+            {
+              "rid": "QD-DTDC-HPU-2026",
+              "aid": "Điều 2",
+              "heading": "Điều kiện học ngoại ngữ đại cương"
+            }
+          ],
+          "answer_preview": "Học cùng lúc hai chương trình (Song ngành)\nSinh viên được đăng ký học song ngành khi điểm trung bình tích lũy đạt từ 2.8 trở lên và tín chỉ tích lũy đạt từ 30 tín chỉ.\n\nĐiều kiện h"
+        },
+        {
+          "question_id": "Q0153",
+          "frequency": 3,
+          "category": "Ngành, chuyển ngành & song ngành",
+          "question": "Ngành Ngôn ngữ Anh của trường học như thế nào?",
+          "wrong_citations": [
+            {
+              "rid": "QD-DTDC-HPU-2026",
+              "aid": "Điều 2",
+              "heading": "Điều kiện học ngoại ngữ đại cương"
+            }
+          ],
+          "answer_preview": "Điều kiện học ngoại ngữ đại cương\nSinh viên phải đạt tối thiểu 450 điểm TOEIC nội bộ để được đăng ký các học phần tiếng Anh chuyên ngành."
+        },
+        {
+          "question_id": "Q0163",
+          "frequency": 2,
+          "category": "Ngành, chuyển ngành & song ngành",
+          "question": "Ngành Quản trị kinh doanh của trường học như thế nào, có nên học chuyên ngành Marketing không?",
+          "wrong_citations": [
+            {
+              "rid": "QD-HBHT-HPU-2026",
+              "aid": "Điều 4",
+              "heading": "Quỹ học bổng doanh nghiệp"
+            }
+          ],
+          "answer_preview": "Quỹ học bổng doanh nghiệp\nMỗi năm học, HPU cung cấp ít nhất 50 suất học bổng doanh nghiệp trị giá 10 triệu đồng/suất cho sinh viên ngành kỹ thuật và công nghệ."
+        },
+        {
+          "question_id": "Q0166",
+          "frequency": 1,
+          "category": "Ngành, chuyển ngành & song ngành",
+          "question": "Các ngành công nghệ của trường học như thế nào?",
+          "wrong_citations": [
+            {
+              "rid": "QD-HBHT-HPU-2026",
+              "aid": "Điều 4",
+              "heading": "Quỹ học bổng doanh nghiệp"
+            }
+          ],
+          "answer_preview": "Quỹ học bổng doanh nghiệp\nMỗi năm học, HPU cung cấp ít nhất 50 suất học bổng doanh nghiệp trị giá 10 triệu đồng/suất cho sinh viên ngành kỹ thuật và công nghệ."
+        },
+        {
+          "question_id": "Q0181",
+          "frequency": 1,
+          "category": "Ngành, chuyển ngành & song ngành",
+          "question": "Ngành Quản lý marketing của trường học như thế nào, xin review thực tế?",
+          "wrong_citations": [
+            {
+              "rid": "QD-DTDC-HPU-2026",
+              "aid": "Điều 6",
+              "heading": "Học cùng lúc hai chương trình (Song ngành)"
+            }
+          ],
+          "answer_preview": "Học cùng lúc hai chương trình (Song ngành)\nSinh viên học song ngành đóng học phí theo số tín chỉ thực tế đăng ký cộng thêm phụ phí quản lý 15%."
+        },
+        {
+          "question_id": "Q0189",
+          "frequency": 1,
+          "category": "Ngành, chuyển ngành & song ngành",
+          "question": "Ngành Điện công nghiệp và dân dụng của trường học như thế nào?",
+          "wrong_citations": [
+            {
+              "rid": "QD-HBHT-HPU-2026",
+              "aid": "Điều 4",
+              "heading": "Quỹ học bổng doanh nghiệp"
+            }
+          ],
+          "answer_preview": "Quỹ học bổng doanh nghiệp\nMỗi năm học, HPU cung cấp ít nhất 50 suất học bổng doanh nghiệp trị giá 10 triệu đồng/suất cho sinh viên ngành kỹ thuật và công nghệ."
+        },
+        {
+          "question_id": "Q0191",
+          "frequency": 1,
+          "category": "Ngành, chuyển ngành & song ngành",
+          "question": "Nên học ngành Văn học hay Kế toán doanh nghiệp của trường?",
+          "wrong_citations": [
+            {
+              "rid": "QD-HBHT-HPU-2026",
+              "aid": "Điều 4",
+              "heading": "Quỹ học bổng doanh nghiệp"
+            }
+          ],
+          "answer_preview": "Quỹ học bổng doanh nghiệp\nMỗi năm học, HPU cung cấp ít nhất 50 suất học bổng doanh nghiệp trị giá 10 triệu đồng/suất cho sinh viên ngành kỹ thuật và công nghệ."
+        },
+        {
+          "question_id": "Q0192",
+          "frequency": 1,
+          "category": "Ngành, chuyển ngành & song ngành",
+          "question": "Nên học ngành Điện cơ hay Công nghệ thông tin?",
+          "wrong_citations": [
+            {
+              "rid": "QD-HBHT-HPU-2026",
+              "aid": "Điều 6",
+              "heading": "Công bố danh sách học bổng theo kỳ"
+            },
+            {
+              "rid": "QD-HBHT-HPU-2026",
+              "aid": "Điều 4",
+              "heading": "Quỹ học bổng doanh nghiệp"
+            }
+          ],
+          "answer_preview": "Công bố danh sách học bổng theo kỳ\nDanh sách học bổng theo kỳ của từng khoa công bố công khai tại chuyên mục Học bổng trên trang Cổng thông tin sinh viên.\n\nQuỹ học bổng doanh nghiệ"
+        },
+        {
+          "question_id": "Q0193",
+          "frequency": 1,
+          "category": "Ngành, chuyển ngành & song ngành",
+          "question": "Trường có bỏ ngành Việt Nam học không?",
+          "wrong_citations": [
+            {
+              "rid": "QD-TTTN-HPU-2026",
+              "aid": "Điều 4",
+              "heading": "Điều kiện xét tốt nghiệp"
+            }
+          ],
+          "answer_preview": "Điều kiện xét tốt nghiệp\nCó chứng chỉ Tiếng Anh tương đương bậc 3/6 Khung năng lực ngoại ngữ Việt Nam và chứng chỉ Tin học cơ bản."
+        },
+        {
+          "question_id": "Q0222",
+          "frequency": 1,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Hiện tại có đăng ký thi chuẩn đầu ra được không, đăng ký như thế nào?",
+          "wrong_citations": [
+            {
+              "rid": "QD-HBHT-HPU-2026",
+              "aid": "Điều 2",
+              "heading": "Tiêu chuẩn và mức xét HBKKHT"
+            }
+          ],
+          "answer_preview": "Tiêu chuẩn và mức xét HBKKHT\nChỉ xét sinh viên đăng ký tối thiểu 15 tín chỉ trong học kỳ xét (không tính học kỳ cuối)."
+        },
+        {
+          "question_id": "Q0224",
+          "frequency": 1,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Kiểm tra thông tin chứng chỉ trên trang sinh viên thì xem ở mục nào?",
+          "wrong_citations": [
+            {
+              "rid": "QD-HBHT-HPU-2026",
+              "aid": "Điều 6",
+              "heading": "Công bố danh sách học bổng theo kỳ"
+            }
+          ],
+          "answer_preview": "Công bố danh sách học bổng theo kỳ\nDanh sách học bổng theo kỳ của từng khoa công bố công khai tại chuyên mục Học bổng trên trang Cổng thông tin sinh viên."
+        },
+        {
+          "question_id": "Q0250",
+          "frequency": 3,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Các học phần trong từng học kỳ sinh viên phải tự đăng ký phải không?",
+          "wrong_citations": [
+            {
+              "rid": "QD-DTDC-HPU-2026",
+              "aid": "Điều 4",
+              "heading": "Thi lại và học lại"
+            }
+          ],
+          "answer_preview": "Thi lại và học lại\nSinh viên có điểm học phần dưới 4.0 (thang điểm 10) phải đăng ký học lại học phần đó."
+        },
+        {
+          "question_id": "Q0258",
+          "frequency": 1,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Học kỳ phụ (ví dụ môn bóng rổ) học như thế nào, có nên đăng ký không?",
+          "wrong_citations": [
+            {
+              "rid": "QD-HBHT-HPU-2026",
+              "aid": "Điều 2",
+              "heading": "Tiêu chuẩn và mức xét HBKKHT"
+            }
+          ],
+          "answer_preview": "Tiêu chuẩn và mức xét HBKKHT\nChỉ xét sinh viên đăng ký tối thiểu 15 tín chỉ trong học kỳ xét (không tính học kỳ cuối)."
+        },
+        {
+          "question_id": "Q0262",
+          "frequency": 1,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Một môn học trong chương trình được học ở học kỳ 1 hay học kỳ 2?",
+          "wrong_citations": [
+            {
+              "rid": "QD-DTDC-HPU-2026",
+              "aid": "Điều 6",
+              "heading": "Học cùng lúc hai chương trình (Song ngành)"
+            },
+            {
+              "rid": "QD-DTDC-HPU-2026",
+              "aid": "Điều 7",
+              "heading": "Cảnh báo học vụ"
+            }
+          ],
+          "answer_preview": "Học cùng lúc hai chương trình (Song ngành)\nSinh viên được đăng ký học song ngành khi điểm trung bình tích lũy đạt từ 2.8 trở lên và tín chỉ tích lũy đạt từ 30 tín chỉ.\n\nCảnh báo họ"
+        },
+        {
+          "question_id": "Q0330",
+          "frequency": 1,
+          "category": "Ký túc xá & đời sống",
+          "question": "Đã đăng ký ở ký túc xá rồi nhưng không muốn ở nữa thì hủy đăng ký như thế nào?",
+          "wrong_citations": [
+            {
+              "rid": "QD-RLSV-HPU-2026",
+              "aid": "Điều 5",
+              "heading": "Khen thưởng"
+            }
+          ],
+          "answer_preview": "Khen thưởng\nSinh viên xếp loại rèn luyện Xuất sắc và Tốt được cộng điểm ưu tiên khi đăng ký ở Ký túc xá."
+        },
+        {
+          "question_id": "Q0332",
+          "frequency": 1,
+          "category": "Ký túc xá & đời sống",
+          "question": "Đăng ký ký túc xá chỉ để ngủ trưa có được không?",
+          "wrong_citations": [
+            {
+              "rid": "QD-RLSV-HPU-2026",
+              "aid": "Điều 5",
+              "heading": "Khen thưởng"
+            }
+          ],
+          "answer_preview": "Khen thưởng\nSinh viên xếp loại rèn luyện Xuất sắc và Tốt được cộng điểm ưu tiên khi đăng ký ở Ký túc xá."
+        },
+        {
+          "question_id": "Q0404",
+          "frequency": 1,
+          "category": "Học phí",
+          "question": "Sinh viên sư phạm của trường có được miễn học phí và nhận trợ cấp của nhà nước không?",
+          "wrong_citations": [
+            {
+              "rid": "QD-HBHT-HPU-2026",
+              "aid": "Điều 3",
+              "heading": "Hỗ trợ sinh viên khó khăn"
+            }
+          ],
+          "answer_preview": "Hỗ trợ sinh viên khó khăn\nSinh viên thuộc hộ nghèo theo quy định của Nhà nước được giảm 50% học phí và nhận trợ cấp sinh hoạt 500,000 VNĐ/tháng."
+        },
+        {
+          "question_id": "Q0424",
+          "frequency": 6,
+          "category": "Thi & phúc khảo",
+          "question": "Thi học phần được mang tài liệu gì vào phòng thi?",
+          "wrong_citations": [
+            {
+              "rid": "QD-RLSV-HPU-2026",
+              "aid": "Điều 6",
+              "heading": "Kỷ luật sinh viên"
+            }
+          ],
+          "answer_preview": "Kỷ luật sinh viên\nSinh viên gian lận trong thi cử (mang tài liệu, quay cóp) bị đình chỉ học tập 1 năm và nhận 0 ĐRL cho học kỳ đó."
+        },
+        {
+          "question_id": "Q0475",
+          "frequency": 1,
+          "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+          "question": "Đi thực tập có đổi sang trường/địa điểm thực tập khác được không?",
+          "wrong_citations": [
+            {
+              "rid": "QD-TTTN-HPU-2026",
+              "aid": "Điều 1",
+              "heading": "Điều kiện đi thực tập"
+            }
+          ],
+          "answer_preview": "Điều kiện đi thực tập\nSinh viên không được nợ quá 2 học phần bắt buộc thuộc khối kiến thức chuyên ngành tại thời điểm đăng ký."
+        }
+      ],
+      "answered_examples": [
+        {
+          "question_id": "Q0194",
+          "frequency": 1,
+          "category": "Ngành, chuyển ngành & song ngành",
+          "question": "Trường có cho học song ngành không, nên đổi ngành hay học song ngành thì tốt hơn khi học không tốt?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DTDC-HPU-2026",
+              "aid": "Điều 6",
+              "clauses": [
+                "2"
+              ]
+            },
+            {
+              "rid": "QD-DTDC-HPU-2026",
+              "aid": "Điều 6",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0293",
+          "frequency": 1,
+          "category": "Học lại, nợ môn & cải thiện điểm",
+          "question": "Học phần bị điểm F thì có bắt buộc đăng ký học lại không?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DTDC-HPU-2026",
+              "aid": "Điều 4",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0474",
+          "frequency": 1,
+          "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+          "question": "Trượt/học lại quá 5% tổng số tín chỉ có bị hạ xếp loại bằng tốt nghiệp không?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-TTTN-HPU-2026",
+              "aid": "Điều 5",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0476",
+          "frequency": 1,
+          "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+          "question": "Điểm tốt nghiệp được tính như thế nào để xét xếp loại bằng (xuất sắc, giỏi, khá)?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-TTTN-HPU-2026",
+              "aid": "Điều 5",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0488",
+          "frequency": 2,
+          "category": "Học bổng & hỗ trợ",
+          "question": "Danh sách học bổng theo kỳ của khoa xem ở đâu?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-HBHT-HPU-2026",
+              "aid": "Điều 6",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "stage1_pre_relevance_7_mock": {
+      "description": "Trước khi sửa cổng liên quan câu trả lời (7 văn bản [MOCK] + lọc từ khóa cơ bản, chưa có Tầng B)",
+      "measurement_conditions": {
+        "dataset": "314 câu hỏi chuẩn dhhp_real (832 bài hỏi thật trên group sinhvien.dhhp 2019–2026)",
+        "provenance_included": "dhhp_real ONLY (không trộn 71 other_university_real và 115 synthetic)",
+        "retrieval_mode": "BM25-only (HV_SEMANTIC=0, HV_LLM=local, lexical_coverage_floor=0.50)",
+        "ref_date": "2026-12-16",
+        "tier_b_enabled": false
+      },
+      "questions_total": 314,
+      "posts_total": 832,
+      "answered_total_questions": 38,
+      "on_topic_total_questions": 28,
+      "on_topic_total_posts": 129,
+      "on_topic_question_rate": 0.0892,
+      "on_topic_post_rate": 0.155,
+      "on_topic_real_tier_b_questions": 0,
+      "on_topic_real_tier_b_posts": 0,
+      "on_topic_real_tier_b_question_rate": 0.0,
+      "on_topic_real_tier_b_post_rate": 0.0,
+      "on_topic_mock_tier_a_questions": 28,
+      "on_topic_mock_tier_a_posts": 129,
+      "on_topic_mock_tier_a_question_rate": 0.0892,
+      "on_topic_mock_tier_a_post_rate": 0.155,
+      "off_topic_questions": 10,
+      "off_topic_posts": 14,
+      "off_topic_rate_over_all_questions": 0.0318,
+      "off_topic_rate_over_answered": 0.2632,
+      "correct_refusal_questions": 276,
+      "correct_refusal_posts": 689,
+      "correct_refusal_rate_over_all_questions": 0.879,
+      "correct_refusal_rate_over_ungrounded": 0.965,
+      "missed_answerable_questions": 0,
+      "avg_latency_ms": 97.04,
+      "median_latency_ms": 77.93,
+      "off_topic_examples": [
+        {
+          "question_id": "Q0159",
+          "frequency": 3,
+          "category": "Ngành, chuyển ngành & song ngành",
+          "question": "Đăng ký một ngành/chuyên ngành nhưng bị xếp sang ngành/chuyên ngành khác thì làm thế nào để chuyển về đúng ngành đã đăng ký?",
+          "wrong_citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 1",
+              "heading": "Kiểm tra tiếng Anh đầu vào đối với tân sinh viên"
+            }
+          ],
+          "answer_preview": "Kiểm tra tiếng Anh đầu vào đối với tân sinh viên\nĐầu khóa học, tân sinh viên các ngành không chuyên tiếng Anh dự thi kiểm tra tiếng Anh đầu vào theo lịch từng khoa (bài thi trắc ng"
+        },
+        {
+          "question_id": "Q0171",
+          "frequency": 1,
+          "category": "Ngành, chuyển ngành & song ngành",
+          "question": "Học ngành Việt Nam học có được đi thực tập du lịch ở nước ngoài không?",
+          "wrong_citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 1",
+              "heading": "Kiểm tra tiếng Anh đầu vào đối với tân sinh viên"
+            }
+          ],
+          "answer_preview": "Kiểm tra tiếng Anh đầu vào đối với tân sinh viên\nĐầu khóa học, tân sinh viên các ngành không chuyên tiếng Anh dự thi kiểm tra tiếng Anh đầu vào theo lịch từng khoa (bài thi trắc ng"
+        },
+        {
+          "question_id": "Q0219",
+          "frequency": 2,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Chứng chỉ ICDL có được quy đổi để miễn học, miễn thi học phần Tin học không, thủ tục và kinh nghiệm thi như thế nào?",
+          "wrong_citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 2",
+              "heading": "Chuẩn đầu ra tiếng Anh và xét duyệt chứng chỉ ngoại ngữ"
+            }
+          ],
+          "answer_preview": "Chuẩn đầu ra tiếng Anh và xét duyệt chứng chỉ ngoại ngữ\nSinh viên có chứng chỉ ngoại ngữ hợp lệ (IELTS, VSTEP, TOEIC còn thời hạn 24 tháng) nộp hồ sơ đăng ký xét duyệt quy đổi, miễ"
+        },
+        {
+          "question_id": "Q0220",
+          "frequency": 2,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Gom sinh viên học cùng lớp Tin học và tiếng Anh chuẩn đầu ra để mở lớp như thế nào, cần bao nhiêu người?",
+          "wrong_citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 1",
+              "heading": "Kiểm tra tiếng Anh đầu vào đối với tân sinh viên"
+            },
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 2",
+              "heading": "Chuẩn đầu ra tiếng Anh và xét duyệt chứng chỉ ngoại ngữ"
+            }
+          ],
+          "answer_preview": "Kiểm tra tiếng Anh đầu vào đối với tân sinh viên\nĐầu khóa học, tân sinh viên các ngành không chuyên tiếng Anh dự thi kiểm tra tiếng Anh đầu vào theo lịch từng khoa (bài thi trắc ng"
+        },
+        {
+          "question_id": "Q0222",
+          "frequency": 1,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Hiện tại có đăng ký thi chuẩn đầu ra được không, đăng ký như thế nào?",
+          "wrong_citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 3",
+              "heading": "Chuẩn đầu ra Tin học và chứng chỉ MOS"
+            }
+          ],
+          "answer_preview": "Chuẩn đầu ra Tin học và chứng chỉ MOS\nSinh viên đăng ký dự thi chứng chỉ Ứng dụng công nghệ thông tin cơ bản theo các đợt thi định kỳ tại Trung tâm Ngoại ngữ - Tin học của trường, "
+        },
+        {
+          "question_id": "Q0258",
+          "frequency": 1,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Học kỳ phụ (ví dụ môn bóng rổ) học như thế nào, có nên đăng ký không?",
+          "wrong_citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 3",
+              "heading": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ"
+            },
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 3",
+              "heading": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ"
+            }
+          ],
+          "answer_preview": "Học lại, học cải thiện điểm và mở lớp theo nhu cầu trong học kỳ phụ\nĐợt đăng ký học lại và học cải thiện điểm mở trực tuyến trên Cổng thông tin sinh viên vào đầu mỗi học kỳ chính v"
+        },
+        {
+          "question_id": "Q0262",
+          "frequency": 1,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Một môn học trong chương trình được học ở học kỳ 1 hay học kỳ 2?",
+          "wrong_citations": [
+            {
+              "rid": "QD-DTDC-HPU-2026",
+              "aid": "Điều 6",
+              "heading": "Học cùng lúc hai chương trình (Song ngành)"
+            }
+          ],
+          "answer_preview": "Học cùng lúc hai chương trình (Song ngành)\nSinh viên được đăng ký học song ngành khi điểm trung bình tích lũy đạt từ 2.8 trở lên và tín chỉ tích lũy đạt từ 30 tín chỉ."
+        },
+        {
+          "question_id": "Q0330",
+          "frequency": 1,
+          "category": "Ký túc xá & đời sống",
+          "question": "Đã đăng ký ở ký túc xá rồi nhưng không muốn ở nữa thì hủy đăng ký như thế nào?",
+          "wrong_citations": [
+            {
+              "rid": "QD-RLSV-HPU-2026",
+              "aid": "Điều 5",
+              "heading": "Khen thưởng"
+            }
+          ],
+          "answer_preview": "Khen thưởng\nSinh viên xếp loại rèn luyện Xuất sắc và Tốt được cộng điểm ưu tiên khi đăng ký ở Ký túc xá."
+        },
+        {
+          "question_id": "Q0404",
+          "frequency": 1,
+          "category": "Học phí",
+          "question": "Sinh viên sư phạm của trường có được miễn học phí và nhận trợ cấp của nhà nước không?",
+          "wrong_citations": [
+            {
+              "rid": "QD-HBHT-HPU-2026",
+              "aid": "Điều 3",
+              "heading": "Hỗ trợ sinh viên khó khăn"
+            }
+          ],
+          "answer_preview": "Hỗ trợ sinh viên khó khăn\nSinh viên thuộc hộ nghèo theo quy định của Nhà nước được giảm 50% học phí và nhận trợ cấp sinh hoạt 500,000 VNĐ/tháng."
+        },
+        {
+          "question_id": "Q0406",
+          "frequency": 1,
+          "category": "Học phí",
+          "question": "Đã đóng tiền học/thi tiếng Anh nhưng không học, không thi thì có được hoàn lại tiền không hay mất luôn?",
+          "wrong_citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 1",
+              "heading": "Kiểm tra tiếng Anh đầu vào đối với tân sinh viên"
+            }
+          ],
+          "answer_preview": "Kiểm tra tiếng Anh đầu vào đối với tân sinh viên\nĐầu khóa học, tân sinh viên các ngành không chuyên tiếng Anh dự thi kiểm tra tiếng Anh đầu vào theo lịch từng khoa (bài thi trắc ng"
+        }
+      ],
+      "answered_examples": [
+        {
+          "question_id": "Q0149",
+          "frequency": 7,
+          "category": "Ngành, chuyển ngành & song ngành",
+          "question": "Muốn chuyển ngành thì làm thế nào, điều kiện và thủ tục ra sao?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 4",
+              "clauses": [
+                "1"
+              ]
+            },
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 4",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0194",
+          "frequency": 1,
+          "category": "Ngành, chuyển ngành & song ngành",
+          "question": "Trường có cho học song ngành không, nên đổi ngành hay học song ngành thì tốt hơn khi học không tốt?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DTDC-HPU-2026",
+              "aid": "Điều 6",
+              "clauses": [
+                "2"
+              ]
+            },
+            {
+              "rid": "QD-DTDC-HPU-2026",
+              "aid": "Điều 6",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0213",
+          "frequency": 10,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Có chứng chỉ ngoại ngữ (IELTS/VSTEP...) thì đăng ký xét duyệt quy đổi/miễn thi đầu vào, miễn học phần và chuẩn đầu ra như thế nào, khi nào xét duyệt?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 2",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0215",
+          "frequency": 5,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Chứng chỉ MOS có quy đổi chuẩn đầu ra Tin học được không? TOEIC quy đổi chuẩn đầu ra tiếng Anh cần bao nhiêu điểm?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 3",
+              "clauses": [
+                "1"
+              ]
+            },
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 2",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0218",
+          "frequency": 3,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Trường có thi/kiểm tra tiếng Anh đầu vào không? Chuẩn đầu ra tiếng Anh cần TOEIC/IELTS bao nhiêu điểm?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "1"
+              ]
+            },
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 2",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0224",
+          "frequency": 1,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Kiểm tra thông tin chứng chỉ trên trang sinh viên thì xem ở mục nào?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 4",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0225",
+          "frequency": 1,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Kiểm tra tiếng Anh đầu vào không đạt thì có phải đóng thêm tiền học tiếng Anh không?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0247",
+          "frequency": 24,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Đăng ký học phần rồi thì lịch học cụ thể như thế nào, xem ở đâu?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0250",
+          "frequency": 3,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Các học phần trong từng học kỳ sinh viên phải tự đăng ký phải không?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0251",
+          "frequency": 3,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Muốn mở lớp Giáo dục thể chất theo nhu cầu thì gom bao nhiêu sinh viên, đăng ký mở lớp như thế nào?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 3",
+              "clauses": [
+                "2"
+              ]
+            },
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 3",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0252",
+          "frequency": 3,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Muốn rút hoặc đổi học phần đã đăng ký (ví dụ ngoại ngữ 2) thì xin rút như thế nào?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0253",
+          "frequency": 3,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Xin chuyển lớp học phần (thời khóa biểu trùng lịch cá nhân, đổi lớp với bạn khác) làm như thế nào?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0255",
+          "frequency": 2,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Lớp học kỳ phụ của một học phần có mở không, đăng ký như thế nào?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 3",
+              "clauses": [
+                "2"
+              ]
+            },
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 3",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0257",
+          "frequency": 2,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Đọc thời khóa biểu như thế nào để biết giờ học và phòng học?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "1"
+              ]
+            },
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0261",
+          "frequency": 1,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Mẫu đơn đăng ký học phần nộp cho phòng Đào tạo khi lớp học phần đăng ký bị lỗi lấy ở đâu?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0265",
+          "frequency": 1,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Sinh viên năm nhất, học kỳ 2 đã được đăng kí học vượt chưa?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 2",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0270",
+          "frequency": 1,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Đăng ký nhầm học phần không thuộc khóa của mình, hệ thống đã khóa rút và đã tính học phí thì lên phòng đào tạo có rút được không?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0290",
+          "frequency": 35,
+          "category": "Học lại, nợ môn & cải thiện điểm",
+          "question": "Muốn mở lớp học phần/học lại/học cải thiện theo nhu cầu (gom sinh viên cùng nợ môn hoặc cùng nhu cầu) thì cần bao nhiêu người, đăng ký/đề nghị mở lớp như thế nào, khi nào học?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 3",
+              "clauses": [
+                "2"
+              ]
+            },
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 3",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0291",
+          "frequency": 6,
+          "category": "Học lại, nợ môn & cải thiện điểm",
+          "question": "Đợt đăng ký học lại/học cải thiện khi nào mở, đăng ký ở đâu và như thế nào?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 3",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0293",
+          "frequency": 1,
+          "category": "Học lại, nợ môn & cải thiện điểm",
+          "question": "Học phần bị điểm F thì có bắt buộc đăng ký học lại không?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 3",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0424",
+          "frequency": 6,
+          "category": "Thi & phúc khảo",
+          "question": "Thi học phần được mang tài liệu gì vào phòng thi?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 5",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0428",
+          "frequency": 2,
+          "category": "Thi & phúc khảo",
+          "question": "Mất CCCD (chưa có thẻ sinh viên) thì đi thi dùng CCCD trên VNeID được không?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 5",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0430",
+          "frequency": 1,
+          "category": "Thi & phúc khảo",
+          "question": "Bảng quy đổi điểm thang 4 (GPA) xem ở đâu, quy đổi như thế nào?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 5",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0470",
+          "frequency": 2,
+          "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+          "question": "Đã tốt nghiệp (kể cả khóa cũ chưa lấy bằng) thì lấy bằng ở đâu, cần mang giấy tờ gì, có gửi bưu chính hoặc nhờ người lấy hộ được không?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 4",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0473",
+          "frequency": 1,
+          "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+          "question": "Thời gian tối đa để ra trường (4 năm) tính từ khi nhập học hay từ đợt xét tốt nghiệp đầu tiên?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 4",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0474",
+          "frequency": 1,
+          "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+          "question": "Trượt/học lại quá 5% tổng số tín chỉ có bị hạ xếp loại bằng tốt nghiệp không?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-TTTN-HPU-2026",
+              "aid": "Điều 5",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0476",
+          "frequency": 1,
+          "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+          "question": "Điểm tốt nghiệp được tính như thế nào để xét xếp loại bằng (xuất sắc, giỏi, khá)?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-TTTN-HPU-2026",
+              "aid": "Điều 5",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0488",
+          "frequency": 2,
+          "category": "Học bổng & hỗ trợ",
+          "question": "Danh sách học bổng theo kỳ của khoa xem ở đâu?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-HBHT-HPU-2026",
+              "aid": "Điều 6",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "stage2_upgraded_gate_tier_a_only": {
+      "description": "Sau khi sửa cổng Answer-Relevance (chỉ Tầng A — 7 văn bản [MOCK], chưa bật Tầng B)",
+      "measurement_conditions": {
+        "dataset": "314 câu hỏi chuẩn dhhp_real (832 bài hỏi thật trên group sinhvien.dhhp 2019–2026)",
+        "provenance_included": "dhhp_real ONLY (không trộn 71 other_university_real và 115 synthetic)",
+        "retrieval_mode": "BM25-only (HV_SEMANTIC=0, HV_LLM=local, lexical_coverage_floor=0.50)",
+        "ref_date": "2026-12-16",
+        "tier_b_enabled": false
+      },
+      "questions_total": 314,
+      "posts_total": 832,
+      "answered_total_questions": 28,
+      "on_topic_total_questions": 28,
+      "on_topic_total_posts": 129,
+      "on_topic_question_rate": 0.0892,
+      "on_topic_post_rate": 0.155,
+      "on_topic_real_tier_b_questions": 0,
+      "on_topic_real_tier_b_posts": 0,
+      "on_topic_real_tier_b_question_rate": 0.0,
+      "on_topic_real_tier_b_post_rate": 0.0,
+      "on_topic_mock_tier_a_questions": 28,
+      "on_topic_mock_tier_a_posts": 129,
+      "on_topic_mock_tier_a_question_rate": 0.0892,
+      "on_topic_mock_tier_a_post_rate": 0.155,
+      "off_topic_questions": 0,
+      "off_topic_posts": 0,
+      "off_topic_rate_over_all_questions": 0.0,
+      "off_topic_rate_over_answered": 0.0,
+      "correct_refusal_questions": 286,
+      "correct_refusal_posts": 703,
+      "correct_refusal_rate_over_all_questions": 0.9108,
+      "correct_refusal_rate_over_ungrounded": 1.0,
+      "missed_answerable_questions": 0,
+      "avg_latency_ms": 105.3,
+      "median_latency_ms": 84.45,
+      "off_topic_examples": [],
+      "answered_examples": [
+        {
+          "question_id": "Q0149",
+          "frequency": 7,
+          "category": "Ngành, chuyển ngành & song ngành",
+          "question": "Muốn chuyển ngành thì làm thế nào, điều kiện và thủ tục ra sao?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 4",
+              "clauses": [
+                "1"
+              ]
+            },
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 4",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0194",
+          "frequency": 1,
+          "category": "Ngành, chuyển ngành & song ngành",
+          "question": "Trường có cho học song ngành không, nên đổi ngành hay học song ngành thì tốt hơn khi học không tốt?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DTDC-HPU-2026",
+              "aid": "Điều 6",
+              "clauses": [
+                "2"
+              ]
+            },
+            {
+              "rid": "QD-DTDC-HPU-2026",
+              "aid": "Điều 6",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0213",
+          "frequency": 10,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Có chứng chỉ ngoại ngữ (IELTS/VSTEP...) thì đăng ký xét duyệt quy đổi/miễn thi đầu vào, miễn học phần và chuẩn đầu ra như thế nào, khi nào xét duyệt?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 2",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0215",
+          "frequency": 5,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Chứng chỉ MOS có quy đổi chuẩn đầu ra Tin học được không? TOEIC quy đổi chuẩn đầu ra tiếng Anh cần bao nhiêu điểm?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 3",
+              "clauses": [
+                "1"
+              ]
+            },
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 2",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0218",
+          "frequency": 3,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Trường có thi/kiểm tra tiếng Anh đầu vào không? Chuẩn đầu ra tiếng Anh cần TOEIC/IELTS bao nhiêu điểm?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "1"
+              ]
+            },
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 2",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0224",
+          "frequency": 1,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Kiểm tra thông tin chứng chỉ trên trang sinh viên thì xem ở mục nào?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 4",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0225",
+          "frequency": 1,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Kiểm tra tiếng Anh đầu vào không đạt thì có phải đóng thêm tiền học tiếng Anh không?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0247",
+          "frequency": 24,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Đăng ký học phần rồi thì lịch học cụ thể như thế nào, xem ở đâu?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0250",
+          "frequency": 3,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Các học phần trong từng học kỳ sinh viên phải tự đăng ký phải không?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0251",
+          "frequency": 3,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Muốn mở lớp Giáo dục thể chất theo nhu cầu thì gom bao nhiêu sinh viên, đăng ký mở lớp như thế nào?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 3",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0252",
+          "frequency": 3,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Muốn rút hoặc đổi học phần đã đăng ký (ví dụ ngoại ngữ 2) thì xin rút như thế nào?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0253",
+          "frequency": 3,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Xin chuyển lớp học phần (thời khóa biểu trùng lịch cá nhân, đổi lớp với bạn khác) làm như thế nào?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0255",
+          "frequency": 2,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Lớp học kỳ phụ của một học phần có mở không, đăng ký như thế nào?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 3",
+              "clauses": [
+                "2"
+              ]
+            },
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 3",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0257",
+          "frequency": 2,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Đọc thời khóa biểu như thế nào để biết giờ học và phòng học?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "1"
+              ]
+            },
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0261",
+          "frequency": 1,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Mẫu đơn đăng ký học phần nộp cho phòng Đào tạo khi lớp học phần đăng ký bị lỗi lấy ở đâu?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0265",
+          "frequency": 1,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Sinh viên năm nhất, học kỳ 2 đã được đăng kí học vượt chưa?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 2",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0270",
+          "frequency": 1,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Đăng ký nhầm học phần không thuộc khóa của mình, hệ thống đã khóa rút và đã tính học phí thì lên phòng đào tạo có rút được không?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0290",
+          "frequency": 35,
+          "category": "Học lại, nợ môn & cải thiện điểm",
+          "question": "Muốn mở lớp học phần/học lại/học cải thiện theo nhu cầu (gom sinh viên cùng nợ môn hoặc cùng nhu cầu) thì cần bao nhiêu người, đăng ký/đề nghị mở lớp như thế nào, khi nào học?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 3",
+              "clauses": [
+                "2"
+              ]
+            },
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 3",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0291",
+          "frequency": 6,
+          "category": "Học lại, nợ môn & cải thiện điểm",
+          "question": "Đợt đăng ký học lại/học cải thiện khi nào mở, đăng ký ở đâu và như thế nào?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 3",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0293",
+          "frequency": 1,
+          "category": "Học lại, nợ môn & cải thiện điểm",
+          "question": "Học phần bị điểm F thì có bắt buộc đăng ký học lại không?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 3",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0424",
+          "frequency": 6,
+          "category": "Thi & phúc khảo",
+          "question": "Thi học phần được mang tài liệu gì vào phòng thi?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 5",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0428",
+          "frequency": 2,
+          "category": "Thi & phúc khảo",
+          "question": "Mất CCCD (chưa có thẻ sinh viên) thì đi thi dùng CCCD trên VNeID được không?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 5",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0430",
+          "frequency": 1,
+          "category": "Thi & phúc khảo",
+          "question": "Bảng quy đổi điểm thang 4 (GPA) xem ở đâu, quy đổi như thế nào?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 5",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0470",
+          "frequency": 2,
+          "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+          "question": "Đã tốt nghiệp (kể cả khóa cũ chưa lấy bằng) thì lấy bằng ở đâu, cần mang giấy tờ gì, có gửi bưu chính hoặc nhờ người lấy hộ được không?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 4",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0473",
+          "frequency": 1,
+          "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+          "question": "Thời gian tối đa để ra trường (4 năm) tính từ khi nhập học hay từ đợt xét tốt nghiệp đầu tiên?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 4",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0474",
+          "frequency": 1,
+          "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+          "question": "Trượt/học lại quá 5% tổng số tín chỉ có bị hạ xếp loại bằng tốt nghiệp không?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-TTTN-HPU-2026",
+              "aid": "Điều 5",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0476",
+          "frequency": 1,
+          "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+          "question": "Điểm tốt nghiệp được tính như thế nào để xét xếp loại bằng (xuất sắc, giỏi, khá)?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-TTTN-HPU-2026",
+              "aid": "Điều 5",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0488",
+          "frequency": 2,
+          "category": "Học bổng & hỗ trợ",
+          "question": "Danh sách học bổng theo kỳ của khoa xem ở đâu?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-HBHT-HPU-2026",
+              "aid": "Điều 6",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "stage3_two_tier_demand_driven": {
+      "description": "Sau khi thêm Tầng B nguồn chính thức thật + Tầng A [MOCK] + Cổng Answer-Relevance + Hạn rà soát",
+      "measurement_conditions": {
+        "dataset": "314 câu hỏi chuẩn dhhp_real (832 bài hỏi thật trên group sinhvien.dhhp 2019–2026)",
+        "provenance_included": "dhhp_real ONLY (không trộn 71 other_university_real và 115 synthetic)",
+        "retrieval_mode": "BM25-only (HV_SEMANTIC=0, HV_LLM=local, lexical_coverage_floor=0.50)",
+        "ref_date": "2026-12-16",
+        "tier_b_enabled": true
+      },
+      "questions_total": 314,
+      "posts_total": 832,
+      "answered_total_questions": 60,
+      "on_topic_total_questions": 60,
+      "on_topic_total_posts": 320,
+      "on_topic_question_rate": 0.1911,
+      "on_topic_post_rate": 0.3846,
+      "on_topic_real_tier_b_questions": 37,
+      "on_topic_real_tier_b_posts": 225,
+      "on_topic_real_tier_b_question_rate": 0.1178,
+      "on_topic_real_tier_b_post_rate": 0.2704,
+      "on_topic_mock_tier_a_questions": 23,
+      "on_topic_mock_tier_a_posts": 95,
+      "on_topic_mock_tier_a_question_rate": 0.0732,
+      "on_topic_mock_tier_a_post_rate": 0.1142,
+      "off_topic_questions": 0,
+      "off_topic_posts": 0,
+      "off_topic_rate_over_all_questions": 0.0,
+      "off_topic_rate_over_answered": 0.0,
+      "correct_refusal_questions": 254,
+      "correct_refusal_posts": 512,
+      "correct_refusal_rate_over_all_questions": 0.8089,
+      "correct_refusal_rate_over_ungrounded": 1.0,
+      "missed_answerable_questions": 0,
+      "avg_latency_ms": 95.33,
+      "median_latency_ms": 77.1,
+      "off_topic_examples": [],
+      "answered_examples": [
+        {
+          "question_id": "Q0001",
+          "frequency": 37,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Điểm quy đổi học bạ cao hơn điểm chuẩn thì có đỗ không, điểm ưu tiên khu vực được cộng như thế nào?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-001",
+          "source_title": "Quy tắc quy đổi điểm tương đương (62517), Quy định Điểm ưu tiên khu vực, đối tượng và điểm cộng (62516) ngày 26/03/2026 & Công cụ quy đổi 2026 — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62516.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-08-31"
+        },
+        {
+          "question_id": "Q0003",
+          "frequency": 22,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Xét tuyển học bạ: trường có xét không, thủ tục/các bước đăng ký và thời gian nộp hồ sơ như thế nào?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-002",
+          "source_title": "Đối tượng, điều kiện và phương thức xét tuyển Đại học chính quy năm 2026 (62511) & Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-08-31"
+        },
+        {
+          "question_id": "Q0005",
+          "frequency": 16,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Đợt xét tuyển bổ sung/đợt 2 khi nào, còn tuyển ngành nào, đăng ký cần hồ sơ gì?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-004",
+          "source_title": "Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 về việc Xét tuyển bổ sung đại học chính quy năm 2026 — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/p-75949.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-08-31"
+        },
+        {
+          "question_id": "Q0006",
+          "frequency": 12,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Ngành nào có/không xét tuyển bằng học bạ (ví dụ Sư phạm Tiếng Anh, Giáo dục Tiểu học, Công nghệ thông tin)?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-003",
+          "source_title": "Ngành/chuyên ngành/chương trình tuyển sinh đại học chính quy năm 2026 (62515) ngày 26/03/2026 — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62515.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-08-31"
+        },
+        {
+          "question_id": "Q0007",
+          "frequency": 11,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Đăng ký xét tuyển/xét học bạ cần làm trên web trường, web của Bộ hay cả hai? Có cần nộp hồ sơ giấy/học bạ bản cứng về trường không?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-002",
+          "source_title": "Đối tượng, điều kiện và phương thức xét tuyển Đại học chính quy năm 2026 (62511) & Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-08-31"
+        },
+        {
+          "question_id": "Q0008",
+          "frequency": 9,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Đã có kết quả trúng tuyển chưa, tra cứu ở đâu?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-005",
+          "source_title": "Cổng tra cứu trúng tuyển Đại học chính quy năm 2026 (tuyensinh.dhhp.edu.vn/lookup) & Thông báo điểm trúng tuyển ngày 09/08/2026 — Trường Đại học Hải Phòng",
+          "source_url": "https://tuyensinh.dhhp.edu.vn/lookup",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-08-31"
+        },
+        {
+          "question_id": "Q0009",
+          "frequency": 8,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Không đăng ký được nguyện vọng/xét tuyển trên hệ thống (lỗi thanh toán, OTP, quên mật khẩu, không có phương thức) thì xử lý thế nào, có nộp hồ sơ trực tiếp tại trường được không?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-006",
+          "source_title": "Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 và Kênh hỗ trợ Cổng thông tin tuyển sinh — Trường Đại học Hải Phòng",
+          "source_url": "https://tuyensinh.dhhp.edu.vn",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-08-31"
+        },
+        {
+          "question_id": "Q0013",
+          "frequency": 7,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Điểm xét tuyển các ngành ngoại ngữ (Ngôn ngữ Anh, Ngôn ngữ Trung, Sư phạm Anh) được tính như thế nào, môn ngoại ngữ có nhân đôi không?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-007",
+          "source_title": "Thông báo ngưỡng bảo đảm chất lượng đầu vào năm 2026 (73811) ngày 10/07/2026 & Quy tắc xét tuyển (62516, 62517) — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-73811.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-08-31"
+        },
+        {
+          "question_id": "Q0017",
+          "frequency": 5,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Tân sinh viên bao giờ khai giảng và bắt đầu đi học, ngày nhập học thường vào khoảng nào?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-008",
+          "source_title": "Thông báo nhập học K27 (75926 ngày 17/08/2026), Tuần sinh hoạt công dân (75951 ngày 26/08/2026), Lễ Khai giảng & TKB HK I K27 (75970, 75971 ngày 05/09/2026) — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/thoi-khoa-bieu-hoc-ky-i-nam-hoc-2026-2027-ap-dung-doi-voi-sinh-vien-dai-hoc-chinh-quy-khoa-27-75970.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-08-31"
+        },
+        {
+          "question_id": "Q0018",
+          "frequency": 5,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Điểm học bạ quy đổi như thế nào, xem bảng/link quy đổi ở đâu, điểm hiển thị đã gồm điểm cộng/ưu tiên chưa?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-001",
+          "source_title": "Quy tắc quy đổi điểm tương đương (62517), Quy định Điểm ưu tiên khu vực, đối tượng và điểm cộng (62516) ngày 26/03/2026 & Công cụ quy đổi 2026 — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62516.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-08-31"
+        },
+        {
+          "question_id": "Q0019",
+          "frequency": 4,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Ngành Ngôn ngữ Anh/Sư phạm có nhận thí sinh ngoại tỉnh không? Ở tỉnh khác đăng ký thi năng khiếu tại trường được không?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-009",
+          "source_title": "Mục 1.1 & 1.2 Thông tin Đối tượng, điều kiện và phương thức xét tuyển Đại học chính quy năm 2026 (62511) — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-08-31"
+        },
+        {
+          "question_id": "Q0021",
+          "frequency": 4,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Quy đổi chứng chỉ ngoại ngữ (IELTS) khi xét tuyển đăng ký ở đâu, có cần nộp thêm gì không?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-010",
+          "source_title": "Thông báo việc quy đổi chứng chỉ ngoại ngữ trong xét tuyển ĐHCQ năm 2026 (73819 ngày 13/07/2026) & Thông tin xét tuyển 2026 (62511) — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-08-31"
+        },
+        {
+          "question_id": "Q0024",
+          "frequency": 3,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Kết quả xét tuyển học bạ xem ở đâu, đã có chưa?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-005",
+          "source_title": "Cổng tra cứu trúng tuyển Đại học chính quy năm 2026 (tuyensinh.dhhp.edu.vn/lookup) & Thông báo điểm trúng tuyển ngày 09/08/2026 — Trường Đại học Hải Phòng",
+          "source_url": "https://tuyensinh.dhhp.edu.vn/lookup",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-08-31"
+        },
+        {
+          "question_id": "Q0045",
+          "frequency": 1,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Chưa có giấy chứng nhận tốt nghiệp tạm thời thì có đăng ký xét tuyển học bạ được không?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-002",
+          "source_title": "Đối tượng, điều kiện và phương thức xét tuyển Đại học chính quy năm 2026 (62511) & Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-08-31"
+        },
+        {
+          "question_id": "Q0077",
+          "frequency": 1,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Trường có công bố danh sách trúng tuyển không hay chỉ công bố điểm chuẩn?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-005",
+          "source_title": "Cổng tra cứu trúng tuyển Đại học chính quy năm 2026 (tuyensinh.dhhp.edu.vn/lookup) & Thông báo điểm trúng tuyển ngày 09/08/2026 — Trường Đại học Hải Phòng",
+          "source_url": "https://tuyensinh.dhhp.edu.vn/lookup",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-08-31"
+        },
+        {
+          "question_id": "Q0083",
+          "frequency": 1,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Xét học bạ vào nhiều ngành cùng lúc thì có được chọn một trong các ngành đó để học không?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "A",
+          "is_mock": false,
+          "source_id": "TB-HPU-011",
+          "source_title": "Thông tư 08/2022/TT-BGDĐT (sửa đổi bởi Thông tư 06/2025/TT-BGDĐT) của Bộ GD&ĐT & Thông tin xét tuyển ĐHCQ năm 2026 (62511) — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-08-31"
+        },
+        {
+          "question_id": "Q0085",
+          "frequency": 1,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Xếp nguyện vọng xét tuyển học bạ theo thứ tự nào?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "A",
+          "is_mock": false,
+          "source_id": "TB-HPU-011",
+          "source_title": "Thông tư 08/2022/TT-BGDĐT (sửa đổi bởi Thông tư 06/2025/TT-BGDĐT) của Bộ GD&ĐT & Thông tin xét tuyển ĐHCQ năm 2026 (62511) — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-08-31"
+        },
+        {
+          "question_id": "Q0089",
+          "frequency": 1,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Điểm thi trên ngưỡng đảm bảo chất lượng đầu vào thì có được xét học bạ không?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-002",
+          "source_title": "Đối tượng, điều kiện và phương thức xét tuyển Đại học chính quy năm 2026 (62511) & Thông báo số 3650/TB-ĐHHP ngày 26/08/2026 — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-08-31"
+        },
+        {
+          "question_id": "Q0090",
+          "frequency": 1,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Điểm trên giấy báo trúng tuyển cao hơn điểm thi THPT, điểm trúng tuyển được tính như thế nào?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-001",
+          "source_title": "Quy tắc quy đổi điểm tương đương (62517), Quy định Điểm ưu tiên khu vực, đối tượng và điểm cộng (62516) ngày 26/03/2026 & Công cụ quy đổi 2026 — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62516.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-08-31"
+        },
+        {
+          "question_id": "Q0091",
+          "frequency": 1,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Đã đăng ký phương thức xét học bạ, muốn chuyển sang xét điểm thi THPT có được không?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "A",
+          "is_mock": false,
+          "source_id": "TB-HPU-011",
+          "source_title": "Thông tư 08/2022/TT-BGDĐT (sửa đổi bởi Thông tư 06/2025/TT-BGDĐT) của Bộ GD&ĐT & Thông tin xét tuyển ĐHCQ năm 2026 (62511) — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-08-31"
+        },
+        {
+          "question_id": "Q0094",
+          "frequency": 1,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Đăng ký xét tuyển bằng điểm thi mà trượt thì có được xét tiếp bằng học bạ không?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "A",
+          "is_mock": false,
+          "source_id": "TB-HPU-011",
+          "source_title": "Thông tư 08/2022/TT-BGDĐT (sửa đổi bởi Thông tư 06/2025/TT-BGDĐT) của Bộ GD&ĐT & Thông tin xét tuyển ĐHCQ năm 2026 (62511) — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-08-31"
+        },
+        {
+          "question_id": "Q0096",
+          "frequency": 1,
+          "category": "Tuyển sinh & nhập học",
+          "question": "Đăng ký xét tuyển trên hệ thống của Bộ bị báo trường không nhận hộ khẩu cư trú ở tỉnh khác thì hiểu và xử lý như thế nào?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-009",
+          "source_title": "Mục 1.1 & 1.2 Thông tin Đối tượng, điều kiện và phương thức xét tuyển Đại học chính quy năm 2026 (62511) — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/tin-tuyen-sinh-62511.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-08-31"
+        },
+        {
+          "question_id": "Q0149",
+          "frequency": 7,
+          "category": "Ngành, chuyển ngành & song ngành",
+          "question": "Muốn chuyển ngành thì làm thế nào, điều kiện và thủ tục ra sao?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 4",
+              "clauses": [
+                "1"
+              ]
+            },
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 4",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0194",
+          "frequency": 1,
+          "category": "Ngành, chuyển ngành & song ngành",
+          "question": "Trường có cho học song ngành không, nên đổi ngành hay học song ngành thì tốt hơn khi học không tốt?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-012",
+          "source_title": "Thông báo về việc đăng ký học cùng lúc hai chương trình học kỳ II, năm học 2026-2027 ngày 01/12/2026 (bài đăng 76223) — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/ve-viec-dang-ky-hoc-cung-luc-hai-chuong-trinh-hoc-ky-ii-nam-hoc-2026-2027-76223.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-06-30"
+        },
+        {
+          "question_id": "Q0212",
+          "frequency": 24,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Gần trường có lớp/trung tâm luyện thi chứng chỉ ngoại ngữ, tin học (VSTEP, MOS, TOEIC, tiếng Trung, tiếng Hàn) nào không?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-013",
+          "source_title": "Giới thiệu Trung tâm Ngoại ngữ, Tin học và Đào tạo, Bồi dưỡng (QĐ 5790/QĐ-ĐHHP ngày 28/10/2024) & Báo cáo thường niên số 2358/BC-ĐHHP ngày 18/06/2026 — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/trung-tam-ngoai-ngu-tin-hoc-va-dao-tao-thuong-xuyen-38811.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-12-31"
+        },
+        {
+          "question_id": "Q0213",
+          "frequency": 10,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Có chứng chỉ ngoại ngữ (IELTS/VSTEP...) thì đăng ký xét duyệt quy đổi/miễn thi đầu vào, miễn học phần và chuẩn đầu ra như thế nào, khi nào xét duyệt?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 2",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0215",
+          "frequency": 5,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Chứng chỉ MOS có quy đổi chuẩn đầu ra Tin học được không? TOEIC quy đổi chuẩn đầu ra tiếng Anh cần bao nhiêu điểm?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 3",
+              "clauses": [
+                "1"
+              ]
+            },
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 2",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0218",
+          "frequency": 3,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Trường có thi/kiểm tra tiếng Anh đầu vào không? Chuẩn đầu ra tiếng Anh cần TOEIC/IELTS bao nhiêu điểm?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "1"
+              ]
+            },
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 2",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0222",
+          "frequency": 1,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Hiện tại có đăng ký thi chuẩn đầu ra được không, đăng ký như thế nào?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-014",
+          "source_title": "Thông báo số 4622/TB-ĐHHP ngày 16/10/2026 về việc tổ chức ôn tập và thi chuẩn đầu ra Ngoại ngữ, Tin học đợt 2 năm học 2026-2027 — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/to-chuc-on-tap-va-thi-chuan-dau-ra-ngoai-ngu-tin-hoc-cho-sinh-vien-dai-hoc-he-chinh-quy-dot-2-nam-hoc-2026-2027-76027.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-06-30"
+        },
+        {
+          "question_id": "Q0223",
+          "frequency": 1,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Khi nào có đợt học tiếng Anh chuẩn đầu ra?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-014",
+          "source_title": "Thông báo số 4622/TB-ĐHHP ngày 16/10/2026 về việc tổ chức ôn tập và thi chuẩn đầu ra Ngoại ngữ, Tin học đợt 2 năm học 2026-2027 — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/to-chuc-on-tap-va-thi-chuan-dau-ra-ngoai-ngu-tin-hoc-cho-sinh-vien-dai-hoc-he-chinh-quy-dot-2-nam-hoc-2026-2027-76027.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-06-30"
+        },
+        {
+          "question_id": "Q0224",
+          "frequency": 1,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Kiểm tra thông tin chứng chỉ trên trang sinh viên thì xem ở mục nào?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 4",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0225",
+          "frequency": 1,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Kiểm tra tiếng Anh đầu vào không đạt thì có phải đóng thêm tiền học tiếng Anh không?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0226",
+          "frequency": 1,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Muốn thi chuẩn đầu ra tiếng Anh của trường thì ôn thi ở đâu?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-013",
+          "source_title": "Giới thiệu Trung tâm Ngoại ngữ, Tin học và Đào tạo, Bồi dưỡng (QĐ 5790/QĐ-ĐHHP ngày 28/10/2024) & Báo cáo thường niên số 2358/BC-ĐHHP ngày 18/06/2026 — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/trung-tam-ngoai-ngu-tin-hoc-va-dao-tao-thuong-xuyen-38811.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-12-31"
+        },
+        {
+          "question_id": "Q0227",
+          "frequency": 1,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Sinh viên khóa cũ còn thiếu chuẩn đầu ra tiếng Anh thì thời hạn tối đa để hoàn thiện là khi nào?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-014",
+          "source_title": "Thông báo số 4622/TB-ĐHHP ngày 16/10/2026 về việc tổ chức ôn tập và thi chuẩn đầu ra Ngoại ngữ, Tin học đợt 2 năm học 2026-2027 — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/to-chuc-on-tap-va-thi-chuan-dau-ra-ngoai-ngu-tin-hoc-cho-sinh-vien-dai-hoc-he-chinh-quy-dot-2-nam-hoc-2026-2027-76027.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-06-30"
+        },
+        {
+          "question_id": "Q0234",
+          "frequency": 1,
+          "category": "Chứng chỉ & chuẩn đầu ra",
+          "question": "Đề cương/ôn tập thi chuẩn đầu ra Tin học gồm những gì?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-014",
+          "source_title": "Thông báo số 4622/TB-ĐHHP ngày 16/10/2026 về việc tổ chức ôn tập và thi chuẩn đầu ra Ngoại ngữ, Tin học đợt 2 năm học 2026-2027 — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/to-chuc-on-tap-va-thi-chuan-dau-ra-ngoai-ngu-tin-hoc-cho-sinh-vien-dai-hoc-he-chinh-quy-dot-2-nam-hoc-2026-2027-76027.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-06-30"
+        },
+        {
+          "question_id": "Q0247",
+          "frequency": 24,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Đăng ký học phần rồi thì lịch học cụ thể như thế nào, xem ở đâu?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-015",
+          "source_title": "Thông báo tổ chức học lại, cải thiện điểm HK I 2026-2027 ngày 12/09/2026 (75979), Thông báo học kỳ phụ ngày 24/06/2026 (73769) & Cổng eHPUni (sv.dhhp.edu.vn) — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-06-30"
+        },
+        {
+          "question_id": "Q0250",
+          "frequency": 3,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Các học phần trong từng học kỳ sinh viên phải tự đăng ký phải không?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0251",
+          "frequency": 3,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Muốn mở lớp Giáo dục thể chất theo nhu cầu thì gom bao nhiêu sinh viên, đăng ký mở lớp như thế nào?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 3",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0252",
+          "frequency": 3,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Muốn rút hoặc đổi học phần đã đăng ký (ví dụ ngoại ngữ 2) thì xin rút như thế nào?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0253",
+          "frequency": 3,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Xin chuyển lớp học phần (thời khóa biểu trùng lịch cá nhân, đổi lớp với bạn khác) làm như thế nào?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0255",
+          "frequency": 2,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Lớp học kỳ phụ của một học phần có mở không, đăng ký như thế nào?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-015",
+          "source_title": "Thông báo tổ chức học lại, cải thiện điểm HK I 2026-2027 ngày 12/09/2026 (75979), Thông báo học kỳ phụ ngày 24/06/2026 (73769) & Cổng eHPUni (sv.dhhp.edu.vn) — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-06-30"
+        },
+        {
+          "question_id": "Q0257",
+          "frequency": 2,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Đọc thời khóa biểu như thế nào để biết giờ học và phòng học?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "1"
+              ]
+            },
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0261",
+          "frequency": 1,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Mẫu đơn đăng ký học phần nộp cho phòng Đào tạo khi lớp học phần đăng ký bị lỗi lấy ở đâu?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0265",
+          "frequency": 1,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Sinh viên năm nhất, học kỳ 2 đã được đăng kí học vượt chưa?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 2",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0270",
+          "frequency": 1,
+          "category": "Đăng kí học phần, tín chỉ & học vượt",
+          "question": "Đăng ký nhầm học phần không thuộc khóa của mình, hệ thống đã khóa rút và đã tính học phí thì lên phòng đào tạo có rút được không?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 1",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0290",
+          "frequency": 35,
+          "category": "Học lại, nợ môn & cải thiện điểm",
+          "question": "Muốn mở lớp học phần/học lại/học cải thiện theo nhu cầu (gom sinh viên cùng nợ môn hoặc cùng nhu cầu) thì cần bao nhiêu người, đăng ký/đề nghị mở lớp như thế nào, khi nào học?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 3",
+              "clauses": [
+                "2"
+              ]
+            },
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 3",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0291",
+          "frequency": 6,
+          "category": "Học lại, nợ môn & cải thiện điểm",
+          "question": "Đợt đăng ký học lại/học cải thiện khi nào mở, đăng ký ở đâu và như thế nào?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-015",
+          "source_title": "Thông báo tổ chức học lại, cải thiện điểm HK I 2026-2027 ngày 12/09/2026 (75979), Thông báo học kỳ phụ ngày 24/06/2026 (73769) & Cổng eHPUni (sv.dhhp.edu.vn) — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-06-30"
+        },
+        {
+          "question_id": "Q0293",
+          "frequency": 1,
+          "category": "Học lại, nợ môn & cải thiện điểm",
+          "question": "Học phần bị điểm F thì có bắt buộc đăng ký học lại không?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "A",
+          "is_mock": false,
+          "source_id": "TB-HPU-016",
+          "source_title": "Thông tư số 08/2021/TT-BGDĐT ngày 18/03/2021 của Bộ Giáo dục và Đào tạo (Điều 9, Điều 10) & Thông báo học lại ngày 12/09/2026 của Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/to-chuc-hoc-lai-hoc-cai-thien-diem-cho-sinh-vien-dai-hoc-chinh-quy-tu-khoa-24-tro-ve-truoc-hoc-ky-i-nam-hoc-2026-2027-75979.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-12-31"
+        },
+        {
+          "question_id": "Q0352",
+          "frequency": 4,
+          "category": "Giấy tờ, hành chính & tài khoản sinh viên",
+          "question": "Không đăng nhập được cổng thông tin sinh viên thì đổi mật khẩu/lấy lại tài khoản như thế nào?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-017",
+          "source_title": "Chức năng khôi phục lại mật khẩu của sinh viên — Cổng thông tin sinh viên eHPUni Trường Đại học Hải Phòng (sv.dhhp.edu.vn/help?repass=1)",
+          "source_url": "https://sv.dhhp.edu.vn/help?repass=1",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-12-31"
+        },
+        {
+          "question_id": "Q0353",
+          "frequency": 3,
+          "category": "Giấy tờ, hành chính & tài khoản sinh viên",
+          "question": "Liên hệ Phòng Đào tạo của trường bằng cách nào, số điện thoại liên hệ là gì?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "B",
+          "is_mock": false,
+          "source_id": "TB-HPU-018",
+          "source_title": "Báo cáo thường niên năm 2025 số 2358/BC-ĐHHP ngày 18/06/2026 & Thông tin Phòng Quản lý đào tạo (38801, 76223) — Trường Đại học Hải Phòng",
+          "source_url": "https://dhhp.edu.vn/post/phong-dao-tao-38801.html",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-12-31"
+        },
+        {
+          "question_id": "Q0404",
+          "frequency": 1,
+          "category": "Học phí",
+          "question": "Sinh viên sư phạm của trường có được miễn học phí và nhận trợ cấp của nhà nước không?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "A",
+          "is_mock": false,
+          "source_id": "TB-HPU-019",
+          "source_title": "Nghị định số 116/2020/NĐ-CP ngày 25/09/2020 của Chính phủ quy định về chính sách hỗ trợ tiền đóng học phí, chi phí sinh hoạt đối với sinh viên sư phạm (Điều 4)",
+          "source_url": "https://vanban.chinhphu.vn/?pageid=27160&docid=201130",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-12-31"
+        },
+        {
+          "question_id": "Q0424",
+          "frequency": 6,
+          "category": "Thi & phúc khảo",
+          "question": "Thi học phần được mang tài liệu gì vào phòng thi?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 5",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0428",
+          "frequency": 2,
+          "category": "Thi & phúc khảo",
+          "question": "Mất CCCD (chưa có thẻ sinh viên) thì đi thi dùng CCCD trên VNeID được không?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 5",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0430",
+          "frequency": 1,
+          "category": "Thi & phúc khảo",
+          "question": "Bảng quy đổi điểm thang 4 (GPA) xem ở đâu, quy đổi như thế nào?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 5",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0455",
+          "frequency": 2,
+          "category": "Quân sự (GDQP-AN)",
+          "question": "Giấy luân chuyển nghĩa vụ quân sự khi nhập học xin như thế nào, cần giấy tờ gì để được tạm hoãn?",
+          "grounding_layer": "tier_b_real_official",
+          "confidence_tier": "A",
+          "is_mock": false,
+          "source_id": "TB-HPU-020",
+          "source_title": "Luật Nghĩa vụ quân sự số 78/2015/QH13 ngày 19/06/2015 (sửa đổi, bổ sung năm 2019), Điều 41 khoản 1 điểm g",
+          "source_url": "https://chinhphu.vn",
+          "verified_date": "2026-12-16",
+          "review_deadline": "2027-12-31"
+        },
+        {
+          "question_id": "Q0470",
+          "frequency": 2,
+          "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+          "question": "Đã tốt nghiệp (kể cả khóa cũ chưa lấy bằng) thì lấy bằng ở đâu, cần mang giấy tờ gì, có gửi bưu chính hoặc nhờ người lấy hộ được không?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-CCDR-HPU-2026",
+              "aid": "Điều 4",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0473",
+          "frequency": 1,
+          "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+          "question": "Thời gian tối đa để ra trường (4 năm) tính từ khi nhập học hay từ đợt xét tốt nghiệp đầu tiên?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-DKHP-HPU-2026",
+              "aid": "Điều 4",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0474",
+          "frequency": 1,
+          "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+          "question": "Trượt/học lại quá 5% tổng số tín chỉ có bị hạ xếp loại bằng tốt nghiệp không?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-TTTN-HPU-2026",
+              "aid": "Điều 5",
+              "clauses": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0476",
+          "frequency": 1,
+          "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
+          "question": "Điểm tốt nghiệp được tính như thế nào để xét xếp loại bằng (xuất sắc, giỏi, khá)?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-TTTN-HPU-2026",
+              "aid": "Điều 5",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "question_id": "Q0488",
+          "frequency": 2,
+          "category": "Học bổng & hỗ trợ",
+          "question": "Danh sách học bổng theo kỳ của khoa xem ở đâu?",
+          "grounding_layer": "tier_a_mock_regulation",
+          "confidence_tier": "MOCK",
+          "is_mock": true,
+          "citations": [
+            {
+              "rid": "QD-HBHT-HPU-2026",
+              "aid": "Điều 6",
+              "clauses": [
+                "1"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "coverage_by_provenance_strictly_separated": {
+    "ref_date": "2026-12-16",
+    "measurement_note": "Tần suất (hpu_real_posts_total = 832) chỉ tính trên 314 câu hỏi thật của sinh viên ĐH Hải Phòng (dhhp_real). 71 câu hỏi trường khác (other_university_real) và 115 câu tự sinh (synthetic) có frequency = 0, tách biệt hoàn toàn. Tầng A hiện tại là 7 văn bản [MOCK], tách riêng khỏi Tầng B nguồn thật.",
+    "total_canonical_questions": 500,
+    "tier_b_entries_total": 22,
+    "tier_a_regulations_total": 7,
+    "headline_dhhp_real": {
+      "provenance": "dhhp_real",
+      "questions_total": 314,
+      "hpu_real_posts_total": 832,
+      "grounded_tier_b_real_questions": 37,
+      "grounded_tier_b_real_posts": 225,
+      "grounded_tier_a_mock_only_questions": 23,
+      "grounded_tier_a_mock_only_posts": 95,
+      "total_answered_two_tier_questions": 60,
+      "total_answered_two_tier_posts": 320,
+      "expired_review_questions": 1,
+      "expired_review_posts": 0,
+      "unverified_tier_c_questions": 1,
+      "unverified_tier_c_posts": 3,
+      "chua_co_du_lieu_questions": 252,
+      "chua_co_du_lieu_posts": 509,
+      "tier_b_real_question_rate": 0.1178,
+      "two_tier_question_rate": 0.1911,
+      "tier_b_real_post_rate": 0.2704,
+      "two_tier_post_rate": 0.3846
+    },
+    "by_provenance": {
+      "dhhp_real": {
+        "provenance": "dhhp_real",
+        "questions_total": 314,
+        "hpu_real_posts_total": 832,
+        "grounded_tier_b_real_questions": 37,
+        "grounded_tier_b_real_posts": 225,
+        "grounded_tier_a_mock_only_questions": 23,
+        "grounded_tier_a_mock_only_posts": 95,
+        "total_answered_two_tier_questions": 60,
+        "total_answered_two_tier_posts": 320,
+        "expired_review_questions": 1,
+        "expired_review_posts": 0,
+        "unverified_tier_c_questions": 1,
+        "unverified_tier_c_posts": 3,
+        "chua_co_du_lieu_questions": 252,
+        "chua_co_du_lieu_posts": 509,
+        "tier_b_real_question_rate": 0.1178,
+        "two_tier_question_rate": 0.1911,
+        "tier_b_real_post_rate": 0.2704,
+        "two_tier_post_rate": 0.3846
+      },
+      "other_university_real": {
+        "provenance": "other_university_real",
+        "questions_total": 71,
+        "hpu_real_posts_total": 0,
+        "grounded_tier_b_real_questions": 2,
+        "grounded_tier_b_real_posts": 0,
+        "grounded_tier_a_mock_only_questions": 2,
+        "grounded_tier_a_mock_only_posts": 0,
+        "total_answered_two_tier_questions": 4,
+        "total_answered_two_tier_posts": 0,
+        "expired_review_questions": 0,
+        "expired_review_posts": 0,
+        "unverified_tier_c_questions": 0,
+        "unverified_tier_c_posts": 0,
+        "chua_co_du_lieu_questions": 67,
+        "chua_co_du_lieu_posts": 0,
+        "tier_b_real_question_rate": 0.0282,
+        "two_tier_question_rate": 0.0563,
+        "tier_b_real_post_rate": null,
+        "two_tier_post_rate": null
+      },
+      "synthetic": {
+        "provenance": "synthetic",
+        "questions_total": 115,
+        "hpu_real_posts_total": 0,
+        "grounded_tier_b_real_questions": 0,
+        "grounded_tier_b_real_posts": 0,
+        "grounded_tier_a_mock_only_questions": 3,
+        "grounded_tier_a_mock_only_posts": 0,
+        "total_answered_two_tier_questions": 3,
+        "total_answered_two_tier_posts": 0,
+        "expired_review_questions": 0,
+        "expired_review_posts": 0,
+        "unverified_tier_c_questions": 0,
+        "unverified_tier_c_posts": 0,
+        "chua_co_du_lieu_questions": 112,
+        "chua_co_du_lieu_posts": 0,
+        "tier_b_real_question_rate": 0.0,
+        "two_tier_question_rate": 0.0261,
+        "tier_b_real_post_rate": null,
+        "two_tier_post_rate": null
+      }
+    }
+  },
+  "top_30_authoring_queue_dhhp_real": [
+    {
+      "question_id": "Q0290",
+      "category": "Học lại, nợ môn & cải thiện điểm",
+      "question": "Muốn mở lớp học phần/học lại/học cải thiện theo nhu cầu (gom sinh viên cùng nợ môn hoặc cùng nhu cầu) thì cần bao nhiêu người, đăng ký/đề nghị mở lớp như thế nào, khi nào học?",
+      "provenance": "dhhp_real",
+      "frequency": 35,
+      "runtime_hits": 0,
+      "status": "grounded_tier_a_mock",
+      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
+      "source_links_count": 35,
+      "last_asked_at": "2026-10-08"
+    },
+    {
+      "question_id": "Q0002",
+      "category": "Tuyển sinh & nhập học",
+      "question": "Giấy báo trúng tuyển/email nhập học khi nào nhận được, nhận bằng cách nào (bưu điện hay trực tiếp)?",
+      "provenance": "dhhp_real",
+      "frequency": 31,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng",
+      "source_links_count": 31,
+      "last_asked_at": "2026-08-19"
+    },
+    {
+      "question_id": "Q0004",
+      "category": "Tuyển sinh & nhập học",
+      "question": "Hồ sơ nhập học cần chuẩn bị giấy tờ gì (bản sao/PDF có được không), nộp/bổ sung ở đâu?",
+      "provenance": "dhhp_real",
+      "frequency": 16,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng",
+      "source_links_count": 16,
+      "last_asked_at": "2026-09-10"
+    },
+    {
+      "question_id": "Q0310",
+      "category": "Ký túc xá & đời sống",
+      "question": "Đăng ký ở ký túc xá như thế nào, khi nào đăng ký được và cần đăng ký trước bao nhiêu ngày?",
+      "provenance": "dhhp_real",
+      "frequency": 11,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Thông báo tiếp nhận sinh viên nội trú, biểu phí phòng ở K1/K2 và Nội quy Ký túc xá của Trung tâm Phục vụ và Nội trú ĐHHP",
+      "source_links_count": 11,
+      "last_asked_at": "2026-10-15"
+    },
+    {
+      "question_id": "Q0213",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "question": "Có chứng chỉ ngoại ngữ (IELTS/VSTEP...) thì đăng ký xét duyệt quy đổi/miễn thi đầu vào, miễn học phần và chuẩn đầu ra như thế nào, khi nào xét duyệt?",
+      "provenance": "dhhp_real",
+      "frequency": 10,
+      "runtime_hits": 0,
+      "status": "grounded_tier_a_mock",
+      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Quyết định số 4046/QĐ-ĐHHP ngày 01/08/2024 về công nhận kết quả học tập và chuyển đổi tín chỉ, kèm Quy định chuẩn đầu ra Ngoại ngữ – Tin học hiện hành của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75935)",
+      "source_links_count": 10,
+      "last_asked_at": "2026-08-28"
+    },
+    {
+      "question_id": "Q0147",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "question": "Học văn bằng 2 (Ngôn ngữ Anh/Trung, Sư phạm Anh): khi nào mở đợt, học phí bao nhiêu, hình thức học thế nào, được duyệt rồi khi nào đăng ký học phần?",
+      "provenance": "dhhp_real",
+      "frequency": 9,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Thông báo tuyển sinh và đào tạo đại học văn bằng thứ hai của Phòng Quản lý đào tạo Trường ĐH Hải Phòng",
+      "source_links_count": 9,
+      "last_asked_at": "2026-09-01"
+    },
+    {
+      "question_id": "Q0148",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "question": "Ngành Ngôn ngữ Trung của trường học như thế nào?",
+      "provenance": "dhhp_real",
+      "frequency": 9,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Bản mô tả chương trình đào tạo và chuẩn đầu ra các ngành của Khoa chuyên môn trên Cổng ĐHHP (dhhp.edu.vn/category/details/4)",
+      "source_links_count": 9,
+      "last_asked_at": "2026-04-30"
+    },
+    {
+      "question_id": "Q0214",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "question": "Thi/kiểm tra ngoại ngữ đầu vào: ngành nào phải thi, đăng ký như thế nào, lịch thi từng khoa khi nào, cấu trúc/hình thức bài thi (mấy kỹ năng) ra sao?",
+      "provenance": "dhhp_real",
+      "frequency": 8,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Quyết định số 4046/QĐ-ĐHHP ngày 01/08/2024 về công nhận kết quả học tập và chuyển đổi tín chỉ, kèm Quy định chuẩn đầu ra Ngoại ngữ – Tin học hiện hành của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75935)",
+      "source_links_count": 8,
+      "last_asked_at": "2026-08-26"
+    },
+    {
+      "question_id": "Q0350",
+      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
+      "question": "Nhập học trực tuyến xong lấy mã sinh viên, mật khẩu/tài khoản ở đâu, đăng nhập thế nào, có rồi phải làm gì tiếp?",
+      "provenance": "dhhp_real",
+      "frequency": 8,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
+      "source_links_count": 8,
+      "last_asked_at": "2026-08-22"
+    },
+    {
+      "question_id": "Q0393",
+      "category": "Học phí",
+      "question": "Học phí một học kỳ/một tín chỉ của các ngành (ngoài sư phạm) là bao nhiêu, học phí có thay đổi không, sinh viên khóa cũ quay lại học tiếp tính thế nào?",
+      "provenance": "dhhp_real",
+      "frequency": 8,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
+      "source_links_count": 8,
+      "last_asked_at": "2026-08-28"
+    },
+    {
+      "question_id": "Q0394",
+      "category": "Học phí",
+      "question": "Tân sinh viên hạn đóng học phí nhập học trực tuyến khi nào, có phải đóng trước khi nhập học trực tiếp không, đóng ngay khi nhập học online có an toàn không?",
+      "provenance": "dhhp_real",
+      "frequency": 8,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
+      "source_links_count": 8,
+      "last_asked_at": "2026-08-21"
+    },
+    {
+      "question_id": "Q0010",
+      "category": "Tuyển sinh & nhập học",
+      "question": "Hồ sơ đăng ký xét tuyển trên web trường bao lâu được duyệt, làm sao biết hồ sơ đã được xét duyệt/ghi nhận?",
+      "provenance": "dhhp_real",
+      "frequency": 7,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
+      "source_links_count": 7,
+      "last_asked_at": "2026-07-12"
+    },
+    {
+      "question_id": "Q0011",
+      "category": "Tuyển sinh & nhập học",
+      "question": "Thi năng khiếu (Giáo dục Mầm non/Thể chất/Kiến trúc) lịch thi, số đợt thi khi nào, lỡ đợt thi có đợt bổ sung không, đề ôn ở đâu?",
+      "provenance": "dhhp_real",
+      "frequency": 7,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Thông báo tổ chức thi năng khiếu tuyển sinh ĐHCQ hằng năm của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 63616)",
+      "source_links_count": 7,
+      "last_asked_at": "2026-09-30"
+    },
+    {
+      "question_id": "Q0012",
+      "category": "Tuyển sinh & nhập học",
+      "question": "Tuần công dân sinh viên học những gì, lịch học tuần sinh hoạt công dân và lịch học học kỳ khi nào có, bài kiểm tra cuối khóa làm ở đâu?",
+      "provenance": "dhhp_real",
+      "frequency": 7,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Kế hoạch tổ chức Tuần sinh hoạt công dân – sinh viên đầu khóa của Phòng Chính trị – Công tác sinh viên ĐHHP",
+      "source_links_count": 7,
+      "last_asked_at": "2026-09-04"
+    },
+    {
+      "question_id": "Q0014",
+      "category": "Tuyển sinh & nhập học",
+      "question": "Đồng phục tân sinh viên mua/thanh toán cùng lúc nhập học online thế nào, mua lẻ từng món được không, không đăng ký hoặc quên đo/đăng ký size đồng phục thì bổ sung thế nào, chọn size theo chiều cao hay cân nặng?",
+      "provenance": "dhhp_real",
+      "frequency": 7,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng",
+      "source_links_count": 7,
+      "last_asked_at": "2026-08-20"
+    },
+    {
+      "question_id": "Q0395",
+      "category": "Học phí",
+      "question": "Nộp học phí online bị lỗi/không tạo được hoá đơn, đóng tiền quên ghi mã, chuyển khoản rồi mà hệ thống vẫn báo nợ học phí hoặc chưa cập nhật thì xử lý thế nào, bao lâu tiền được ghi nhận?",
+      "provenance": "dhhp_real",
+      "frequency": 7,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
+      "source_links_count": 7,
+      "last_asked_at": "2026-08-20"
+    },
+    {
+      "question_id": "Q0423",
+      "category": "Thi & phúc khảo",
+      "question": "Môn học thi theo hình thức nào (trắc nghiệm/thực hành/vấn đáp, bao nhiêu câu), đề cương ôn có giống đề thi không, bảo vệ bài tập lớn thầy cô hỏi nội dung gì, xin kinh nghiệm thi?",
+      "provenance": "dhhp_real",
+      "frequency": 7,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Quyết định số 3189/QĐ-ĐHHP ngày 12/08/2025 về Quy định đánh giá kết quả học tập và Quy định khảo thí, phúc khảo của Phòng KT&ĐBCL ĐHHP",
+      "source_links_count": 7,
+      "last_asked_at": "2025-12-22"
+    },
+    {
+      "question_id": "Q0149",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "question": "Muốn chuyển ngành thì làm thế nào, điều kiện và thủ tục ra sao?",
+      "provenance": "dhhp_real",
+      "frequency": 7,
+      "runtime_hits": 0,
+      "status": "grounded_tier_a_mock",
+      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học của Trường ĐH Hải Phòng",
+      "source_links_count": 7,
+      "last_asked_at": "2026-10-27"
+    },
+    {
+      "question_id": "Q0015",
+      "category": "Tuyển sinh & nhập học",
+      "question": "Nhập học trực tuyến trên web trường bị lỗi/kẹt ở một bước thì xử lý thế nào, nộp hồ sơ online hay trực tiếp?",
+      "provenance": "dhhp_real",
+      "frequency": 6,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng",
+      "source_links_count": 6,
+      "last_asked_at": "2026-08-18"
+    },
+    {
+      "question_id": "Q0248",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "question": "Giờ học buổi sáng/chiều (trực tiếp và trực tuyến) như thế nào, học trực tuyến bằng cách nào?",
+      "provenance": "dhhp_real",
+      "frequency": 6,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
+      "source_links_count": 6,
+      "last_asked_at": "2026-08-25"
+    },
+    {
+      "question_id": "Q0424",
+      "category": "Thi & phúc khảo",
+      "question": "Thi học phần được mang tài liệu gì vào phòng thi?",
+      "provenance": "dhhp_real",
+      "frequency": 6,
+      "runtime_hits": 0,
+      "status": "grounded_tier_a_mock",
+      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Quyết định số 3189/QĐ-ĐHHP ngày 12/08/2025 về Quy định đánh giá kết quả học tập và Quy định khảo thí, phúc khảo của Phòng KT&ĐBCL ĐHHP",
+      "source_links_count": 6,
+      "last_asked_at": "2026-11-29"
+    },
+    {
+      "question_id": "Q0016",
+      "category": "Tuyển sinh & nhập học",
+      "question": "Trường có yêu cầu bắt buộc về đồng phục/trang phục, giày dép không, thay đồng phục mới thì mặc đồng phục cũ được không?",
+      "provenance": "dhhp_real",
+      "frequency": 5,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng",
+      "source_links_count": 5,
+      "last_asked_at": "2025-09-11"
+    },
+    {
+      "question_id": "Q0216",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "question": "Trong trường hoặc gần trường có lớp học thêm ngoại ngữ, tin học văn phòng nào không, thầy cô nào dạy thêm theo nhóm?",
+      "provenance": "dhhp_real",
+      "frequency": 5,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Quyết định số 4046/QĐ-ĐHHP ngày 01/08/2024 về công nhận kết quả học tập và chuyển đổi tín chỉ, kèm Quy định chuẩn đầu ra Ngoại ngữ – Tin học hiện hành của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75935)",
+      "source_links_count": 5,
+      "last_asked_at": "2019-11-24"
+    },
+    {
+      "question_id": "Q0311",
+      "category": "Ký túc xá & đời sống",
+      "question": "Ký túc xá các khu (K1, K2) cơ sở vật chất như thế nào, khi vào ở cần chuẩn bị/bổ sung những gì?",
+      "provenance": "dhhp_real",
+      "frequency": 5,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Thông báo tiếp nhận sinh viên nội trú, biểu phí phòng ở K1/K2 và Nội quy Ký túc xá của Trung tâm Phục vụ và Nội trú ĐHHP",
+      "source_links_count": 5,
+      "last_asked_at": "2025-08-25"
+    },
+    {
+      "question_id": "Q0396",
+      "category": "Học phí",
+      "question": "Tân sinh viên khi nhập học phải nộp tổng cộng khoảng bao nhiêu tiền (theo ngành)?",
+      "provenance": "dhhp_real",
+      "frequency": 5,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
+      "source_links_count": 5,
+      "last_asked_at": "2025-08-25"
+    },
+    {
+      "question_id": "Q0215",
+      "category": "Chứng chỉ & chuẩn đầu ra",
+      "question": "Chứng chỉ MOS có quy đổi chuẩn đầu ra Tin học được không? TOEIC quy đổi chuẩn đầu ra tiếng Anh cần bao nhiêu điểm?",
+      "provenance": "dhhp_real",
+      "frequency": 5,
+      "runtime_hits": 0,
+      "status": "grounded_tier_a_mock",
+      "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Quyết định số 4046/QĐ-ĐHHP ngày 01/08/2024 về công nhận kết quả học tập và chuyển đổi tín chỉ, kèm Quy định chuẩn đầu ra Ngoại ngữ – Tin học hiện hành của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75935)",
+      "source_links_count": 5,
+      "last_asked_at": "2025-09-18"
+    },
+    {
+      "question_id": "Q0020",
+      "category": "Tuyển sinh & nhập học",
+      "question": "Nhập học phải làm cả trực tuyến và trực tiếp hay chỉ cần một trong hai, nhập học online xong đến ngày nhập học trực tiếp nộp hồ sơ như đã chuẩn bị trên web phải không?",
+      "provenance": "dhhp_real",
+      "frequency": 4,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng",
+      "source_links_count": 4,
+      "last_asked_at": "2025-08-28"
+    },
+    {
+      "question_id": "Q0022",
+      "category": "Tuyển sinh & nhập học",
+      "question": "Trường có tuyển sinh liên thông từ trung cấp/cao đẳng lên đại học các ngành như Sư phạm Ngữ văn, Toán, Điện, Công nghệ thông tin, Quản trị kinh doanh không, có lớp học buổi tối không và đăng ký như thế nào?",
+      "provenance": "dhhp_real",
+      "frequency": 4,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Thông báo tuyển sinh liên thông / hệ vừa làm vừa học của Phòng Quản lý đào tạo & Trung tâm Ngoại ngữ, Tin học và ĐTBD ĐHHP",
+      "source_links_count": 4,
+      "last_asked_at": "2024-08-05"
+    },
+    {
+      "question_id": "Q0150",
+      "category": "Ngành, chuyển ngành & song ngành",
+      "question": "Ngành Công nghệ thông tin của trường và các chuyên ngành chính học như thế nào?",
+      "provenance": "dhhp_real",
+      "frequency": 4,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Bản mô tả chương trình đào tạo và chuẩn đầu ra các ngành của Khoa chuyên môn trên Cổng ĐHHP (dhhp.edu.vn/category/details/4)",
+      "source_links_count": 4,
+      "last_asked_at": "2025-08-27"
+    },
+    {
+      "question_id": "Q0249",
+      "category": "Đăng kí học phần, tín chỉ & học vượt",
+      "question": "Đăng ký (thêm) tín chỉ/học phần trên web khi nào mở, đăng ký như thế nào (ví dụ tín chỉ Tin học, tiếng Anh)?",
+      "provenance": "dhhp_real",
+      "frequency": 4,
+      "runtime_hits": 0,
+      "status": "chua_co_du_lieu",
+      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
+      "source_links_count": 4,
+      "last_asked_at": "2025-08-21"
+    }
+  ]
+}
