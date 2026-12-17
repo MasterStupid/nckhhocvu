@@ -269,7 +269,7 @@ def run_all(*, cutoff: str = "2026-07-01", ref_date: str = "2026-10-20") -> dict
         from core.searcher import HybridSearcher
         from core.settings import AppConfig
         from core.splitter import split_regulation
-        from core.voice import clean_text_for_tts, normalize_rate
+        from core.voice import _AUDIO_CACHE_KEY, clean_text_for_tts, normalize_rate
 
         config = AppConfig(semantic_enabled=False)
         corpus = build_corpus(seed=config.seed)
@@ -475,13 +475,19 @@ def run_all(*, cutoff: str = "2026-07-01", ref_date: str = "2026-10-20") -> dict
                 "normalized_rag_match_gold": norm_ok,
             })
 
-        # Kiểm tra tiền xử lý TTS Python thật (clean_text_for_tts + khóa MD5 12 ký tự theo core/voice.py:121-125)
+        # Kiểm tra tiền xử lý TTS Python thật (clean_text_for_tts + khóa HMAC-SHA-256 32 ký tự theo core/voice.py)
+        import hmac
+
         t_py0 = time.perf_counter()
         cache_names = []
         for s in TTS_SAMPLES:
             cleaned = clean_text_for_tts(s)
             norm_rate = normalize_rate("+0%")
-            hid = hashlib.md5(f"vi-VN-HoaiMyNeural:{norm_rate}:{cleaned}".encode("utf-8")).hexdigest()[:12]
+            hid = hmac.new(
+                _AUDIO_CACHE_KEY,
+                f"reply:vi-VN-HoaiMyNeural:{norm_rate}:{cleaned}".encode("utf-8"),
+                hashlib.sha256,
+            ).hexdigest()[:32]
             cache_names.append(f"reply_{hid}.mp3")
         py_prep_batch_ms = round((time.perf_counter() - t_py0) * 1000, 3)
 
@@ -545,8 +551,9 @@ def run_all(*, cutoff: str = "2026-07-01", ref_date: str = "2026-10-20") -> dict
                 "normalized_e2e_rag_accuracy_pct": round(norm_rag_ok / len(VOICE_UTTERANCES) * 100, 1),
                 "ts_normalize_batch_20_ms": ts_out["normalizeBatchMs"],
                 "ts_speech_text_batch_5_ms": ts_out["speechTextBatchMs"],
+                "py_tts_clean_and_hmac_key_batch_5_ms": py_prep_batch_ms,
                 "py_tts_clean_and_md5_key_batch_5_ms": py_prep_batch_ms,
-                "sample_md5_cache_filenames": cache_names[:2],
+                "sample_hmac_cache_filenames": cache_names[:2],
                 "tts_audio_latency_note": (
                     "Độ trễ tổng hợp âm thanh Edge-TTS trực tuyến (TTFA) và điểm MOS phụ thuộc kết nối WebSocket tới "
                     "máy chủ Microsoft và người nghe thật; không dùng tệp MP3 giả lập để đo, mà đưa vào giao thức Mục 4.4 / Phụ lục C."

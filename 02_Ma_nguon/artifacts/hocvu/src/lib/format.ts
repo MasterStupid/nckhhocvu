@@ -10,8 +10,24 @@ export function refusalLabel(reason?: string): string {
     'Expired review deadline': 'Câu trả lời biên soạn đã quá hạn rà soát định kỳ, cần cập nhật lại nguồn chính thức.',
     'Expired notice validity': 'Thông báo/hướng dẫn của đợt này đã hết thời hạn áp dụng, hệ thống tự động hạ nhãn chờ cập nhật thông báo đợt mới.',
     'Unverified community source (Tier C blocked)': 'Chỉ có thông tin cộng đồng chưa kiểm chứng (Mức C), hệ thống không dùng để trả lời trực tiếp.',
+    'Invalid reference date': 'Ngày tham chiếu không hợp lệ (định dạng chuẩn YYYY-MM-DD).',
   };
   return reason ? labels[reason] || 'Chưa thể xác minh câu trả lời từ nguồn quy chế hiện có.' : '';
+}
+
+/** Allow only http:// or https:// external links without embedded credentials (blocks javascript:/data: XSS). */
+export function safeHttpUrl(raw?: string | null): string | null {
+  const value = typeof raw === 'string' ? raw.trim() : '';
+  if (!value) return null;
+  try {
+    const parsed = new URL(value);
+    if ((parsed.protocol !== 'http:' && parsed.protocol !== 'https:') || parsed.username || parsed.password) {
+      return null;
+    }
+    return parsed.toString();
+  } catch {
+    return null;
+  }
 }
 
 export const todayISO = () => {

@@ -55,14 +55,14 @@
 | — 2.8. Tiểu kết chương 2 | 28 |
 | **CHƯƠNG 3. XÂY DỰNG VÀ TRIỂN KHAI HỆ THỐNG HOCVU AI** | 30 |
 | — 3.1. Môi trường phát triển và ngăn xếp công nghệ | 30 |
-| — 3.2. Tổ chức mã nguồn đầy đủ của gói bàn giao và phân tách giấy phép | 31 |
+| — 3.2. Tổ chức mã nguồn đầy đủ của gói bàn giao và phân tách giấy phép | 32 |
 | — 3.3. Cài đặt phân hệ Backend (Lõi RAG, API và Quản trị tài liệu) | 34 |
 | —— 3.3.1. Cài đặt luồng trả lời 2 tầng (Tầng B → Tầng A → Hàng chờ) và dữ liệu truy vết | 34 |
-| —— 3.3.2. Thiết kế và cài đặt REST API FastAPI | 35 |
+| —— 3.3.2. Thiết kế và cài đặt REST API FastAPI | 36 |
 | —— 3.3.3. Nhập liệu đa định dạng và lưu ý phụ thuộc hệ thống của Tesseract OCR | 37 |
-| — 3.4. Cài đặt phân hệ Giao diện người dùng và Giọng nói (React 19 / TypeScript) | 37 |
-| —— 3.4.1. Bộ chuẩn hóa phiên âm giọng nói tiếng Việt và điều phối Hội thoại Live | 37 |
-| —— 3.4.2. Các màn hình chức năng chính của hệ thống HocVu AI | 38 |
+| — 3.4. Cài đặt phân hệ Giao diện người dùng và Giọng nói (React 19 / TypeScript) | 38 |
+| —— 3.4.1. Bộ chuẩn hóa phiên âm giọng nói tiếng Việt và điều phối Hội thoại Live | 38 |
+| —— 3.4.2. Các màn hình chức năng chính của hệ thống HocVu AI | 39 |
 | — 3.5. Tiểu kết chương 3 | 43 |
 | **CHƯƠNG 4. KẾT QUẢ THỰC NGHIỆM, PHÂN TÍCH VÀ BÀN LUẬN** | 44 |
 | — 4.1. Thiết lập môi trường, bộ dữ liệu thực nghiệm và khả năng tái lập | 44 |
@@ -118,9 +118,9 @@
 | Bảng 2.4 | Phân lớp nhóm trọng tâm câu hỏi (QuestionFocus) và yêu cầu bằng chứng tương ứng | 25 |
 | Bảng 2.5 | Ma trận kiểm soát bảo mật và phân quyền truy cập trên các nhóm API chính | 28 |
 | Bảng 3.1 | Ngăn xếp công nghệ và công cụ triển khai thực tế trong hệ thống HocVu AI | 30 |
-| Bảng 3.2 | Thống kê đầy đủ 290 tệp trong gói mã nguồn bàn giao 02_Ma_nguon theo từng phân hệ | 32 |
-| Bảng 3.3 | Danh mục các điểm cuối REST API chính của máy chủ FastAPI (server/app.py) | 35 |
-| Bảng 3.4 | Các quy tắc chuẩn hóa lỗi đồng âm nhận dạng giọng nói (STT) cài đặt trong format.ts | 37 |
+| Bảng 3.2 | Thống kê đầy đủ 254 tệp trong gói mã nguồn bàn giao 02_Ma_nguon theo từng phân hệ | 32 |
+| Bảng 3.3 | Danh mục các điểm cuối REST API chính của máy chủ FastAPI (server/app.py) | 36 |
+| Bảng 3.4 | Các quy tắc chuẩn hóa lỗi đồng âm nhận dạng giọng nói (STT) cài đặt trong format.ts | 38 |
 | Bảng 4.1 | Cấu hình phần cứng, phần mềm và bộ siêu tham số thực nghiệm | 44 |
 | Bảng 4.2 | Thống kê bộ 7 văn bản quy chế mô phỏng chuẩn hóa (MOCK demonstration corpus) dùng trong thực nghiệm | 45 |
 | Bảng 4.3 | Kết quả kiểm thử hồi quy trên 4 nhóm A–D giữa bản cơ sở (5 văn bản) và bản hiện tại (7 văn bản) | 48 |
@@ -132,7 +132,7 @@
 | Bảng 4.9 | Thống kê độ phủ trên Bảng ánh xạ Cầu nối tách bạch theo nhãn nguồn gốc provenance (500 câu chuẩn, ref_date=2026-12-16) | 60 |
 | Bảng 4.10 | Kết quả đánh giá khái quát hóa Paraphrase và Hold-out độc lập trên 105 truy vấn viết mới ngoài tập câu chuẩn (BM25-only) | 61 |
 | Bảng 4.11 | Kết quả thực thi hàm TypeScript normalizeSpeechTranscript() trên 20 cặp phát ngôn mô phỏng nhiễu phiên âm (231 từ) | 62 |
-| Bảng 4.12 | Tổng hợp kết quả chạy thực tế 664 bài kiểm thử tự động trên gói mã nguồn bàn giao | 64 |
+| Bảng 4.12 | Tổng hợp kết quả chạy thực tế 677 bài kiểm thử tự động trên gói mã nguồn bàn giao | 64 |
 | Bảng 4.13 | Thiết kế giao thức đánh giá thí điểm với sinh viên thực địa (WER thực tế, MOS, SUS và TTFA) | 65 |
 
 
@@ -149,11 +149,11 @@
 | Hình 2.3 | Mô hình dữ liệu Kiến trúc Hai thư viện + Cầu nối và lưu trữ phiên hội thoại, hàng chờ runtime | 22 |
 | Hình 2.4 | Máy trạng thái chế độ hội thoại giọng nói rảnh tay (Live Voice Mode) và cơ chế Echo Guard | 27 |
 | Hình 3.1 | Giao diện trang chủ Hỏi đáp (/) của hệ thống HocVu AI với thanh điều hướng, lịch sử phiên và khung nhập đa phương thức | 39 |
-| Hình 3.2 | Kết quả tra cứu quy chế kèm thẻ nguồn trích dẫn tô sáng từ khóa, gợi ý câu hỏi tiếp theo và bảng truy vết RAG Trace | 39 |
-| Hình 3.3 | Giao diện cơ chế từ chối an toàn khi truy vấn ngoài phạm vi cơ sở tri thức | 40 |
+| Hình 3.2 | Kết quả tra cứu quy chế kèm thẻ nguồn trích dẫn tô sáng từ khóa, gợi ý câu hỏi tiếp theo và bảng truy vết RAG Trace | 40 |
+| Hình 3.3 | Giao diện cơ chế từ chối an toàn khi truy vấn ngoài phạm vi cơ sở tri thức | 41 |
 | Hình 3.4 | Trang Kiến trúc & Đánh giá (/insights) hiển thị sơ đồ đường ống RAG, biểu đồ độ nhạy ngưỡng và kết quả kiểm thử trực tuyến | 41 |
 | Hình 3.5 | Trang Thư viện văn bản công khai (/library) với bộ lọc lĩnh vực, tìm kiếm và liên kết hỏi nhanh theo văn bản | 42 |
-| Hình 3.6 | Trang Quản trị Kho tài liệu (/documents) đã xác thực hỗ trợ tải lên lô tệp, OCR cục bộ, lập lại chỉ mục và sao lưu | 42 |
+| Hình 3.6 | Trang Quản trị Kho tài liệu (/documents) đã xác thực hỗ trợ tải lên lô tệp, OCR cục bộ, lập lại chỉ mục và sao lưu | 43 |
 | Hình 4.1 | Kết quả kiểm thử hồi quy trên 4 nhóm A–D giữa bản cơ sở (5 văn bản) và bản hiện tại (7 văn bản mô phỏng) | 49 |
 | Hình 4.2 | Khảo sát độ nhạy của ngưỡng độ phủ từ vựng (lexical_coverage_floor) trên 4 nhóm câu hỏi A–D | 50 |
 | Hình 4.3 | Phân bố 500 bài đăng (217 câu hỏi chuẩn hóa) trên nhóm Facebook sinhvien.dhhp và kết quả chấm nhãn vàng cấp Điều – Khoản | 53 |
@@ -184,11 +184,11 @@
 | GDTC | Giáo dục thể chất | Học phần và chứng chỉ Giáo dục thể chất |
 | GDTX | Giáo dục thường xuyên | Hệ Giáo dục thường xuyên |
 | GPA | Grade Point Average | Điểm trung bình tích lũy |
+| HMAC | Hash-based Message Authentication Code | Mã xác thực thông điệp dựa trên hàm băm mật mã (dùng tạo khóa cache TTS an toàn) |
 | HTTP | Hypertext Transfer Protocol | Giao thức truyền tải siêu văn bản |
 | IDF | Inverse Document Frequency | Nghịch đảo tần suất văn bản |
 | JSON | JavaScript Object Notation | Định dạng trao đổi dữ liệu có cấu trúc |
 | LLM | Large Language Model | Mô hình ngôn ngữ lớn |
-| MD5 | Message-Digest Algorithm 5 | Hàm băm 128 bit dùng tạo khóa bộ nhớ đệm tệp âm thanh TTS |
 | MOS | Mean Opinion Score / Microsoft Office Specialist | Điểm cảm nhận giọng nói trung bình (ITU-T P.800) / Chứng chỉ Tin học quốc tế MOS |
 | NCKH | Nghiên cứu khoa học | Nghiên cứu khoa học |
 | NLP | Natural Language Processing | Xử lý ngôn ngữ tự nhiên |
@@ -356,7 +356,7 @@ Nhằm hạn chế tối đa hiện tượng sinh câu trả lời suy diễn ng
 
 **Nhận dạng giọng nói (STT):** Các công trình hiện đại về nhận dạng tiếng nói như mô hình giám sát yếu đa ngôn ngữ Whisper của Radford và cộng sự [36], kiến trúc chú ý ngữ cảnh dịch thời gian cho nhận dạng tiếng nói trực tuyến của Le và Chau (đánh giá trên tập LibriSpeech tiếng Anh) [26], cùng khảo sát thực nghiệm các hệ thống ASR tiếng Việt của Nguyễn Thị Mỹ Thanh và cộng sự [8] cho thấy hai thách thức lớn trong ứng dụng thời gian thực là độ trễ phản hồi và lỗi nhận dạng từ viết tắt chuyên ngành. Việc sử dụng giao diện nhận dạng tiếng nói trên trình duyệt theo đặc tả dự thảo cộng đồng **W3C Web Speech API** (*Draft Community Group Report*, mã ngôn ngữ `vi-VN`) [45] kết hợp một tầng hậu xử lý từ vựng học vụ giúp thu nhận văn bản nhanh trên máy khách mà không đòi hỏi GPU phía máy chủ. Tuy nhiên, cần lưu ý rõ về kiến trúc và quyền riêng tư: trên các trình duyệt nhân Chromium (Chrome, Edge), Web Speech API truyền luồng âm thanh lên dịch vụ đám mây của nhà cung cấp trình duyệt để nhận dạng, do đó chức năng STT cần kết nối mạng Internet.
 
-**Tổng hợp tiếng nói (TTS) và hội thoại rảnh tay:** Bên cạnh các kiến trúc tổng hợp tiếng nói neural đầu-cuối như VITS của Kim và cộng sự [25] hay hướng cá nhân hóa giọng đọc tiếng Việt ít dữ liệu **Adapt-TTS** của Viện Hàn lâm Khoa học và Công nghệ Việt Nam [15], thư viện **edge-tts** [38] kết nối dịch vụ giọng đọc neural trực tuyến của Microsoft (`vi-VN-HoaiMyNeural`, `vi-VN-NamMinhNeural`) cho chất lượng phát âm tự nhiên và dễ dàng lưu đệm tệp MP3 cục bộ theo mã băm MD5 của nội dung câu trả lời; khi mất kết nối Internet, hệ thống chuyển về bộ đọc `speechSynthesis` có sẵn của hệ điều hành/trình duyệt. Khi vận hành chế độ hội thoại rảnh tay (**Live Voice Mode**), hệ thống bổ sung ba cơ chế điều phối âm học: khoảng nghỉ sau phát đọc (`750 ms`), **Echo Guard** *(bộ lọc phát hiện và loại bỏ văn bản dội ngược từ loa ngoài vào micro)* và **Barge-in** *(cơ chế cho phép người học ngắt lời trợ lý ngay khi đang phát âm thanh để đặt câu hỏi mới)*.
+**Tổng hợp tiếng nói (TTS) và hội thoại rảnh tay:** Bên cạnh các kiến trúc tổng hợp tiếng nói neural đầu-cuối như VITS của Kim và cộng sự [25] hay hướng cá nhân hóa giọng đọc tiếng Việt ít dữ liệu **Adapt-TTS** của Viện Hàn lâm Khoa học và Công nghệ Việt Nam [15], thư viện **edge-tts** [38] kết nối dịch vụ giọng đọc neural trực tuyến của Microsoft (`vi-VN-HoaiMyNeural`, `vi-VN-NamMinhNeural`) cho chất lượng phát âm tự nhiên và dễ dàng lưu đệm tệp MP3 cục bộ theo khóa băm mật mã HMAC-SHA-256 kèm cơ chế thu hồi LRU; khi mất kết nối Internet, hệ thống chuyển về bộ đọc `speechSynthesis` có sẵn của hệ điều hành/trình duyệt. Khi vận hành chế độ hội thoại rảnh tay (**Live Voice Mode**), hệ thống bổ sung ba cơ chế điều phối âm học: khoảng nghỉ sau phát đọc (`750 ms`), **Echo Guard** *(bộ lọc phát hiện và loại bỏ văn bản dội ngược từ loa ngoài vào micro)* và **Barge-in** *(cơ chế cho phép người học ngắt lời trợ lý ngay khi đang phát âm thanh để đặt câu hỏi mới)*.
 
 
 ## 1.5. Đối chiếu các hệ thống liên quan và định vị đề tài
@@ -482,8 +482,8 @@ Từ kết quả khảo sát nhu cầu và phân tích ca sử dụng, nhóm đ�
 - **Tầng 2 — Cổng API & Bảo mật đa lớp (FastAPI / Uvicorn ASGI [37]):** Cung cấp REST API phi trạng thái, áp dụng giới hạn tốc độ cửa sổ trượt (`SlidingWindowLimiter`), kiểm tra `Origin`/`Sec-Fetch-Site`, băm mã sở hữu phiên `X-HocVu-Owner` và đối chiếu khóa quản trị `X-HocVu-Token` theo thời gian hằng.
 - **Tầng 3 — Điều phối hội thoại & Hiểu câu hỏi (Core Orchestration):** Gồm `HocVuEngine`, bộ phân loại ý định (`classifier.py`), xử lý hội thoại đa lượt và tách câu hỏi gộp (`scenarios.py`), phân tích trọng tâm câu hỏi (`question_focus.py`) và tiền xử lý tiếng Việt (`nlp.py`).
 - **Tầng 4 — Truy xuất & Kiểm chứng căn cứ (HybridSearcher & Evidence Gate):** Thực thi chỉ mục BM25 kép kết hợp tùy chọn `Multilingual-E5-Small` [46], lọc hiệu lực ngày τ, tái xếp hạng `rerank_by_coverage` trên cấu trúc `ChunkFeatures` tiền tính toán và cổng kiểm chứng `has_specific_evidence` / `_off_topic_guard_violated`.
-- **Tầng 5 — Sinh phản hồi có căn cứ & Tổng hợp giọng nói (Two-Tier Generation & TTS):** Gồm hai chế độ: (i) *chế độ trích xuất tất định mặc định (`Generator` + `numeric_verdict`)* lắp ghép trực tiếp mệnh đề điều khoản đã vượt qua Tầng 4 kèm thẻ nguồn `AnswerCard` nên không tự sinh thêm thông tin ngoài đoạn được chọn (dù độ đúng đắn vẫn phụ thuộc vào độ chính xác truy xuất của Tầng 4); và (ii) *chế độ diễn đạt lại có kiểm soát (`GroundedLLM`)* hỗ trợ mô hình mở chạy cục bộ qua **Ollama** [33] (mặc định `qwen2.5:3b` [47] tại `127.0.0.1:11434`, có kiểm tra giao thức `HTTP(S)` chống SSRF) hoặc API `Gemini` / `OpenAI`, tự hoàn nguyên về bản trích xuất nếu lỗi kết nối. Khối `VoiceManager` (`core/voice.py`) gọi `edge-tts` [38] và lưu đệm tệp MP3 trên đĩa theo khóa băm **MD5 rút gọn 12 ký tự hex** (`hashlib.md5(voice:rate:cleaned)[:12]`).
-- **Tầng 6 — Lưu trữ bền vững & Quản lý tài liệu:** Lưu phiên hội thoại trên SQLite WAL [41] hoặc PostgreSQL [34], chỉ mục JSON + bộ nhớ đệm vector `.npz` (kiểm toàn vẹn SHA-256), và `DocumentRepository` trích xuất văn bản PDF bằng PyMuPDF (`fitz`) [17] / `pypdf`, giải nén trực tiếp cấu trúc XML chuẩn của tệp `.docx` bằng thư viện chuẩn Python (`zipfile` + `xml.etree.ElementTree`, không phụ thuộc gói ngoài), kết hợp tiến trình `tesseract` OCR cục bộ (`vie+eng`) [40] và sao lưu ZIP nguyên tử.
+- **Tầng 5 — Sinh phản hồi có căn cứ & Tổng hợp giọng nói (Two-Tier Generation & TTS):** Gồm hai chế độ: (i) *chế độ trích xuất tất định mặc định (`Generator` + `numeric_verdict`)* lắp ghép trực tiếp mệnh đề điều khoản đã vượt qua Tầng 4 kèm thẻ nguồn `AnswerCard` nên không tự sinh thêm thông tin ngoài đoạn được chọn (dù độ đúng đắn vẫn phụ thuộc vào độ chính xác truy xuất của Tầng 4); và (ii) *chế độ diễn đạt lại có kiểm soát (`GroundedLLM`)* hỗ trợ mô hình mở chạy cục bộ qua **Ollama** [33] (mặc định `qwen2.5:3b` [47] tại `127.0.0.1:11434`, có kiểm tra giao thức `HTTP(S)` chống SSRF, tắt tự động redirect và hậu kiểm `verify_grounded_rewrite` đối chiếu mọi con số, URL, chỉ số `[n]` với đoạn trích xuất) hoặc API `Gemini` (`gemini-2.5-flash`) / `OpenAI`, tự hoàn nguyên về bản trích xuất nếu lỗi kết nối hoặc vi phạm hậu kiểm. Khối `VoiceManager` (`core/voice.py`) gọi `edge-tts` [38] (giới hạn danh sách giọng đọc, tốc độ, timeout 15 giây) và lưu đệm tệp MP3 trên đĩa theo khóa **HMAC-SHA-256 rút gọn 32 ký tự hex** kèm cơ chế xoay vòng LRU (`≤ 256` tệp, `≤ 64 MB`).
+- **Tầng 6 — Lưu trữ bền vững & Quản lý tài liệu:** Lưu phiên hội thoại và bảng `runtime_authoring_queue` đồng bộ trên cả SQLite WAL [41] lẫn PostgreSQL [34] (có gom kết nối tuần hoàn), chỉ mục JSON + bộ nhớ đệm vector `.npz` (kiểm toàn vẹn SHA-256), và `DocumentRepository` trích xuất văn bản PDF bằng PyMuPDF (`fitz`) [17] / `pypdf`, giải nén có kiểm soát hạn mức byte cấu trúc XML chuẩn của tệp `.docx` bằng thư viện chuẩn Python (`zipfile` + `xml.etree.ElementTree`, chặn thực thể XML độc hại), kết hợp tiến trình `tesseract` OCR cục bộ (`vie+eng`) [40] và sao lưu ZIP nguyên tử chống Zip-Bomb.
 
 
 ## 2.4. Thiết kế Kiến trúc Tri thức Hướng nhu cầu (Hai thư viện + Cầu nối) và mô hình dữ liệu
@@ -593,34 +593,34 @@ Về cấu hình chế độ truy xuất khi khởi chạy: trong lớp cấu h�
 | Tầng hệ thống | Công nghệ / Thư viện sử dụng thật | Vai trò kỹ thuật và điều kiện vận hành |
 | --- | --- | --- |
 | Lõi NLP & RAG | Python ≥ 3.12 (đo trên 3.14.8), NumPy, BM25 kép tự cài đặt, tùy chọn `intfloat/multilingual-e5-small` [46] | Tiền xử lý tiếng Việt, tách đoạn Điều – Khoản, `ChunkFeatures`, kiểm chứng căn cứ và suy luận số học `numeric_verdict`. |
-| Diễn đạt LLM (tùy chọn) | Ollama cục bộ (`qwen2.5:3b` [33], [47]), hoặc API Gemini / OpenAI | Tầng 2 diễn đạt lại câu trả lời từ đoạn bằng chứng đã duyệt (mặc định tắt: `HV_LLM=local`); có kiểm tra URL chống SSRF. |
-| Trích xuất tài liệu & OCR | PyMuPDF (`pymupdf`/`fitz`) [17], `pypdf`, thư viện chuẩn `zipfile` + `xml.etree.ElementTree`, `pytesseract` + binary hệ thống `tesseract` (`vie+eng`) [40] | Đọc PDF văn bản, giải nén trực tiếp XML `word/document.xml` của tệp `.docx` (không dùng `python-docx`); OCR yêu cầu cài thêm binary `tesseract` ngoài `pip`. |
-| Máy chủ API & Bảo mật | FastAPI [37], Uvicorn (ASGI), Pydantic v2 | Cung cấp REST API bất đồng bộ, xác thực token quản trị, giới hạn tần suất 120 yêu cầu/phút và cô lập phiên `X-HocVu-Owner`. |
-| Lưu trữ dữ liệu | SQLite 3 (chế độ WAL [41]), PostgreSQL (`psycopg` [34], tùy chọn), tệp `.npz` | Lưu lịch sử phiên, bảng đánh dấu xóa `closed_sessions`, chỉ mục JSON và bộ nhớ đệm vector kiểm băm SHA-256. |
-| Giọng nói STT & TTS | W3C Web Speech API (Draft) [45], `edge-tts` [38] (Hoài My / Nam Minh), Web Audio API | Nhận dạng `vi-VN` trực tuyến trên Chromium, tổng hợp giọng đọc neural MP3 có lưu đệm đĩa khóa MD5 12 ký tự và dự phòng `speechSynthesis`. |
-| Giao diện người dùng | React 19 [30], TypeScript 5, Vite 8, Tailwind CSS, Recharts, Lucide Icons, Wouter | Xây dựng 5 tuyến giao diện SPA, thanh/cửa sổ thoại Live, bảng RAG Trace và biểu đồ đánh giá; kèm UI tĩnh dự phòng `ui/`. |
-| Kiểm thử tự động | Python `unittest`, Vitest, Testing Library, Playwright [31], Node.js ≥ 20 | Thực thi 577 bài kiểm thử Python (55 mô-đun), 87 bài kiểm thử Vitest (10 tệp), 10 kịch bản Node CJS cho UI dự phòng và kịch bản Playwright. |
+| Diễn đạt LLM (tùy chọn) | Ollama cục bộ (`qwen2.5:3b` [33], [47]), hoặc API Gemini (`gemini-2.5-flash`) / OpenAI | Tầng 2 diễn đạt lại từ đoạn bằng chứng đã duyệt (mặc định tắt: `HV_LLM=local`); tắt redirect, chống SSRF và hậu kiểm `verify_grounded_rewrite`. |
+| Trích xuất tài liệu & OCR | PyMuPDF (`pymupdf`/`fitz`) [17], `pypdf`, thư viện chuẩn `zipfile` + `xml.etree.ElementTree`, `pytesseract` + binary hệ thống `tesseract` (`vie+eng`) [40] | Đọc PDF văn bản, giải nén kiểm soát hạn mức byte XML `word/document.xml` của tệp `.docx` (không dùng `python-docx`); OCR có trần trang & timeout. |
+| Máy chủ API & Bảo mật | FastAPI [37], Uvicorn (ASGI), Pydantic v2 | REST API bất đồng bộ, tiêu đề bảo mật (`CSP`, `X-Frame-Options`, `nosniff`), chống brute-force quản trị, giới hạn tần suất và cô lập phiên `X-HocVu-Owner`. |
+| Lưu trữ dữ liệu | SQLite 3 (chế độ WAL [41]), PostgreSQL (`psycopg` [34], có pool kết nối), tệp `.npz` | Lưu lịch sử phiên, `runtime_authoring_queue`, `closed_sessions`, chỉ mục JSON và bộ nhớ đệm vector kiểm băm SHA-256. |
+| Giọng nói STT & TTS | W3C Web Speech API (Draft) [45], `edge-tts` [38] (Hoài My / Nam Minh), Web Audio API | Nhận dạng `vi-VN` trực tuyến trên Chromium, tổng hợp giọng đọc neural MP3 có lưu đệm LRU khóa HMAC-SHA-256 32 ký tự và dự phòng `speechSynthesis`. |
+| Giao diện người dùng | React 19 [30], TypeScript 5, Vite 8 (`React.lazy` code-splitting), Tailwind CSS, Recharts, Wouter | Xây dựng 5 tuyến giao diện SPA tải lười theo trang, thanh/cửa sổ thoại Live đơn luồng micro, bảng RAG Trace; kèm UI tĩnh dự phòng `ui/`. |
+| Kiểm thử tự động | Python `unittest`, Vitest, Testing Library, Playwright [31], GitHub Actions CI, Node.js ≥ 20 | Thực thi 589 bài kiểm thử Python (56 mô-đun), 88 bài kiểm thử Vitest (10 tệp), 10 kịch bản Node CJS cho UI dự phòng và kịch bản Playwright. |
 
 
 ## 3.2. Tổ chức mã nguồn đầy đủ của gói bàn giao và phân tách giấy phép
 
-Trong đợt hoàn thiện gói nghiệm thu `02_Ma_nguon`, nhóm đã loại bỏ các thư mục khung mẫu không sử dụng từ giai đoạn khởi tạo nguyên mẫu, tách bạch rõ giấy phép mã nguồn phần mềm theo chuẩn MIT (`LICENSE`) với điều khoản sử dụng dữ liệu nghiên cứu học thuật phi thương mại và thông báo công khai của cơ sở đào tạo (`DATA_LICENSE.md`), đồng thời giữ lại một cây mã nguồn thống nhất. Để đảm bảo tính minh bạch khi kiểm tra độc lập, Bảng 3.2 thống kê **toàn bộ 290 tệp được theo dõi và bàn giao** trong `02_Ma_nguon` (bao gồm cả tệp cấu hình, giao diện dự phòng `ui/`, tệp di trú SQL và gói biên dịch tĩnh `dist/public`), với tổng cộng **96.626 dòng văn bản mã nguồn, dữ liệu hai thư viện và cấu hình**.
+Trong đợt hoàn thiện gói nghiệm thu `02_Ma_nguon`, nhóm đã loại bỏ các thư mục khung mẫu không sử dụng từ giai đoạn khởi tạo nguyên mẫu, tách bạch rõ giấy phép mã nguồn phần mềm theo chuẩn MIT (`LICENSE`) với điều khoản sử dụng dữ liệu nghiên cứu học thuật phi thương mại và thông báo công khai của cơ sở đào tạo (`DATA_LICENSE.md`), đồng thời giữ lại một cây mã nguồn thống nhất và tinh gọn 46 thành phần giao diện mẫu không sử dụng. Để đảm bảo tính minh bạch khi kiểm tra độc lập, Bảng 3.2 thống kê **toàn bộ 254 tệp được theo dõi và bàn giao** trong `02_Ma_nguon` (bao gồm cả tệp cấu hình, giao diện dự phòng `ui/`, 2 tệp di trú SQL và gói biên dịch tĩnh `dist/public`), với tổng cộng **92.380 dòng văn bản mã nguồn, dữ liệu hai thư viện và cấu hình**.
 
 
-**Bảng 3.2. Thống kê đầy đủ 290 tệp trong gói mã nguồn bàn giao 02_Ma_nguon theo từng phân hệ**
+**Bảng 3.2. Thống kê đầy đủ 254 tệp trong gói mã nguồn bàn giao 02_Ma_nguon theo từng phân hệ**
 
 | Thư mục / Phân hệ | Ngôn ngữ / Định dạng | Số tệp | Số dòng | Vai trò trong gói bàn giao |
 | --- | --- | --- | --- | --- |
-| `core/` | Python | 35 | 8.441 | Lõi RAG 2 tầng (`knowledge_library.py` có `valid_until` & `source_urls` + 7 văn bản `[MOCK]`), NLP tiếng Việt, Cổng `Answer-Relevance`, `ChunkFeatures`, `GroundedLLM`, SQLite & TTS. |
-| `server/` & thư mục gốc | Python / Shell / Config | 25 | 6.477 | `server/app.py`, `security.py`, `manage.py`, `run_exp.py`, `run.bat`, `run.sh`, `Dockerfile`, `LICENSE` (MIT), `DATA_LICENSE.md`, `README.md`, `threat_model.md`, tệp khóa phụ thuộc. |
-| `data/` & `scripts/` | JSON / Python | 21 | 52.655 | Thư viện 1 (`library_1_demand.json`, 500 câu), Thư viện 2 (`library_2_grounding.json`), Cầu nối, Hàng chờ seed, `fanpage_sinhvien_dhhp.json`, chỉ mục, 7 tệp JSON kết quả/snapshot và 7 kịch bản trong `scripts/`. |
-| `artifacts/hocvu/` (mã gốc UI) | TS / TSX / CSS / JSON | 105 | 11.980 | 91 tệp mã nguồn React 19 trong `src/` (5 trang, huy hiệu `Tin cậy A/B/[MOCK]`, hiển thị đa nguồn & `valid_until`, bảng Hàng chờ biên soạn trên `/documents`, `useVoice`, `format.ts`) và 14 tệp cấu hình. |
-| `artifacts/hocvu/dist/public/` | HTML / JS / CSS / PNG | 11 | 160* | Gói giao diện SPA đã biên dịch tĩnh kèm theo để chạy ngay qua FastAPI trên máy không cài Node.js (*dòng văn bản không tính tệp ảnh nhị phân). |
-| `ui/`, `migrations/` & `docs/` | HTML / JS / SQL / MD | 11 | 2.575 | Giao diện HTML/JS dự phòng (`ui/`, 8 tệp), lược đồ PostgreSQL (`migrations/001_persistent_storage.sql`), báo cáo `docs/demand_coverage_report.md` và `docs/persistent-storage.md`. |
-| `tests/` (Python `unittest`) | Python | 58 | 10.614 | Gồm **55 mô-đun `test_*.py`** và **3 tệp phụ trợ** (`577` bài kiểm thử bao phủ Hai thư viện + Cầu nối, hạ bậc `valid_until`, 217 câu `sinhvien.dhhp`, PDF Điều – Khoản, SSRF, OCR, WAL, TTS). |
-| `tests/` (Node CJS) | JavaScript | 10 | 1.883 | 9 kịch bản kiểm thử giao diện tĩnh dự phòng `ui/` và 1 bộ khung giả lập DOM (`tests/helpers/ui-harness.cjs`). |
-| `artifacts/hocvu/tests/` | TypeScript / TSX | 14 | 1.841 | Gồm **10 tệp `.test.ts/.tsx`** (`87` bài kiểm thử Vitest cho huy hiệu tin cậy, hàng chờ biên soạn, chuẩn hóa STT, Echo Guard, upload quản trị), 2 tệp setup/harness và 2 kịch bản Playwright. |
-| **Tổng toàn bộ gói `02_Ma_nguon`** | **Đa ngôn ngữ** | **290** | **96.626** | **Khớp 100% danh sách tệp bàn giao: đủ mã gốc, Hai thư viện + Cầu nối, chỉ mục, 7 tệp JSON thực nghiệm/snapshot và gói giao diện biên dịch sẵn** |
+| `core/` | Python | 34 | 9.199 | Lõi RAG 2 tầng (`knowledge_library.py` fail-closed `valid_until` & `source_urls` + 7 văn bản `[MOCK]`), NLP tiếng Việt, Cổng `Answer-Relevance`, hậu kiểm `GroundedLLM`, SQLite/PG & TTS. |
+| `server/` & thư mục gốc | Python / Shell / Config | 25 | 5.780 | `server/app.py` (CSP & Security Headers), `security.py`, `manage.py`, `run_exp.py`, `run.bat`, `run.sh`, `Dockerfile` (non-root), `LICENSE` (MIT), `DATA_LICENSE.md`, `README.md`, tệp khóa phụ thuộc. |
+| `data/` & `scripts/` | JSON / Python | 21 | 52.666 | Thư viện 1 (`library_1_demand.json`, 500 câu), Thư viện 2 (`library_2_grounding.json`), Cầu nối, Hàng chờ seed, `fanpage_sinhvien_dhhp.json`, chỉ mục, 7 tệp JSON kết quả/snapshot và 7 kịch bản trong `scripts/`. |
+| `artifacts/hocvu/` (mã gốc UI) | TS / TSX / CSS / JSON | 60 | 7.181 | 46 tệp mã nguồn React 19 trong `src/` & `public/theme-init.js` (5 trang `React.lazy`, huy hiệu `Tin cậy A/B/[MOCK]`, kiểm định `safeHttpUrl`, Hàng chờ biên soạn `/documents`, `useVoice`, `format.ts`) và 14 tệp cấu hình. |
+| `artifacts/hocvu/dist/public/` | HTML / JS / CSS / PNG | 19 | 174* | Gói giao diện SPA đã biên dịch tĩnh và tách chunk theo tuyến (`React.lazy`) để chạy ngay qua FastAPI trên máy không cài Node.js (*dòng văn bản không tính tệp ảnh nhị phân). |
+| `ui/`, `migrations/` & `docs/` | HTML / JS / SQL / MD | 12 | 2.626 | Giao diện HTML/JS dự phòng (`ui/`, 8 tệp), lược đồ PostgreSQL (`001_persistent_storage.sql`, `002_authoring_queue.sql`), báo cáo `docs/demand_coverage_report.md` và `docs/persistent-storage.md`. |
+| `tests/` (Python `unittest`) | Python | 59 | 11.018 | Gồm **56 mô-đun `test_*.py`** và **3 tệp phụ trợ** (`589` bài kiểm thử bao phủ Hai thư viện + Cầu nối, fail-closed `ref_date`, hậu kiểm LLM, CSP/anti-bruteforce, Zip-Bomb, SSRF, OCR, WAL/PG, TTS). |
+| `tests/` (Node CJS) | JavaScript | 10 | 1.883 | 9 kịch bản kiểm thử giao diện tĩnh dự phòng `ui/` (`105` bài đạt) và 1 bộ khung giả lập DOM (`tests/helpers/ui-harness.cjs`). |
+| `artifacts/hocvu/tests/` | TypeScript / TSX | 14 | 1.853 | Gồm **10 tệp `.test.ts/.tsx`** (`88` bài kiểm thử Vitest cho huy hiệu tin cậy, `safeHttpUrl`, hàng chờ biên soạn, chuẩn hóa STT, Echo Guard, upload quản trị), 2 tệp setup/harness và 2 kịch bản Playwright. |
+| **Tổng toàn bộ gói `02_Ma_nguon`** | **Đa ngôn ngữ** | **254** | **92.380** | **Khớp 100% danh sách tệp bàn giao: đủ mã gốc, Hai thư viện + Cầu nối, chỉ mục, 7 tệp JSON thực nghiệm/snapshot và gói giao diện biên dịch sẵn** |
 
 
 ## 3.3. Cài đặt phân hệ Backend (Lõi RAG, API và Quản trị tài liệu)
@@ -651,7 +651,7 @@ Tệp `server/app.py` cung cấp các điểm cuối REST API chính tại Bản
 | --- | --- | --- |
 | `GET /api/health` | Công khai | Kiểm tra trạng thái máy chủ, số văn bản, số đoạn, `retrieval`, `llm_backend` và `llm_configured`. |
 | `POST /api/ask` | Theo `X-HocVu-Owner` | Xử lý câu hỏi kèm `session_id`, `ref_date`, `with_audio`, `use_ai`; trả về `answer`, `card`, `references`, `timings_ms`, `top_hits`. |
-| `GET`, `POST /api/tts` & `GET /api/audio/{filename}` | Công khai | Tổng hợp và phục vụ âm thanh giọng đọc neural tiếng Việt (Edge-TTS MP3), lưu đệm trên đĩa theo khóa băm MD5 12 ký tự (`reply_<md5[:12]>.mp3`). |
+| `GET`, `POST /api/tts` & `GET /api/audio/{filename}` | Công khai (cùng Origin) | Tổng hợp và phục vụ âm thanh giọng đọc neural tiếng Việt (Edge-TTS MP3), kiểm tra allowlist giọng/tốc độ, lưu đệm LRU khóa HMAC-SHA-256 32 ký tự (`reply_<hmac[:32]>.mp3`). |
 | `GET /api/catalog`, `GET /api/knowledge/stats`, `GET /api/suggestions` | Công khai | Trả về danh mục văn bản (kèm cờ `is_mock`), thống kê độ phủ Cầu nối tách riêng theo `provenance` và câu hỏi gợi ý. |
 | `GET /api/system-overview` | Công khai | Trả về cấu trúc đường ống RAG 6 tầng, thống kê kho văn bản đang nạp và giá trị siêu tham số hiện hành. |
 | `GET /api/evaluation` | Công khai (có giới hạn tần suất) | Thực thi bộ đánh giá hồi quy trên tiến trình đang chạy và trả về số liệu độ chính xác, độ trễ cho trang `/insights`. |
@@ -731,7 +731,7 @@ Giao diện hệ thống được định nghĩa bằng hệ thống biến màu
 
 ## 3.5. Tiểu kết chương 3
 
-Chương 3 đã trình bày chi tiết môi trường triển khai, cấu trúc đầy đủ 290 tệp (96.626 dòng) kèm phân tách giấy phép `LICENSE` / `DATA_LICENSE.md` trong gói mã nguồn bàn giao `02_Ma_nguon`, luồng xử lý truy vấn 2 tầng 8 bước có kiểm soát `valid_until` ở tầng Python/FastAPI, cơ chế trích xuất PDF/XML-DOCX/OCR cục bộ, bộ quy tắc chuẩn hóa phiên âm STT trong TypeScript và 5 phân hệ giao diện React 19 hiển thị đa nguồn liên kết, nhãn tin cậy cùng hàng chờ biên soạn. Chương 4 tiếp theo trình bày thiết lập thực nghiệm, số liệu đánh giá trước/sau cùng kiểm tra khái quát hóa độc lập và phân tích thẳng các giới hạn còn tồn tại.
+Chương 3 đã trình bày chi tiết môi trường triển khai, cấu trúc đầy đủ 254 tệp (92.380 dòng) kèm phân tách giấy phép `LICENSE` / `DATA_LICENSE.md` trong gói mã nguồn bàn giao `02_Ma_nguon`, luồng xử lý truy vấn 2 tầng 8 bước có kiểm soát `valid_until` ở tầng Python/FastAPI, cơ chế trích xuất PDF/XML-DOCX/OCR cục bộ, bộ quy tắc chuẩn hóa phiên âm STT trong TypeScript và 5 phân hệ giao diện React 19 hiển thị đa nguồn liên kết, nhãn tin cậy cùng hàng chờ biên soạn. Chương 4 tiếp theo trình bày thiết lập thực nghiệm, số liệu đánh giá trước/sau cùng kiểm tra khái quát hóa độc lập và phân tích thẳng các giới hạn còn tồn tại.
 
 
 ---
@@ -902,7 +902,7 @@ Bên cạnh đó, **Nhóm F (20 câu mở rộng, Phụ lục A.6)** do nhóm ng
 | Nhóm `first_seen ≥ 01/07/2026` (hậu kiểm) | 79 câu (117 bài) | 11/12 đúng Điều (10/12 đủ Khoản; 21/50 bài — 42,0%) | 0/42 câu | Tỷ lệ phủ tương đương giai đoạn trước (lưu ý: dữ liệu đã khảo sát trước khi thiết kế). |
 | Nhóm F1 — Câu mở rộng trên 7 văn bản | 10 câu | **10/10 câu đúng Điều** (`refs[0]`: 10/10) | — | Kiểm tra cách diễn đạt mới ngoài tập `build_qa` (cùng nhóm tác giả soạn). |
 | Nhóm F2 — Trước khi nạp PDF tổng hợp | 3 câu PDF + 7 câu OOS | Từ chối an toàn **3/3 câu** chưa nạp nguồn | 0/7 câu | Không suy đoán mức học phí CLC hay điểm học bạ GDTX khi chưa có tệp. |
-| Nhóm F2 — Sau khi nạp PDF tổng hợp (PyMuPDF) | 3 câu PDF + 7 câu OOS | **3/3 câu trích đúng `Điều 1–3`** từ PDF mới nạp | 0/7 câu | Tách đúng `Điều – Khoản`, ánh xạ `CLC`/`GDTX`; trung vị nạp 5 lần: **777,81 ms**. |
+| Nhóm F2 — Sau khi nạp PDF tổng hợp (PyMuPDF) | 3 câu PDF + 7 câu OOS | **3/3 câu trích đúng `Điều 1–3`** từ PDF mới nạp | 0/7 câu | Tách đúng `Điều – Khoản`, ánh xạ `CLC`/`GDTX`; trung vị nạp 5 lần: **667,50 ms**. |
 
 
 ### 4.3.4. Hiệu năng CPU truy xuất và phân bố độ trễ xử lý lõi
@@ -987,23 +987,23 @@ Mỗi phát ngôn mang đồng thời hai loại nhiễu: (i) lỗi đồng âm 
 | Tỷ lệ lỗi từ tổng thể (WER) | 24,24% (56/231 từ lỗi) | **8,23% (19/231 từ lỗi)** | **Giảm tương đối 66,1% WER**; còn 19 lỗi từ đệm/phương ngữ phổ thông không sửa. |
 | Tỷ lệ lỗi thuật ngữ học vụ (TER) | 95,5% (21/22 thuật ngữ lỗi) | **0,0% (0/22 thuật ngữ lỗi)** | Khôi phục đúng 22/22 lượt mã `TOEIC`, `IELTS`, `VSTEP`, `MOS`, `VNeID`, `GPA`, `ĐRL`. |
 | Đúng điều theo nhãn vàng (Voice → BM25 RAG) | 50,0% (10/20 câu đúng điều) | **70,0% (14/20 câu đúng điều)** | **Tăng +20,0 điểm %** (4 câu được cứu); 6 câu còn lại bị từ chối bảo thủ (0 câu trả lời sai). |
-| Tiền xử lý TTS & khóa cache MD5 cục bộ | — | `clean_text_for_tts` + MD5 (5 câu): **0.794 ms** | Sinh tên tệp đệm `reply_<md5[:12]>.mp3`; độ trễ mạng Edge-TTS đo riêng ở thực địa. |
+| Tiền xử lý TTS & khóa cache HMAC cục bộ | — | `clean_text_for_tts` + HMAC (5 câu): **0.782 ms** | Sinh tên tệp đệm `reply_<hmac[:32]>.mp3` (LRU); độ trễ mạng Edge-TTS đo riêng ở thực địa. |
 
 **Phân tích 6 ca từ chối bảo thủ còn lại trên đường ống mô phỏng thoại:** Sau khi `normalizeSpeechTranscript()` khôi phục toàn bộ 22/22 thuật ngữ học vụ (nâng số câu trả lời đúng điều từ `10/20` lên `14/20`), vẫn còn 6 phát ngôn (`VU01`, `VU02`, `VU04`, `VU07`, `VU13`, `VU16`) bị hệ thống từ chối ở chế độ BM25 thuần túy (không có ca nào trích sai điều khoản). Nguyên nhân là các câu hỏi ngắn 7–10 từ khi dính thêm từ đệm hội thoại (*“ờ IELTS 5.5…”*, *“…bao nhiêu tiền nhỉ?”*) hoặc lỗi âm vị phương ngữ Bắc Bộ (*“lộp”* thay cho *“nộp”* ở `VU04`, *“chuyên nghành”* ở `VU01`, *“kì 1”* thay cho *“kỳ 1”* ở `VU16`) bị tính thêm 1–2 token không khớp trong mẫu số độ phủ từ vựng, kéo điểm phủ xuống ngay dưới ngưỡng `0,50`. Phát hiện này chỉ ra hướng cải tiến thiết thực tiếp theo là bổ sung danh sách từ đệm khẩu ngữ (*“ờ”, “à”, “nhỉ”, “ạ”*) vào bộ từ dừng tiếng Việt và chuẩn hóa chính tả `i/y` (`kì/kỳ`, `kí/ký`) trước khi tính độ phủ.
 
-Bên cạnh các kịch bản đánh giá RAG, Hai thư viện tri thức và thoại, độ ổn định kỹ thuật của toàn bộ gói `02_Ma_nguon` được kiểm định qua **664 bài kiểm thử tự động** gồm `577` bài kiểm thử Python `unittest` (trải trên **55 mô-đun `test_*.py`** cùng 3 tệp phụ trợ trong thư mục `tests/`, bao gồm mô-đun `tests/test_demand_knowledge_library.py`) và `87` bài kiểm thử Vitest (trên 10 tệp `.test.ts/.tsx` trong `artifacts/hocvu/tests/`, bao gồm `demand-library-ui.test.tsx`). Bảng 4.12 ghi nhận chính xác kết quả chạy thực tế.
+Bên cạnh các kịch bản đánh giá RAG, Hai thư viện tri thức và thoại, độ ổn định kỹ thuật của toàn bộ gói `02_Ma_nguon` được kiểm định qua **677 bài kiểm thử tự động** gồm `589` bài kiểm thử Python `unittest` (trải trên **56 mô-đun `test_*.py`** cùng 3 tệp phụ trợ trong thư mục `tests/`, bao gồm các mô-đun `tests/test_demand_knowledge_library.py` và `tests/test_security_audit_fixes.py`) và `88` bài kiểm thử Vitest (trên 10 tệp `.test.ts/.tsx` trong `artifacts/hocvu/tests/`, bao gồm `demand-library-ui.test.tsx`). Bảng 4.12 ghi nhận chính xác kết quả chạy thực tế.
 
 
-**Bảng 4.12. Tổng hợp kết quả chạy thực tế 664 bài kiểm thử tự động trên gói mã nguồn bàn giao**
+**Bảng 4.12. Tổng hợp kết quả chạy thực tế 677 bài kiểm thử tự động trên gói mã nguồn bàn giao**
 
 | Phân hệ kiểm thử | Công cụ & Quy mô tệp | Tổng số bài | Kết quả chạy thực tế | Nội dung kiểm chứng trọng tâm |
 | --- | --- | --- | --- | --- |
 | Lõi RAG, Hai thư viện + Cầu nối & 314 câu `dhhp_real` | Python `unittest` (19 mô-đun `test_*.py`) | 223 | **Đạt (0 lỗi)** | Tách 2 thư viện, hạ bậc `valid_until` / `review_deadline`, đa nguồn `source_urls`, chặn mức C, chống SSRF Ollama. |
-| Quản trị tài liệu, XML DOCX, PDF Điều–Khoản & OCR | Python `unittest` (13 mô-đun `test_*.py`) | 144 | **Đạt (có skip khi thiếu Tesseract)** | Tải lô PDF/DOCX/ảnh, tách `Điều – Khoản` không lặp dòng, kiểm thử tích hợp OCR. |
-| Máy chủ FastAPI, bảo mật & lưu trữ WAL/PostgreSQL | Python `unittest` (20 mô-đun `test_*.py`) | 181 | **Đạt (có skip khi không mở PG)** | Xác thực token, `/api/admin/authoring-queue`, `runtime_authoring_queue`, cô lập `X-HocVu-Owner`, HTTP 410. |
-| Tổng hợp giọng nói (TTS) & định tuyến giao diện | Python `unittest` (3 mô-đun `test_*.py`) | 29 | **Đạt (0 lỗi)** | Chuẩn hóa tốc độ đọc TTS, khóa cache MD5 12 ký tự, dự phòng khi lỗi mạng, phục vụ SPA. |
-| Giao diện React 19, Huy hiệu tin cậy, Hàng chờ & Thoại | Vitest (10 tệp `.test.ts/.tsx`) | 87 | **87/87 đạt (0 lỗi)** | Huy hiệu `Tin cậy A/B/[MOCK]`, bảng Hàng chờ biên soạn `/documents`, chuẩn hóa STT, Echo Guard, upload 25/50 MB. |
-| **Tổng cộng toàn hệ thống** | **55 mô-đun Python + 10 tệp Vitest** | **664** | **647 đạt, 17 skipped, 0 lỗi** | **17 bài Python bỏ qua có điều kiện khi máy chạy không cấu hình PostgreSQL/Tesseract ngoài; `tsc` & `vite build` 0 lỗi** |
+| Quản trị tài liệu, XML DOCX, PDF Điều–Khoản & OCR | Python `unittest` (13 mô-đun `test_*.py`) | 144 | **Đạt (có skip khi thiếu Tesseract)** | Tải lô PDF/DOCX/ảnh, chống XML/Zip-Bomb, tách `Điều – Khoản` không lặp dòng, kiểm thử tích hợp OCR. |
+| Máy chủ FastAPI, bảo mật AppSec & WAL/PostgreSQL | Python `unittest` (21 mô-đun `test_*.py`) | 193 | **Đạt (có skip khi không mở PG)** | Tiêu đề CSP/HSTS, chống brute-force, hậu kiểm LLM, fail-closed `ref_date`, `runtime_authoring_queue`, HTTP 410. |
+| Tổng hợp giọng nói (TTS) & định tuyến giao diện | Python `unittest` (3 mô-đun `test_*.py`) | 29 | **Đạt (0 lỗi)** | Allowlist giọng & biên tốc độ đọc TTS, khóa cache HMAC-SHA-256 32 ký tự + LRU, dự phòng khi lỗi mạng, phục vụ SPA. |
+| Giao diện React 19, Huy hiệu tin cậy, Hàng chờ & Thoại | Vitest (10 tệp `.test.ts/.tsx`) | 88 | **88/88 đạt (0 lỗi)** | Huy hiệu `Tin cậy A/B/[MOCK]`, kiểm định `safeHttpUrl`, Hàng chờ biên soạn `/documents`, chuẩn hóa STT, Echo Guard. |
+| **Tổng cộng toàn hệ thống** | **56 mô-đun Python + 10 tệp Vitest** | **677** | **660 đạt, 17 skipped, 0 lỗi** | **17 bài Python bỏ qua có điều kiện khi máy chạy không cấu hình PostgreSQL/Tesseract ngoài; `tsc` & `vite build` 0 lỗi** |
 
 Đối với các phép đo cần người tham gia thực tế — gồm **điểm cảm nhận chất lượng giọng nói trung bình (MOS)** theo khuyến nghị **ITU-T P.800** [24], **thang đo khả dụng hệ thống (SUS)** của Brooke [19] được Bangor và cộng sự kiểm định thực nghiệm [18], cũng như tỷ lệ lỗi từ (WER) qua micro phòng học và thời gian phát âm thanh đầu tiên (TTFA) — báo cáo phân định rõ: đề tài chưa thực hiện khảo sát người dùng trong học kỳ I mà thiết kế hoàn chỉnh giao thức đánh giá thí điểm cho 30–50 sinh viên tại Bảng 4.13 và bộ biểu mẫu đầy đủ ở Phụ lục C.
 
@@ -1033,7 +1033,7 @@ Chương 4 đã trình bày kết quả thực nghiệm kèm 7 tệp JSON kết 
 
 ### 1.1. Kết luận về các nội dung nghiên cứu đã thực hiện
 
-Trong khuôn khổ đợt nghiệm thu Học kỳ I năm học 2026–2027 (tháng 12/2026), đề tài *“Xây dựng trợ lý ảo hội thoại (voice assistant) tư vấn quy chế đào tạo cho sinh viên, ứng dụng kiến trúc RAG (Retrieval-Augmented Generation) kết hợp Speech-to-Text/Text-to-Speech”* đã hoàn thành xây dựng hệ thống phần mềm **HocVu AI** (gói bàn giao gồm **290 tệp, 96.626 dòng mã nguồn, dữ liệu Hai thư viện + Cầu nối, cấu hình, phân tách giấy phép `LICENSE`/`DATA_LICENSE.md` và giao diện biên dịch sẵn**) gắn với khảo sát toàn lịch sử **832 bài hỏi thật của sinh viên ĐHHP (314 câu chuẩn `dhhp_real`)** trong Thư viện nhu cầu 500 câu chuẩn. Bảng tổng hợp dưới đây đối chiếu mức độ hoàn thành của 5 mục tiêu nghiên cứu.
+Trong khuôn khổ đợt nghiệm thu Học kỳ I năm học 2026–2027 (tháng 12/2026), đề tài *“Xây dựng trợ lý ảo hội thoại (voice assistant) tư vấn quy chế đào tạo cho sinh viên, ứng dụng kiến trúc RAG (Retrieval-Augmented Generation) kết hợp Speech-to-Text/Text-to-Speech”* đã hoàn thành xây dựng hệ thống phần mềm **HocVu AI** (gói bàn giao gồm **254 tệp, 92.380 dòng mã nguồn, dữ liệu Hai thư viện + Cầu nối, cấu hình, phân tách giấy phép `LICENSE`/`DATA_LICENSE.md` và giao diện biên dịch sẵn**) gắn với khảo sát toàn lịch sử **832 bài hỏi thật của sinh viên ĐHHP (314 câu chuẩn `dhhp_real`)** trong Thư viện nhu cầu 500 câu chuẩn. Bảng tổng hợp dưới đây đối chiếu mức độ hoàn thành của 5 mục tiêu nghiên cứu.
 
 
 **Bảng tổng hợp mức độ hoàn thành 5 mục tiêu nghiên cứu (MT1–MT5) tính đến tháng 12/2026**
@@ -1042,9 +1042,9 @@ Trong khuôn khổ đợt nghiệm thu Học kỳ I năm học 2026–2027 (thá
 | --- | --- | --- |
 | MT1 | Lõi RAG bảo thủ & Hai thư viện + Cầu nối | **Hoàn thành:** Tách Thư viện 1 (500 câu `provenance` rõ ràng) & Thư viện 2 (Tầng B có `valid_until`/đa nguồn + Tầng A `[MOCK]`); `ChunkFeatures` giảm 95,6% CPU truy xuất – kiểm chứng mỗi câu trên kho 73 đoạn so với không lưu đệm; cổng `Answer-Relevance` giảm sai chủ đề xuống `0/59` trên tập chuẩn và `11/30 → 2/30` trên bẫy Hold-out mới. |
 | MT2 | Hội thoại đa lượt, câu gộp & suy luận số học | **Hoàn thành (có phân tích giới hạn cấp Khoản):** Đạt 8/8 kịch bản Nhóm C, kiểm tra bất đẳng thức tất định `numeric_verdict`; trên 217 câu nhãn vàng đạt 28/29 (96,5%) cấp Điều, 26/29 (89,7%) cấp Khoản, độ chính xác trích dẫn Điều 100,0% (Khoản 80,0%). |
-| MT3 | Tương tác giọng nói STT/TTS & Live Mode | **Hoàn thành phần mềm & đánh giá mô phỏng văn bản:** Cài đặt Live Voice 6 trạng thái, Echo Guard, Barge-in, cache TTS MD5; hàm TS `normalizeSpeechTranscript()` giảm WER mô phỏng 24,24% → 8,23% (Voice-to-RAG: 50,0% → 70,0%). |
-| MT4 | Ứng dụng web React 19 / FastAPI, OCR & Hàng chờ | **Hoàn thành:** Hiển thị huy hiệu `Tin cậy A/B/[MOCK]`, danh sách đa nguồn & `valid_until`, bảng Hàng chờ biên soạn trên `/documents`, `runtime_authoring_queue` lọc thông tin cá nhân, nạp PDF động trung vị 777,81 ms và Tesseract OCR cục bộ. |
-| MT5 | Thực nghiệm định lượng & giao thức người dùng | **Hoàn thành thực nghiệm tự động (tách rõ theo cấu tạo vs. khái quát hóa); khảo sát người dùng ở mức giao thức:** Kèm 7 tệp JSON kết quả/snapshot tái lập; 647 bài test đạt + 17 skipped có điều kiện / 664 bài khai báo (0 lỗi); hoàn thiện biểu mẫu tại Phụ lục C. |
+| MT3 | Tương tác giọng nói STT/TTS & Live Mode | **Hoàn thành phần mềm & đánh giá mô phỏng văn bản:** Cài đặt Live Voice 6 trạng thái, Echo Guard, Barge-in, cache TTS HMAC-SHA-256 (LRU); hàm TS `normalizeSpeechTranscript()` giảm WER mô phỏng 24,24% → 8,23% (Voice-to-RAG: 50,0% → 70,0%). |
+| MT4 | Ứng dụng web React 19 / FastAPI, OCR & Hàng chờ | **Hoàn thành:** Hiển thị huy hiệu `Tin cậy A/B/[MOCK]`, danh sách đa nguồn & `valid_until`, bảng Hàng chờ biên soạn trên `/documents`, `runtime_authoring_queue` (SQLite/PostgreSQL) lọc thông tin cá nhân, nạp PDF động trung vị 667,50 ms và Tesseract OCR cục bộ. |
+| MT5 | Thực nghiệm định lượng & giao thức người dùng | **Hoàn thành thực nghiệm tự động (tách rõ theo cấu tạo vs. khái quát hóa); khảo sát người dùng ở mức giao thức:** Kèm 7 tệp JSON kết quả/snapshot tái lập; 660 bài test đạt + 17 skipped có điều kiện / 677 bài khai báo (0 lỗi); hoàn thiện biểu mẫu tại Phụ lục C. |
 
 
 ### 1.2. Những đóng góp chính và khả năng ứng dụng
@@ -1482,10 +1482,10 @@ python scripts/benchmark_searcher.py --compare-uncached
 # 5. Kiểm toán tự động sự đồng bộ 3 định dạng báo cáo (DOCX, PDF, Markdown)
 python scripts/verify_report_sync.py --report-dir ../01_Bao_cao
 
-# 6. Chạy 577 bài kiểm thử Python unittest (560 đạt + 17 skipped có điều kiện, 0 lỗi)
+# 6. Chạy 589 bài kiểm thử Python unittest (572 đạt + 17 skipped có điều kiện, 0 lỗi)
 python -m unittest discover -s tests -p "test_*.py"
 
-# 7. Kiểm tra kiểu tĩnh TypeScript, chạy 87/87 bài kiểm thử Vitest và biên dịch giao diện sản xuất
+# 7. Kiểm tra kiểu tĩnh TypeScript, chạy 88/88 bài kiểm thử Vitest và biên dịch giao diện sản xuất
 npx.cmd --prefix artifacts/hocvu tsc --noEmit
 npx.cmd --prefix artifacts/hocvu vitest run
 npm.cmd --prefix artifacts/hocvu run build

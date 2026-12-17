@@ -3,19 +3,19 @@
   "files": {
     "docx": {
       "filename": "Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.docx",
-      "size_bytes": 12807384,
-      "sha256": "896f0b5abe8dd1c93dbfccc1976b8298fbd2d3750b23894ac46a7c50e672a2fe"
+      "size_bytes": 12808252,
+      "sha256": "084b79cc336e152f2900f1b3f9494da32978fc9d7c6ede039f176a62222f9404"
     },
     "docx_copy": {
       "filename": "Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027 - Copy.docx",
-      "size_bytes": 12807384,
-      "sha256": "896f0b5abe8dd1c93dbfccc1976b8298fbd2d3750b23894ac46a7c50e672a2fe",
+      "size_bytes": 12808252,
+      "sha256": "084b79cc336e152f2900f1b3f9494da32978fc9d7c6ede039f176a62222f9404",
       "identical_to_main_docx": true
     },
     "pdf": {
       "filename": "Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.pdf",
-      "size_bytes": 2858560,
-      "sha256": "19c04e58501b3a6f25f0b7237a7d4878b529f55d695da48403676bdf0bfe98d4",
+      "size_bytes": 2863863,
+      "sha256": "e7bceca981af2290cfe29440040f4ec23b2149e2ffc10c54aec1c1bb3d693870",
       "total_pages": 109,
       "front_matter_pages": 12,
       "main_body_pages_rule_2_2": 71,
@@ -37,8 +37,8 @@
     },
     "md": {
       "filename": "Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.md",
-      "size_bytes": 232172,
-      "sha256": "af208274d76b8a5c186e7ac8415f8e0a2dc19dc510f7866df24ef365a2b88e8e",
+      "size_bytes": 233184,
+      "sha256": "f239f6750f0209694addd5da5fd38961bb7ecd723e1c849df1e44f617e35e7b3",
       "line_count": 1562,
       "embedded_figure_count": 17
     }

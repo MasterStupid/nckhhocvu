@@ -11,9 +11,6 @@ if [ -z "$HV_UI_DIR" ] && [ -f "$SCRIPT_DIR/artifacts/hocvu/dist/public/index.ht
   export HV_UI_DIR="$SCRIPT_DIR/artifacts/hocvu/dist/public"
 fi
 
-if [ -z "$HV_API_TOKEN" ] && ! grep -qE '^HV_API_TOKEN=.+$' .env 2>/dev/null; then
-  export HV_API_TOKEN="$(python3 -c 'import secrets; print(secrets.token_urlsafe(16))')"
-  echo "[HocVu AI] Temporary local admin token (/documents): $HV_API_TOKEN"
-fi
-
-python3 manage.py serve "$@"
+# manage.py provisions a local-only token (saved to data/.local_admin_token, 0600)
+# when HV_API_TOKEN is unset or empty and binding to localhost.
+exec python3 manage.py serve "$@"

@@ -196,7 +196,17 @@ def main():
         if not os.environ.get("HV_API_TOKEN") and not config.api_token and args.host in {"127.0.0.1", "localhost"}:
             temp_token = secrets.token_urlsafe(16)
             os.environ["HV_API_TOKEN"] = temp_token
-            print(f"[HocVu AI] Local session HV_API_TOKEN={temp_token} (set HV_API_TOKEN in .env for fixed password)")
+            token_file = DATA / ".local_admin_token"
+            try:
+                token_file.parent.mkdir(parents=True, exist_ok=True)
+                token_file.write_text(temp_token + "\n", encoding="utf-8")
+                os.chmod(token_file, 0o600)
+            except OSError:
+                pass
+            print(
+                f"[HocVu AI] Generated temporary local admin token in {token_file} "
+                "(set HV_API_TOKEN in .env for a fixed password)."
+            )
         from server.app import main as serve_main
         serve_main(host=args.host, port=args.port, verbose=args.verbose, open_browser=args.open_browser)
         

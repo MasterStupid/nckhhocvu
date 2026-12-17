@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { normalizeSpeechTranscript, refusalLabel, speechText } from '@/lib/format';
+import { normalizeSpeechTranscript, refusalLabel, safeHttpUrl, speechText } from '@/lib/format';
 
 describe('Student-facing refusal explanations', () => {
   it.each([
@@ -40,5 +40,17 @@ describe('Academic speech transcript normalization', () => {
     expect(spoken).toContain('vi ét tép');
     expect(spoken).toContain('mốt');
     expect(spoken).toContain('vi en e ai đi');
+  });
+});
+
+describe('External citation URL scheme validation', () => {
+  it('allows only http and https URLs without embedded credentials', () => {
+    expect(safeHttpUrl('https://dhhp.edu.vn/thong-bao')).toBe('https://dhhp.edu.vn/thong-bao');
+    expect(safeHttpUrl('http://daotao.dhhp.edu.vn/quy-che')).toBe('http://daotao.dhhp.edu.vn/quy-che');
+    expect(safeHttpUrl('javascript:alert(1)')).toBeNull();
+    expect(safeHttpUrl('data:text/html,<script>alert(1)</script>')).toBeNull();
+    expect(safeHttpUrl('https://user:pass@dhhp.edu.vn/')).toBeNull();
+    expect(safeHttpUrl('')).toBeNull();
+    expect(safeHttpUrl(null)).toBeNull();
   });
 });

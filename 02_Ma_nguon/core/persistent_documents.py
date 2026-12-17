@@ -61,11 +61,18 @@ class DocumentState:
     def writer(self):
         # Session-level lock: serialize cache staging + remote commits without
         # keeping a PostgreSQL transaction open around extraction/model work.
+        import psycopg
+
         connection = connect_database()
         connection.autocommit = True
         try:
-            connection.execute("SET lock_timeout = '10s'")
-            connection.execute("SELECT pg_advisory_lock(hashtextextended('hocvu-documents', 0))")
+            try:
+                connection.execute("SET lock_timeout = '10s'")
+                connection.execute("SELECT pg_advisory_lock(hashtextextended('hocvu-documents', 0))")
+            except psycopg.Error:
+                raise StorageUnavailable(
+                    "Kho tài liệu đang bận xử lý tác vụ khác; hãy thử lại sau ít giây."
+                ) from None
             yield
         finally:
             # Closing releases the advisory lock even after cancellation/error.

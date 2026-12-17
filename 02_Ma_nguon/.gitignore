@@ -19,6 +19,9 @@ __pycache__/
 .env
 .env.*
 !.env.example
+data/.local_admin_token
+data/backups/
+generated-artifacts/backups/
 .cache/
 .local/
 

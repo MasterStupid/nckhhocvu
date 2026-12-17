@@ -1,0 +1,104 @@
+name: HocVu AI CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend-and-report:
+    name: Python Backend, PostgreSQL & Report Sync
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: hocvu_test
+          POSTGRES_PASSWORD: hocvu_test_password
+          POSTGRES_DB: hocvu_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U hocvu_test -d hocvu_test"
+          --health-interval=5s
+          --health-timeout=3s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Vietnamese OCR (Tesseract)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-vie
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: 02_Ma_nguon/requirements.production.txt
+
+      - name: Install Python dependencies
+        working-directory: 02_Ma_nguon
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.production.txt "httpx>=0.28.1" "python-docx>=1.1.0"
+
+      - name: Run PostgreSQL migrations & full Python test suite
+        working-directory: 02_Ma_nguon
+        env:
+          HV_SEMANTIC: "0"
+          HV_TEST_POSTGRES: "1"
+          DATABASE_URL: "postgresql://hocvu_test:hocvu_test_password@127.0.0.1:5432/hocvu_test"
+        run: |
+          python -c "import os, psycopg, pathlib; conn = psycopg.connect(os.environ['DATABASE_URL']); [conn.execute(p.read_text('utf-8')) for p in sorted(pathlib.Path('migrations').glob('*.sql'))]; conn.commit(); conn.close()"
+          python -m unittest discover -s tests -p "test_*.py"
+
+      - name: Verify 3-format NCKH report synchronization
+        working-directory: 02_Ma_nguon
+        run: python scripts/verify_report_sync.py --report-dir ../01_Bao_cao
+
+  frontend-and-docker:
+    name: React 19 UI, Legacy CJS & Docker Smoke Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+          cache-dependency-path: 02_Ma_nguon/pnpm-lock.yaml
+
+      - name: Set up Python 3.12 (for build compileall check)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Node CJS UI tests
+        working-directory: 02_Ma_nguon
+        run: node --test tests/test_*.cjs
+
+      - name: Install Frontend dependencies, typecheck, Vitest & build
+        working-directory: 02_Ma_nguon
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm --dir artifacts/hocvu run typecheck
+          pnpm --dir artifacts/hocvu run test
+          pnpm --dir artifacts/hocvu run build
+
+      - name: Docker build & non-root Tier B library smoke test
+        working-directory: 02_Ma_nguon
+        run: |
+          docker build -t hocvu-ai:ci .
+          docker run --rm hocvu-ai:ci python -c "import os; from core.knowledge_library import KnowledgeLibrary; lib = KnowledgeLibrary(); assert os.getuid() != 0, 'Container must not run as root'; assert len(lib.tier_b_entries) >= 15, 'Tier B grounding library missing in image'"

@@ -42,11 +42,13 @@ function Admin({ token }: { token: string }) {
   const [editDate, setEditDate] = useState<DocumentItem | null>(null);
   const [backup, setBackup] = useState<BackupResult | null>(null);
   const [downloading, setDownloading] = useState(false);
+  const [mutationAuthLost, setMutationAuthLost] = useState(false);
 
   const items = docs.data || [];
   const uploads = useMemo(() => items.filter((d) => d.kind === 'uploaded' && d.id), [items]);
   const liveSelection = useMemo(() => new Set([...selected].filter((id) => uploads.some((u) => u.id === id))), [selected, uploads]);
-  const authLost = docs.error instanceof ApiError && docs.error.status === 401;
+  const is401 = (err: unknown) => err instanceof ApiError && err.status === 401;
+  const authLost = mutationAuthLost || is401(docs.error) || is401(storage.error) || is401(authoringQueue.error);
 
   const commit = async (message: string, tone: 'ok' | 'warn' = 'ok') => {
     setStatus({ tone, text: message });
@@ -64,6 +66,7 @@ function Admin({ token }: { token: string }) {
       await commit(`Đã tải lên và lập chỉ mục ${res.items?.length ?? batch.length} tài liệu.`);
       return true;
     } catch (e) {
+      if (is401(e)) setMutationAuthLost(true);
       setStatus({ tone: 'error', text: `${mutationError(e)} Hàng đợi được giữ lại.` });
       return false;
     } finally { setBusy(null); }
@@ -84,6 +87,7 @@ function Admin({ token }: { token: string }) {
       setConfirmIds(null);
       await commit(`Đã xóa ${count} tài liệu và cập nhật chỉ mục.${warning}`, warning ? 'warn' : 'ok');
     } catch (e) {
+      if (is401(e)) setMutationAuthLost(true);
       setConfirmIds(null);
       setStatus({ tone: 'error', text: mutationError(e) });
     } finally { setBusy(null); }
@@ -95,7 +99,7 @@ function Admin({ token }: { token: string }) {
     try {
       const r = await api.reindex(token);
       await commit(`Đã lập chỉ mục ${r.documents} tài liệu với ${r.chunks} đoạn nội dung.`);
-    } catch (e) { setStatus({ tone: 'error', text: mutationError(e) }); }
+    } catch (e) { if (is401(e)) setMutationAuthLost(true); setStatus({ tone: 'error', text: mutationError(e) }); }
     finally { setBusy(null); }
   };
 
@@ -105,7 +109,7 @@ function Admin({ token }: { token: string }) {
       await api.updateDate(token, doc.id as string, date);
       await commit('Đã sửa ngày áp dụng và cập nhật chỉ mục tìm kiếm.');
       return { ok: true };
-    } catch (e) { return { ok: false, message: mutationError(e) }; }
+    } catch (e) { if (is401(e)) setMutationAuthLost(true); return { ok: false, message: mutationError(e) }; }
     finally { setBusy(null); }
   };
 

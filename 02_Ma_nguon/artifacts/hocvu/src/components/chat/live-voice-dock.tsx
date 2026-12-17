@@ -41,13 +41,14 @@ interface DockProps {
   speaker: SpeakerHandle;
   voice: string;
   rate: string;
+  stageOpen?: boolean;
   onVoice: (v: string) => void;
   onRate: (r: string) => void;
   onExpand: () => void;
 }
 
-export function LiveVoiceDock({ live, speaker, voice, rate, onVoice, onRate, onExpand }: DockProps) {
-  const micLevel = useMicLevel(live.phase === 'listening');
+export function LiveVoiceDock({ live, speaker, voice, rate, stageOpen = false, onVoice, onRate, onExpand }: DockProps) {
+  const micLevel = useMicLevel(!stageOpen && live.phase === 'listening');
   if (!live.active || live.phase === 'off') return null;
   const meta = PHASE_META[live.phase];
 

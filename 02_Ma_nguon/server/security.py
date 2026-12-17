@@ -23,6 +23,15 @@ def parse_trusted_proxies(value: str) -> tuple:
     return tuple(networks)
 
 
+def is_trusted_peer(request, trusted_proxies: tuple) -> bool:
+    """Return True iff the immediate transport peer belongs to HV_TRUSTED_PROXIES."""
+    try:
+        peer = ipaddress.ip_address(request.client.host)
+    except (AttributeError, ValueError):
+        return False
+    return any(peer.version == network.version and peer in network for network in trusted_proxies)
+
+
 def client_address(request, trusted_proxies: tuple) -> str:
     """Walk XFF from the transport peer backwards; never trust a client header."""
     try:

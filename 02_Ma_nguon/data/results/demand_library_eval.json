@@ -41,8 +41,8 @@
       "correct_refusal_rate_over_all_questions": 0.9204,
       "correct_refusal_rate_over_ungrounded": 0.9353,
       "missed_answerable_questions": 0,
-      "avg_latency_ms": 107.2,
-      "median_latency_ms": 91.91,
+      "avg_latency_ms": 89.33,
+      "median_latency_ms": 71.41,
       "off_topic_examples": [
         {
           "question_id": "Q0086",
@@ -473,8 +473,8 @@
       "correct_refusal_rate_over_all_questions": 0.879,
       "correct_refusal_rate_over_ungrounded": 0.965,
       "missed_answerable_questions": 0,
-      "avg_latency_ms": 106.38,
-      "median_latency_ms": 85.4,
+      "avg_latency_ms": 92.58,
+      "median_latency_ms": 68.99,
       "off_topic_examples": [
         {
           "question_id": "Q0159",
@@ -1223,8 +1223,8 @@
       "correct_refusal_rate_over_all_questions": 0.9108,
       "correct_refusal_rate_over_ungrounded": 1.0,
       "missed_answerable_questions": 0,
-      "avg_latency_ms": 116.37,
-      "median_latency_ms": 93.68,
+      "avg_latency_ms": 99.58,
+      "median_latency_ms": 74.01,
       "off_topic_examples": [],
       "answered_examples": [
         {
@@ -1815,8 +1815,8 @@
       "correct_refusal_rate_over_all_questions": 0.8121,
       "correct_refusal_rate_over_ungrounded": 1.0,
       "missed_answerable_questions": 0,
-      "avg_latency_ms": 121.75,
-      "median_latency_ms": 96.82,
+      "avg_latency_ms": 89.41,
+      "median_latency_ms": 67.34,
       "off_topic_examples": [],
       "answered_examples": [
         {
@@ -2777,7 +2777,7 @@
   },
   "coverage_by_provenance_strictly_separated": {
     "ref_date": "2026-12-16",
-    "measurement_note": "Tần suất (hpu_real_posts_total = 832) chỉ tính trên 314 câu hỏi thật của sinh viên ĐH Hải Phòng (dhhp_real). 71 câu hỏi trường khác (other_university_real) và 115 câu tự sinh (synthetic) có frequency = 0, tách biệt hoàn toàn. Tầng A hiện tại là 7 văn bản [MOCK], tách riêng khỏi Tầng B nguồn thật.",
+    "measurement_note": "Tần suất (hpu_real_posts_total = 832) chỉ tính trên 314 câu hỏi thật của sinh viên ĐH Hải Phòng (dhhp_real). 71 câu hỏi trường khác (other_university_real) và 115 câu tự sinh (synthetic) có frequency = 0, tách biệt hoàn toàn. Tầng A hiện có 7 văn bản [MOCK], tách riêng khỏi Tầng B nguồn thật.",
     "total_canonical_questions": 500,
     "tier_b_entries_total": 22,
     "tier_a_regulations_total": 7,
@@ -2871,6 +2871,9 @@
   "authoring_queue_summary": {
     "ref_date": "2026-12-16",
     "total_queue_items": 461,
+    "offset": 0,
+    "limit": null,
+    "returned_items": 461,
     "queue_composition_note": "Tổng mục trong tệp hàng chờ gồm: (1) câu hỏi thật ĐHHP chưa có nguồn chính thức (chua_co_du_lieu + qua_han_ra_soat + unverified_tier_c), (2) câu hỏi thật ĐHHP đang dùng tạm quy chế [MOCK] chờ thay bằng văn bản thật (grounded_tier_a_mock), và (3) câu hỏi mở rộng từ trường khác / tổng hợp (frequency = 0).",
     "dhhp_real_ungrounded_questions": 255,
     "dhhp_real_ungrounded_posts": 528,

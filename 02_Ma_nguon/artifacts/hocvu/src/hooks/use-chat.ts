@@ -77,9 +77,12 @@ export function useConversations() {
 
 export function useChat() {
   const qc = useQueryClient();
-  const [sessionId, setSessionId] = useState<string>(() => storedSessionId() || uuid());
+  const initialStoredRef = useRef<string | null>(storedSessionId());
+  const [sessionId, setSessionId] = useState<string>(() => initialStoredRef.current || uuid());
   const [turns, setTurns] = useState<ChatTurn[]>([]);
-  const [restore, setRestore] = useState<RestoreState>({ state: 'loading' });
+  const [restore, setRestore] = useState<RestoreState>(() =>
+    initialStoredRef.current ? { state: 'loading' } : { state: 'ready' },
+  );
   const [sending, setSending] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [notice, setNotice] = useState<Notice>(null);
@@ -88,6 +91,7 @@ export function useChat() {
   const sessionRef = useRef(sessionId);
   const closed = useRef(new Set<string>());
   const abortRef = useRef<AbortController | null>(null);
+  const askAbortRef = useRef<AbortController | null>(null);
 
   const freshId = useCallback(() => {
     let id = uuid();
@@ -99,6 +103,8 @@ export function useChat() {
     version.current += 1;
     abortRef.current?.abort();
     abortRef.current = null;
+    askAbortRef.current?.abort();
+    askAbortRef.current = null;
     sessionRef.current = id;
     storeSessionId(id);
     setSessionId(id);
@@ -159,12 +165,16 @@ export function useChat() {
     setNotice(null);
   }, [deleting, freshId, resetTo]);
 
-  // Initial restore of the stored session.
+  // Initial restore of the stored session (skip network round-trip for a brand-new locally generated UUID).
   const booted = useRef(false);
   useEffect(() => {
     if (booted.current) return;
     booted.current = true;
-    void open(sessionRef.current);
+    if (initialStoredRef.current) {
+      void open(sessionRef.current);
+    } else {
+      storeSessionId(sessionRef.current);
+    }
   }, [open]);
 
   type SendResult = { ok: true; answer: Answer } | { ok: false; restoreText?: string };
@@ -174,20 +184,23 @@ export function useChat() {
     const v = version.current;
     const id = sessionRef.current;
     const key = uuid();
+    askAbortRef.current?.abort();
+    const askCtrl = new AbortController();
+    askAbortRef.current = askCtrl;
     setTurns((t) => [...t, { key, question: q, status: 'pending' }]);
     setSending(true);
     setNotice(null);
     try {
       const res = await api.ask(ownerKey(), {
         question: q, session_id: id, ref_date: opts.refDate || null, use_ai: opts.useAi, with_audio: false,
-      });
+      }, askCtrl.signal);
       void qc.invalidateQueries({ queryKey: conversationsKey });
       if (v !== version.current) return { ok: false };
       const answer = fromResponse(res);
       setTurns((t) => t.map((x) => (x.key === key ? { ...x, status: 'done', answer } : x)));
       return { ok: true, answer };
     } catch (e) {
-      if (v !== version.current) return { ok: false };
+      if (v !== version.current || isAbort(e)) return { ok: false };
       if (e instanceof ApiError && e.status === 410 && e.code === 'session_closed' && (!e.sessionId || e.sessionId === id)) {
         forget(id, 'Hội thoại này đã bị xóa ở nơi khác nên câu hỏi chưa được gửi. Câu hỏi đã được đặt lại vào ô nhập trong hội thoại mới.');
         return { ok: false, restoreText: q };
@@ -242,6 +255,7 @@ export function useChat() {
         if (typeof n.sessionId === 'string') forget(n.sessionId);
       } catch { /* ignore */ }
     };
+    let checkTimer: ReturnType<typeof setTimeout> | null = null;
     const check = async () => {
       if (document.visibilityState !== 'visible') return;
       const id = sessionRef.current; const v = version.current;
@@ -251,17 +265,25 @@ export function useChat() {
       } catch { /* keep current view */ }
       void qc.invalidateQueries({ queryKey: conversationsKey });
     };
+    const scheduleCheck = () => {
+      if (checkTimer) clearTimeout(checkTimer);
+      checkTimer = setTimeout(() => { checkTimer = null; void check(); }, 250);
+    };
     window.addEventListener('storage', onStorage);
-    window.addEventListener('focus', check);
-    document.addEventListener('visibilitychange', check);
+    window.addEventListener('focus', scheduleCheck);
+    document.addEventListener('visibilitychange', scheduleCheck);
     return () => {
+      if (checkTimer) clearTimeout(checkTimer);
       window.removeEventListener('storage', onStorage);
-      window.removeEventListener('focus', check);
-      document.removeEventListener('visibilitychange', check);
+      window.removeEventListener('focus', scheduleCheck);
+      document.removeEventListener('visibilitychange', scheduleCheck);
     };
   }, [forget, qc]);
 
-  useEffect(() => () => abortRef.current?.abort(), []);
+  useEffect(() => () => {
+    abortRef.current?.abort();
+    askAbortRef.current?.abort();
+  }, []);
 
   return {
     sessionId, turns, restore, sending, deleting, notice, setNotice,

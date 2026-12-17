@@ -15,6 +15,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree
 
+from .index_storage import atomic_write
 from .models import Article, Clause, Regulation
 
 
@@ -29,9 +30,15 @@ class DocumentNotFoundError(DocumentError):
 class DocumentRepository:
     allowed_extensions = {".pdf", ".docx", ".png", ".jpg", ".jpeg", ".webp"}
     image_extensions = {".png", ".jpg", ".jpeg", ".webp"}
+    docx_ocr_media_extensions = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tif", ".tiff", ".gif"}
     max_bytes = 25 * 1024 * 1024
     max_batch_files = 20
     max_batch_bytes = 50 * 1024 * 1024
+    max_docx_uncompressed_bytes = 100 * 1024 * 1024
+    max_docx_xml_bytes = 32 * 1024 * 1024
+    max_docx_media_files = 40
+    max_ocr_pages = 50
+    ocr_page_timeout_seconds = 15
     extraction_version = 5
     pdf_text_min_chars = 40
     # Bump whenever _make_articles (or anything else that changes article
@@ -80,18 +87,15 @@ class DocumentRepository:
                     entries = None
                 if entries is not None:
                     # Repair the active copy from the last known-good atomic backup.
-                    temp = self.manifest.with_suffix(".restore.tmp")
-                    temp.write_text(json.dumps(entries, ensure_ascii=False, indent=2), encoding="utf-8")
-                    temp.replace(self.manifest)
+                    atomic_write(self.manifest, json.dumps(entries, ensure_ascii=False, indent=2).encode("utf-8"))
                     return entries
             raise DocumentError("Danh mục tài liệu bị lỗi và không có bản sao lưu hợp lệ.") from exc
 
     def _write_manifest(self, entries: list[dict]) -> None:
-        temp = self.manifest.with_suffix(".tmp")
-        temp.write_text(json.dumps(entries, ensure_ascii=False, indent=2), encoding="utf-8")
+        encoded = json.dumps(entries, ensure_ascii=False, indent=2).encode("utf-8")
         if self.manifest.exists():
             shutil.copy2(self.manifest, self.manifest_backup)
-        temp.replace(self.manifest)
+        atomic_write(self.manifest, encoded)
 
     def _content_hash(self, entry: dict) -> str:
         existing = entry.get("sha256")
@@ -478,7 +482,7 @@ class DocumentRepository:
         self._write_manifest(entries)
         try:
             yield dict(selected)
-        except Exception:
+        except BaseException:
             # Restore only this field, preserving any unrelated metadata edits.
             current = self._read_manifest()
             entry = next((item for item in current if item["id"] == item_id), None)
@@ -533,7 +537,7 @@ class DocumentRepository:
             text = extracted_path.read_text(encoding="utf-8")
         else:
             text, _ = self.extract(self.root / entry["stored_name"], use_ocr=entry.get("ocr", False))
-            extracted_path.write_text(text, encoding="utf-8")
+            atomic_write(extracted_path, text.encode("utf-8"))
         return {"id": item_id, "title": entry["title"], "text": text, "chunk_count": None}
 
     def extract(self, path: Path, use_ocr: bool = False) -> tuple[str, int]:
@@ -572,19 +576,27 @@ class DocumentRepository:
         return "\n".join(pages), len(pages)
 
     def _extract_pdf_ocr(self, path: Path, page_texts: list[str]) -> list[str]:
-        """OCR only pages without a usable PDF text layer."""
+        """OCR only pages without a usable PDF text layer, with strict page count and timeout bounds."""
         try:
             import pymupdf
         except ImportError as exc:
             raise DocumentError("OCR PDF cần PyMuPDF. Hãy cài lại requirements.txt.") from exc
         document = pymupdf.open(str(path))
         results = ["" for _ in page_texts]
+        ocr_pages_done = 0
         try:
-            for index, page in enumerate(document):
+            limit = min(len(document), len(page_texts))
+            for index in range(limit):
                 if len(page_texts[index].strip()) >= self.pdf_text_min_chars:
                     continue
+                if ocr_pages_done >= self.max_ocr_pages:
+                    raise DocumentError(
+                        f"Tài liệu PDF quét vượt quá giới hạn {self.max_ocr_pages} trang OCR mỗi tệp. Hãy tách nhỏ tài liệu."
+                    )
+                page = document[index]
                 pixmap = page.get_pixmap(matrix=pymupdf.Matrix(2, 2), alpha=False)
                 results[index] = self._ocr_pil_image_from_bytes(pixmap.tobytes("png"))
+                ocr_pages_done += 1
         finally:
             document.close()
         return results
@@ -625,7 +637,12 @@ class DocumentRepository:
             prepared = ImageOps.autocontrast(ImageOps.grayscale(image))
             if max(prepared.size) < 2400:
                 prepared = prepared.resize((prepared.width * 2, prepared.height * 2), Image.Resampling.LANCZOS)
-            return pytesseract.image_to_string(prepared, lang="vie+eng", config="--oem 1 --psm 6")
+            return pytesseract.image_to_string(
+                prepared,
+                lang="vie+eng",
+                config="--oem 1 --psm 6",
+                timeout=self.ocr_page_timeout_seconds,
+            )
         except DocumentError:
             raise
         except Exception as exc:
@@ -635,21 +652,76 @@ class DocumentRepository:
         """Read a Vietnamese/English image locally through Tesseract OCR."""
         return self._ocr_pil_image_from_bytes(path.read_bytes())
 
-    def _extract_docx(self, path: Path, use_ocr: bool = False) -> str:
-        """Extract DOCX text and, optionally, OCR embedded images.
+    @classmethod
+    def _read_zip_member_bounded(
+        cls,
+        archive: zipfile.ZipFile,
+        member: str,
+        *,
+        max_member_bytes: int,
+        total_counter: list[int],
+    ) -> bytes:
+        chunks: list[bytes] = []
+        member_bytes = 0
+        with archive.open(member) as stream:
+            while True:
+                buf = stream.read(65536)
+                if not buf:
+                    break
+                member_bytes += len(buf)
+                total_counter[0] += len(buf)
+                if member_bytes > max_member_bytes or total_counter[0] > cls.max_docx_uncompressed_bytes:
+                    raise DocumentError("Tệp DOCX vượt quá giới hạn giải nén an toàn.")
+                chunks.append(buf)
+        return b"".join(chunks)
 
-        A Word document's table of contents is made from ordinary-looking
-        paragraphs, so plain XML text extraction accidentally indexed it as
-        document content. Heading styles are reliable metadata: retain them
-        as lightweight markers and skip generated TOC styles completely.
-        """
+    @staticmethod
+    def _parse_docx_xml_safe(xml_bytes: bytes):
+        # Reject XML DTD / entity expansion definitions (Billion Laughs / XXE) before parsing.
+        header_probe = xml_bytes[:65536].upper()
+        if b"<!DOCTYPE" in header_probe or b"<!ENTITY" in header_probe:
+            raise DocumentError("Tệp DOCX chứa khai báo thực thể XML không được phép.")
+        if b"<!DOCTYPE" in xml_bytes.upper() or b"<!ENTITY" in xml_bytes.upper():
+            raise DocumentError("Tệp DOCX chứa khai báo thực thể XML không được phép.")
+        try:
+            return ElementTree.fromstring(xml_bytes)
+        except ElementTree.ParseError as exc:
+            raise DocumentError("Cấu trúc XML của tệp DOCX không hợp lệ.") from exc
+
+    def _extract_docx(self, path: Path, use_ocr: bool = False) -> str:
+        """Extract DOCX text and, optionally, OCR embedded raster images with Zip/XML-Bomb guards."""
+        total_uncompressed = [0]
+        embedded_images: list[bytes] = []
         try:
             with zipfile.ZipFile(path) as archive:
-                xml = archive.read("word/document.xml")
-                embedded_images = [archive.read(name) for name in archive.namelist() if use_ocr and name.startswith("word/media/")]
-        except (KeyError, zipfile.BadZipFile) as exc:
+                if len(archive.infolist()) > 5000:
+                    raise DocumentError("Tệp DOCX có quá nhiều thành phần nén bất thường.")
+                xml = self._read_zip_member_bounded(
+                    archive,
+                    "word/document.xml",
+                    max_member_bytes=self.max_docx_xml_bytes,
+                    total_counter=total_uncompressed,
+                )
+                if use_ocr:
+                    media_names = [
+                        name for name in archive.namelist()
+                        if name.startswith("word/media/")
+                        and Path(name).suffix.lower() in self.docx_ocr_media_extensions
+                    ][:self.max_docx_media_files]
+                    for name in media_names:
+                        embedded_images.append(
+                            self._read_zip_member_bounded(
+                                archive,
+                                name,
+                                max_member_bytes=self.max_bytes,
+                                total_counter=total_uncompressed,
+                            )
+                        )
+        except DocumentError:
+            raise
+        except (KeyError, zipfile.BadZipFile, OSError) as exc:
             raise DocumentError("Tệp DOCX không hợp lệ hoặc bị hỏng.") from exc
-        root = ElementTree.fromstring(xml)
+        root = self._parse_docx_xml_safe(xml)
         namespace = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
         value_attr = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}val"
         blocks = []
@@ -662,7 +734,19 @@ class DocumentRepository:
             heading = re.fullmatch(r"heading([1-6])", style)
             blocks.append(f"{'#' * int(heading.group(1))} {text}" if heading else text)
         for number, image in enumerate(embedded_images, start=1):
-            recognized = self._ocr_pil_image_from_bytes(image).strip()
+            try:
+                recognized = self._ocr_pil_image_from_bytes(image).strip()
+            except DocumentError:
+                # Non-fatal for corrupt/unsupported embedded media inside an otherwise valid DOCX;
+                # still surface missing Tesseract configuration errors immediately.
+                if not shutil.which("tesseract") and not any(
+                    p.exists() for p in (
+                        Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe"),
+                        Path(r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe"),
+                    )
+                ):
+                    raise
+                continue
             if recognized:
                 blocks.append(f"## Nội dung ảnh OCR {number}\n{recognized}")
         return "\n".join(blocks)
@@ -684,7 +768,7 @@ class DocumentRepository:
                 # automatically on their next reindex.
                 text, _ = self.extract(self.root / entry["stored_name"], use_ocr=entry.get("ocr", False))
                 if refresh_extraction:
-                    extracted_path.write_text(text, encoding="utf-8")
+                    atomic_write(extracted_path, text.encode("utf-8"))
                     entry["extraction_version"] = self.extraction_version
                     upgraded = True
             articles = self._make_articles(text, entry["title"], entry.get("article_clause", ""))

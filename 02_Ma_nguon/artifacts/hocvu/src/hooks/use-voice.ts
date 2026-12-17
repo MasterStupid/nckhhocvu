@@ -199,10 +199,12 @@ export function useSpeaker(voice: string, rate: string) {
     };
   }, []);
 
+  const clearError = useCallback(() => setError(null), []);
+
   return {
     activeKey, phase, source, progress, duration, error,
     lastSpokenRef,
-    clearError: () => setError(null),
+    clearError,
     speak, stop,
   };
 }
@@ -226,6 +228,8 @@ export function useMicLevel(enabled: boolean): number {
     let raf = 0;
     let stream: MediaStream | null = null;
     let ctx: AudioContext | null = null;
+    let lastEmitAt = 0;
+    let lastValue = 0;
 
     navigator.mediaDevices.getUserMedia({ audio: true })
       .then((s) => {
@@ -237,16 +241,23 @@ export function useMicLevel(enabled: boolean): number {
         const source = ctx.createMediaStreamSource(s);
         source.connect(analyser);
         const data = new Uint8Array(analyser.frequencyBinCount);
-        const tick = () => {
+        const tick = (now: number) => {
           if (cancelled) return;
-          analyser.getByteTimeDomainData(data);
-          let sum = 0;
-          for (let i = 0; i < data.length; i += 1) {
-            const v = (data[i] - 128) / 128;
-            sum += v * v;
+          if (now - lastEmitAt >= 80) {
+            analyser.getByteTimeDomainData(data);
+            let sum = 0;
+            for (let i = 0; i < data.length; i += 1) {
+              const v = (data[i] - 128) / 128;
+              sum += v * v;
+            }
+            const rms = Math.sqrt(sum / data.length);
+            const next = Math.min(1, rms * 3.8);
+            if (Math.abs(next - lastValue) >= 0.025 || (next < 0.01 && lastValue !== 0)) {
+              lastValue = next < 0.01 ? 0 : next;
+              lastEmitAt = now;
+              setLevel(lastValue);
+            }
           }
-          const rms = Math.sqrt(sum / data.length);
-          setLevel(Math.min(1, rms * 3.8));
           raf = requestAnimationFrame(tick);
         };
         raf = requestAnimationFrame(tick);
@@ -670,6 +681,8 @@ export function useLiveVoice({ canSend, sttPostProcess, echoGuard, speaker, onTu
     };
   }, [clearTimer, detachRec]);
 
+  const clearError = useCallback(() => setError(null), []);
+
   return {
     supported,
     phase,
@@ -678,7 +691,7 @@ export function useLiveVoice({ canSend, sttPostProcess, echoGuard, speaker, onTu
     statusNote,
     error,
     turnsCount,
-    clearError: () => setError(null),
+    clearError,
     startLive,
     stopLive,
     bargeIn,

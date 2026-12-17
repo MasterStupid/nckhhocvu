@@ -1,9 +1,12 @@
 """Small, transparent query understanding rules for common student scenarios."""
 from __future__ import annotations
 
+from datetime import date
 import re
 
 from .nlp import accent_key, content_tokens, expand_academic_terms, normalize, strip_accents
+
+MAX_COMPOUND_QUESTIONS = 4
 
 
 def is_attendance_training_scenario(question: str) -> bool:
@@ -100,10 +103,17 @@ def is_conditional_follow_up(question: str) -> bool:
     return bool(opening and closing) and len(words) - opening - closing >= 2
 
 
-def is_historical_query(question: str) -> bool:
+def is_historical_query(question: str, *, ref_year: int | None = None) -> bool:
     """Whether the user explicitly asks to inspect a superseded regulation."""
     q = strip_accents(normalize(question)).lower()
-    return any(phrase in q for phrase in ("quy dinh cu", "ban cu", "phien ban cu", "nam 2024", "2024"))
+    if any(phrase in q for phrase in ("quy dinh cu", "ban cu", "phien ban cu", "nam 2024", "2024")):
+        return True
+    active_year = ref_year if ref_year is not None else date.today().year
+    scoped_years = re.findall(
+        r"\b(?:quy dinh|quy che|van ban|ban|phien ban|quyet dinh)\s+(?:nam\s+)?(20\d{2})\b",
+        q,
+    )
+    return any(2000 <= int(yr) < active_year for yr in scoped_years)
 
 
 def is_comparison_query(question: str) -> bool:
@@ -277,7 +287,9 @@ def split_compound_questions(question: str) -> list[str]:
 
     # 1. Explicit multi-sentence questions separated by '?'
     q_parts = [part.strip(" ?.,;") for part in cleaned.split("?") if part.strip(" ?.,;")]
-    if len(q_parts) >= 2 and all(len(content_tokens(part)) >= 3 for part in q_parts):
+    if len(q_parts) > MAX_COMPOUND_QUESTIONS:
+        return []
+    if 2 <= len(q_parts) <= MAX_COMPOUND_QUESTIONS and all(len(content_tokens(part)) >= 3 for part in q_parts):
         return [f"{part}?" for part in q_parts]
 
     single = cleaned.rstrip(" ?.;")
@@ -286,7 +298,7 @@ def split_compound_questions(question: str) -> list[str]:
         head, tail = single.split(":", 1)
         head = head.strip()
         raw_clauses = _group_interrogative_clauses(tail)
-        if head and len(raw_clauses) >= 2:
+        if head and 2 <= len(raw_clauses) <= MAX_COMPOUND_QUESTIONS:
             built = [f"{head} {c}?" for c in raw_clauses]
             if all(len(content_tokens(item)) >= 3 for item in built):
                 return built
@@ -302,7 +314,7 @@ def split_compound_questions(question: str) -> list[str]:
         body = thi_match.group(2).strip()
 
     clauses = _group_interrogative_clauses(body)
-    if len(clauses) < 2:
+    if len(clauses) < 2 or len(clauses) > MAX_COMPOUND_QUESTIONS:
         return []
 
     if not prefix:

@@ -90,13 +90,17 @@ export default function ChatPage() {
   stopLiveRef.current = live.stopLive;
   useEffect(() => { stopLiveRef.current(); stopAudioRef.current(); }, [chat.sessionId]);
 
+  const speakerError = speaker.error;
+  const clearSpeakerError = speaker.clearError;
   useEffect(() => {
-    if (speaker.error) { toast({ title: 'Không phát được giọng đọc', description: speaker.error }); speaker.clearError(); }
-  }, [speaker, toast]);
+    if (speakerError) { toast({ title: 'Không phát được giọng đọc', description: speakerError }); clearSpeakerError(); }
+  }, [speakerError, clearSpeakerError, toast]);
 
+  const liveError = live.error;
+  const clearLiveError = live.clearError;
   useEffect(() => {
-    if (live.error) { toast({ title: 'Hội thoại giọng nói', description: live.error }); live.clearError(); }
-  }, [live, toast]);
+    if (liveError) { toast({ title: 'Hội thoại giọng nói', description: liveError }); clearLiveError(); }
+  }, [liveError, clearLiveError, toast]);
 
   // Read prefs at resolve time, not at send time, so disabling auto-read mid-flight is honored.
   const autoRef = useRef(prefs.autoSpeak);
@@ -313,6 +317,7 @@ export default function ChatPage() {
               speaker={speaker}
               voice={prefs.voice}
               rate={prefs.rate}
+              stageOpen={stageOpen}
               onVoice={(v) => prefs.set('voice', v)}
               onRate={(r) => prefs.set('rate', r)}
               onExpand={() => setStageOpen(true)}

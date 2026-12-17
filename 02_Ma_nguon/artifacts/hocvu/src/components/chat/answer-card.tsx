@@ -8,7 +8,7 @@ import { RichText } from '@/components/chat/rich-text';
 import { answerMarkdown, citeLabel, type Answer } from '@/hooks/use-chat';
 import type { Grounding } from '@/lib/api';
 import { cn } from '@/lib/utils';
-import { formatDate, formatLatency, refusalLabel, retrievalLabel } from '@/lib/format';
+import { formatDate, formatLatency, refusalLabel, retrievalLabel, safeHttpUrl } from '@/lib/format';
 
 const NOTE_ICON = { calendar: CalendarClock, document: FileText, scope: ScanSearch, replace: Repeat2 } as const;
 
@@ -372,18 +372,23 @@ export function AnswerCard({ answer, question, index, turnKey, onFollowUp, follo
                           Mức tin cậy {r.confidence_tier}
                         </span>
                       ) : null}
-                      {(r.source_urls?.length ? r.source_urls : r.source_url ? [r.source_url] : []).map((u, uIdx) => (
-                        <a
-                          key={u}
-                          href={u}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-medium text-seal hover:underline"
-                          data-testid={uIdx === 0 ? `link-source-url-${turnKey}-${i + 1}` : `link-source-url-${turnKey}-${i + 1}-${uIdx + 1}`}
-                        >
-                          {(r.source_urls?.length ?? 0) > 1 ? `Nguồn ${uIdx + 1}` : 'Nguồn gốc'} <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                        </a>
-                      ))}
+                      {(() => {
+                        const validUrls = (r.source_urls?.length ? r.source_urls : r.source_url ? [r.source_url] : [])
+                          .map((u) => safeHttpUrl(u))
+                          .filter((u): u is string => Boolean(u));
+                        return validUrls.map((u, uIdx) => (
+                          <a
+                            key={`${u}-${uIdx}`}
+                            href={u}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-xs font-medium text-seal hover:underline"
+                            data-testid={uIdx === 0 ? `link-source-url-${turnKey}-${i + 1}` : `link-source-url-${turnKey}-${i + 1}-${uIdx + 1}`}
+                          >
+                            {validUrls.length > 1 ? `Nguồn ${uIdx + 1}` : 'Nguồn gốc'} <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                          </a>
+                        ));
+                      })()}
                     </div>
                   </div>
                   <p className="text-xs text-muted-foreground">{r.reg_title}{r.version ? ` · Bản ${r.version}` : ''}</p>

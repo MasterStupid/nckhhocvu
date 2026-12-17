@@ -16,14 +16,18 @@ Separates:
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
-from datetime import datetime
+from datetime import date
 import json
+import logging
 from pathlib import Path
 import re
 from typing import Any
+from urllib.parse import urlsplit
 
 from .nlp import accent_key, accented_content_tokens, has_diacritics, normalize, strip_accents
 from .settings import ROOT
+
+logger = logging.getLogger("hocvu.knowledge")
 
 LIBRARY_1_PATH = ROOT / "data" / "library_1_demand.json"
 LIBRARY_2_PATH = ROOT / "data" / "library_2_grounding.json"
@@ -49,13 +53,44 @@ _NON_SPECIFIC_WORDS = frozenset({
 _NON_SPECIFIC_ASCII = frozenset(strip_accents(w) for w in _NON_SPECIFIC_WORDS)
 
 _EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+_SOCIAL_PROFILE_RE = re.compile(
+    r"(?i)\bhttps?://(?:www\.|m\.)?(?:facebook\.com|fb\.com|zalo\.me)/(?!groups/sinhvien\.dhhp\b)[^\s,;)]+"
+)
 _PHONE_RE = re.compile(r"\b(?:\+?84|0)(?:[\s.-]?\d){8,10}\b")
+_DOB_RE = re.compile(
+    r"(?i)\b(?:ngày\s+sinh|sinh\s+ngày|sn)\s*[:=-]?\s*\d{1,2}[/-]\d{1,2}[/-](?:19|20)\d{2}\b"
+)
 _LONG_ID_RE = re.compile(r"\b\d{8,13}\b")
-_MSSV_RE = re.compile(r"(?i)\b(?:mssv|msv|mã\s+sinh\s+viên|số\s+báo\s+danh|sbd|cccd|cmnd)\s*[:#-]?\s*[A-Za-z0-9]{5,15}\b")
-_NAME_INTRO_RE = re.compile(
-    r"(?i)\b(?:em\s+tên\s+là|mình\s+tên\s+là|tôi\s+tên\s+là|họ\s+và\s+tên\s*[:=-]?)\s+"
+_MSSV_RE = re.compile(
+    r"(?i)\b(?:mssv|msv|mã\s+sinh\s+viên|mã\s+sv|số\s+báo\s+danh|sbd|cccd|cmnd)\s*[:#=-]?\s*"
+    r"[A-Za-z0-9]{2,10}(?:[./-][A-Za-z0-9]{2,10}){0,3}\b"
+)
+_SEP_STUDENT_CODE_RE = re.compile(r"\b(?:SV|K\d{2})[./-][A-Za-z0-9]{2,10}(?:[./-][A-Za-z0-9]{2,10}){1,3}\b|\b\d{2}/[A-Z]{2,8}/\d{2,6}\b")
+_NAME_STOP_WORDS = (
+    r"mã|mssv|msv|cccd|cmnd|sđt|đt|số|email|mail|lớp|khoa|ngành|khóa|sinh|ngày|"
+    r"cho|xin|muốn|hỏi|nhờ|đang|học|ở|cần"
+)
+_NAME_INTRO_CASED_RE = re.compile(
+    r"(?i)\b(?:em\s+tên\s+là|mình\s+tên\s+là|tôi\s+tên\s+là|tên\s+em\s+là|tên\s+mình\s+là|"
+    r"họ\s+và\s+tên\s*[:=-]?|em\s+là|mình\s+là)\s+"
     r"(?:[A-ZÀ-ỸĐ][a-zà-ỹđ]+(?:\s+[A-ZÀ-ỸĐ][a-zà-ỹđ]+){1,4})"
 )
+_NAME_INTRO_LOWER_RE = re.compile(
+    rf"(?i)\b(?:em\s+tên\s+là|mình\s+tên\s+là|tôi\s+tên\s+là|tên\s+em\s+là|tên\s+mình\s+là|họ\s+và\s+tên\s*[:=-]?)\s+"
+    rf"(?!{_NAME_STOP_WORDS}\b)[a-zà-ỹđ]+(?:\s+(?!{_NAME_STOP_WORDS}\b)[a-zà-ỹđ]+){{1,3}}"
+)
+_ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def safe_http_url(url: str | None) -> str:
+    """Allow only well-formed http(s) URLs without embedded credentials."""
+    candidate = (url or "").strip()
+    if not candidate:
+        return ""
+    parts = urlsplit(candidate)
+    if parts.scheme not in {"http", "https"} or not parts.netloc or parts.username or parts.password:
+        return ""
+    return candidate
 
 
 def is_mock_regulation(rid: str) -> bool:
@@ -64,13 +99,17 @@ def is_mock_regulation(rid: str) -> bool:
 
 
 def redact_student_pii(text: str) -> str:
-    """Strip personal identifiers (name intros, MSSV/CCCD, phone, email) before logging."""
+    """Strip personal identifiers (name intros, DOB, MSSV/CCCD, phone, email, social URLs) before logging."""
     cleaned = normalize(text or "").strip()
+    cleaned = _SOCIAL_PROFILE_RE.sub("[LIÊN_KẾT_CÁ_NHÂN_ĐÃ_ẨN]", cleaned)
     cleaned = _EMAIL_RE.sub("[EMAIL_ĐÃ_ẨN]", cleaned)
+    cleaned = _DOB_RE.sub("[NGÀY_SINH_ĐÃ_ẨN]", cleaned)
     cleaned = _MSSV_RE.sub("[MÃ_ĐỊNH_DANH_ĐÃ_ẨN]", cleaned)
+    cleaned = _SEP_STUDENT_CODE_RE.sub("[MÃ_ĐỊNH_DANH_ĐÃ_ẨN]", cleaned)
     cleaned = _PHONE_RE.sub("[SĐT_ĐÃ_ẨN]", cleaned)
     cleaned = _LONG_ID_RE.sub("[MÃ_SỐ_ĐÃ_ẨN]", cleaned)
-    cleaned = _NAME_INTRO_RE.sub("[HỌ_TÊN_ĐÃ_ẨN]", cleaned)
+    cleaned = _NAME_INTRO_CASED_RE.sub("[HỌ_TÊN_ĐÃ_ẨN]", cleaned)
+    cleaned = _NAME_INTRO_LOWER_RE.sub("[HỌ_TÊN_ĐÃ_ẨN]", cleaned)
     return cleaned
 
 
@@ -98,13 +137,27 @@ def _specific_forms(text: str, *, use_accents: bool) -> set[str]:
     return forms
 
 
-def _parse_iso_date(val: str | None):
-    if not val:
+def _parse_iso_date(val: str | None) -> date | None:
+    if not isinstance(val, str) or not _ISO_DATE_RE.fullmatch(val):
         return None
     try:
-        return datetime.strptime(val, "%Y-%m-%d").date()
+        return date.fromisoformat(val)
     except ValueError:
         return None
+
+
+def validate_iso_date_str(val: str | None) -> str | None:
+    """Validate an optional strict YYYY-MM-DD calendar date at API/engine boundaries."""
+    if val is None:
+        return None
+    if not isinstance(val, str):
+        raise ValueError("Ngày tra cứu ref_date phải có định dạng hợp lệ YYYY-MM-DD.")
+    trimmed = val.strip()
+    if not trimmed:
+        return None
+    if _parse_iso_date(trimmed) is None:
+        raise ValueError("Ngày tra cứu ref_date phải có định dạng hợp lệ YYYY-MM-DD.")
+    return trimmed
 
 
 @dataclass
@@ -174,17 +227,21 @@ class TierBCompiledEntry:
         dates = [d for d in (self.valid_until, self.review_deadline) if d]
         return min(dates) if dates else ""
 
-    def is_expired_at(self, at_date) -> bool:
+    def is_expired_at(self, at_date: date | str | None) -> bool:
         if self.status in {"qua_han_ra_soat", "qua_han_hieu_luc"}:
             return True
-        if at_date is None:
-            return False
-        vu = _parse_iso_date(self.valid_until)
-        if vu is not None and at_date > vu:
+        parsed_at = at_date if isinstance(at_date, date) else _parse_iso_date(at_date)
+        # Fail-closed: an unparseable or missing reference date never bypasses expiry checks.
+        if parsed_at is None:
             return True
-        dl = _parse_iso_date(self.review_deadline)
-        if dl is not None and at_date > dl:
-            return True
+        if self.valid_until:
+            vu = _parse_iso_date(self.valid_until)
+            if vu is None or parsed_at > vu:
+                return True
+        if self.review_deadline:
+            dl = _parse_iso_date(self.review_deadline)
+            if dl is None or parsed_at > dl:
+                return True
         return False
 
     def to_dict(self) -> dict[str, Any]:
@@ -192,12 +249,25 @@ class TierBCompiledEntry:
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> TierBCompiledEntry:
-        raw_sources = [dict(s) for s in (d.get("sources") or [])]
-        raw_urls = list(d.get("source_urls") or [])
-        if not raw_urls and raw_sources:
-            raw_urls = [s["url"] for s in raw_sources if s.get("url")]
-        if not raw_urls and d.get("source_url"):
-            raw_urls = [d["source_url"]]
+        raw_sources = []
+        for s in d.get("sources") or ():
+            sd = dict(s)
+            sd["url"] = safe_http_url(sd.get("url"))
+            if sd["url"]:
+                raw_sources.append(sd)
+        primary_url = safe_http_url(d.get("source_url"))
+        candidate_urls = list(d.get("source_urls") or [])
+        if not candidate_urls and raw_sources:
+            candidate_urls = [s["url"] for s in raw_sources]
+        if not candidate_urls and primary_url:
+            candidate_urls = [primary_url]
+        dedup_urls: list[str] = []
+        for u in candidate_urls:
+            clean_u = safe_http_url(u)
+            if clean_u and clean_u not in dedup_urls:
+                dedup_urls.append(clean_u)
+        if not primary_url and dedup_urls:
+            primary_url = dedup_urls[0]
         return cls(
             entry_id=d["entry_id"],
             category=d["category"],
@@ -208,14 +278,14 @@ class TierBCompiledEntry:
             answer=d["answer"],
             confidence_tier=d["confidence_tier"],
             source_title=d["source_title"],
-            source_url=d["source_url"],
+            source_url=primary_url,
             source_published_date=d.get("source_published_date", ""),
             verified_date=d["verified_date"],
             review_deadline=d["review_deadline"],
             valid_from=d.get("valid_from", d.get("source_published_date", "")),
             valid_until=d.get("valid_until"),
             sources=raw_sources,
-            source_urls=raw_urls,
+            source_urls=dedup_urls,
             is_mock=bool(d.get("is_mock", False)),
             status=d.get("status", "verified"),
             statutory_clause=d.get("statutory_clause", ""),
@@ -263,6 +333,8 @@ class KnowledgeLibrary:
                 self.demand_questions.append(dq)
                 self._demand_by_exact_acc[_norm_question_key(dq.canonical_question, keep_accents=True)] = dq
                 self._demand_by_exact_asc[_norm_question_key(dq.canonical_question, keep_accents=False)] = dq
+        else:
+            logger.warning("Demand library file missing: %s", self.library_1_path)
 
         if self.library_2_path.is_file():
             raw2 = json.loads(self.library_2_path.read_text(encoding="utf-8"))
@@ -274,10 +346,17 @@ class KnowledgeLibrary:
                     if q_text:
                         self._tier_b_exact_acc.setdefault(_norm_question_key(q_text, keep_accents=True), entry)
                         self._tier_b_exact_asc.setdefault(_norm_question_key(q_text, keep_accents=False), entry)
+        else:
+            logger.warning(
+                "Grounding library file missing: %s — Tier B official verified answers are unavailable!",
+                self.library_2_path,
+            )
 
         if self.bridge_path.is_file():
             raw_b = json.loads(self.bridge_path.read_text(encoding="utf-8"))
             self.bridge_rows = list(raw_b.get("mappings", []))
+        else:
+            logger.warning("Bridge mapping file missing: %s", self.bridge_path)
 
     def match_demand_question(self, question: str) -> DemandQuestion | None:
         key_acc = _norm_question_key(question, keep_accents=True)
@@ -308,10 +387,17 @@ class KnowledgeLibrary:
     ) -> TierBMatchResult:
         if entry.confidence_tier == "C" or entry.status == "unverified_community":
             return TierBMatchResult(outcome="blocked_tier_c", entry=entry, score=score, matched_exact=matched_exact)
-        at = _parse_iso_date(ref_date)
-        vf = _parse_iso_date(entry.valid_from)
-        if at is not None and vf is not None and at < vf:
-            return TierBMatchResult(outcome="none")
+        if ref_date is None or (isinstance(ref_date, str) and not ref_date.strip()):
+            at = date.today()
+        else:
+            at = _parse_iso_date(ref_date)
+            if at is None:
+                # Fail-closed when caller supplies an invalid date string.
+                return TierBMatchResult(outcome="none")
+        if entry.valid_from:
+            vf = _parse_iso_date(entry.valid_from)
+            if vf is None or at < vf:
+                return TierBMatchResult(outcome="none")
         if entry.is_expired_at(at):
             return TierBMatchResult(outcome="expired", entry=entry, score=score, matched_exact=matched_exact)
         return TierBMatchResult(outcome="matched", entry=entry, score=score, matched_exact=matched_exact)
@@ -422,11 +508,12 @@ class KnowledgeLibrary:
             )
         return TierBMatchResult(outcome="none")
 
-    def coverage_summary(self, ref_date: str = "2026-12-16") -> dict[str, Any]:
+    def coverage_summary(self, ref_date: str | None = None) -> dict[str, Any]:
         """Compute coverage strictly separated by provenance (`dhhp_real` never mixed with others)."""
+        effective_ref = validate_iso_date_str(ref_date) or date.today().isoformat()
         by_prov: dict[str, dict[str, Any]] = {}
         entry_by_id = {e.entry_id: e for e in self.tier_b_entries}
-        at = _parse_iso_date(ref_date)
+        at = _parse_iso_date(effective_ref)
 
         for row in self.bridge_rows:
             prov = row["provenance"]
@@ -504,17 +591,22 @@ class KnowledgeLibrary:
                 b["tier_b_real_post_rate"] = None
                 b["two_tier_post_rate"] = None
 
+        dhhp_bucket = by_prov.get("dhhp_real", {})
+        other_q = by_prov.get("other_university_real", {}).get("questions_total", 0)
+        synth_q = by_prov.get("synthetic", {}).get("questions_total", 0)
         return {
-            "ref_date": ref_date,
+            "ref_date": effective_ref,
             "measurement_note": (
-                "Tần suất (hpu_real_posts_total = 832) chỉ tính trên 314 câu hỏi thật của sinh viên ĐH Hải Phòng "
-                "(dhhp_real). 71 câu hỏi trường khác (other_university_real) và 115 câu tự sinh (synthetic) có "
-                "frequency = 0, tách biệt hoàn toàn. Tầng A hiện tại là 7 văn bản [MOCK], tách riêng khỏi Tầng B nguồn thật."
+                f"Tần suất (hpu_real_posts_total = {dhhp_bucket.get('hpu_real_posts_total', 0)}) chỉ tính trên "
+                f"{dhhp_bucket.get('questions_total', 0)} câu hỏi thật của sinh viên ĐH Hải Phòng (dhhp_real). "
+                f"{other_q} câu hỏi trường khác (other_university_real) và {synth_q} câu tự sinh (synthetic) có "
+                f"frequency = 0, tách biệt hoàn toàn. Tầng A hiện có {len(self.tier_a_metadata)} văn bản [MOCK], "
+                "tách riêng khỏi Tầng B nguồn thật."
             ),
             "total_canonical_questions": len(self.demand_questions),
             "tier_b_entries_total": len(self.tier_b_entries),
             "tier_a_regulations_total": len(self.tier_a_metadata),
-            "headline_dhhp_real": by_prov.get("dhhp_real", {}),
+            "headline_dhhp_real": dhhp_bucket,
             "by_provenance": by_prov,
         }
 
@@ -524,20 +616,30 @@ class KnowledgeLibrary:
         runtime_rows: list[dict[str, Any]] | None = None,
         provenance_filter: str | None = None,
         include_mock_only: bool = True,
-        ref_date: str = "2026-12-16",
+        ref_date: str | None = None,
+        limit: int | None = None,
+        offset: int = 0,
     ) -> dict[str, Any]:
         """Return prioritized Authoring Queue combining ungrounded Library 1 items + runtime student queries."""
+        effective_ref = validate_iso_date_str(ref_date) or date.today().isoformat()
         runtime_by_qid: dict[str, dict[str, Any]] = {}
         standalone_runtime: list[dict[str, Any]] = []
         for r in runtime_rows or []:
             mqid = r.get("matched_question_id") or ""
             if mqid:
-                runtime_by_qid[mqid] = r
+                hits_inc = int(r.get("runtime_hits", 1))
+                last_at = r.get("last_asked_at") or ""
+                if mqid in runtime_by_qid:
+                    runtime_by_qid[mqid]["runtime_hits"] = int(runtime_by_qid[mqid]["runtime_hits"]) + hits_inc
+                    if last_at > (runtime_by_qid[mqid].get("last_asked_at") or ""):
+                        runtime_by_qid[mqid]["last_asked_at"] = last_at
+                else:
+                    runtime_by_qid[mqid] = {**r, "runtime_hits": hits_inc}
             else:
                 standalone_runtime.append(r)
 
         entry_by_id = {e.entry_id: e for e in self.tier_b_entries}
-        at = _parse_iso_date(ref_date)
+        at = _parse_iso_date(effective_ref)
         queue_items: list[dict[str, Any]] = []
 
         for row in self.bridge_rows:
@@ -613,9 +715,18 @@ class KnowledgeLibrary:
 
         dhhp_gaps = [it for it in queue_items if it["provenance"] == "dhhp_real"]
         non_dhhp = [it for it in queue_items if it["provenance"] in {"other_university_real", "synthetic"}]
+        safe_offset = max(0, int(offset))
+        sliced_items = (
+            queue_items[safe_offset: safe_offset + max(1, int(limit))]
+            if limit is not None
+            else queue_items[safe_offset:]
+        )
         return {
-            "ref_date": ref_date,
+            "ref_date": effective_ref,
             "total_queue_items": len(queue_items),
+            "offset": safe_offset,
+            "limit": limit,
+            "returned_items": len(sliced_items),
             "queue_composition_note": (
                 "Tổng mục trong tệp hàng chờ gồm: (1) câu hỏi thật ĐHHP chưa có nguồn chính thức (chua_co_du_lieu + "
                 "qua_han_ra_soat + unverified_tier_c), (2) câu hỏi thật ĐHHP đang dùng tạm quy chế [MOCK] chờ thay bằng "
@@ -635,5 +746,5 @@ class KnowledgeLibrary:
             "dhhp_real_mock_only_posts": sum(it["frequency"] for it in dhhp_gaps if it["status"] == "grounded_tier_a_mock"),
             "non_dhhp_zero_freq_questions": len(non_dhhp),
             "runtime_live_questions": len(standalone_runtime),
-            "items": queue_items,
+            "items": sliced_items,
         }

@@ -106,7 +106,11 @@ export default function SettingsPage() {
             ))}
           </dl>
         )}
-        {health.data?.semantic_error && <p className="text-sm text-ochre mt-3">Tìm kiếm ngữ nghĩa đang tắt: {health.data.semantic_error}. Hệ thống dùng tìm kiếm từ khóa thay thế.</p>}
+        {health.data?.semantic_error && (
+          <p className="text-sm text-ochre mt-3">
+            Tìm kiếm ngữ nghĩa đang tắt ({health.data.semantic_error === 'disabled' ? 'đã tắt theo cấu hình máy chủ' : 'chưa nạp mô hình nhúng ngữ nghĩa'}). Hệ thống dùng tìm kiếm từ khóa BM25 thay thế.
+          </p>
+        )}
       </section>
 
       <section className="mt-10 paper px-5 py-4 text-sm text-muted-foreground">

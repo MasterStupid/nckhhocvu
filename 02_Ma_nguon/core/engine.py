@@ -1,6 +1,7 @@
 """Application orchestration for the grounded academic-regulation assistant."""
 from __future__ import annotations
 
+import logging
 import statistics
 import time
 import threading
@@ -14,7 +15,7 @@ from .documents import DocumentRepository
 from .document_overview import answer_overview, overview_card, overview_request
 from .generator import DECLINE_MSG, Generator
 from .index_version import index_fingerprint
-from .knowledge_library import KnowledgeLibrary, is_mock_regulation
+from .knowledge_library import KnowledgeLibrary, _parse_iso_date, is_mock_regulation
 from .llm import GroundedLLM, LLMError
 from .models import Reference, Regulation, Response
 from .question_focus import question_focus
@@ -29,6 +30,7 @@ from .splitter import split_regulation
 # Transcript restore is independent of the (much smaller) context window.
 HISTORY_DISPLAY_LIMIT = 200
 FOLLOW_UP_COMPLETE_NOTE = "Đây là toàn bộ nội dung liên quan trong quy định hiện hành."
+logger = logging.getLogger("hocvu.engine")
 
 
 def _reference_keys(items) -> set[tuple[str, str, tuple[str, ...]]]:
@@ -60,7 +62,8 @@ def build_index(
         if document_entries is None:
             raise ValueError("An explicit uploaded corpus requires its manifest snapshot.")
         entries = DocumentRepository._ordered_entries(document_entries)
-    corpus = build_corpus(seed=config.seed) + uploaded_regulations
+    base_corpus = build_corpus(seed=config.seed) if getattr(config, "include_mock_corpus", True) else []
+    corpus = base_corpus + uploaded_regulations
     # Hash the exact snapshot used for chunks, including extraction upgrades.
     # Recovery supplies its confirmed, not-yet-published metadata snapshot.
     fingerprint = index_fingerprint(config, DOCS, document_entries=entries)
@@ -99,10 +102,14 @@ class HocVuEngine:
         self.session = session_store(SESSION_DB)
         self.documents = documents if documents is not None else document_repository(DOCS)
         self._corpus_lock = threading.RLock()
+        self._eval_lock = threading.Lock()
         self._indexed_revision = getattr(self.documents, "revision", None)
+        self._builtin_corpus = build_corpus(seed=config.seed)
+        self._corpus_categories = {reg.rid: reg.category for reg in self._builtin_corpus}
         self._suggestion_topics = build_suggestion_topics(config.seed)
         self._qa_index = build_qa_index(config.seed)
         self._eval_cache: tuple[tuple, dict] | None = None
+        self._health_doc_cache: tuple[float, object, int, int] | None = None
 
     @classmethod
     def load(cls, config: AppConfig, index_path: Path):
@@ -149,6 +156,28 @@ class HocVuEngine:
                     self.searcher = searcher
                     self._indexed_revision = repository.revision
 
+    def _safe_record_authoring_gap(
+        self,
+        question: str,
+        *,
+        matched_question_id: str,
+        category: str,
+        status: str,
+        needed_document: str,
+    ) -> None:
+        if not hasattr(self.session, "record_authoring_gap"):
+            return
+        try:
+            self.session.record_authoring_gap(
+                question,
+                matched_question_id=matched_question_id,
+                category=category,
+                status=status,
+                needed_document=needed_document,
+            )
+        except Exception:
+            logger.warning("Could not persist runtime authoring gap", exc_info=True)
+
     def ask(
         self,
         question: str,
@@ -162,20 +191,32 @@ class HocVuEngine:
     ) -> Response:
         started = time.perf_counter()
         self._refresh_corpus()
-        self.ensure_session_open(session_id)
+        with self._corpus_lock:
+            searcher = self.searcher
+        if record_session:
+            self.ensure_session_open(session_id)
         question = (question or "").strip()
         intent = self.classifier.classify(question)
         refused, reason, references, hits, confidence = False, "", [], [], 0.0
+        lexical_coverage = 0.0
         ai_status = "off"
+        ai_error = ""
         using_semantic = False
         context_used = False
-        today_str = ref_date or date.today().isoformat()
+        if ref_date is not None:
+            today_date = _parse_iso_date(ref_date)
+            today_str = str(ref_date).strip()
+        else:
+            today_date = date.today()
+            today_str = today_date.isoformat()
         retrieval_ms = 0.0
         generation_ms = 0.0
         llm_ms = 0.0
         context_question = context_root = question
         unlinked = None
         repeated_follow_up = False
+        question_for_gen: str | None = None
+        compound_advisory_skipped = False
         tier_b_active = self.enable_tier_b if use_tier_b is None else bool(use_tier_b)
         grounding_layer = "none"
         confidence_tier = ""
@@ -187,9 +228,11 @@ class HocVuEngine:
         is_mock_grounding = False
         tier_c_blocked = False
         tier_b_handled = False
+        invalid_ref_date = today_date is None
 
         if (
-            question
+            not invalid_ref_date
+            and question
             and intent == Intent.ACADEMIC_RULES
             and tier_b_active
             and not overview_request(question)
@@ -248,7 +291,7 @@ class HocVuEngine:
                         ai_status = "on"
                     except LLMError as exc:
                         ai_status = "fallback"
-                        reason = str(exc)
+                        ai_error = str(exc)
                     llm_ms = (time.perf_counter() - t_llm) * 1000
                 generation_ms = max(0.0, (time.perf_counter() - t_gen) * 1000 - llm_ms)
                 tier_b_handled = True
@@ -257,7 +300,8 @@ class HocVuEngine:
                 retrieval_ms = (time.perf_counter() - t_tb) * 1000
                 refused = True
                 eff_cutoff = entry.effective_expiry_date() or entry.review_deadline
-                expired_by_validity = bool(entry.valid_until and today_str > entry.valid_until)
+                vu_date = _parse_iso_date(entry.valid_until)
+                expired_by_validity = bool(entry.valid_until and (vu_date is None or today_date > vu_date))
                 reason = "Expired notice validity" if expired_by_validity else "Expired review deadline"
                 cutoff_kind = "đã hết thời hạn áp dụng theo đợt" if expired_by_validity else "đã quá hạn rà soát định kỳ"
                 answer = (
@@ -274,9 +318,9 @@ class HocVuEngine:
                 source_url = entry.source_url
                 source_urls = list(entry.source_urls or ([entry.source_url] if entry.source_url else []))
                 tier_b_handled = True
-                if record_session and hasattr(self.session, "record_authoring_gap"):
+                if record_session:
                     dq = self.knowledge.match_demand_question(question)
-                    self.session.record_authoring_gap(
+                    self._safe_record_authoring_gap(
                         question,
                         matched_question_id=dq.question_id if dq else "",
                         category=dq.category if dq else entry.category,
@@ -286,7 +330,11 @@ class HocVuEngine:
             elif tb_res.outcome == "blocked_tier_c":
                 tier_c_blocked = True
 
-        if tier_b_handled:
+        if invalid_ref_date:
+            answer = "Ngày tham chiếu không hợp lệ (định dạng chuẩn YYYY-MM-DD). Hệ thống từ chối tra cứu để bảo đảm tính hiệu lực của văn bản."
+            refused = True
+            reason = "Invalid reference date"
+        elif tier_b_handled:
             pass
         elif not question:
             answer, refused, reason = "Bạn hãy nhập câu hỏi về quy chế đào tạo.", True, "Empty question"
@@ -297,7 +345,7 @@ class HocVuEngine:
         elif overview_request(question):
             t_ret = time.perf_counter()
             answer, references, hits, confidence = answer_overview(
-                overview_request(question), self.searcher, today_str,
+                overview_request(question), searcher, today_str,
             )
             retrieval_ms = (time.perf_counter() - t_ret) * 1000
             refused = not bool(references)
@@ -305,7 +353,7 @@ class HocVuEngine:
         elif question_focus(question).kind.startswith("metadata_") and not is_comparison_query(question):
             t_ret = time.perf_counter()
             answer, references, hits, confidence = answer_metadata(
-                question_focus(question), self.searcher, today_str,
+                question_focus(question), searcher, today_str,
             )
             retrieval_ms = (time.perf_counter() - t_ret) * 1000
             refused = not bool(references)
@@ -316,7 +364,7 @@ class HocVuEngine:
             comparison = is_comparison_query(question)
             version_comparison = is_version_comparison_query(question)
             subjects = comparison_subjects(question) if comparison and not version_comparison else ()
-            historical = version_comparison or is_historical_query(question)
+            historical = version_comparison or is_historical_query(question, ref_year=today_date.year)
             retrieval_question = expand_retrieval_query(comparison_topic(question) if comparison else question)
             is_follow_up = is_contextual_follow_up(question)
             # Coverage can only rerank clauses present in this bounded pool.
@@ -326,8 +374,8 @@ class HocVuEngine:
             retrieval_limit = max(self.config.top_k, 20)
 
             def retrieve(query):
-                return self.searcher.rerank_by_coverage(
-                    query, self.searcher.search(
+                return searcher.rerank_by_coverage(
+                    query, searcher.search(
                         query, retrieval_limit, today_str, include_expired=historical,
                     ),
                 )
@@ -352,8 +400,8 @@ class HocVuEngine:
                     session_id, retrieval_question, limit=self.config.max_history,
                 )
                 if context_q != retrieval_question:
-                    context_hits = [hit for hit in retrieve(context_q) if self.searcher.has_root_topic(root, hit)]
-                    if self.searcher.has_specific_evidence(context_q, context_hits):
+                    context_hits = [hit for hit in retrieve(context_q) if searcher.has_root_topic(root, hit)]
+                    if searcher.has_specific_evidence(context_q, context_hits):
                         hits, retrieval_question = context_hits, context_q
                         context_used = True
                         context_question, context_root = context_q, root
@@ -374,7 +422,7 @@ class HocVuEngine:
 
                     linked = [
                         hit for hit in retrieve(f"{previous['question']} | {retrieval_question}")
-                        if same_article(hit) and self.searcher.has_specific_evidence(retrieval_question, [hit])
+                        if same_article(hit) and searcher.has_specific_evidence(retrieval_question, [hit])
                     ]
                     if linked:
                         hits, context_used = linked, True
@@ -390,7 +438,7 @@ class HocVuEngine:
             # Query-time fallback is local to this response; the encoder stays
             # available for a later retry. Do not use raw BM25 as cosine confidence.
             using_semantic = any(hit.vec != 0 for hit in hits)
-            lexical_coverage = self.searcher.lexical_coverage(question_focus(retrieval_question).topic, hits)
+            lexical_coverage = searcher.lexical_coverage(question_focus(retrieval_question).topic, hits)
             confidence = min(1.0, hits[0].score) if using_semantic and hits else lexical_coverage
             floor = self.config.semantic_floor if using_semantic else self.config.lexical_coverage_floor
             # Scenario expansion deliberately adds the regulation vocabulary
@@ -404,15 +452,15 @@ class HocVuEngine:
             def has_joint_grounded_hit(q_str: str, candidate_hits: list, sem_active: bool, lex_fl: float) -> bool:
                 topic_cov = question_focus(q_str).topic
                 for cand in candidate_hits:
-                    if not self.searcher.has_specific_evidence(q_str, [cand]):
+                    if not searcher.has_specific_evidence(q_str, [cand]):
                         continue
                     if (sem_active and cand.vec > 0 and min(1.0, cand.score) >= self.config.semantic_floor) or (
-                        self.searcher.lexical_coverage(topic_cov, cand) >= lex_fl
+                        searcher.lexical_coverage(topic_cov, cand) >= lex_fl
                     ):
                         return True
                 return False
 
-            specific_evidence = self.searcher.has_specific_evidence(retrieval_question, hits)
+            specific_evidence = searcher.has_specific_evidence(retrieval_question, hits)
             if specific_evidence and not scenario and not comparison:
                 eff_lex_floor = floor if not using_semantic else self.config.lexical_coverage_floor
                 if not has_joint_grounded_hit(retrieval_question, hits, using_semantic, eff_lex_floor):
@@ -423,12 +471,12 @@ class HocVuEngine:
                 # grounded. Pool-wide max coverage cannot establish that.
                 specific_evidence = bool(selected)
                 lexical_coverage = min((
-                    self.searcher.lexical_coverage(subject, hit)
+                    searcher.lexical_coverage(subject, hit)
                     for subject, hit in zip(subjects, selected)
                 ), default=0.0)
                 confidence = min((
                     min(1.0, hit.score) if hit.vec != 0
-                    else self.searcher.lexical_coverage(subject, hit)
+                    else searcher.lexical_coverage(subject, hit)
                     for subject, hit in zip(subjects, selected)
                 ), default=0.0)
                 floor = 0.0  # Per-side lexical/semantic floors were checked above.
@@ -441,10 +489,10 @@ class HocVuEngine:
                     s_ret_q = expand_retrieval_query(stripped_q)
                     s_hits = retrieve(s_ret_q)
                     s_sem = any(h.vec != 0 for h in s_hits)
-                    s_cov = self.searcher.lexical_coverage(question_focus(s_ret_q).topic, s_hits)
+                    s_cov = searcher.lexical_coverage(question_focus(s_ret_q).topic, s_hits)
                     s_conf = min(1.0, s_hits[0].score) if s_sem and s_hits else s_cov
                     s_floor = self.config.semantic_floor if s_sem else self.config.lexical_coverage_floor
-                    s_spec = self.searcher.has_specific_evidence(s_ret_q, s_hits)
+                    s_spec = searcher.has_specific_evidence(s_ret_q, s_hits)
                     if s_spec and not has_joint_grounded_hit(s_ret_q, s_hits, s_sem, self.config.lexical_coverage_floor):
                         s_spec = False
                     if s_hits and s_conf >= s_floor and s_spec:
@@ -470,10 +518,10 @@ class HocVuEngine:
                             sq_ret = expand_retrieval_query(sq)
                             sq_hits = retrieve(sq_ret)
                             sq_sem = any(h.vec != 0 for h in sq_hits)
-                            sq_cov = self.searcher.lexical_coverage(question_focus(sq_ret).topic, sq_hits)
+                            sq_cov = searcher.lexical_coverage(question_focus(sq_ret).topic, sq_hits)
                             sq_conf = min(1.0, sq_hits[0].score) if sq_sem and sq_hits else sq_cov
                             sq_floor = self.config.semantic_floor if sq_sem else self.config.lexical_coverage_floor
-                            sq_spec = self.searcher.has_specific_evidence(sq_ret, sq_hits)
+                            sq_spec = searcher.has_specific_evidence(sq_ret, sq_hits)
                             if sq_spec and not has_joint_grounded_hit(sq_ret, sq_hits, sq_sem, self.config.lexical_coverage_floor):
                                 sq_spec = False
                             if not sq_hits or sq_conf < sq_floor or not sq_spec:
@@ -519,7 +567,7 @@ class HocVuEngine:
                 if compound_answer_pair is not None:
                     answer, references = compound_answer_pair
                 else:
-                    gen_q = locals().get("question_for_gen", retrieval_question if context_used else question)
+                    gen_q = question_for_gen if question_for_gen is not None else (retrieval_question if context_used else question)
                     scenario_answer = self.generator.generate_attendance_training_scenario(hits, question) if scenario else None
                     answer, references = scenario_answer or self.generator.generate(
                         gen_q, hits, comparison=comparison,
@@ -533,7 +581,7 @@ class HocVuEngine:
                         ai_status = "on"
                     except LLMError as exc:
                         ai_status = "fallback"
-                        reason = str(exc)
+                        ai_error = str(exc)
                     llm_ms = (time.perf_counter() - t_llm) * 1000
                 if use_context and context_used and not refused and references:
                     previous_turn = self.session.latest_grounded_turn(session_id)
@@ -558,12 +606,12 @@ class HocVuEngine:
             is_mock_grounding = any(bool(r.is_mock) for r in references)
             confidence_tier = "MOCK" if is_mock_grounding else "A"
 
-        if refused and question and intent == Intent.ACADEMIC_RULES and not tier_b_handled:
+        if refused and not invalid_ref_date and question and intent == Intent.ACADEMIC_RULES and not tier_b_handled:
             if tier_c_blocked:
                 reason = "Unverified community source (Tier C blocked)"
-            if record_session and hasattr(self.session, "record_authoring_gap"):
+            if record_session:
                 dq = self.knowledge.match_demand_question(question)
-                self.session.record_authoring_gap(
+                self._safe_record_authoring_gap(
                     question,
                     matched_question_id=dq.question_id if dq else "",
                     category=dq.category if dq else "",
@@ -572,7 +620,7 @@ class HocVuEngine:
                 )
 
         follow_ups = (
-            build_follow_ups(question, references, self.searcher.chunks, self._qa_index)
+            build_follow_ups(question, references, searcher.chunks, self._qa_index)
             if references and not refused and intent == Intent.ACADEMIC_RULES and not overview_request(question)
             else []
         )
@@ -592,7 +640,7 @@ class HocVuEngine:
         active_provider = (
             "tier_b_verified"
             if grounding_layer == "tier_b"
-            else ("bm25" if hits and not using_semantic else self.searcher.provider)
+            else ("bm25" if hits and not using_semantic else searcher.provider)
         )
         top_hits = [
             {
@@ -629,11 +677,12 @@ class HocVuEngine:
                 "is_mock": is_mock_grounding,
                 "tier_c_blocked": tier_c_blocked,
                 "ai_mode": ai_status,
-                "lexical_coverage": round(lexical_coverage if 'lexical_coverage' in locals() else 0.0, 4),
+                "ai_error": ai_error or None,
+                "lexical_coverage": round(lexical_coverage, 4),
                 "retrieval_provider": active_provider,
                 "ref_date": today_str,
                 "context_used": context_used,
-                "chunks_searched": len(self.searcher.chunks),
+                "chunks_searched": len(searcher.chunks),
                 "candidates_considered": len(hits),
                 "top_hits": top_hits,
             },
@@ -656,7 +705,7 @@ class HocVuEngine:
         if references and not refused:
             # Saved with the card so a restored answer shows how it was worded.
             response.card["answer_mode"] = ai_status
-            if locals().get("compound_advisory_skipped"):
+            if compound_advisory_skipped:
                 response.card["notes"] = [{
                     "icon": "scope",
                     "text": "Quy chế hiện hành chỉ quy định điều kiện và thủ tục học vụ nêu trên, không đưa ra lời khuyên lựa chọn chủ quan giữa các phương án.",
@@ -687,8 +736,19 @@ class HocVuEngine:
             )
         # Also discard non-recorded replies if deletion completed during
         # retrieval or generation.
-        self.ensure_session_open(session_id)
+        if record_session:
+            self.ensure_session_open(session_id)
         return response
+
+    def health_document_count(self, ttl_seconds: float = 5.0) -> int:
+        now = time.monotonic()
+        cached = self._health_doc_cache
+        chunk_len = len(self.searcher.chunks)
+        if cached and now < cached[0] and cached[1] == self._indexed_revision and cached[2] == chunk_len:
+            return cached[3]
+        count = len(self.list_documents())
+        self._health_doc_cache = (now + ttl_seconds, self._indexed_revision, chunk_len, count)
+        return count
 
     def suggestion_topics(self) -> list[dict]:
         return self._suggestion_topics
@@ -796,10 +856,11 @@ class HocVuEngine:
         """Public, non-sensitive architecture and corpus statistics for transparency."""
         self._refresh_corpus()
         with self._corpus_lock:
-            chunks = list(self.searcher.chunks)
+            searcher = self.searcher
+            chunks = list(searcher.chunks)
             docs = self._list_documents()
-        today = date.today().isoformat()
-        corpus_categories = {reg.rid: reg.category for reg in build_corpus(seed=self.config.seed)}
+        today_dt = date.today()
+        corpus_categories = self._corpus_categories
         articles_by_rid: dict[str, set[str]] = {}
         for chunk in chunks:
             articles_by_rid.setdefault(chunk.rid, set()).add(chunk.aid)
@@ -812,7 +873,8 @@ class HocVuEngine:
             rid = str(doc.get("rid", ""))
             valid_from = str(doc.get("valid_from") or "")
             valid_until = doc.get("valid_until")
-            is_active = bool(not valid_until or str(valid_until) >= today)
+            vu_dt = _parse_iso_date(str(valid_until)) if valid_until else None
+            is_active = bool(not valid_until or (vu_dt is not None and vu_dt >= today_dt))
             if is_active:
                 active_docs += 1
             else:
@@ -840,6 +902,12 @@ class HocVuEngine:
             bucket["documents"] += 1
             bucket["articles"] += article_count
             bucket["chunks"] += chunk_count
+        raw_sem_error = searcher.semantic_error
+        public_sem_error = (
+            None
+            if not raw_sem_error
+            else ("disabled" if "disabled" in raw_sem_error.lower() else "unavailable")
+        )
         return {
             "corpus": {
                 "total_documents": len(public_docs),
@@ -854,10 +922,10 @@ class HocVuEngine:
                 "documents": public_docs,
             },
             "pipeline": {
-                "retrieval_provider": self.searcher.provider,
+                "retrieval_provider": searcher.provider,
                 "semantic_enabled": bool(self.config.semantic_enabled),
-                "semantic_active": bool(self.searcher.semantic and self.searcher.semantic.available),
-                "semantic_error": self.searcher.semantic_error or None,
+                "semantic_active": bool(searcher.semantic and searcher.semantic.available),
+                "semantic_error": public_sem_error,
                 "embedding_model": self.config.embedding_model,
                 "llm_backend": self.config.llm_backend,
                 "llm_configured": self.llm.configured,
@@ -878,69 +946,73 @@ class HocVuEngine:
         cache_key = (self._indexed_revision, len(self.searcher.chunks), self.searcher.provider)
         if self._eval_cache and self._eval_cache[0] == cache_key:
             return self._eval_cache[1]
-        questions = build_qa(build_corpus(seed=self.config.seed), seed=self.config.seed)
-        grounded_correct = article_correct_count = refusals_correct = 0
-        article_total = 0
-        in_scope_total = out_scope_total = 0
-        latencies: list[float] = []
-        by_category: dict[str, dict[str, int]] = {}
-        for item in questions:
-            t0 = time.perf_counter()
-            resp = self.ask(
-                item.question,
-                session_id=f"eval-summary-{item.qid}",
-                ref_date="2026-10-20",
-                use_context=False,
-                record_session=False,
-                use_tier_b=False,
-            )
-            latencies.append((time.perf_counter() - t0) * 1000)
-            cat_bucket = by_category.setdefault(item.category, {"total": 0, "correct": 0})
-            cat_bucket["total"] += 1
-            if item.should_refuse:
-                out_scope_total += 1
-                ok = bool(resp.refused)
-                refusals_correct += int(ok)
-                cat_bucket["correct"] += int(ok)
-            else:
-                in_scope_total += 1
-                cited_rids = {ref.rid for ref in resp.references}
-                doc_ok = bool(cited_rids.intersection(item.source_rids)) and not resp.refused
-                grounded_correct += int(doc_ok)
-                if item.source_aids:
-                    article_total += 1
-                    art_ok = not resp.refused and any(
-                        ref.rid in item.source_rids and ref.aid in item.source_aids
-                        for ref in resp.references
-                    )
-                    article_correct_count += int(art_ok)
-                    cat_bucket["correct"] += int(art_ok)
+        with self._eval_lock:
+            cache_key = (self._indexed_revision, len(self.searcher.chunks), self.searcher.provider)
+            if self._eval_cache and self._eval_cache[0] == cache_key:
+                return self._eval_cache[1]
+            questions = build_qa(self._builtin_corpus, seed=self.config.seed)
+            grounded_correct = article_correct_count = refusals_correct = 0
+            article_total = 0
+            in_scope_total = out_scope_total = 0
+            latencies: list[float] = []
+            by_category: dict[str, dict[str, int]] = {}
+            for item in questions:
+                t0 = time.perf_counter()
+                resp = self.ask(
+                    item.question,
+                    session_id=f"eval-summary-{item.qid}",
+                    ref_date="2026-10-20",
+                    use_context=False,
+                    record_session=False,
+                    use_tier_b=False,
+                )
+                latencies.append((time.perf_counter() - t0) * 1000)
+                cat_bucket = by_category.setdefault(item.category, {"total": 0, "correct": 0})
+                cat_bucket["total"] += 1
+                if item.should_refuse:
+                    out_scope_total += 1
+                    ok = bool(resp.refused)
+                    refusals_correct += int(ok)
+                    cat_bucket["correct"] += int(ok)
                 else:
-                    cat_bucket["correct"] += int(doc_ok)
-        summary = {
-            "total": len(questions),
-            "in_scope_total": in_scope_total,
-            "out_of_scope_total": out_scope_total,
-            "grounded_retrieval_accuracy": round(grounded_correct / max(1, in_scope_total), 4),
-            "article_grounded_retrieval_accuracy": round(article_correct_count / max(1, article_total), 4),
-            "article_grounded_retrieval_total": article_total,
-            "out_of_scope_refusal_accuracy": round(refusals_correct / max(1, out_scope_total), 4),
-            "avg_latency_ms": round(statistics.fmean(latencies), 2) if latencies else 0.0,
-            "median_latency_ms": round(statistics.median(latencies), 2) if latencies else 0.0,
-            "retrieval_provider": self.searcher.provider,
-            "ref_date": "2026-10-20",
-            "by_category": [
-                {"category": name, **counts, "accuracy": round(counts["correct"] / max(1, counts["total"]), 4)}
-                for name, counts in sorted(by_category.items())
-            ],
-            "notes": [
-                f"Đo tự động trên bộ kiểm thử quy chế ({len(questions)} câu hỏi có nhãn văn bản, điều và câu ngoài phạm vi).",
-                "Chỉ số đúng điều yêu cầu cùng một trích dẫn khớp đồng thời cả văn bản và điều nguồn.",
-                "Bổ sung bộ kiểm thử thực tế 217 câu hỏi chuẩn (500 bài đăng) từ cộng đồng sinhvien.dhhp.",
-            ],
-        }
-        self._eval_cache = (cache_key, summary)
-        return summary
+                    in_scope_total += 1
+                    cited_rids = {ref.rid for ref in resp.references}
+                    doc_ok = bool(cited_rids.intersection(item.source_rids)) and not resp.refused
+                    grounded_correct += int(doc_ok)
+                    if item.source_aids:
+                        article_total += 1
+                        art_ok = not resp.refused and any(
+                            ref.rid in item.source_rids and ref.aid in item.source_aids
+                            for ref in resp.references
+                        )
+                        article_correct_count += int(art_ok)
+                        cat_bucket["correct"] += int(art_ok)
+                    else:
+                        cat_bucket["correct"] += int(doc_ok)
+            summary = {
+                "total": len(questions),
+                "in_scope_total": in_scope_total,
+                "out_of_scope_total": out_scope_total,
+                "grounded_retrieval_accuracy": round(grounded_correct / max(1, in_scope_total), 4),
+                "article_grounded_retrieval_accuracy": round(article_correct_count / max(1, article_total), 4),
+                "article_grounded_retrieval_total": article_total,
+                "out_of_scope_refusal_accuracy": round(refusals_correct / max(1, out_scope_total), 4),
+                "avg_latency_ms": round(statistics.fmean(latencies), 2) if latencies else 0.0,
+                "median_latency_ms": round(statistics.median(latencies), 2) if latencies else 0.0,
+                "retrieval_provider": self.searcher.provider,
+                "ref_date": "2026-10-20",
+                "by_category": [
+                    {"category": name, **counts, "accuracy": round(counts["correct"] / max(1, counts["total"]), 4)}
+                    for name, counts in sorted(by_category.items())
+                ],
+                "notes": [
+                    f"Đo tự động trên bộ kiểm thử quy chế ({len(questions)} câu hỏi có nhãn văn bản, điều và câu ngoài phạm vi).",
+                    "Chỉ số đúng điều yêu cầu cùng một trích dẫn khớp đồng thời cả văn bản và điều nguồn.",
+                    "Bổ sung bộ kiểm thử thực tế 217 câu hỏi chuẩn (500 bài đăng) từ cộng đồng sinhvien.dhhp.",
+                ],
+            }
+            self._eval_cache = (cache_key, summary)
+            return summary
 
     def history(self, session_id: str, *, owner: str | None = None) -> list[dict]:
         # max_history bounds the context window, not the visible transcript.
@@ -971,12 +1043,21 @@ class HocVuEngine:
         provenance: str | None = None,
         include_mock_only: bool = True,
         ref_date: str | None = None,
+        limit: int | None = None,
+        offset: int = 0,
     ) -> dict:
         """Return prioritized Authoring Queue (Library 1 gaps + live runtime unanswered queries)."""
-        runtime_rows = self.session.list_authoring_gaps() if hasattr(self.session, "list_authoring_gaps") else []
+        runtime_rows: list[dict] = []
+        if hasattr(self.session, "list_authoring_gaps"):
+            try:
+                runtime_rows = self.session.list_authoring_gaps()
+            except Exception:
+                logger.warning("Could not load runtime authoring gaps", exc_info=True)
         return self.knowledge.authoring_queue(
             runtime_rows=runtime_rows,
             provenance_filter=provenance or None,
             include_mock_only=include_mock_only,
             ref_date=ref_date or date.today().isoformat(),
+            limit=limit,
+            offset=offset,
         )

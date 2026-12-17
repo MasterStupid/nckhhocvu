@@ -827,10 +827,22 @@ class HybridSearcher:
             return True
         if not ref_date:
             return True
+        if not isinstance(ref_date, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", ref_date):
+            return False
         try:
-            at = datetime.strptime(ref_date, "%Y-%m-%d").date()
-            start = datetime.strptime(chunk.valid_from, "%Y-%m-%d").date() if chunk.valid_from else date.min
-            end = datetime.strptime(chunk.valid_until, "%Y-%m-%d").date() if chunk.valid_until else date.max
+            at = date.fromisoformat(ref_date)
+            if chunk.valid_from:
+                if not isinstance(chunk.valid_from, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", chunk.valid_from):
+                    return False
+                start = date.fromisoformat(chunk.valid_from)
+            else:
+                start = date.min
+            if chunk.valid_until:
+                if not isinstance(chunk.valid_until, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", chunk.valid_until):
+                    return False
+                end = date.fromisoformat(chunk.valid_until)
+            else:
+                end = date.max
             return start <= at <= end
         except (ValueError, TypeError):
             # Invalid metadata must never make a document appear valid.

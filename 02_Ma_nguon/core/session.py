@@ -16,14 +16,21 @@ def _is_corrupt_sqlite(exc: sqlite3.DatabaseError) -> bool:
     return "not a database" in message or "malformed" in message
 
 
-def validate_session_id(session_id: str) -> str:
-    """Require an explicit ID while preserving every nonempty legacy name.
+MAX_SESSION_ID_LENGTH = 256
+MAX_RUNTIME_QUEUE_ROWS = 2000
+MAX_EMPTY_SESSIONS_PER_OWNER = 500
 
-    Creation accepts arbitrary strings, including Unicode and punctuation.
-    Never trim, normalize or interpret a name as a wildcard/SQL selector.
+
+def validate_session_id(session_id: str) -> str:
+    """Require an explicit bounded ID while preserving every nonempty legacy name.
+
+    Creation accepts arbitrary strings up to 256 chars, including Unicode and
+    punctuation. Never trim, normalize or interpret a name as a wildcard/SQL selector.
     """
     if not isinstance(session_id, str) or not session_id:
         raise ValueError("Mã phiên không hợp lệ.")
+    if len(session_id) > MAX_SESSION_ID_LENGTH:
+        raise ValueError(f"Mã phiên không được vượt quá {MAX_SESSION_ID_LENGTH} ký tự.")
     return session_id
 
 
@@ -181,6 +188,34 @@ class SessionStore:
             if legacy and owner != LEGACY_API_OWNER:
                 raise SessionAccessError()
             if create:
+                if owner != LEGACY_API_OWNER:
+                    empty_cnt_row = conn.execute(
+                        """
+                        SELECT COUNT(*) FROM session_owners
+                        WHERE owner = ?
+                          AND NOT EXISTS (
+                              SELECT 1 FROM turns WHERE turns.session_id = session_owners.session_id
+                          )
+                        """,
+                        (owner,),
+                    ).fetchone()
+                    if empty_cnt_row and int(empty_cnt_row[0]) >= MAX_EMPTY_SESSIONS_PER_OWNER:
+                        stale_row = conn.execute(
+                            """
+                            SELECT session_id FROM session_owners
+                            WHERE owner = ?
+                              AND NOT EXISTS (
+                                  SELECT 1 FROM turns WHERE turns.session_id = session_owners.session_id
+                              )
+                            ORDER BY updated_at ASC
+                            LIMIT 1
+                            """,
+                            (owner,),
+                        ).fetchone()
+                        if stale_row:
+                            stale_sid = stale_row[0]
+                            conn.execute("DELETE FROM closed_sessions WHERE session_id = ?", (stale_sid,))
+                            conn.execute("DELETE FROM session_owners WHERE session_id = ?", (stale_sid,))
                 conn.execute(
                     "INSERT INTO session_owners(session_id, owner) VALUES (?, ?)",
                     (session_id, owner),
@@ -469,12 +504,31 @@ class SessionStore:
         from .knowledge_library import _norm_question_key, redact_student_pii
 
         sanitized = redact_student_pii(question)
-        norm_key = _norm_question_key(sanitized, keep_accents=True)
-        if not norm_key:
+        norm_key = _norm_question_key(sanitized, keep_accents=True)[:512]
+        if not norm_key or len(norm_key) < 3:
             return
         conn = self._connect()
         try:
             conn.execute("BEGIN IMMEDIATE")
+            existing = conn.execute(
+                "SELECT 1 FROM runtime_authoring_queue WHERE norm_key = ?",
+                (norm_key,),
+            ).fetchone()
+            if existing is None:
+                count_row = conn.execute("SELECT COUNT(*) FROM runtime_authoring_queue").fetchone()
+                total_rows = int(count_row[0]) if count_row else 0
+                if total_rows >= MAX_RUNTIME_QUEUE_ROWS:
+                    # Evict the single stalest low-frequency entry to bound table growth against spam.
+                    conn.execute(
+                        """
+                        DELETE FROM runtime_authoring_queue
+                        WHERE norm_key IN (
+                            SELECT norm_key FROM runtime_authoring_queue
+                            ORDER BY runtime_hits ASC, last_asked_at ASC
+                            LIMIT 1
+                        )
+                        """
+                    )
             conn.execute(
                 """
                 INSERT INTO runtime_authoring_queue (
@@ -486,7 +540,14 @@ class SessionStore:
                     status = excluded.status,
                     last_asked_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')
                 """,
-                (norm_key, sanitized[:1000], matched_question_id, category, status, needed_document),
+                (
+                    norm_key,
+                    sanitized[:1000],
+                    (matched_question_id or "")[:64],
+                    (category or "")[:120],
+                    (status or "chua_co_du_lieu")[:64],
+                    (needed_document or "")[:500],
+                ),
             )
             conn.commit()
         finally:

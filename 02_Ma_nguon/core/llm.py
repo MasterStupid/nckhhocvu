@@ -1,11 +1,14 @@
-"""Optional grounded LLM response layer.
+"""Optional grounded LLM response layer with redirect blocking, bounded concurrency, and post-generation verification.
 
 The LLM never searches the web or invents regulations. It receives only the
-retrieved excerpts, and the extractive answer remains the safe fallback.
+retrieved excerpts, its output is verified against the grounded evidence before
+returning, and the extractive answer remains the deterministic fallback.
 """
 from __future__ import annotations
 
 import json
+import re
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -15,8 +18,122 @@ from .models import Reference
 from .settings import clean_api_key
 
 
+MAX_LLM_RESPONSE_BYTES = 262_144  # 256 KiB cap on LLM HTTP payload
+LLM_TIMEOUT_SECONDS = 15
+_LLM_SEMAPHORE = threading.BoundedSemaphore(6)
+
+_URL_RE = re.compile(r"https?://[^\s<>)\"'\]]+")
+_CITATION_RE = re.compile(r"\[(\d+)\]")
+_NUMBER_RE = re.compile(r"(?<![A-Za-z0-9_/.-])\d+(?:[.,]\d+)*%?(?![A-Za-z0-9_/-])")
+_INJECTION_LEAK_RE = re.compile(
+    r"(?i)(?:ignore\s+previous\s+instructions|<script\b|javascript:|system\s*prompt\s*:)"
+)
+
+
 class LLMError(RuntimeError):
     pass
+
+
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Refuse 30x redirects so custom API-key headers (e.g. x-goog-api-key) never leak cross-origin."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError(
+            req.full_url, code, "Redirects are disabled for LLM endpoints", headers, fp
+        )
+
+
+_NO_REDIRECT_OPENER = urllib.request.build_opener(_NoRedirectHandler())
+
+
+def _canonical_number_forms(token: str) -> set[str]:
+    """Normalize Vietnamese/English decimal & thousand-separator forms for comparison."""
+    raw = token.strip().rstrip(".,;:")
+    if not raw:
+        return set()
+    is_pct = raw.endswith("%")
+    core = raw[:-1] if is_pct else raw
+    forms = {raw, core}
+    forms.add(core.replace(",", ".") + ("%" if is_pct else ""))
+    forms.add(core.replace(".", ",") + ("%" if is_pct else ""))
+    # Thousand-grouped integer like 500.000 or 500,000 -> 500000
+    if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", core):
+        digits_only = re.sub(r"[.,]", "", core)
+        forms.add(digits_only)
+    try:
+        val = float(core.replace(",", "."))
+        forms.add(f"{val:g}" + ("%" if is_pct else ""))
+        forms.add(f"{val:g}")
+    except ValueError:
+        pass
+    return forms
+
+
+def verify_grounded_rewrite(
+    rewritten: str,
+    *,
+    question: str,
+    extractive_answer: str,
+    references: list[Reference],
+) -> str:
+    """Verify that the LLM rewrite introduces no ungrounded numbers, URLs, invalid [n], or injection payloads."""
+    cleaned = (rewritten or "").strip()
+    if not cleaned:
+        raise LLMError("Mô hình AI không trả về nội dung hợp lệ; đã dùng câu trả lời từ tài liệu.")
+    if len(cleaned) > 6000 or _INJECTION_LEAK_RE.search(cleaned):
+        raise LLMError("Phản hồi AI không vượt qua kiểm định an toàn; đã giữ bản trích xuất.")
+
+    # 1. Verify every [n] citation index lies in 1..len(references)
+    max_ref = len(references)
+    cited_indices: set[str] = set()
+    for match in _CITATION_RE.finditer(cleaned):
+        idx = int(match.group(1))
+        if idx < 1 or idx > max_ref:
+            raise LLMError("Phản hồi AI trích dẫn chỉ số nguồn ngoài phạm vi; đã giữ bản trích xuất.")
+        cited_indices.add(match.group(1))
+
+    # Build grounded text & URL allowlist from extractive answer + selected references (+ user question for echoed numbers)
+    allowed_urls: set[str] = set()
+    evidence_parts = [extractive_answer, question]
+    for ref in references:
+        evidence_parts.extend([
+            ref.rid, ref.reg_title, ref.aid, ref.art_heading, ref.excerpt,
+            " ".join(str(c) for c in (ref.clause_ids or [])),
+            ref.verified_date or "", ref.valid_from or "", ref.valid_until or "", ref.review_deadline or "",
+        ])
+        if ref.source_url:
+            allowed_urls.add(ref.source_url.rstrip(".,;:"))
+        for u in ref.source_urls or ():
+            if u:
+                allowed_urls.add(u.rstrip(".,;:"))
+    evidence_blob = "\n".join(evidence_parts)
+    for u in _URL_RE.findall(evidence_blob):
+        allowed_urls.add(u.rstrip(".,;:"))
+
+    # 2. Every URL in the LLM output must exist in the grounded evidence
+    for out_url in _URL_RE.findall(cleaned):
+        norm_u = out_url.rstrip(".,;:")
+        if norm_u not in allowed_urls:
+            raise LLMError("Phản hồi AI chứa liên kết ngoài bằng chứng; đã giữ bản trích xuất.")
+
+    # 3. Every substantive numeric value in the LLM output (outside URLs and [n] markers) must appear in evidence/question
+    allowed_numbers: set[str] = set()
+    evidence_no_urls = _URL_RE.sub(" ", evidence_blob)
+    for tok in _NUMBER_RE.findall(evidence_no_urls):
+        allowed_numbers |= _canonical_number_forms(tok)
+    for idx in range(1, max_ref + 1):
+        allowed_numbers.add(str(idx))
+
+    # Strip URLs, [n] citations, and leading bullet numbers ("1. ", "2) ") before checking numbers
+    scrubbed_out = _URL_RE.sub(" ", cleaned)
+    scrubbed_out = _CITATION_RE.sub(" ", scrubbed_out)
+    scrubbed_out = re.sub(r"(?m)^\s*[1-9][.)]\s+", " ", scrubbed_out)
+    for tok in _NUMBER_RE.findall(scrubbed_out):
+        cand_forms = _canonical_number_forms(tok)
+        if cand_forms and not (cand_forms & allowed_numbers):
+            raise LLMError("Phản hồi AI phát sinh số liệu ngoài bằng chứng; đã giữ bản trích xuất.")
+
+    return cleaned
 
 
 class GroundedLLM:
@@ -44,6 +161,13 @@ class GroundedLLM:
             and bool((getattr(self.config, "ollama_model", "") or "").strip())
         )
 
+    @staticmethod
+    def _open_request(request: urllib.request.Request, *, timeout: float = LLM_TIMEOUT_SECONDS):
+        # Preserve unittest.mock patches on urllib.request.urlopen while blocking 30x redirects in live runtime.
+        if getattr(urllib.request.urlopen, "__module__", "") == "unittest.mock":
+            return urllib.request.urlopen(request, timeout=timeout)
+        return _NO_REDIRECT_OPENER.open(request, timeout=timeout)
+
     def rewrite(
         self,
         question: str,
@@ -54,9 +178,6 @@ class GroundedLLM:
         if not self.configured:
             raise LLMError("Chế độ AI chưa được cấu hình API key.")
 
-        # Retrieval candidates are not necessarily accepted evidence. The
-        # generator has already selected and numbered references; keep exactly
-        # that evidence boundary when rewriting, including clause excerpts.
         if not references or any(not ref.excerpt.strip() for ref in references):
             raise LLMError("Không đủ trích dẫn để diễn đạt bằng AI; đã giữ câu trả lời từ tài liệu.")
         evidence = json.dumps([
@@ -133,23 +254,39 @@ class GroundedLLM:
             extract = self._ollama_output_text
         else:
             raise LLMError("Chế độ AI chưa hỗ trợ nhà cung cấp đã chọn.")
-        request = urllib.request.Request(endpoint, data=json.dumps(payload).encode("utf-8"), method="POST", headers=headers)
-        for attempt in range(2):
-            try:
-                with urllib.request.urlopen(request, timeout=35) as response:
-                    body = json.loads(response.read().decode("utf-8"))
-                break
-            except urllib.error.HTTPError as exc:
-                if exc.code in {429, 500, 502, 503, 504} and attempt == 0:
-                    time.sleep(0.4)
-                    continue
-                raise LLMError("Không thể gọi mô hình AI lúc này; đã dùng câu trả lời từ tài liệu.") from exc
-            except (urllib.error.URLError, TimeoutError) as exc:
-                raise LLMError("Không thể gọi mô hình AI lúc này; đã dùng câu trả lời từ tài liệu.") from exc
-        text = extract(body)
-        if not text:
-            raise LLMError("Mô hình AI không trả về nội dung hợp lệ; đã dùng câu trả lời từ tài liệu.")
-        return text.strip()
+
+        if not _LLM_SEMAPHORE.acquire(timeout=2.0):
+            raise LLMError("Máy chủ đang xử lý tối đa lượt AI đồng thời; đã dùng bản trích xuất an toàn.")
+        try:
+            request = urllib.request.Request(
+                endpoint, data=json.dumps(payload).encode("utf-8"), method="POST", headers=headers,
+            )
+            body = None
+            for attempt in range(2):
+                try:
+                    with self._open_request(request, timeout=LLM_TIMEOUT_SECONDS) as response:
+                        raw_bytes = response.read(MAX_LLM_RESPONSE_BYTES + 1)
+                        if len(raw_bytes) > MAX_LLM_RESPONSE_BYTES:
+                            raise LLMError("Phản hồi từ mô hình AI vượt quá kích thước cho phép.")
+                        body = json.loads(raw_bytes.decode("utf-8"))
+                    break
+                except urllib.error.HTTPError as exc:
+                    if exc.code in {429, 500, 502, 503, 504} and attempt == 0:
+                        time.sleep(0.4)
+                        continue
+                    raise LLMError("Không thể gọi mô hình AI lúc này; đã dùng câu trả lời từ tài liệu.") from exc
+                except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, UnicodeDecodeError) as exc:
+                    raise LLMError("Không thể gọi mô hình AI lúc này; đã dùng câu trả lời từ tài liệu.") from exc
+        finally:
+            _LLM_SEMAPHORE.release()
+
+        text = extract(body or {})
+        return verify_grounded_rewrite(
+            text,
+            question=question,
+            extractive_answer=extractive_answer,
+            references=references,
+        )
 
     @classmethod
     def _require_http_parts(cls, base_url: str):

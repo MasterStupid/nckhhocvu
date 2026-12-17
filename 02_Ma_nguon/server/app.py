@@ -24,17 +24,28 @@ import anyio
 from fastapi import FastAPI, HTTPException, Request, Response, UploadFile, File, Form, Query, status
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, Field, ValidationError, field_validator
 from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile as StarletteUploadFile
 
 from core.engine import HocVuEngine
-from core.session import LEGACY_API_OWNER, SessionAccessError, SessionClosedError, validate_session_id
+from core.knowledge_library import validate_iso_date_str
+from core.session import LEGACY_API_OWNER, MAX_SESSION_ID_LENGTH, SessionAccessError, SessionClosedError, validate_session_id
 from core.documents import DocumentError, DocumentNotFoundError, DocumentRepository
-from core.settings import AUD, INDEX_JSON, SERVER_META, UI as _DEFAULT_UI, ROOT, ensure_dirs, load_config
+from core.settings import AUD, DATA, INDEX_JSON, SERVER_META, UI as _DEFAULT_UI, ROOT, ensure_dirs, load_config
 from core.persistent_db import StorageUnavailable
-from core.voice import VoiceManager, SpeechUnavailable, clean_text_for_tts, DEFAULT_VOICE, DEFAULT_RATE, RATE_PATTERN, MALE_VOICE
-from server.security import SlidingWindowLimiter, client_address, parse_trusted_proxies
+from core.voice import (
+    DEFAULT_RATE,
+    DEFAULT_VOICE,
+    MALE_VOICE,
+    MAX_TTS_TEXT_CHARS,
+    RATE_PATTERN,
+    SpeechUnavailable,
+    VoiceManager,
+    clean_text_for_tts,
+    validate_voice,
+)
+from server.security import SlidingWindowLimiter, client_address, is_trusted_peer, parse_trusted_proxies
 
 
 # ── Global Engine & Voice State ──────────────────────────────────────────────
@@ -158,16 +169,26 @@ async def _finish_document_write(method: str, *args, **kwargs):
 # ── Pydantic Request / Response Models ───────────────────────────────────────
 class AskRequest(BaseModel):
     question: str = Field(..., max_length=4000, description="Câu hỏi quy chế của sinh viên (tối đa 4000 ký tự)")
-    session_id: Optional[str] = Field(None, description="Mã định danh phiên hội thoại")
-    ref_date: Optional[str] = Field(None, description="Ngày tra cứu hiệu lực văn bản (YYYY-MM-DD)")
+    session_id: Optional[str] = Field(None, min_length=1, max_length=MAX_SESSION_ID_LENGTH, description="Mã định danh phiên hội thoại")
+    ref_date: Optional[str] = Field(None, max_length=32, description="Ngày tra cứu hiệu lực văn bản (YYYY-MM-DD)")
     with_audio: Optional[bool] = Field(False, description="Yêu cầu sinh kèm URL âm thanh phản hồi")
     use_ai: Optional[bool] = Field(False, description="Bật mô hình LLM đã cấu hình (Ollama cục bộ / Gemini / OpenAI) diễn đạt lại câu trả lời")
 
+    @field_validator("ref_date")
+    @classmethod
+    def _check_ref_date(cls, value: Optional[str]) -> Optional[str]:
+        return validate_iso_date_str(value)
+
 
 class TTSRequest(BaseModel):
-    text: str = Field(..., description="Văn bản cần đọc")
-    voice: Optional[str] = Field(DEFAULT_VOICE, description="Tên giọng đọc (vi-VN-HoaiMyNeural hoặc vi-VN-NamMinhNeural)")
+    text: str = Field(..., max_length=MAX_TTS_TEXT_CHARS, description="Văn bản cần đọc (tối đa 4000 ký tự)")
+    voice: Optional[str] = Field(DEFAULT_VOICE, max_length=64, description="Tên giọng đọc (vi-VN-HoaiMyNeural hoặc vi-VN-NamMinhNeural)")
     rate: Optional[str] = Field(DEFAULT_RATE, pattern=RATE_PATTERN, max_length=12, description="Tốc độ đọc, ví dụ: +0%, +10%, -10%")
+
+    @field_validator("voice")
+    @classmethod
+    def _check_voice(cls, value: Optional[str]) -> str:
+        return validate_voice(value)
 
 
 class DocumentDateRequest(BaseModel):
@@ -203,6 +224,51 @@ app = FastAPI(
 # credentialed cross-origin browser access to the editable regulation corpus.
 
 request_limiter = SlidingWindowLimiter()
+MAX_ADMIN_AUTH_FAILURES_PER_MINUTE = 10
+MAX_LLM_REQUESTS_PER_MINUTE = 20
+
+SECURITY_CSP = (
+    "default-src 'self'; "
+    "script-src 'self'; "
+    "style-src 'self' 'unsafe-inline'; "
+    "img-src 'self' data: blob:; "
+    "media-src 'self' blob:; "
+    "font-src 'self' data:; "
+    "connect-src 'self'; "
+    "object-src 'none'; "
+    "base-uri 'self'; "
+    "frame-ancestors 'none'; "
+    "form-action 'self'"
+)
+
+
+def _effective_request_scheme(request: Request) -> str:
+    if is_trusted_peer(request, trusted_proxies):
+        forwarded = request.headers.get("X-Forwarded-Proto", "").split(",")[0].strip().lower()
+        if forwarded in {"http", "https"}:
+            return forwarded
+    return request.url.scheme.lower() if request.url.scheme else "http"
+
+
+def _apply_security_headers(response: Response, *, is_https: bool) -> Response:
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault("Permissions-Policy", "microphone=(self), camera=(), geolocation=()")
+    response.headers.setdefault("Content-Security-Policy", SECURITY_CSP)
+    if is_https:
+        response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+    return response
+
+
+def _sanitize_public_semantic_error(raw_error: str | None) -> str | None:
+    if not raw_error:
+        return None
+    low = raw_error.lower()
+    if "disabled" in low:
+        return "disabled"
+    return "unavailable"
+
 
 # Public chat access does not grant authority over the document repository.
 # Keep an explicit allowlist so future API routes are protected by default.
@@ -222,8 +288,8 @@ PUBLIC_CHAT_API = {
     ("POST", "/api/tts"),
 }
 PUBLIC_CHAT_PAGES = {
-    "/", "/index.html", "/main.js", "/theme.js", "/styles.css",
-    "/api-errors.js", "/favicon.ico", "/favicon.svg",
+    "/", "/index.html", "/main.js", "/theme.js", "/theme-init.js", "/styles.css",
+    "/api-errors.js", "/favicon.ico", "/favicon.svg", "/robots.txt",
     "/library", "/insights", "/documents", "/settings",
 }
 
@@ -294,75 +360,171 @@ async def sqlite_database_error_handler(request: Request, exc: sqlite3.DatabaseE
     )
 
 
+class _BodyTooLargeError(Exception):
+    def __init__(self, detail: str):
+        self.detail = detail
+
+
 @app.middleware("http")
 async def rate_limit_and_auth_middleware(request: Request, call_next):
     path = request.url.path
+    scheme = _effective_request_scheme(request)
+    is_https = scheme == "https"
+    client_ip = client_address(request, trusted_proxies)
     public_chat = is_public_chat_request(request)
     # Count invalid credentials too, including Basic attempts against UI pages.
     # The health probe stays public and does not consume a user's allowance.
     protected_api = path.startswith("/api/") and path != "/api/health"
     if protected_api or (browser_auth_enabled and not public_chat):
         retry_after = request_limiter.consume(
-            client_address(request, trusted_proxies), config.rate_limit_per_minute,
+            client_ip, config.rate_limit_per_minute,
         )
         if retry_after:
-            return JSONResponse(
-                status_code=429,
-                content={"error": "Too many requests; try again later."},
-                headers={"Retry-After": str(retry_after)},
+            return _apply_security_headers(
+                JSONResponse(
+                    status_code=429,
+                    content={"error": "Too many requests; try again later."},
+                    headers={"Retry-After": str(retry_after)},
+                ),
+                is_https=is_https,
             )
 
     # Basic login is only for document management and other non-public routes.
     # Ignore ambient Basic credentials on chat routes: chat ownership is separate.
     browser_authenticated = False
     if browser_auth_enabled and not public_chat:
-        browser_authenticated = valid_browser_credentials(request.headers.get("Authorization", ""))
+        raw_basic = request.headers.get("Authorization", "")
+        raw_token = request.headers.get("X-HocVu-Token", "")
+        browser_authenticated = valid_browser_credentials(raw_basic)
         api_authenticated = (
             path.startswith("/api/")
             and bool(config.api_token)
             and secrets.compare_digest(
-                request.headers.get("X-HocVu-Token", "").encode("utf-8"),
+                raw_token.encode("utf-8"),
                 config.api_token.encode("utf-8"),
             )
         )
         if not browser_authenticated and not api_authenticated:
+            if raw_basic.strip() or raw_token.strip():
+                bf_retry = request_limiter.consume(
+                    f"auth-fail:{client_ip}",
+                    min(config.rate_limit_per_minute, MAX_ADMIN_AUTH_FAILURES_PER_MINUTE),
+                )
+                if bf_retry:
+                    return _apply_security_headers(
+                        JSONResponse(
+                            status_code=429,
+                            content={"error": "Too many failed authentication attempts; try again later."},
+                            headers={"Retry-After": str(bf_retry), "Cache-Control": "no-store"},
+                        ),
+                        is_https=is_https,
+                    )
             # React handles API authentication errors in its password form.
             # A Basic challenge on fetch would open a second, native login.
             headers = {"Cache-Control": "no-store"}
             if not path.startswith("/api/"):
                 headers["WWW-Authenticate"] = 'Basic realm="HocVu AI - Document management", charset="UTF-8"'
-            return JSONResponse(
-                status_code=401,
-                content={"error": "Sign in with username hocvu and your access password."},
-                headers=headers,
+            return _apply_security_headers(
+                JSONResponse(
+                    status_code=401,
+                    content={"error": "Sign in with username hocvu and your access password."},
+                    headers=headers,
+                ),
+                is_https=is_https,
             )
 
+    expected_origin = f"{scheme}://{request.url.netloc}"
+    allowed_origins = trusted_origins | {expected_origin.lower()}
     if path.startswith("/api/") and request.method not in {"GET", "HEAD", "OPTIONS"}:
         # HTTP Basic credentials are ambient browser authority, so authentication
         # alone cannot protect uploads/deletes from cross-site form submissions.
-        # Replit terminates HTTPS at its proxy and forwards the original scheme.
-        scheme = request.headers.get("X-Forwarded-Proto", request.url.scheme).split(",")[0].strip()
-        expected_origin = f"{scheme}://{request.url.netloc}"
-        allowed_origins = trusted_origins | {expected_origin.lower()}
         origin = request.headers.get("Origin")
         if (
             request.headers.get("Sec-Fetch-Site") == "cross-site"
             or (origin is not None and origin.lower() not in allowed_origins)
             or (browser_authenticated and origin is None)
         ):
-            return JSONResponse(status_code=403, content={"error": "Cross-site changes are not allowed."})
+            return _apply_security_headers(
+                JSONResponse(status_code=403, content={"error": "Cross-site changes are not allowed."}),
+                is_https=is_https,
+            )
 
     # Kiểm tra bảo vệ API nếu mở ra mạng công cộng
     if path.startswith("/api/") and not public_chat:
         if requires_api_token and not browser_authenticated:
             token = request.headers.get("X-HocVu-Token", "")
             if not config.api_token or not secrets.compare_digest(token.encode("utf-8"), config.api_token.encode("utf-8")):
-                return JSONResponse(status_code=401, content={"error": "API token is required for network access."})
+                if token.strip():
+                    bf_retry = request_limiter.consume(
+                        f"auth-fail:{client_ip}",
+                        min(config.rate_limit_per_minute, MAX_ADMIN_AUTH_FAILURES_PER_MINUTE),
+                    )
+                    if bf_retry:
+                        return _apply_security_headers(
+                            JSONResponse(
+                                status_code=429,
+                                content={"error": "Too many failed authentication attempts; try again later."},
+                                headers={"Retry-After": str(bf_retry), "Cache-Control": "no-store"},
+                            ),
+                            is_https=is_https,
+                        )
+                return _apply_security_headers(
+                    JSONResponse(
+                        status_code=401,
+                        content={"error": "API token is required for network access."},
+                        headers={"Cache-Control": "no-store"},
+                    ),
+                    is_https=is_https,
+                )
 
-    response = await call_next(request)
+    # Enforce pre-spool request body ceilings on multipart upload routes so oversized uploads
+    # never fill /tmp before the route handler runs.
+    if request.method == "POST" and path in {"/api/documents/upload", "/api/documents/upload-batch"}:
+        is_batch = path == "/api/documents/upload-batch"
+        body_cap = (
+            DocumentRepository.max_batch_bytes + 2 * 1024 * 1024
+            if is_batch
+            else DocumentRepository.max_bytes + 1024 * 1024
+        )
+        err_detail = (
+            "Tệp vượt quá 25 MB hoặc tổng dung lượng lô vượt quá 50 MB."
+            if is_batch
+            else "Kích thước tệp vượt quá 25 MB."
+        )
+        cl_header = request.headers.get("content-length")
+        if cl_header:
+            try:
+                if int(cl_header) > body_cap:
+                    return _apply_security_headers(
+                        JSONResponse(status_code=400, content={"detail": err_detail}),
+                        is_https=is_https,
+                    )
+            except ValueError:
+                return _apply_security_headers(
+                    JSONResponse(status_code=400, content={"detail": "Content-Length không hợp lệ."}),
+                    is_https=is_https,
+                )
+        orig_receive = request._receive
+        received_bytes = 0
+
+        async def _bounded_receive():
+            nonlocal received_bytes
+            msg = await orig_receive()
+            if msg.get("type") == "http.request":
+                received_bytes += len(msg.get("body", b""))
+                if received_bytes > body_cap:
+                    raise _BodyTooLargeError(err_detail)
+            return msg
+
+        request._receive = _bounded_receive
+
+    try:
+        response = await call_next(request)
+    except _BodyTooLargeError as exc:
+        response = JSONResponse(status_code=400, content={"detail": exc.detail})
     if path == "/api/ask" or path.startswith(("/api/history", "/api/conversations")):
         response.headers["Cache-Control"] = "no-store"
-    return response
+    return _apply_security_headers(response, is_https=is_https)
 
 
 # ── Các Endpoint Nghiệp vụ (API Routes) ──────────────────────────────────────
@@ -372,13 +534,19 @@ def health_check():
     chunks = getattr(eng.searcher, "chunks", None)
     eng_cfg = getattr(eng, "config", None)
     eng_llm = getattr(eng, "llm", None)
+    fast_count_fn = getattr(eng, "health_document_count", None)
+    doc_count = (
+        fast_count_fn()
+        if callable(fast_count_fn) and isinstance(eng, HocVuEngine)
+        else len(eng.list_documents())
+    )
     return {
         "status": "ok",
-        "documents": len(eng.list_documents()),
+        "documents": doc_count,
         "chunks": len(chunks) if chunks is not None else 0,
         "voice": "edge-tts+browser",
         "retrieval": eng.searcher.provider,
-        "semantic_error": eng.searcher.semantic_error,
+        "semantic_error": _sanitize_public_semantic_error(eng.searcher.semantic_error),
         "llm_backend": getattr(eng_cfg, "llm_backend", config.llm_backend),
         "llm_configured": bool(getattr(eng_llm, "configured", False)),
         "api_framework": "FastAPI/Uvicorn",
@@ -399,6 +567,21 @@ async def evaluation_summary():
 @app.post("/api/ask", summary="Đặt câu hỏi tư vấn quy chế")
 async def ask_question(payload: AskRequest, request: Request):
     session_id = payload.session_id or str(uuid.uuid4())
+    try:
+        validate_session_id(session_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    if payload.use_ai:
+        ai_retry = request_limiter.consume(
+            f"llm-ai:{client_address(request, trusted_proxies)}",
+            min(config.rate_limit_per_minute, MAX_LLM_REQUESTS_PER_MINUTE),
+        )
+        if ai_retry:
+            return JSONResponse(
+                status_code=429,
+                content={"error": "Too many AI rewrite requests; try again later."},
+                headers={"Retry-After": str(ai_retry), "Cache-Control": "no-store"},
+            )
     owner = conversation_owner(request)
     await run_in_threadpool(_call_engine, "authorize_session", session_id, owner, create=True)
     response = await run_in_threadpool(
@@ -446,22 +629,34 @@ def public_catalog():
 
 
 @app.get("/api/knowledge/stats", summary="Thống kê độ phủ hai thư viện tri thức tách theo nguồn gốc (provenance)")
-async def knowledge_stats(ref_date: Optional[str] = Query(None, description="Ngày kiểm tra hạn rà soát (YYYY-MM-DD)")):
-    return await run_in_threadpool(_call_engine, "knowledge_stats", ref_date)
+async def knowledge_stats(ref_date: Optional[str] = Query(None, max_length=32, description="Ngày kiểm tra hạn rà soát (YYYY-MM-DD)")):
+    try:
+        checked_date = validate_iso_date_str(ref_date)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return await run_in_threadpool(_call_engine, "knowledge_stats", checked_date)
 
 
 @app.get("/api/admin/authoring-queue", summary="Hàng chờ biên soạn xếp ưu tiên theo tần suất hỏi thật (chỉ quản trị)")
 async def admin_authoring_queue(
-    provenance: Optional[str] = Query(None, description="Lọc theo provenance (dhhp_real | runtime_live | other_university_real | synthetic)"),
+    provenance: Optional[str] = Query(None, max_length=64, description="Lọc theo provenance (dhhp_real | runtime_live | other_university_real | synthetic)"),
     include_mock_only: bool = Query(True, description="Bao gồm cả câu hiện mới chỉ có căn cứ [MOCK] chờ thay văn bản thật"),
-    ref_date: Optional[str] = Query(None, description="Ngày kiểm tra hạn rà soát (YYYY-MM-DD)"),
+    ref_date: Optional[str] = Query(None, max_length=32, description="Ngày kiểm tra hạn rà soát (YYYY-MM-DD)"),
+    limit: Optional[int] = Query(None, ge=1, le=500, description="Số dòng tối đa trên mỗi trang"),
+    offset: int = Query(0, ge=0, description="Vị trí bắt đầu phân trang"),
 ):
+    try:
+        checked_date = validate_iso_date_str(ref_date)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     return await run_in_threadpool(
         _call_engine,
         "authoring_queue",
         provenance=provenance,
         include_mock_only=include_mock_only,
-        ref_date=ref_date,
+        ref_date=checked_date,
+        limit=limit,
+        offset=offset,
     )
 
 
@@ -479,25 +674,26 @@ async def backup_storage():
 def download_storage_backup(filename: str):
     if not re.fullmatch(r"hocvu-[0-9]{8}T[0-9]{6}Z-[a-f0-9]{8}\.zip", filename):
         raise HTTPException(status_code=404, detail="Không tìm thấy bản sao lưu.")
-    root = ROOT / "generated-artifacts" / "backups"
-    path = root / filename
-    if path.is_symlink() or not path.is_file():
-        raise HTTPException(status_code=404, detail="Bản sao lưu không có trong cache; kiểm tra bản riêng tư trên App Storage.")
-    return FileResponse(path, filename=filename, media_type="application/zip", headers={"Cache-Control": "no-store"})
+    candidate_roots = [DATA / "backups", ROOT / "generated-artifacts" / "backups"]
+    for root in candidate_roots:
+        path = root / filename
+        if not path.is_symlink() and path.is_file():
+            return FileResponse(path, filename=filename, media_type="application/zip", headers={"Cache-Control": "no-store"})
+    raise HTTPException(status_code=404, detail="Bản sao lưu không có trong cache; kiểm tra bản riêng tư trên App Storage.")
 
 
 @app.post("/api/documents/upload", status_code=status.HTTP_201_CREATED, summary="Tải lên tài liệu quy chế mới")
 async def upload_document(
     file: UploadFile = File(...),
-    ocr: Optional[str] = Form(""),
-    order: Optional[str] = Form(""),
-    decision_number: Optional[str] = Form(""),
-    article_clause: Optional[str] = Form(""),
-    document_date: Optional[str] = Form(""),
+    ocr: Optional[str] = Form("", max_length=16),
+    order: Optional[str] = Form("", max_length=20),
+    decision_number: Optional[str] = Form("", max_length=100),
+    article_clause: Optional[str] = Form("", max_length=100),
+    document_date: Optional[str] = Form("", max_length=32),
 ):
     if not file.filename:
         raise HTTPException(status_code=400, detail="Hãy chọn một tệp PDF, DOCX hoặc ảnh.")
-    
+
     use_ocr = str(ocr).strip().lower() in {"1", "true", "on", "yes"}
     metadata = {
         "order": order or "",
@@ -516,8 +712,9 @@ async def upload_document(
             )
         except DocumentError as exc:
             raise HTTPException(status_code=400, detail=str(exc))
-        except Exception as exc:
-            raise HTTPException(status_code=400, detail=f"Không thể đọc tệp: {exc}")
+        except Exception:
+            logger.exception("Single document upload failed")
+            raise HTTPException(status_code=400, detail="Không thể đọc hoặc xử lý tệp tải lên.") from None
 
 
 @app.post("/api/documents/upload-batch", status_code=201, summary="Tải một lô, lập chỉ mục một lần")
@@ -619,7 +816,11 @@ async def reindex_documents():
 
 
 @app.get("/api/history", summary="Lấy lịch sử hội thoại theo phiên")
-def get_history(request: Request, response: Response, session_id: str = Query(..., min_length=1, description="Mã phiên hội thoại")):
+def get_history(
+    request: Request,
+    response: Response,
+    session_id: str = Query(..., min_length=1, max_length=MAX_SESSION_ID_LENGTH, description="Mã phiên hội thoại"),
+):
     response.headers["Cache-Control"] = "no-store"
     owner = conversation_owner(request)
     eng = get_engine()
@@ -636,7 +837,7 @@ def list_conversations(request: Request, response: Response):
 def history_status(
     request: Request,
     response: Response,
-    session_id: str = Query(..., min_length=1, description="Mã chính xác của phiên"),
+    session_id: str = Query(..., min_length=1, max_length=MAX_SESSION_ID_LENGTH, description="Mã chính xác của phiên"),
 ):
     response.headers["Cache-Control"] = "no-store"
     return _call_engine("history_status", session_id, owner=conversation_owner(request))
@@ -680,18 +881,31 @@ def _speech_unavailable() -> JSONResponse:
     )
 
 
-@app.get("/api/tts", summary="Tổng hợp giọng nói tiếng Việt (GET stream)")
+@app.get("/api/tts", summary="Tổng hợp giọng nói tiếng Việt (GET stream cùng origin)")
 async def tts_get(
-    text: str = Query(..., description="Văn bản cần đọc"),
-    voice: Optional[str] = Query(DEFAULT_VOICE, description="Giọng đọc"),
+    request: Request,
+    text: str = Query(..., max_length=MAX_TTS_TEXT_CHARS, description="Văn bản cần đọc"),
+    voice: Optional[str] = Query(DEFAULT_VOICE, max_length=64, description="Giọng đọc"),
     rate: Optional[str] = Query(DEFAULT_RATE, pattern=RATE_PATTERN, max_length=12, description="Tốc độ đọc"),
 ):
-    vm = await run_in_threadpool(get_voice_manager)
-    cleaned = clean_text_for_tts(text)
+    scheme = _effective_request_scheme(request)
+    expected_origin = f"{scheme}://{request.url.netloc}".lower()
+    allowed_origins = trusted_origins | {expected_origin}
+    origin = request.headers.get("Origin")
+    if request.headers.get("Sec-Fetch-Site") == "cross-site" or (
+        origin is not None and origin.lower() not in allowed_origins
+    ):
+        return JSONResponse(status_code=403, content={"error": "Cross-site audio requests are not allowed."})
+    try:
+        checked_voice = validate_voice(voice)
+        cleaned = clean_text_for_tts(text)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     if not cleaned:
         raise HTTPException(status_code=400, detail="Văn bản rỗng.")
+    vm = await run_in_threadpool(get_voice_manager)
     try:
-        audio_bytes = await vm.synthesize(cleaned, voice=voice or DEFAULT_VOICE, rate=rate or DEFAULT_RATE)
+        audio_bytes = await vm.synthesize(cleaned, voice=checked_voice, rate=rate or DEFAULT_RATE)
         return StreamingResponse(
             io.BytesIO(audio_bytes),
             media_type="audio/mpeg",
@@ -708,10 +922,13 @@ async def tts_get(
 
 @app.post("/api/tts", summary="Tổng hợp giọng nói tiếng Việt (POST)")
 async def tts_post(payload: TTSRequest):
-    vm = await run_in_threadpool(get_voice_manager)
-    cleaned = clean_text_for_tts(payload.text)
+    try:
+        cleaned = clean_text_for_tts(payload.text)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     if not cleaned:
         raise HTTPException(status_code=400, detail="Văn bản rỗng.")
+    vm = await run_in_threadpool(get_voice_manager)
     try:
         audio_url, _ = await vm.generate_audio_file(
             cleaned, voice=payload.voice or DEFAULT_VOICE, rate=payload.rate or DEFAULT_RATE,
