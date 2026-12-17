@@ -27,8 +27,8 @@ MAX_TTS_TEXT_CHARS = 4000
 # audio, then serves the same text on the next attempt. Retry briefly before
 # reporting the provider as unavailable.
 SYNTHESIS_ATTEMPTS = 3
-SYNTHESIS_RETRY_DELAY = 0.4
-SYNTHESIS_TIMEOUT_SECONDS = 15.0
+SYNTHESIS_RETRY_DELAY = 0.25
+SYNTHESIS_TIMEOUT_SECONDS = 6.0
 
 MAX_CACHED_AUDIO_FILES = 256
 MAX_CACHED_AUDIO_BYTES = 64 * 1024 * 1024
@@ -177,6 +177,8 @@ class VoiceManager:
                 "Edge TTS attempt %d/%d returned no audio (%s, voice=%s, chars=%d)",
                 attempt, SYNTHESIS_ATTEMPTS, type(last_error).__name__, voice, len(cleaned),
             )
+            if getattr(last_error, "status", None) in {401, 403}:
+                break
             if attempt < SYNTHESIS_ATTEMPTS:
                 await asyncio.sleep(SYNTHESIS_RETRY_DELAY * attempt)
         raise SpeechUnavailable(

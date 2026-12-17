@@ -1,7 +1,7 @@
 """Optional grounded LLM response layer supporting two clean operating modes:
 
 1. Mode `api` (Cloud / Remote API):
-   - Gemini (`generateContent`, default `gemini-3.5-flash-lite`)
+   - Gemini (`generateContent`, default `gemini-3.1-flash-lite`)
    - OpenAI (`responses`, default `gpt-4o-mini`)
    - Any OpenAI-compatible `/chat/completions` gateway (`LLM_API_KEY` + `LLM_API_BASE_URL` + `LLM_API_MODEL`,
      e.g. Qwen DashScope, DeepSeek, Groq, OpenRouter, vLLM, LM Studio)
@@ -371,7 +371,7 @@ class GroundedLLM:
             elif cand == "gemini":
                 key = clean_api_key(getattr(self.config, "gemini_key", ""))
                 url = getattr(self.config, "gemini_url", "")
-                model = (getattr(self.config, "gemini_model", "") or "gemini-3.5-flash-lite").strip()
+                model = (getattr(self.config, "gemini_model", "") or "gemini-3.1-flash-lite").strip()
                 if key and self._valid_http_url(url) and model:
                     return "gemini", model
             elif cand == "openai":
@@ -675,10 +675,13 @@ class GroundedLLM:
                     }
                     text = self._output_text(self._call_http_json(endpoint, payload, headers, timeout=LLM_TIMEOUT_SECONDS))
                 elif api_provider == "gemini":
+                    gen_cfg: dict = {"maxOutputTokens": 450, "temperature": 0.2}
+                    if any(tag in api_model.lower() for tag in ("3.1-flash-lite", "2.5-flash")):
+                        gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
                     payload = {
                         "systemInstruction": {"parts": [{"text": instructions}]},
                         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                        "generationConfig": {"maxOutputTokens": 450, "temperature": 0.2},
+                        "generationConfig": gen_cfg,
                     }
                     endpoint = self._gemini_endpoint(self.config.gemini_url, api_model)
                     headers = {

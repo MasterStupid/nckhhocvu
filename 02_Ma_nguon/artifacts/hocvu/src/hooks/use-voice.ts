@@ -7,6 +7,8 @@ export type SpeechSource = 'server' | 'browser';
 export interface SpeakOptions {
   /** Called once when this utterance ends naturally (or fails), never when manually stopped/superseded. */
   onDone?: (completed: boolean) => void;
+  /** Optional low-latency deadline (ms) for server TTS before switching to browser voice. */
+  fastTimeoutMs?: number;
 }
 
 const browserSynth = (): SpeechSynthesis | null =>
@@ -61,6 +63,7 @@ export function useSpeaker(voice: string, rate: string) {
   const idRef = useRef(0);
   const mountedRef = useRef(true);
   const lastSpokenRef = useRef('');
+  const serverCooldownUntilRef = useRef(0);
 
   const release = () => {
     const a = audioRef.current;
@@ -142,6 +145,7 @@ export function useSpeaker(voice: string, rate: string) {
     const spoken = speechText(text).slice(0, 4000);
     lastSpokenRef.current = spoken;
     setActiveKey(key); setPhase('loading'); setSource('server'); setProgress(0); setDuration(0); setError(null);
+    const fastMs = opts?.fastTimeoutMs && opts.fastTimeoutMs > 0 ? opts.fastTimeoutMs : 0;
     // The audio error event and a rejected play() promise can both report the
     // same failure; only the first may start the browser voice.
     let fellBack = false;
@@ -155,8 +159,22 @@ export function useSpeaker(voice: string, rate: string) {
       setError(`${message} Trình duyệt này cũng không có giọng đọc tiếng Việt để thay thế.`);
       opts?.onDone?.(false);
     };
+    if (fastMs > 0 && Date.now() < serverCooldownUntilRef.current) {
+      const ok = await speakWithBrowser(id, spoken, opts?.onDone);
+      if (ok || id !== idRef.current) return;
+    }
+    let timedOut = false;
+    let deadlineTimer: ReturnType<typeof setTimeout> | null = null;
+    if (fastMs > 0) {
+      deadlineTimer = setTimeout(() => {
+        timedOut = true;
+        ctrl.abort();
+      }, fastMs);
+    }
     try {
       const { audio_url } = await api.tts(spoken, voice, rate, ctrl.signal);
+      if (deadlineTimer !== null) { clearTimeout(deadlineTimer); deadlineTimer = null; }
+      serverCooldownUntilRef.current = 0;
       if (id !== idRef.current) return;
       const audio = new Audio(apiUrl(audio_url));
       audioRef.current = audio;
@@ -179,7 +197,13 @@ export function useSpeaker(voice: string, rate: string) {
       await audio.play();
       if (id === idRef.current && !fellBack) setPhase('playing');
     } catch (e) {
+      if (deadlineTimer !== null) { clearTimeout(deadlineTimer); deadlineTimer = null; }
       if (id !== idRef.current) return;
+      if (timedOut) {
+        serverCooldownUntilRef.current = Date.now() + 60_000;
+        await fallback('Giọng đọc máy chủ phản hồi chậm.');
+        return;
+      }
       if (e instanceof DOMException && e.name === 'AbortError') { release(); setActiveKey(null); setPhase('idle'); return; }
       if (e instanceof DOMException && e.name === 'NotAllowedError') {
         release(); setActiveKey(null); setPhase('idle');
@@ -187,6 +211,7 @@ export function useSpeaker(voice: string, rate: string) {
         opts?.onDone?.(false);
         return;
       }
+      if (fastMs > 0) serverCooldownUntilRef.current = Date.now() + 60_000;
       await fallback(describeError(e, 'Không tạo được giọng đọc.'));
     }
   }, [rate, speakWithBrowser, stop, voice]);
@@ -419,7 +444,10 @@ export interface LiveVoiceOptions {
 }
 
 const ECHO_GUARD_WINDOW_MS = 9000;
-const ACOUSTIC_COOLDOWN_MS = 750;
+const ACOUSTIC_COOLDOWN_MS = 450;
+const UTTERANCE_SILENCE_MS = 850;
+const SHORT_UTTERANCE_SILENCE_MS = 1200;
+const LIVE_TTS_FAST_TIMEOUT_MS = 2200;
 
 export function useLiveVoice({ canSend, sttPostProcess, echoGuard, speaker, onTurn }: LiveVoiceOptions) {
   const supported = !!getCtor();
@@ -432,6 +460,8 @@ export function useLiveVoice({ canSend, sttPostProcess, echoGuard, speaker, onTu
   const sessionRef = useRef(0);
   const recRef = useRef<RecognitionLike | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const silenceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const commitNowRef = useRef<(() => void) | null>(null);
   const echoGuardUntilRef = useRef(0);
   const mountedRef = useRef(true);
   const phaseRef = useRef<LiveVoicePhase>('off');
@@ -439,6 +469,13 @@ export function useLiveVoice({ canSend, sttPostProcess, echoGuard, speaker, onTu
 
   const optsRef = useRef({ canSend, sttPostProcess, echoGuard, speaker, onTurn });
   optsRef.current = { canSend, sttPostProcess, echoGuard, speaker, onTurn };
+
+  const clearSilenceTimer = useCallback(() => {
+    if (silenceTimerRef.current !== null) {
+      clearTimeout(silenceTimerRef.current);
+      silenceTimerRef.current = null;
+    }
+  }, []);
 
   const clearTimer = useCallback(() => {
     if (timerRef.current !== null) {
@@ -448,11 +485,13 @@ export function useLiveVoice({ canSend, sttPostProcess, echoGuard, speaker, onTu
   }, []);
 
   const detachRec = useCallback(() => {
+    clearSilenceTimer();
+    commitNowRef.current = null;
     const rec = recRef.current;
     recRef.current = null;
     if (rec) rec.onstart = rec.onend = rec.onerror = rec.onresult = null;
     return rec;
-  }, []);
+  }, [clearSilenceTimer]);
 
   const stopLive = useCallback(() => {
     sessionRef.current += 1;
@@ -512,6 +551,7 @@ export function useLiveVoice({ canSend, sttPostProcess, echoGuard, speaker, onTu
       setPhase('speaking');
       setStatusNote('Đang đọc câu trả lời (bấm Ngắt lời để hỏi tiếp ngay)');
       void spk.speak(`live-${session}-${Date.now()}`, res.speech, {
+        fastTimeoutMs: LIVE_TTS_FAST_TIMEOUT_MS,
         onDone: () => {
           if (!mountedRef.current || session !== sessionRef.current) return;
           echoGuardUntilRef.current = Date.now() + ECHO_GUARD_WINDOW_MS;
@@ -559,6 +599,16 @@ export function useLiveVoice({ canSend, sttPostProcess, echoGuard, speaker, onTu
     let latestTranscript = '';
 
     const isCurrent = () => mountedRef.current && session === sessionRef.current && recRef.current === rec;
+    const commitUtterance = (text: string) => {
+      if (submitted || !isCurrent()) return;
+      const cleanText = text.trim();
+      if (!cleanText) return;
+      submitted = true;
+      detachRec();
+      try { rec.stop(); } catch { /* ignore */ }
+      void handleFinalUtterance(session, cleanText);
+    };
+    commitNowRef.current = () => commitUtterance(latestTranscript);
 
     rec.onstart = () => {
       if (!isCurrent()) return;
@@ -578,11 +628,16 @@ export function useLiveVoice({ canSend, sttPostProcess, echoGuard, speaker, onTu
       const joined = parts.filter(Boolean).join(' ').slice(0, 4000);
       latestTranscript = joined;
       setInterimText(joined);
+      clearSilenceTimer();
       if (allFinal && joined) {
-        submitted = true;
-        detachRec();
-        try { rec.stop(); } catch { /* ignore */ }
-        void handleFinalUtterance(session, joined);
+        commitUtterance(joined);
+      } else if (joined) {
+        const words = joined.split(/\s+/).filter(Boolean).length;
+        const waitMs = words >= 2 || joined.length >= 8 ? UTTERANCE_SILENCE_MS : SHORT_UTTERANCE_SILENCE_MS;
+        silenceTimerRef.current = setTimeout(() => {
+          silenceTimerRef.current = null;
+          commitUtterance(latestTranscript);
+        }, waitMs);
       }
     };
 
@@ -682,6 +737,7 @@ export function useLiveVoice({ canSend, sttPostProcess, echoGuard, speaker, onTu
   }, [clearTimer, detachRec]);
 
   const clearError = useCallback(() => setError(null), []);
+  const submitNow = useCallback(() => { commitNowRef.current?.(); }, []);
 
   return {
     supported,
@@ -696,6 +752,7 @@ export function useLiveVoice({ canSend, sttPostProcess, echoGuard, speaker, onTu
     stopLive,
     bargeIn,
     togglePause,
+    submitNow,
   };
 }
 

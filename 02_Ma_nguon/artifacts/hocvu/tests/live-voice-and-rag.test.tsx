@@ -169,6 +169,47 @@ describe('Hands-free Live Voice conversation loop', () => {
     expect(result.current.phase).toBe('off');
     expect(result.current.active).toBe(false);
   });
+
+  it('auto-commits interim speech after 850ms silence without waiting for browser isFinal', async () => {
+    const { speaker } = createMockSpeaker();
+    const onTurn = vi.fn(async () => ({ ok: true as const, speech: 'Mức điểm tối thiểu là 2,5.' }));
+    const { result } = renderHook(() => useLiveVoice({
+      canSend: true, sttPostProcess: true, echoGuard: true, speaker, onTurn,
+    }));
+
+    act(() => result.current.startLive());
+    act(() => { latest().onresult?.(resultEvent('điều kiện học bổng', false)); });
+    expect(onTurn).not.toHaveBeenCalled();
+
+    // Still speaking at 600ms resets the silence timer.
+    act(() => { vi.advanceTimersByTime(600); });
+    act(() => { latest().onresult?.(resultEvent('điều kiện học bổng khuyến khích', false)); });
+    expect(onTurn).not.toHaveBeenCalled();
+
+    await act(async () => {
+      vi.advanceTimersByTime(850);
+      await Promise.resolve();
+    });
+    expect(onTurn).toHaveBeenCalledWith('điều kiện học bổng khuyến khích');
+    expect(speaker.speak).toHaveBeenCalledWith(
+      expect.any(String),
+      'Mức điểm tối thiểu là 2,5.',
+      expect.objectContaining({ fastTimeoutMs: 2200 }),
+    );
+  });
+
+  it('supports immediate submitNow on interim transcript', async () => {
+    const { speaker } = createMockSpeaker();
+    const onTurn = vi.fn(async () => ({ ok: true as const, speech: 'Đã nhận câu hỏi.' }));
+    const { result } = renderHook(() => useLiveVoice({
+      canSend: true, sttPostProcess: true, echoGuard: true, speaker, onTurn,
+    }));
+
+    act(() => result.current.startLive());
+    act(() => { latest().onresult?.(resultEvent('học phí kỳ này', false)); });
+    await act(async () => { result.current.submitNow(); });
+    expect(onTurn).toHaveBeenCalledWith('học phí kỳ này');
+  });
 });
 
 describe('AnswerCard RAG trace, keyword highlights and grounded follow-ups', () => {

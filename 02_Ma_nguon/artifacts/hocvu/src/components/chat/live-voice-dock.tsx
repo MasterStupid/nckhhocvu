@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Maximize2, Mic, MicOff, Minimize2, Pause, Play, Radio, Square, Volume2, X } from 'lucide-react';
+import { ArrowUp, Maximize2, Mic, MicOff, Minimize2, Pause, Play, Radio, Square, Volume2, X } from 'lucide-react';
 import { useMicLevel, type LiveVoiceHandle, type LiveVoicePhase, type SpeakerHandle } from '@/hooks/use-voice';
 import { citeLabel, type Answer } from '@/hooks/use-chat';
 import { RATES, VOICES } from '@/lib/prefs';
@@ -48,7 +48,7 @@ interface DockProps {
 }
 
 export function LiveVoiceDock({ live, speaker, voice, rate, stageOpen = false, onVoice, onRate, onExpand }: DockProps) {
-  const micLevel = useMicLevel(!stageOpen && live.phase === 'listening');
+  const micLevel = useMicLevel(!stageOpen && live.active && live.phase !== 'paused');
   if (!live.active || live.phase === 'off') return null;
   const meta = PHASE_META[live.phase];
 
@@ -76,6 +76,11 @@ export function LiveVoiceDock({ live, speaker, voice, rate, stageOpen = false, o
         </div>
 
         <div className="flex items-center gap-1">
+          {live.phase === 'listening' && live.interimText && (
+            <button type="button" className="btn btn-primary btn-sm !min-h-7 !px-2.5 text-xs" onClick={live.submitNow} data-testid="button-live-send-now">
+              <ArrowUp className="w-3.5 h-3.5" /> Gửi ngay
+            </button>
+          )}
           {live.phase === 'speaking' && (
             <button type="button" className="btn btn-outline btn-sm !min-h-7 !px-2.5 text-xs" onClick={live.bargeIn} data-testid="button-live-barge-in">
               <Mic className="w-3.5 h-3.5 text-seal" /> Ngắt lời
@@ -163,7 +168,7 @@ interface StageModalProps {
 export function VoiceStageModal({
   open, onClose, live, speaker, latestQuestion, latestAnswer, voice, rate, onVoice, onRate,
 }: StageModalProps) {
-  const micLevel = useMicLevel(open && live.phase === 'listening');
+  const micLevel = useMicLevel(open && live.active && live.phase !== 'paused');
 
   useEffect(() => {
     if (!open) return;
@@ -303,6 +308,11 @@ export function VoiceStageModal({
           <span className="hidden sm:inline opacity-65">Phím tắt: Space ngắt/tạm dừng · Esc thu gọn</span>
         </div>
         <div className="flex items-center gap-2">
+          {live.phase === 'listening' && live.interimText && (
+            <button type="button" onClick={live.submitNow} className="btn btn-sm btn-seal" data-testid="button-stage-send-now">
+              <ArrowUp className="w-3.5 h-3.5" /> Gửi ngay
+            </button>
+          )}
           {live.phase === 'speaking' && (
             <button type="button" onClick={live.bargeIn} className="btn btn-sm btn-seal">
               <Mic className="w-3.5 h-3.5" /> Ngắt lời để hỏi tiếp
