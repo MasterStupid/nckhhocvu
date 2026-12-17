@@ -64,7 +64,10 @@ class GroundedLLMTests(unittest.TestCase):
 
     def test_reads_text_from_gemini_candidate(self):
         text = GroundedLLM._gemini_output_text({"candidates": [
-            {"content": {"parts": [{"text": "Câu trả lời theo nguồn."}]}}
+            {"content": {"parts": [
+                {"thought": True, "text": "nháp suy luận nội bộ"},
+                {"text": "Câu trả lời theo nguồn."},
+            ]}}
         ]})
         self.assertEqual(text, "Câu trả lời theo nguồn.")
 

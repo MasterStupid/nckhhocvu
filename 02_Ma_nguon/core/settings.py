@@ -149,7 +149,7 @@ class AppConfig:
     # ── Gemini (Cách 1 — provider=gemini) ───────
     gemini_key: str = ""
     gemini_url: str = "https://generativelanguage.googleapis.com/v1beta"
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
 
     # ── Cách 2: Local Qwen (Ollama hoặc Python transformers) ──
     local_llm_engine: str = "auto"  # auto | ollama | transformers
@@ -225,7 +225,7 @@ def load_config() -> AppConfig:
         openai_embed=_e("OPENAI_EMBED_MODEL", "text-embedding-3-small"),
         gemini_key=clean_api_key(_e("GEMINI_API_KEY", "")),
         gemini_url=_e("GEMINI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta"),
-        gemini_model=_e("GEMINI_MODEL", "gemini-2.5-flash"),
+        gemini_model=_e("GEMINI_MODEL", "gemini-3.5-flash-lite"),
         api_token=DEFAULT_ADMIN_PASSWORD if os.environ.get("HV_API_TOKEN") is None else os.environ.get("HV_API_TOKEN", "").strip(),
         rate_limit_per_minute=_i("HV_RATE_LIMIT_PER_MINUTE", 120),
         include_mock_corpus=_b("HV_INCLUDE_MOCK_CORPUS", True),

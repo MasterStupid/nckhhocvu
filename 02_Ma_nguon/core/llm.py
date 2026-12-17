@@ -1,7 +1,7 @@
 """Optional grounded LLM response layer supporting two clean operating modes:
 
 1. Mode `api` (Cloud / Remote API):
-   - Gemini (`generateContent`, default `gemini-2.5-flash`)
+   - Gemini (`generateContent`, default `gemini-3.5-flash-lite`)
    - OpenAI (`responses`, default `gpt-4o-mini`)
    - Any OpenAI-compatible `/chat/completions` gateway (`LLM_API_KEY` + `LLM_API_BASE_URL` + `LLM_API_MODEL`,
      e.g. Qwen DashScope, DeepSeek, Groq, OpenRouter, vLLM, LM Studio)
@@ -33,7 +33,7 @@ from .settings import MODELS, clean_api_key
 
 
 MAX_LLM_RESPONSE_BYTES = 262_144  # 256 KiB cap on LLM HTTP payload
-LLM_TIMEOUT_SECONDS = 15
+LLM_TIMEOUT_SECONDS = 25
 LOCAL_LLM_TIMEOUT_SECONDS = 90
 _LLM_SEMAPHORE = threading.BoundedSemaphore(6)
 
@@ -371,7 +371,7 @@ class GroundedLLM:
             elif cand == "gemini":
                 key = clean_api_key(getattr(self.config, "gemini_key", ""))
                 url = getattr(self.config, "gemini_url", "")
-                model = (getattr(self.config, "gemini_model", "") or "gemini-2.5-flash").strip()
+                model = (getattr(self.config, "gemini_model", "") or "gemini-3.5-flash-lite").strip()
                 if key and self._valid_http_url(url) and model:
                     return "gemini", model
             elif cand == "openai":
@@ -833,6 +833,8 @@ class GroundedLLM:
         for candidate in body.get("candidates", []):
             content = candidate.get("content", {})
             for part in content.get("parts", []):
+                if part.get("thought"):
+                    continue
                 if isinstance(part.get("text"), str):
                     parts.append(part["text"])
             if parts:

@@ -199,7 +199,7 @@ class CriticalAndBackendAuditFixesTests(unittest.TestCase):
         self.assertEqual(split_compound_questions(abusive), [])
 
     def test_h08_post_generation_llm_verification_and_default_gemini_model(self):
-        self.assertEqual(AppConfig().gemini_model, "gemini-2.5-flash")
+        self.assertEqual(AppConfig().gemini_model, "gemini-3.5-flash-lite")
         refs = [
             Reference(
                 rid="QD-DTDC-HPU-2026",
