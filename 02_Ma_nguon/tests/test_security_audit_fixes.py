@@ -33,7 +33,7 @@ from core.voice import (
     validate_voice,
 )
 import server.app as server
-from server.security import SlidingWindowLimiter, parse_trusted_proxies
+from server.security import SlidingWindowLimiter, parse_trusted_proxies, rate_limit_key
 
 
 class CriticalAndBackendAuditFixesTests(unittest.TestCase):
@@ -97,6 +97,11 @@ class CriticalAndBackendAuditFixesTests(unittest.TestCase):
         })
         for bad_ref in ("2026-1-5", "2026-02-30", "not-a-date", ""):
             self.assertTrue(entry.is_expired_at(bad_ref), bad_ref)
+            self.assertFalse(entry.is_active_at(bad_ref), bad_ref)
+        # Before valid_from (2026-08-01), entry must not be active
+        self.assertFalse(entry.is_active_at("2026-07-15"))
+        self.assertTrue(entry.is_active_at("2026-08-15"))
+        self.assertFalse(entry.is_active_at("2026-09-16"))
 
         bad_entry = TierBCompiledEntry.from_dict({
             "entry_id": "TB-BAD-01",
@@ -267,11 +272,57 @@ class CriticalAndBackendAuditFixesTests(unittest.TestCase):
             ref_date="2026-12-16",
         )
         matched_items = [it for it in q_full["items"] if it["question_id"] == first_qid]
-        if matched_items:
-            self.assertEqual(matched_items[0]["runtime_hits"], 8)
+        self.assertEqual(len(matched_items), 1)
+        self.assertEqual(matched_items[0]["runtime_hits"], 8)
         q_paged = lib.authoring_queue(ref_date="2026-12-16", limit=5, offset=2)
         self.assertLessEqual(len(q_paged["items"]), 5)
         self.assertEqual(q_paged["offset"], 2)
+
+    def test_ipv6_slash64_rate_limit_bucketing_and_ocr_pixel_bomb_rejection(self):
+        self.assertEqual(
+            rate_limit_key("2001:db8:abcd:1234::1"),
+            rate_limit_key("2001:db8:abcd:1234::ffff"),
+        )
+        self.assertEqual(rate_limit_key("2001:db8:abcd:1234::1"), "2001:db8:abcd:1234::/64")
+        self.assertEqual(rate_limit_key("::1"), "::1")
+        self.assertEqual(rate_limit_key("198.51.100.7"), "198.51.100.7")
+
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            repo = DocumentRepository(Path(tmp_dir))
+            fake_huge_image = SimpleNamespace(width=10_000, height=10_000)
+            with self.assertRaisesRegex(DocumentError, "25 MP"):
+                repo._ocr_pil_image(fake_huge_image)
+
+    def test_chat_and_health_do_not_block_while_corpus_mutation_lock_is_held(self):
+        import threading
+
+        cfg = AppConfig(semantic_enabled=False)
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            _, searcher = build_index(cfg, return_searcher=True, index_path=tmp_path / "index.json")
+            with patch("core.engine.SESSION_DB", tmp_path / "sessions.db"), patch(
+                "core.engine.DOCS", tmp_path / "docs"
+            ):
+                engine = HocVuEngine(cfg, searcher)
+                entered = threading.Event()
+                release = threading.Event()
+
+                def hold_mutation_lock():
+                    with engine._corpus_lock:
+                        entered.set()
+                        release.wait(5)
+
+                worker = threading.Thread(target=hold_mutation_lock)
+                worker.start()
+                try:
+                    self.assertTrue(entered.wait(2))
+                    # While a simulated slow OCR upload holds _corpus_lock, health & chat must still succeed immediately.
+                    self.assertGreater(engine.health_document_count(), 0)
+                    resp = engine.ask("Xin chào", "non-blocking-chat", record_session=False)
+                    self.assertFalse(resp.refused)
+                finally:
+                    release.set()
+                    worker.join(timeout=3)
 
     def test_m02_dynamic_scenario_numbers_penalty_guard_and_mock_free_index(self):
         # Penalty/warning rule must not invert numeric_verdict
@@ -391,6 +442,15 @@ class ApiSecurityHeadersAndAbuseProtectionTests(unittest.IsolatedAsyncioTestCase
         self.assertEqual(overview.status_code, 200)
         self.assertEqual(overview.json()["pipeline"]["semantic_error"], "unavailable")
         self.assertNotIn("/var/data", overview.text)
+
+        # Global 256 KB body ceiling on public JSON routes rejects oversized payloads with HTTP 413
+        oversized_json = b'{"question":"' + (b"a" * (server.MAX_JSON_BODY_BYTES + 1024)) + b'","session_id":"big"}'
+        too_big = await self.untrusted_client.post(
+            "/api/ask",
+            content=oversized_json,
+            headers={**owner_hdr, "Content-Type": "application/json"},
+        )
+        self.assertEqual(too_big.status_code, 413)
 
         # Admin brute-force throttled at 10 failures/min even though general rate_limit_per_minute is 120
         for _ in range(server.MAX_ADMIN_AUTH_FAILURES_PER_MINUTE):

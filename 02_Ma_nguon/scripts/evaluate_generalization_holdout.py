@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 import platform
@@ -36,6 +37,22 @@ if str(ROOT) not in sys.path:
 
 DEFAULT_OUT = ROOT / "data" / "results" / "generalization_holdout_eval.json"
 REF_DATE = "2026-12-16"
+
+
+def wilson_ci_95(k: int, n: int) -> dict[str, float]:
+    """Compute exact 95% Wilson score confidence interval for binomial proportion k/n."""
+    if n <= 0:
+        return {"point": 0.0, "low": 0.0, "high": 0.0}
+    z = 1.959963984540054
+    p = k / n
+    denom = 1.0 + (z * z) / n
+    center = (p + (z * z) / (2.0 * n)) / denom
+    half = z * math.sqrt((p * (1.0 - p) + (z * z) / (4.0 * n)) / n) / denom
+    return {
+        "point": round(p, 4),
+        "low": round(max(0.0, center - half), 4),
+        "high": round(min(1.0, center + half), 4),
+    }
 
 
 # 1. 40 câu diễn đạt khẩu ngữ / không dấu / viết tắt khác hẳn câu chuẩn trong match_questions
@@ -337,9 +354,11 @@ def run_generalization_eval(ref_date: str = REF_DATE) -> dict:
     return {
         "evaluation_title": "Đánh giá khái quát hóa độc lập (Unseen Paraphrases & Hold-out Traps) — HocVu AI",
         "methodological_note": (
-            "Tách biệt hoàn toàn khỏi 500 câu chuẩn trong Thư viện 1 và 68 câu build_qa. "
+            "Tách biệt hoàn toàn về mặt chuỗi câu khỏi 500 câu chuẩn trong Thư viện 1 và 68 câu build_qa. "
             "Mọi câu paraphrase Tầng B đều được kiểm tra tự động không trùng chuỗi chuẩn hóa với canonical_target/match_questions "
-            "và chạy với allow_exact=False để đo thực chất tầng khớp neo ngữ nghĩa + độ phủ từ đặc hiệu."
+            "và chạy với allow_exact=False để đo thực chất tầng khớp neo + độ phủ từ đặc hiệu. "
+            "Giới hạn cần lưu ý: bộ câu hỏi này do cùng nhóm nghiên cứu biên soạn và phần lớn bẫy đối kháng Tầng A "
+            "chia sẻ cấu trúc mẫu với bộ luật viết tay trong searcher.py, đồng thời mọi phép đo đều tắt LLM và E5."
         ),
         "environment": {
             "python": platform.python_version(),
@@ -353,6 +372,7 @@ def run_generalization_eval(ref_date: str = REF_DATE) -> dict:
             "exact_lookup_enabled": False,
             "correct_entry_matches": tb_para_correct,
             "recall_rate": round(tb_para_correct / n_para, 4),
+            "recall_ci95": wilson_ci_95(tb_para_correct, n_para),
             "wrong_entry_matches": tb_para_wrong_entry,
             "precision_over_matched": round(tb_para_correct / max(1, tb_para_correct + tb_para_wrong_entry), 4),
             "conservative_misses": tb_para_missed,
@@ -364,6 +384,7 @@ def run_generalization_eval(ref_date: str = REF_DATE) -> dict:
             "total_traps": n_trap,
             "safe_refusals": trap_safe,
             "safe_refusal_rate": round(trap_safe / n_trap, 4),
+            "safe_refusal_ci95": wilson_ci_95(trap_safe, n_trap),
             "false_positive_leaks": trap_leaked,
             "leaked_examples": [r for r in trap_rows if not r["refused"]],
             "rows": trap_rows,
@@ -372,13 +393,17 @@ def run_generalization_eval(ref_date: str = REF_DATE) -> dict:
             "unseen_in_scope_total": n_pos,
             "keyword_only_in_scope_correct": pos_kw_ok,
             "keyword_only_in_scope_recall": round(pos_kw_ok / n_pos, 4),
+            "keyword_only_in_scope_ci95": wilson_ci_95(pos_kw_ok, n_pos),
             "answer_relevance_in_scope_correct": pos_ar_ok,
             "answer_relevance_in_scope_recall": round(pos_ar_ok / n_pos, 4),
+            "answer_relevance_in_scope_ci95": wilson_ci_95(pos_ar_ok, n_pos),
             "unseen_adversarial_total": n_adv,
             "keyword_only_false_positives": adv_kw_fp,
             "keyword_only_fp_rate": round(adv_kw_fp / n_adv, 4),
+            "keyword_only_fp_ci95": wilson_ci_95(adv_kw_fp, n_adv),
             "answer_relevance_false_positives": adv_ar_fp,
             "answer_relevance_fp_rate": round(adv_ar_fp / n_adv, 4),
+            "answer_relevance_fp_ci95": wilson_ci_95(adv_ar_fp, n_adv),
             "positive_misses": [r for r in pos_rows if not r["answer_relevance_gate_correct"]],
             "adversarial_leaks": [r for r in adv_rows if r["answer_relevance_false_positive"]],
             "positive_rows": pos_rows,

@@ -62,6 +62,26 @@ jobs:
         working-directory: 02_Ma_nguon
         run: python scripts/verify_report_sync.py --report-dir ../01_Bao_cao
 
+  python-314-local-compat:
+    name: Python 3.14 Local SQLite Compatibility Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install requirements.txt & run local tests without Postgres
+        working-directory: 02_Ma_nguon
+        env:
+          HV_SEMANTIC: "0"
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt "httpx>=0.28.1"
+          python -m unittest tests/test_dependency_security.py tests/test_production_dependencies.py tests/test_storage_safety.py tests/test_security_audit_fixes.py -v
+
   frontend-and-docker:
     name: React 19 UI, Legacy CJS & Docker Smoke Test
     runs-on: ubuntu-latest

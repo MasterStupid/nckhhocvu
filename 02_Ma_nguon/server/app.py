@@ -45,7 +45,7 @@ from core.voice import (
     clean_text_for_tts,
     validate_voice,
 )
-from server.security import SlidingWindowLimiter, client_address, is_trusted_peer, parse_trusted_proxies
+from server.security import SlidingWindowLimiter, client_address, is_trusted_peer, parse_trusted_proxies, rate_limit_key
 
 
 # ── Global Engine & Voice State ──────────────────────────────────────────────
@@ -226,6 +226,7 @@ app = FastAPI(
 request_limiter = SlidingWindowLimiter()
 MAX_ADMIN_AUTH_FAILURES_PER_MINUTE = 10
 MAX_LLM_REQUESTS_PER_MINUTE = 20
+MAX_JSON_BODY_BYTES = 256 * 1024
 
 SECURITY_CSP = (
     "default-src 'self'; "
@@ -361,8 +362,9 @@ async def sqlite_database_error_handler(request: Request, exc: sqlite3.DatabaseE
 
 
 class _BodyTooLargeError(Exception):
-    def __init__(self, detail: str):
+    def __init__(self, detail: str, status_code: int = 413):
         self.detail = detail
+        self.status_code = status_code
 
 
 @app.middleware("http")
@@ -370,7 +372,7 @@ async def rate_limit_and_auth_middleware(request: Request, call_next):
     path = request.url.path
     scheme = _effective_request_scheme(request)
     is_https = scheme == "https"
-    client_ip = client_address(request, trusted_proxies)
+    client_ip = rate_limit_key(client_address(request, trusted_proxies))
     public_chat = is_public_chat_request(request)
     # Count invalid credentials too, including Basic attempts against UI pages.
     # The health probe stays public and does not consume a user's allowance.
@@ -477,26 +479,28 @@ async def rate_limit_and_auth_middleware(request: Request, call_next):
                     is_https=is_https,
                 )
 
-    # Enforce pre-spool request body ceilings on multipart upload routes so oversized uploads
-    # never fill /tmp before the route handler runs.
-    if request.method == "POST" and path in {"/api/documents/upload", "/api/documents/upload-batch"}:
-        is_batch = path == "/api/documents/upload-batch"
-        body_cap = (
-            DocumentRepository.max_batch_bytes + 2 * 1024 * 1024
-            if is_batch
-            else DocumentRepository.max_bytes + 1024 * 1024
-        )
-        err_detail = (
-            "Tệp vượt quá 25 MB hoặc tổng dung lượng lô vượt quá 50 MB."
-            if is_batch
-            else "Kích thước tệp vượt quá 25 MB."
-        )
+    # Enforce pre-spool request body ceilings globally across all body-carrying routes:
+    # 256 KiB cap (HTTP 413) for JSON/public routes like /api/ask and /api/tts, and
+    # 26 MiB / 52 MiB caps (HTTP 400) for single/batch multipart uploads.
+    if request.method not in {"GET", "HEAD", "OPTIONS"}:
+        if path == "/api/documents/upload-batch":
+            body_cap = DocumentRepository.max_batch_bytes + 2 * 1024 * 1024
+            cap_status = 400
+            err_detail = "Tệp vượt quá 25 MB hoặc tổng dung lượng lô vượt quá 50 MB."
+        elif path == "/api/documents/upload":
+            body_cap = DocumentRepository.max_bytes + 1024 * 1024
+            cap_status = 400
+            err_detail = "Kích thước tệp vượt quá 25 MB."
+        else:
+            body_cap = MAX_JSON_BODY_BYTES
+            cap_status = 413
+            err_detail = "Nội dung yêu cầu vượt quá giới hạn cho phép (256 KB)."
         cl_header = request.headers.get("content-length")
         if cl_header:
             try:
                 if int(cl_header) > body_cap:
                     return _apply_security_headers(
-                        JSONResponse(status_code=400, content={"detail": err_detail}),
+                        JSONResponse(status_code=cap_status, content={"detail": err_detail}),
                         is_https=is_https,
                     )
             except ValueError:
@@ -513,7 +517,7 @@ async def rate_limit_and_auth_middleware(request: Request, call_next):
             if msg.get("type") == "http.request":
                 received_bytes += len(msg.get("body", b""))
                 if received_bytes > body_cap:
-                    raise _BodyTooLargeError(err_detail)
+                    raise _BodyTooLargeError(err_detail, status_code=cap_status)
             return msg
 
         request._receive = _bounded_receive
@@ -521,7 +525,7 @@ async def rate_limit_and_auth_middleware(request: Request, call_next):
     try:
         response = await call_next(request)
     except _BodyTooLargeError as exc:
-        response = JSONResponse(status_code=400, content={"detail": exc.detail})
+        response = JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
     if path == "/api/ask" or path.startswith(("/api/history", "/api/conversations")):
         response.headers["Cache-Control"] = "no-store"
     return _apply_security_headers(response, is_https=is_https)
@@ -573,7 +577,7 @@ async def ask_question(payload: AskRequest, request: Request):
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     if payload.use_ai:
         ai_retry = request_limiter.consume(
-            f"llm-ai:{client_address(request, trusted_proxies)}",
+            f"llm-ai:{rate_limit_key(client_address(request, trusted_proxies))}",
             min(config.rate_limit_per_minute, MAX_LLM_REQUESTS_PER_MINUTE),
         )
         if ai_retry:

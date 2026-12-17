@@ -3,43 +3,44 @@
   "files": {
     "docx": {
       "filename": "Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.docx",
-      "size_bytes": 12808252,
-      "sha256": "084b79cc336e152f2900f1b3f9494da32978fc9d7c6ede039f176a62222f9404"
+      "size_bytes": 4421988,
+      "sha256": "f1045f4c36392b20dec8447bba3121aba002e4307d22c6ca64dea776e3280d3f"
     },
     "docx_copy": {
       "filename": "Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027 - Copy.docx",
-      "size_bytes": 12808252,
-      "sha256": "084b79cc336e152f2900f1b3f9494da32978fc9d7c6ede039f176a62222f9404",
+      "present": true,
+      "size_bytes": 4421988,
+      "sha256": "f1045f4c36392b20dec8447bba3121aba002e4307d22c6ca64dea776e3280d3f",
       "identical_to_main_docx": true
     },
     "pdf": {
       "filename": "Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.pdf",
-      "size_bytes": 2863863,
-      "sha256": "e7bceca981af2290cfe29440040f4ec23b2149e2ffc10c54aec1c1bb3d693870",
-      "total_pages": 109,
+      "size_bytes": 3143584,
+      "sha256": "86e333b016dde12947157299aef463a141c9b861021e074bbba9cb78d26aa759",
+      "total_pages": 112,
       "front_matter_pages": 12,
-      "main_body_pages_rule_2_2": 71,
+      "main_body_pages_rule_2_2": 74,
       "refs_and_appendices_pages_rule_2_4": 26,
       "cover_fits_page_1": true,
       "blank_pages_count": 0,
       "physical_section_start_pages": {
         "MỞ ĐẦU": 13,
-        "CHƯƠNG 1.": 19,
-        "CHƯƠNG 2.": 25,
-        "CHƯƠNG 3.": 42,
-        "CHƯƠNG 4.": 56,
-        "KẾT LUẬN VÀ KIẾN NGHỊ": 79,
-        "TÀI LIỆU THAM KHẢO": 84,
-        "PHỤ LỤC A.": 90,
-        "PHỤ LỤC B.": 104,
-        "PHỤ LỤC C.": 106
+        "CHƯƠNG 1.": 21,
+        "CHƯƠNG 2.": 27,
+        "CHƯƠNG 3.": 44,
+        "CHƯƠNG 4.": 59,
+        "KẾT LUẬN VÀ KIẾN NGHỊ": 82,
+        "TÀI LIỆU THAM KHẢO": 87,
+        "PHỤ LỤC A.": 93,
+        "PHỤ LỤC B.": 107,
+        "PHỤ LỤC C.": 109
       }
     },
     "md": {
       "filename": "Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.md",
-      "size_bytes": 233184,
-      "sha256": "f239f6750f0209694addd5da5fd38961bb7ecd723e1c849df1e44f617e35e7b3",
-      "line_count": 1562,
+      "size_bytes": 244591,
+      "sha256": "f43886a982852681032285cbeefb599e0e735e0218e848855b482b9938eef06c",
+      "line_count": 1559,
       "embedded_figure_count": 17
     }
   },
@@ -110,17 +111,26 @@
       "docx": {
         "100/100": 0,
         "0 pii": 0,
-        "tuyệt đối": 0
+        "tuyệt đối": 0,
+        "triệt để": 0,
+        "đã sẵn sàng": 0,
+        "chỉ cần thay": 0
       },
       "pdf": {
         "100/100": 0,
         "0 pii": 0,
-        "tuyệt đối": 0
+        "tuyệt đối": 0,
+        "triệt để": 0,
+        "đã sẵn sàng": 0,
+        "chỉ cần thay": 0
       },
       "md": {
         "100/100": 0,
         "0 pii": 0,
-        "tuyệt đối": 0
+        "tuyệt đối": 0,
+        "triệt để": 0,
+        "đã sẵn sàng": 0,
+        "chỉ cần thay": 0
       }
     },
     "key_metric_anchors_verified_across_all_3_formats": {

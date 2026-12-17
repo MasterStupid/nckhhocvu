@@ -7,8 +7,6 @@ import os
 from pathlib import Path
 import tempfile
 
-from psycopg.types.json import Jsonb
-
 from .blob_storage import BlobStorage, safe_relative_path
 from .documents import DocumentRepository
 from .persistent_db import StorageUnavailable, connect_database
@@ -79,6 +77,8 @@ class DocumentState:
             connection.close()
 
     def commit(self, revision, entries, objects):
+        from psycopg.types.json import Jsonb
+
         with connect_database() as connection:
             result = connection.execute("""
                 INSERT INTO hv_document_state (id, revision, manifest, objects)

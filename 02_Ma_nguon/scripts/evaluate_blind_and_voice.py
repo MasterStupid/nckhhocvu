@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import platform
 import re
@@ -549,6 +550,20 @@ def run_all(*, cutoff: str = "2026-07-01", ref_date: str = "2026-10-20") -> dict
                 "normalized_e2e_rag_correct": norm_rag_ok,
                 "raw_e2e_rag_accuracy_pct": round(raw_rag_ok / len(VOICE_UTTERANCES) * 100, 1),
                 "normalized_e2e_rag_accuracy_pct": round(norm_rag_ok / len(VOICE_UTTERANCES) * 100, 1),
+                "raw_e2e_rag_ci95": (lambda k, n: (
+                    lambda p, d, z: {
+                        "point": round(p, 4),
+                        "low": round(max(0.0, (p + z*z/(2*n) - z*math.sqrt((p*(1-p) + z*z/(4*n))/n)) / d), 4),
+                        "high": round(min(1.0, (p + z*z/(2*n) + z*math.sqrt((p*(1-p) + z*z/(4*n))/n)) / d), 4),
+                    }
+                )(k/n, 1 + (1.959963984540054**2)/n, 1.959963984540054))(raw_rag_ok, len(VOICE_UTTERANCES)),
+                "normalized_e2e_rag_ci95": (lambda k, n: (
+                    lambda p, d, z: {
+                        "point": round(p, 4),
+                        "low": round(max(0.0, (p + z*z/(2*n) - z*math.sqrt((p*(1-p) + z*z/(4*n))/n)) / d), 4),
+                        "high": round(min(1.0, (p + z*z/(2*n) + z*math.sqrt((p*(1-p) + z*z/(4*n))/n)) / d), 4),
+                    }
+                )(k/n, 1 + (1.959963984540054**2)/n, 1.959963984540054))(norm_rag_ok, len(VOICE_UTTERANCES)),
                 "ts_normalize_batch_20_ms": ts_out["normalizeBatchMs"],
                 "ts_speech_text_batch_5_ms": ts_out["speechTextBatchMs"],
                 "py_tts_clean_and_hmac_key_batch_5_ms": py_prep_batch_ms,

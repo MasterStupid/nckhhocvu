@@ -39,6 +39,8 @@ class DocumentRepository:
     max_docx_media_files = 40
     max_ocr_pages = 50
     ocr_page_timeout_seconds = 15
+    max_ocr_image_pixels = 25_000_000
+    max_ocr_render_dim = 4096
     extraction_version = 5
     pdf_text_min_chars = 40
     # Bump whenever _make_articles (or anything else that changes article
@@ -594,7 +596,11 @@ class DocumentRepository:
                         f"Tài liệu PDF quét vượt quá giới hạn {self.max_ocr_pages} trang OCR mỗi tệp. Hãy tách nhỏ tài liệu."
                     )
                 page = document[index]
-                pixmap = page.get_pixmap(matrix=pymupdf.Matrix(2, 2), alpha=False)
+                max_side = max(1.0, float(page.rect.width), float(page.rect.height))
+                scale = min(2.0, float(self.max_ocr_render_dim) / max_side)
+                pixmap = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), alpha=False)
+                if pixmap.width * pixmap.height > self.max_ocr_image_pixels:
+                    raise DocumentError("Trang PDF có kích thước ảnh quá lớn để OCR an toàn.")
                 results[index] = self._ocr_pil_image_from_bytes(pixmap.tobytes("png"))
                 ocr_pages_done += 1
         finally:
@@ -623,7 +629,10 @@ class DocumentRepository:
     def _ocr_pil_image_from_bytes(self, content: bytes) -> str:
         try:
             from PIL import Image
+            Image.MAX_IMAGE_PIXELS = self.max_ocr_image_pixels
             with Image.open(io.BytesIO(content)) as image:
+                if image.width * image.height > self.max_ocr_image_pixels:
+                    raise DocumentError("Ảnh vượt quá giới hạn số điểm ảnh an toàn cho OCR (tối đa 25 MP).")
                 return self._ocr_pil_image(image)
         except DocumentError:
             raise
@@ -633,9 +642,11 @@ class DocumentRepository:
     def _ocr_pil_image(self, image) -> str:
         try:
             from PIL import Image, ImageOps
+            if image.width * image.height > self.max_ocr_image_pixels:
+                raise DocumentError("Ảnh vượt quá giới hạn số điểm ảnh an toàn cho OCR (tối đa 25 MP).")
             pytesseract = self._configure_ocr()
             prepared = ImageOps.autocontrast(ImageOps.grayscale(image))
-            if max(prepared.size) < 2400:
+            if max(prepared.size) < 2400 and (prepared.width * 2) * (prepared.height * 2) <= self.max_ocr_image_pixels:
                 prepared = prepared.resize((prepared.width * 2, prepared.height * 2), Image.Resampling.LANCZOS)
             return pytesseract.image_to_string(
                 prepared,

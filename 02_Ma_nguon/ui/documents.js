@@ -6,20 +6,18 @@
   dom.backup = $('backup'); dom.backupDownload = $('backup-download'); dom.storageStatus = $('storage-status');
   const MAX_BATCH_FILES = 20, MAX_BATCH_BYTES = 50 * 1024 * 1024;
   const escapeHTML = (value) => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  const readAdminToken = () => { try { return typeof sessionStorage !== 'undefined' ? (sessionStorage.getItem('hv_admin_token') || '') : ''; } catch (_) { return ''; } };
-  const saveAdminToken = (token) => { try { if (typeof sessionStorage !== 'undefined') { if (token) sessionStorage.setItem('hv_admin_token', token); else sessionStorage.removeItem('hv_admin_token'); } } catch (_) {} };
+  let runtimeAdminToken = '';
   const formatSize = (bytes) => bytes < 1024 * 1024 ? `${Math.ceil(bytes / 1024)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
   const setStatus = (message, type = '') => { dom.status.textContent = message; dom.status.className = `upload-status ${type}`; };
   const today = () => new Date().toISOString().slice(0, 10);
   async function request(url, options = {}) {
-    const savedToken = readAdminToken();
     const callFetch = (tok) => fetch(url, tok ? { ...options, headers: { ...(options.headers || {}), 'X-HocVu-Token': tok } } : options);
-    let response = await callFetch(savedToken);
+    let response = await callFetch(runtimeAdminToken);
     if (response && response.status === 401 && typeof window !== 'undefined' && typeof window.prompt === 'function') {
       const entered = window.prompt('Nhập mật khẩu quản trị (HV_API_TOKEN) để truy cập Quản lý tài liệu:');
       if (entered && entered.trim()) {
-        saveAdminToken(entered.trim());
-        response = await callFetch(entered.trim());
+        runtimeAdminToken = entered.trim();
+        response = await callFetch(runtimeAdminToken);
       }
     }
     return HocVuAPI.readResponse(response, 'Không thể hoàn tất yêu cầu.');

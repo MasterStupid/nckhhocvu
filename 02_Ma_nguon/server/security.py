@@ -58,6 +58,17 @@ def client_address(request, trusted_proxies: tuple) -> str:
     return str(chain[-1])
 
 
+def rate_limit_key(address: str) -> str:
+    """Group non-loopback IPv6 addresses by /64 prefix to prevent /128 rotation bypass."""
+    try:
+        ip = ipaddress.ip_address(address)
+    except ValueError:
+        return address
+    if ip.version == 6 and not ip.is_loopback:
+        return str(ipaddress.ip_network(f"{ip}/64", strict=False))
+    return str(ip)
+
+
 class SlidingWindowLimiter:
     """Per-process, thread-safe, bounded sliding windows; never evict active keys."""
 

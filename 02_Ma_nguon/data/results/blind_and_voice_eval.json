@@ -55,13 +55,13 @@
     "dynamic_pdf_filename": "Thong_bao_185_TB_DHHP_Hoc_phi_Tuyen_sinh_2026.pdf",
     "dynamic_pdf_size_bytes": 1227241,
     "dynamic_pdf_ingest_runs_ms": [
-      1361.17,
-      663.99,
-      667.5,
-      630.99,
-      734.5
+      1306.78,
+      733.18,
+      879.76,
+      939.99,
+      780.32
     ],
-    "dynamic_pdf_ingest_median_ms": 667.5,
+    "dynamic_pdf_ingest_median_ms": 879.76,
     "dynamic_pdf_queries_total": 3,
     "dynamic_pdf_refused_before_upload": 3,
     "dynamic_pdf_grounded_after_upload": 3,
@@ -110,13 +110,23 @@
     "normalized_e2e_rag_correct": 14,
     "raw_e2e_rag_accuracy_pct": 50.0,
     "normalized_e2e_rag_accuracy_pct": 70.0,
-    "ts_normalize_batch_20_ms": 51.341,
-    "ts_speech_text_batch_5_ms": 87.29,
-    "py_tts_clean_and_hmac_key_batch_5_ms": 0.782,
-    "py_tts_clean_and_md5_key_batch_5_ms": 0.782,
+    "raw_e2e_rag_ci95": {
+      "point": 0.5,
+      "low": 0.2993,
+      "high": 0.7007
+    },
+    "normalized_e2e_rag_ci95": {
+      "point": 0.7,
+      "low": 0.481,
+      "high": 0.8545
+    },
+    "ts_normalize_batch_20_ms": 72.92,
+    "ts_speech_text_batch_5_ms": 88.4,
+    "py_tts_clean_and_hmac_key_batch_5_ms": 1.006,
+    "py_tts_clean_and_md5_key_batch_5_ms": 1.006,
     "sample_hmac_cache_filenames": [
-      "reply_2285a6c48665bc8daa855c36c965f1cc.mp3",
-      "reply_285b034d4b763f454b89ba9829064d2e.mp3"
+      "reply_a5f3f897aabce9ffd6c76a5542cb9976.mp3",
+      "reply_0deb0807ae888692acb852ecb0b7d059.mp3"
     ],
     "tts_audio_latency_note": "Độ trễ tổng hợp âm thanh Edge-TTS trực tuyến (TTFA) và điểm MOS phụ thuộc kết nối WebSocket tới máy chủ Microsoft và người nghe thật; không dùng tệp MP3 giả lập để đo, mà đưa vào giao thức Mục 4.4 / Phụ lục C.",
     "rows": [

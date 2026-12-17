@@ -23,85 +23,85 @@
 | — Tóm tắt đề tài | 1 |
 | — 1. Tổng quan tình hình nghiên cứu | 2 |
 | — 2. Lý do lựa chọn đề tài | 3 |
-| — 3. Mục tiêu đề tài | 4 |
-| — 4. Cách tiếp cận và phương pháp nghiên cứu | 5 |
-| — 5. Đối tượng, phạm vi nghiên cứu và minh bạch dữ liệu | 6 |
-| — 6. Bố cục của báo cáo | 6 |
-| **CHƯƠNG 1. CƠ SỞ LÝ THUYẾT VỀ TRỢ LÝ ẢO HỘI THOẠI, KIẾN TRÚC RAG VÀ CÔNG NGHỆ GIỌNG NÓI** | 7 |
-| — 1.1. Trợ lý ảo hội thoại trong tư vấn học vụ đại học | 7 |
-| — 1.2. Xử lý văn bản tiếng Việt và các phương pháp truy xuất thông tin | 7 |
-| —— 1.2.1. Mô hình truy xuất từ khóa xác suất BM25 | 8 |
-| —— 1.2.2. Truy xuất ngữ nghĩa dày bằng mô hình Transformer đa ngôn ngữ | 8 |
-| —— 1.2.3. Hợp nhất truy xuất lai (Hybrid Retrieval) | 9 |
-| — 1.3. Kiến trúc RAG bảo thủ và cơ chế kiểm soát ảo giác | 9 |
-| — 1.4. Công nghệ Speech-to-Text (STT) và Text-to-Speech (TTS) tiếng Việt | 10 |
-| — 1.5. Đối chiếu các hệ thống liên quan và định vị đề tài | 11 |
-| — 1.6. Tiểu kết chương 1 | 12 |
-| **CHƯƠNG 2. PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG TRỢ LÝ ẢO HOCVU AI** | 13 |
-| — 2.1. Phát biểu bài toán hình thức hóa | 13 |
-| — 2.2. Khảo sát thực chứng nhu cầu hỏi đáp của sinh viên và phân tích yêu cầu | 14 |
-| —— 2.2.1. Khảo sát 5 đợt toàn lịch sử nhóm Facebook sinhvien.dhhp (2019–2026), phân tách provenance và đạo đức dữ liệu | 14 |
-| —— 2.2.2. Các tác nhân và sơ đồ ca sử dụng | 16 |
-| —— 2.2.3. Yêu cầu chức năng và phi chức năng | 17 |
-| — 2.3. Kiến trúc phân tầng 6 tầng của hệ thống | 20 |
-| — 2.4. Thiết kế Kiến trúc Tri thức Hướng nhu cầu (Hai thư viện + Cầu nối) và mô hình dữ liệu | 21 |
-| — 2.5. Thiết kế các thuật toán cốt lõi của kiến trúc RAG bảo thủ | 23 |
-| —— 2.5.1. Tiền xử lý tiếng Việt và chỉ mục BM25 kép có/không dấu | 23 |
-| —— 2.5.2. Tối ưu truy xuất bằng cấu trúc đặc trưng tiền tính toán ChunkFeatures | 24 |
-| —— 2.5.3. Tái xếp hạng theo độ phủ, QuestionFocus và cổng kiểm chứng bằng chứng | 24 |
-| —— 2.5.4. Bộ suy luận bất đẳng thức số học và xử lý hội thoại nhiều lượt, câu hỏi gộp | 26 |
-| — 2.6. Thiết kế cơ chế hội thoại giọng nói Live và bộ lọc chống dội âm (Echo Guard) | 26 |
-| — 2.7. Thiết kế bảo mật và phân quyền hệ thống | 27 |
-| — 2.8. Tiểu kết chương 2 | 28 |
-| **CHƯƠNG 3. XÂY DỰNG VÀ TRIỂN KHAI HỆ THỐNG HOCVU AI** | 30 |
-| — 3.1. Môi trường phát triển và ngăn xếp công nghệ | 30 |
-| — 3.2. Tổ chức mã nguồn đầy đủ của gói bàn giao và phân tách giấy phép | 32 |
-| — 3.3. Cài đặt phân hệ Backend (Lõi RAG, API và Quản trị tài liệu) | 34 |
-| —— 3.3.1. Cài đặt luồng trả lời 2 tầng (Tầng B → Tầng A → Hàng chờ) và dữ liệu truy vết | 34 |
-| —— 3.3.2. Thiết kế và cài đặt REST API FastAPI | 36 |
-| —— 3.3.3. Nhập liệu đa định dạng và lưu ý phụ thuộc hệ thống của Tesseract OCR | 37 |
-| — 3.4. Cài đặt phân hệ Giao diện người dùng và Giọng nói (React 19 / TypeScript) | 38 |
-| —— 3.4.1. Bộ chuẩn hóa phiên âm giọng nói tiếng Việt và điều phối Hội thoại Live | 38 |
-| —— 3.4.2. Các màn hình chức năng chính của hệ thống HocVu AI | 39 |
-| — 3.5. Tiểu kết chương 3 | 43 |
-| **CHƯƠNG 4. KẾT QUẢ THỰC NGHIỆM, PHÂN TÍCH VÀ BÀN LUẬN** | 44 |
-| — 4.1. Thiết lập môi trường, bộ dữ liệu thực nghiệm và khả năng tái lập | 44 |
-| — 4.2. Các chỉ số đánh giá định lượng | 47 |
-| — 4.3. Kết quả thực nghiệm và phân tích kết quả | 47 |
-| —— 4.3.1. Kết quả kiểm thử hồi quy nội bộ trên 4 nhóm A–D | 47 |
-| —— 4.3.2. Phân tích độ nhạy của ngưỡng độ phủ từ vựng | 49 |
-| —— 4.3.3. Đánh giá có nhãn vàng tới cấp Khoản và độ đặc hiệu trích dẫn trên 217 câu hỏi (500 bài đăng) từ nhóm Facebook sinhvien.dhhp | 51 |
-| —— 4.3.4. Hiệu năng CPU truy xuất và phân bố độ trễ xử lý lõi | 55 |
-| —— 4.3.5. Đánh giá Trước/Sau Kiến trúc Hai thư viện + Cầu nối trên 314 câu chuẩn ĐHHP (832 bài hỏi) và Đánh giá Khái quát hóa Độc lập (105 câu ngoài tập chuẩn) | 57 |
-| — 4.4. Đánh giá mô phỏng hậu xử lý phiên âm STT, kiểm thử tự động và giao thức khảo sát người dùng | 62 |
-| — 4.5. Tiểu kết chương 4 | 65 |
-| **KẾT LUẬN VÀ KIẾN NGHỊ** | 67 |
-| — 1. Kết luận | 67 |
-| —— 1.1. Kết luận về các nội dung nghiên cứu đã thực hiện | 67 |
-| —— 1.2. Những đóng góp chính và khả năng ứng dụng | 68 |
-| —— 1.3. Các hạn chế của đề tài | 68 |
-| — 2. Kiến nghị | 70 |
-| —— 2.1. Lộ trình thay thế kho mô phỏng và làm dày Tầng B bằng văn bản chính thức theo mẫu số 832 bài hỏi thật | 70 |
-| —— 2.2. Hướng nghiên cứu tiếp theo | 70 |
-| **TÀI LIỆU THAM KHẢO** | 72 |
-| — I. Văn bản pháp quy | 72 |
-| — II. Tài liệu tiếng Việt | 72 |
-| — III. Tài liệu tiếng Anh và chuẩn kỹ thuật quốc tế | 74 |
-| **PHỤ LỤC A. ĐẦY ĐỦ CÁC BỘ CÂU HỎI THỰC NGHIỆM (NHÓM A–F VÀ 20 CẶP MÔ PHỎNG STT)** | 78 |
-| — A.1. Nhóm A — 68 câu hỏi kiểm thử hồi quy từ kho quy chế mô phỏng | 78 |
-| — A.2. Nhóm B — 20 câu hỏi diễn đạt khẩu ngữ tự nhiên | 82 |
-| — A.3. Nhóm C — 8 kịch bản hội thoại 2 lượt | 84 |
-| — A.4. Nhóm D — 10 câu kiểm tra biên đối kháng, ngoài phạm vi và chào hỏi | 85 |
-| — A.5. Nhóm E — Trích 18 câu tiêu biểu từ 217 câu hỏi chuẩn hóa trên nhóm sinhvien.dhhp | 85 |
-| — A.6. Nhóm F — Danh sách đầy đủ 20 câu kiểm thử mở rộng và nạp trực tuyến PDF tổng hợp | 88 |
-| — A.7. Danh sách đầy đủ 20 cặp phát ngôn mô phỏng nhiễu phiên âm STT và kết quả | 89 |
-| **PHỤ LỤC B. HƯỚNG DẪN CÀI ĐẶT, KHỞI CHẠY VÀ TÁI LẬP THỰC NGHIỆM** | 92 |
-| — B.1. Yêu cầu môi trường và khởi chạy hệ thống | 92 |
-| — B.2. Tập lệnh tái lập toàn bộ số liệu thực nghiệm và kiểm thử | 92 |
-| **PHỤ LỤC C. BỘ CÔNG CỤ ĐÁNH GIÁ THÍ ĐIỂM VỚI NGƯỜI DÙNG THỰC** | 94 |
-| — C.1. Kịch bản 6 nhiệm vụ tra cứu thực hành | 94 |
-| — C.2. Phiếu khảo sát mức độ khả dụng hệ thống (SUS) | 95 |
-| — C.3. Thang chấm chất lượng giọng đọc (MOS) và biểu mẫu đo WER thực địa, TTFA | 96 |
+| — 3. Câu hỏi nghiên cứu, giả thuyết khoa học và mục tiêu đề tài | 4 |
+| — 4. Cách tiếp cận và phương pháp nghiên cứu | 6 |
+| — 5. Đối tượng, phạm vi nghiên cứu, minh bạch và đạo đức dữ liệu | 6 |
+| — 6. Bố cục của báo cáo | 8 |
+| **CHƯƠNG 1. CƠ SỞ LÝ THUYẾT VỀ TRỢ LÝ ẢO HỘI THOẠI, KIẾN TRÚC RAG VÀ CÔNG NGHỆ GIỌNG NÓI** | 9 |
+| — 1.1. Trợ lý ảo hội thoại trong tư vấn học vụ đại học | 9 |
+| — 1.2. Xử lý văn bản tiếng Việt và các phương pháp truy xuất thông tin | 9 |
+| —— 1.2.1. Mô hình truy xuất từ khóa xác suất BM25 | 10 |
+| —— 1.2.2. Truy xuất ngữ nghĩa dày bằng mô hình Transformer đa ngôn ngữ | 10 |
+| —— 1.2.3. Hợp nhất truy xuất lai (Hybrid Retrieval) | 11 |
+| — 1.3. Kiến trúc RAG bảo thủ và cơ chế kiểm soát ảo giác | 11 |
+| — 1.4. Công nghệ Speech-to-Text (STT) và Text-to-Speech (TTS) tiếng Việt | 12 |
+| — 1.5. Đối chiếu các hệ thống liên quan và định vị đề tài | 13 |
+| — 1.6. Tiểu kết chương 1 | 14 |
+| **CHƯƠNG 2. PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG TRỢ LÝ ẢO HOCVU AI** | 15 |
+| — 2.1. Phát biểu bài toán hình thức hóa | 15 |
+| — 2.2. Khảo sát thực chứng nhu cầu hỏi đáp của sinh viên và phân tích yêu cầu | 16 |
+| —— 2.2.1. Khảo sát 5 đợt toàn lịch sử nhóm Facebook sinhvien.dhhp (2019–2026), phân tách provenance và đạo đức dữ liệu | 16 |
+| —— 2.2.2. Các tác nhân và sơ đồ ca sử dụng | 18 |
+| —— 2.2.3. Yêu cầu chức năng và phi chức năng | 19 |
+| — 2.3. Kiến trúc phân tầng 6 tầng của hệ thống | 22 |
+| — 2.4. Thiết kế Kiến trúc Tri thức Hướng nhu cầu (Hai thư viện + Cầu nối) và mô hình dữ liệu | 23 |
+| — 2.5. Thiết kế các thuật toán cốt lõi của kiến trúc RAG bảo thủ | 26 |
+| —— 2.5.1. Tiền xử lý tiếng Việt và chỉ mục BM25 kép có/không dấu | 26 |
+| —— 2.5.2. Tối ưu truy xuất bằng cấu trúc đặc trưng tiền tính toán ChunkFeatures | 26 |
+| —— 2.5.3. Tái xếp hạng theo độ phủ, QuestionFocus và cổng kiểm chứng bằng chứng | 26 |
+| —— 2.5.4. Bộ suy luận bất đẳng thức số học và xử lý hội thoại nhiều lượt, câu hỏi gộp | 28 |
+| — 2.6. Thiết kế cơ chế hội thoại giọng nói Live và bộ lọc chống dội âm (Echo Guard) | 29 |
+| — 2.7. Thiết kế bảo mật và phân quyền hệ thống | 30 |
+| — 2.8. Tiểu kết chương 2 | 31 |
+| **CHƯƠNG 3. XÂY DỰNG VÀ TRIỂN KHAI HỆ THỐNG HOCVU AI** | 32 |
+| — 3.1. Môi trường phát triển và ngăn xếp công nghệ | 32 |
+| — 3.2. Tổ chức mã nguồn đầy đủ của gói bàn giao và phân tách giấy phép | 34 |
+| — 3.3. Cài đặt phân hệ Backend (Lõi RAG, API và Quản trị tài liệu) | 37 |
+| —— 3.3.1. Cài đặt luồng trả lời 2 tầng (Tầng B → Tầng A → Hàng chờ) và dữ liệu truy vết | 37 |
+| —— 3.3.2. Thiết kế và cài đặt REST API FastAPI | 38 |
+| —— 3.3.3. Nhập liệu đa định dạng và lưu ý phụ thuộc hệ thống của Tesseract OCR | 40 |
+| — 3.4. Cài đặt phân hệ Giao diện người dùng và Giọng nói (React 19 / TypeScript) | 40 |
+| —— 3.4.1. Bộ chuẩn hóa phiên âm giọng nói tiếng Việt và điều phối Hội thoại Live | 40 |
+| —— 3.4.2. Các màn hình chức năng chính của hệ thống HocVu AI | 41 |
+| — 3.5. Tiểu kết chương 3 | 46 |
+| **CHƯƠNG 4. KẾT QUẢ THỰC NGHIỆM, PHÂN TÍCH VÀ BÀN LUẬN** | 47 |
+| — 4.1. Thiết lập môi trường, bộ dữ liệu thực nghiệm và khả năng tái lập | 47 |
+| — 4.2. Các chỉ số đánh giá định lượng | 50 |
+| — 4.3. Kết quả thực nghiệm và phân tích kết quả | 50 |
+| —— 4.3.1. Kết quả kiểm thử hồi quy nội bộ trên 4 nhóm A–D | 50 |
+| —— 4.3.2. Phân tích độ nhạy của ngưỡng độ phủ từ vựng | 52 |
+| —— 4.3.3. Đánh giá có nhãn vàng tới cấp Khoản và độ đặc hiệu trích dẫn trên 217 câu hỏi (500 bài đăng) từ nhóm Facebook sinhvien.dhhp | 54 |
+| —— 4.3.4. Hiệu năng CPU truy xuất và phân bố độ trễ xử lý lõi | 59 |
+| —— 4.3.5. Đánh giá Trước/Sau Kiến trúc Hai thư viện + Cầu nối trên 314 câu chuẩn ĐHHP (832 bài hỏi) và Phép đo Ngoài tập chuẩn (105 câu, kèm CI 95%) | 60 |
+| — 4.4. Đánh giá mô phỏng hậu xử lý phiên âm STT, kiểm thử tự động và giao thức khảo sát người dùng | 65 |
+| — 4.5. Tiểu kết chương 4 | 69 |
+| **KẾT LUẬN VÀ KIẾN NGHỊ** | 70 |
+| — 1. Kết luận | 70 |
+| —— 1.1. Kết luận về các nội dung nghiên cứu và câu hỏi nghiên cứu | 70 |
+| —— 1.2. Những đóng góp chính và điều kiện để triển khai thực tế | 71 |
+| —— 1.3. Các hạn chế của đề tài | 72 |
+| — 2. Kiến nghị | 73 |
+| —— 2.1. Lộ trình thay thế kho mô phỏng và chuẩn hóa quản trị dữ liệu tại đơn vị | 73 |
+| —— 2.2. Hướng nghiên cứu tiếp theo | 74 |
+| **TÀI LIỆU THAM KHẢO** | 75 |
+| — I. Văn bản pháp quy | 75 |
+| — II. Tài liệu tiếng Việt | 75 |
+| — III. Tài liệu tiếng Anh và chuẩn kỹ thuật quốc tế | 77 |
+| **PHỤ LỤC A. ĐẦY ĐỦ CÁC BỘ CÂU HỎI THỰC NGHIỆM (NHÓM A–F VÀ 20 CẶP MÔ PHỎNG STT)** | 81 |
+| — A.1. Nhóm A — 68 câu hỏi kiểm thử hồi quy từ kho quy chế mô phỏng | 81 |
+| — A.2. Nhóm B — 20 câu hỏi diễn đạt khẩu ngữ tự nhiên | 85 |
+| — A.3. Nhóm C — 8 kịch bản hội thoại 2 lượt | 87 |
+| — A.4. Nhóm D — 10 câu kiểm tra biên đối kháng, ngoài phạm vi và chào hỏi | 88 |
+| — A.5. Nhóm E — Trích 18 câu tiêu biểu từ 217 câu hỏi chuẩn hóa trên nhóm sinhvien.dhhp | 88 |
+| — A.6. Nhóm F — Danh sách đầy đủ 20 câu kiểm thử mở rộng và nạp trực tuyến PDF tổng hợp | 91 |
+| — A.7. Danh sách đầy đủ 20 cặp phát ngôn mô phỏng nhiễu phiên âm STT và kết quả | 92 |
+| **PHỤ LỤC B. HƯỚNG DẪN CÀI ĐẶT, KHỞI CHẠY VÀ TÁI LẬP THỰC NGHIỆM** | 95 |
+| — B.1. Yêu cầu môi trường và khởi chạy hệ thống | 95 |
+| — B.2. Tập lệnh tái lập toàn bộ số liệu thực nghiệm và kiểm thử | 95 |
+| **PHỤ LỤC C. BỘ CÔNG CỤ ĐÁNH GIÁ THÍ ĐIỂM VỚI NGƯỜI DÙNG THỰC** | 97 |
+| — C.1. Kịch bản 6 nhiệm vụ tra cứu thực hành | 97 |
+| — C.2. Phiếu khảo sát mức độ khả dụng hệ thống (SUS) | 98 |
+| — C.3. Thang chấm chất lượng giọng đọc (MOS) và biểu mẫu đo WER thực địa, TTFA | 99 |
 
 
 ---
@@ -110,30 +110,30 @@
 
 | Số hiệu | Tên bảng biểu | Trang |
 | --- | --- | --- |
-| Bảng 1.1 | So sánh các phương pháp truy xuất thông tin trong bài toán hỏi đáp quy chế đào tạo | 9 |
-| Bảng 1.2 | Đối chiếu các công trình nghiên cứu và hệ thống trợ lý học vụ tiêu biểu với HocVu AI | 11 |
-| Bảng 2.1 | Thống kê 5 đợt quét toàn lịch sử nhóm Facebook sinhvien.dhhp (2019–2026) và cấu trúc Thư viện 1 (500 câu chuẩn) | 15 |
-| Bảng 2.2 | Danh mục yêu cầu chức năng (FR01–FR12) của hệ thống HocVu AI | 17 |
-| Bảng 2.3 | Danh mục yêu cầu phi chức năng (NFR01–NFR08) và tiêu chí kiểm chứng | 18 |
-| Bảng 2.4 | Phân lớp nhóm trọng tâm câu hỏi (QuestionFocus) và yêu cầu bằng chứng tương ứng | 25 |
-| Bảng 2.5 | Ma trận kiểm soát bảo mật và phân quyền truy cập trên các nhóm API chính | 28 |
-| Bảng 3.1 | Ngăn xếp công nghệ và công cụ triển khai thực tế trong hệ thống HocVu AI | 30 |
-| Bảng 3.2 | Thống kê đầy đủ 254 tệp trong gói mã nguồn bàn giao 02_Ma_nguon theo từng phân hệ | 32 |
-| Bảng 3.3 | Danh mục các điểm cuối REST API chính của máy chủ FastAPI (server/app.py) | 36 |
-| Bảng 3.4 | Các quy tắc chuẩn hóa lỗi đồng âm nhận dạng giọng nói (STT) cài đặt trong format.ts | 38 |
-| Bảng 4.1 | Cấu hình phần cứng, phần mềm và bộ siêu tham số thực nghiệm | 44 |
-| Bảng 4.2 | Thống kê bộ 7 văn bản quy chế mô phỏng chuẩn hóa (MOCK demonstration corpus) dùng trong thực nghiệm | 45 |
-| Bảng 4.3 | Kết quả kiểm thử hồi quy trên 4 nhóm A–D giữa bản cơ sở (5 văn bản) và bản hiện tại (7 văn bản) | 48 |
-| Bảng 4.4 | Kết quả khảo sát độ nhạy ngưỡng độ phủ từ vựng (lexical_coverage_floor từ 0,30 đến 0,70) | 50 |
-| Bảng 4.5 | Kết quả đánh giá theo nhãn vàng cấp Điều và cấp Khoản trên 217 câu hỏi chuẩn hóa (500 bài đăng) từ nhóm sinhvien.dhhp | 51 |
-| Bảng 4.6 | Kết quả phân tầng hậu kiểm theo mốc first_seen 01/07/2026 và kiểm thử nạp trực tuyến tệp PDF tổng hợp 2 trang | 55 |
-| Bảng 4.7 | Kết quả đo thời gian CPU của ChunkFeatures và phân bố độ trễ ask() cục bộ (n = 340) | 56 |
-| Bảng 4.8 | Độ phủ theo cấu tạo Trước/Sau trên 314 câu chuẩn ĐHHP (dhhp_real, 832 bài hỏi, chế độ BM25-only, ref_date=2026-12-16) | 58 |
-| Bảng 4.9 | Thống kê độ phủ trên Bảng ánh xạ Cầu nối tách bạch theo nhãn nguồn gốc provenance (500 câu chuẩn, ref_date=2026-12-16) | 60 |
-| Bảng 4.10 | Kết quả đánh giá khái quát hóa Paraphrase và Hold-out độc lập trên 105 truy vấn viết mới ngoài tập câu chuẩn (BM25-only) | 61 |
-| Bảng 4.11 | Kết quả thực thi hàm TypeScript normalizeSpeechTranscript() trên 20 cặp phát ngôn mô phỏng nhiễu phiên âm (231 từ) | 62 |
-| Bảng 4.12 | Tổng hợp kết quả chạy thực tế 677 bài kiểm thử tự động trên gói mã nguồn bàn giao | 64 |
-| Bảng 4.13 | Thiết kế giao thức đánh giá thí điểm với sinh viên thực địa (WER thực tế, MOS, SUS và TTFA) | 65 |
+| Bảng 1.1 | So sánh các phương pháp truy xuất thông tin trong bài toán hỏi đáp quy chế đào tạo | 11 |
+| Bảng 1.2 | Đối chiếu đặc điểm kiến trúc của các công trình nghiên cứu và hệ thống trợ lý học vụ tiêu biểu với HocVu AI | 13 |
+| Bảng 2.1 | Thống kê 5 đợt quét toàn lịch sử nhóm Facebook sinhvien.dhhp (2019–2026) và cấu trúc Thư viện 1 (500 câu chuẩn) | 17 |
+| Bảng 2.2 | Danh mục yêu cầu chức năng (FR01–FR12) của hệ thống HocVu AI | 19 |
+| Bảng 2.3 | Danh mục yêu cầu phi chức năng (NFR01–NFR08) và tiêu chí kiểm chứng | 20 |
+| Bảng 2.4 | Phân lớp nhóm trọng tâm câu hỏi (QuestionFocus) và yêu cầu bằng chứng tương ứng | 27 |
+| Bảng 2.5 | Ma trận kiểm soát bảo mật và phân quyền truy cập trên các nhóm API chính | 30 |
+| Bảng 3.1 | Ngăn xếp công nghệ và công cụ triển khai thực tế trong hệ thống HocVu AI | 32 |
+| Bảng 3.2 | Thống kê đầy đủ 254 tệp trong gói mã nguồn bàn giao 02_Ma_nguon theo từng phân hệ | 34 |
+| Bảng 3.3 | Danh mục các điểm cuối REST API chính của máy chủ FastAPI (server/app.py) | 39 |
+| Bảng 3.4 | Các quy tắc chuẩn hóa lỗi đồng âm nhận dạng giọng nói (STT) cài đặt trong format.ts | 41 |
+| Bảng 4.1 | Cấu hình phần cứng, phần mềm và bộ siêu tham số thực nghiệm | 47 |
+| Bảng 4.2 | Thống kê bộ 7 văn bản quy chế mô phỏng chuẩn hóa (MOCK demonstration corpus) dùng trong thực nghiệm | 48 |
+| Bảng 4.3 | Kết quả kiểm thử hồi quy trên 4 nhóm A–D giữa bản cơ sở (5 văn bản) và bản hiện tại (7 văn bản) | 51 |
+| Bảng 4.4 | Kết quả khảo sát độ nhạy ngưỡng độ phủ từ vựng (lexical_coverage_floor từ 0,30 đến 0,70) | 53 |
+| Bảng 4.5 | Kết quả đánh giá theo nhãn vàng cấp Điều và cấp Khoản trên 217 câu hỏi chuẩn hóa (500 bài đăng) từ nhóm sinhvien.dhhp | 54 |
+| Bảng 4.6 | Kết quả phân tầng hậu kiểm theo mốc first_seen 01/07/2026 và kiểm thử nạp trực tuyến tệp PDF tổng hợp 2 trang | 58 |
+| Bảng 4.7 | Kết quả đo thời gian CPU của ChunkFeatures (độ phân giải 15,6 ms) và phân bố độ trễ ask() cục bộ (n = 340) | 59 |
+| Bảng 4.8 | Độ phủ theo cấu tạo Trước/Sau trên 314 câu chuẩn ĐHHP (dhhp_real, 832 bài hỏi, chế độ BM25-only, ref_date=2026-12-16) | 61 |
+| Bảng 4.9 | Thống kê độ phủ trên Bảng ánh xạ Cầu nối tách bạch theo nhãn nguồn gốc provenance (500 câu chuẩn, ref_date=2026-12-16) | 63 |
+| Bảng 4.10 | Kết quả đánh giá trên 105 truy vấn viết mới ngoài tập câu chuẩn kèm khoảng tin cậy Wilson 95% (BM25-only, tắt LLM/E5) | 64 |
+| Bảng 4.11 | Kết quả thực thi hàm TypeScript normalizeSpeechTranscript() trên 20 cặp phát ngôn mô phỏng nhiễu phiên âm (231 từ) | 65 |
+| Bảng 4.12 | Tổng hợp kết quả chạy thực tế 679 bài kiểm thử tự động trên gói mã nguồn bàn giao | 67 |
+| Bảng 4.13 | Thiết kế giao thức đánh giá thí điểm với sinh viên thực địa (WER thực tế, MOS, SUS và TTFA) | 68 |
 
 
 ---
@@ -142,23 +142,23 @@
 
 | Số hiệu | Tên hình vẽ, sơ đồ | Trang |
 | --- | --- | --- |
-| Hình 1.1 | Kiến trúc nối tầng (cascade) của trợ lý ảo hội thoại kết hợp RAG và STT/TTS | 7 |
-| Hình 1.2 | Quy trình hai giai đoạn (lập chỉ mục và truy vấn trực tuyến) của kiến trúc RAG bảo thủ trong HocVu AI | 10 |
-| Hình 2.1 | Sơ đồ ca sử dụng (Use Case) của hệ thống HocVu AI | 17 |
-| Hình 2.2 | Kiến trúc phân tầng 6 tầng của hệ thống HocVu AI | 20 |
-| Hình 2.3 | Mô hình dữ liệu Kiến trúc Hai thư viện + Cầu nối và lưu trữ phiên hội thoại, hàng chờ runtime | 22 |
-| Hình 2.4 | Máy trạng thái chế độ hội thoại giọng nói rảnh tay (Live Voice Mode) và cơ chế Echo Guard | 27 |
-| Hình 3.1 | Giao diện trang chủ Hỏi đáp (/) của hệ thống HocVu AI với thanh điều hướng, lịch sử phiên và khung nhập đa phương thức | 39 |
-| Hình 3.2 | Kết quả tra cứu quy chế kèm thẻ nguồn trích dẫn tô sáng từ khóa, gợi ý câu hỏi tiếp theo và bảng truy vết RAG Trace | 40 |
-| Hình 3.3 | Giao diện cơ chế từ chối an toàn khi truy vấn ngoài phạm vi cơ sở tri thức | 41 |
-| Hình 3.4 | Trang Kiến trúc & Đánh giá (/insights) hiển thị sơ đồ đường ống RAG, biểu đồ độ nhạy ngưỡng và kết quả kiểm thử trực tuyến | 41 |
-| Hình 3.5 | Trang Thư viện văn bản công khai (/library) với bộ lọc lĩnh vực, tìm kiếm và liên kết hỏi nhanh theo văn bản | 42 |
-| Hình 3.6 | Trang Quản trị Kho tài liệu (/documents) đã xác thực hỗ trợ tải lên lô tệp, OCR cục bộ, lập lại chỉ mục và sao lưu | 43 |
-| Hình 4.1 | Kết quả kiểm thử hồi quy trên 4 nhóm A–D giữa bản cơ sở (5 văn bản) và bản hiện tại (7 văn bản mô phỏng) | 49 |
-| Hình 4.2 | Khảo sát độ nhạy của ngưỡng độ phủ từ vựng (lexical_coverage_floor) trên 4 nhóm câu hỏi A–D | 50 |
-| Hình 4.3 | Phân bố 500 bài đăng (217 câu hỏi chuẩn hóa) trên nhóm Facebook sinhvien.dhhp và kết quả chấm nhãn vàng cấp Điều – Khoản | 53 |
-| Hình 4.4 | Hiệu năng thực thi trên AMD Ryzen AI 7 350: (a) Thời gian CPU trung vị không lưu đệm vs. lưu đệm ChunkFeatures và (b) Phân bố độ trễ ask() (n = 340) | 57 |
-| Hình 4.5 | Kết quả đánh giá Trước/Sau trên 314 câu chuẩn ĐHHP (832 bài hỏi, BM25-only): (a) Tỷ lệ trả lời sai chủ đề trên tập chuẩn và (b) Độ phủ theo cấu tạo tách bạch Tầng B nguồn thật còn hiệu lực với Tầng A [MOCK] | 59 |
+| Hình 1.1 | Kiến trúc nối tầng (cascade) của trợ lý ảo hội thoại kết hợp RAG và STT/TTS | 9 |
+| Hình 1.2 | Quy trình hai giai đoạn (lập chỉ mục và truy vấn trực tuyến) của kiến trúc RAG bảo thủ trong HocVu AI | 12 |
+| Hình 2.1 | Sơ đồ ca sử dụng (Use Case) của hệ thống HocVu AI | 19 |
+| Hình 2.2 | Kiến trúc phân tầng 6 tầng của hệ thống HocVu AI | 22 |
+| Hình 2.3 | Mô hình dữ liệu Kiến trúc Hai thư viện + Cầu nối và lưu trữ phiên hội thoại, hàng chờ runtime | 24 |
+| Hình 2.4 | Máy trạng thái chế độ hội thoại giọng nói rảnh tay (Live Voice Mode) và cơ chế Echo Guard | 29 |
+| Hình 3.1 | Giao diện trang chủ Hỏi đáp (/) của hệ thống HocVu AI với thanh điều hướng, lịch sử phiên và khung nhập đa phương thức | 42 |
+| Hình 3.2 | Kết quả tra cứu quy chế kèm thẻ nguồn trích dẫn tô sáng từ khóa, gợi ý câu hỏi tiếp theo và bảng truy vết RAG Trace | 43 |
+| Hình 3.3 | Giao diện cơ chế từ chối an toàn khi truy vấn ngoài phạm vi cơ sở tri thức | 44 |
+| Hình 3.4 | Trang Kiến trúc & Đánh giá (/insights) hiển thị sơ đồ đường ống RAG, biểu đồ độ nhạy ngưỡng và kết quả kiểm thử trực tuyến | 44 |
+| Hình 3.5 | Trang Thư viện văn bản công khai (/library) với bộ lọc lĩnh vực, tìm kiếm và liên kết hỏi nhanh theo văn bản | 45 |
+| Hình 3.6 | Trang Quản trị Kho tài liệu (/documents) đã xác thực hỗ trợ tải lên lô tệp, OCR cục bộ, lập lại chỉ mục và sao lưu | 46 |
+| Hình 4.1 | Kết quả kiểm thử hồi quy trên 4 nhóm A–D giữa bản cơ sở (5 văn bản) và bản hiện tại (7 văn bản mô phỏng) | 52 |
+| Hình 4.2 | Khảo sát độ nhạy của ngưỡng độ phủ từ vựng (lexical_coverage_floor) trên 4 nhóm câu hỏi A–D | 53 |
+| Hình 4.3 | Phân bố 500 bài đăng (217 câu hỏi chuẩn hóa) trên nhóm Facebook sinhvien.dhhp và kết quả chấm nhãn vàng cấp Điều – Khoản | 56 |
+| Hình 4.4 | Hiệu năng thực thi trên AMD Ryzen AI 7 350: (a) Thời gian CPU trung vị không lưu đệm vs. lưu đệm ChunkFeatures và (b) Phân bố độ trễ ask() (n = 340) | 60 |
+| Hình 4.5 | Kết quả đánh giá Trước/Sau trên 314 câu chuẩn ĐHHP (832 bài hỏi, BM25-only): (a) Tỷ lệ trả lời sai chủ đề trên tập chuẩn và (b) Độ phủ theo cấu tạo tách bạch Tầng B nguồn thật còn hiệu lực với Tầng A [MOCK] | 62 |
 
 
 ---
@@ -222,13 +222,13 @@
 
 ## Tóm tắt đề tài
 
-Báo cáo này tổng hợp kết quả thực hiện đề tài nghiên cứu khoa học sinh viên của nhóm sinh viên Khoa Công nghệ Thông tin (dưới sự hướng dẫn của các giảng viên thuộc Trung tâm Giáo dục Quốc phòng và An ninh, Trường Đại học Hải Phòng) phục vụ đợt nghiệm thu Học kỳ I năm học 2026–2027 (tháng 12/2026). Đề tài thiết kế và hiện thực hóa **HocVu AI** — hệ thống trợ lý ảo hội thoại tiếng Việt hỗ trợ tra cứu quy chế và thông tin học vụ đại học dựa trên kiến trúc Sinh văn bản tăng cường truy xuất bảo thủ (**Conservative RAG**) kết hợp **Kiến trúc Tri thức Hướng nhu cầu (Hai thư viện + Cầu nối)** và nhận dạng, tổng hợp tiếng nói (**STT/TTS**). Hệ thống sử dụng chỉ mục từ khóa kép BM25 (có dấu và không dấu) kết hợp tùy chọn nhúng ngữ nghĩa `Multilingual-E5-Small`, đặc trưng tiền tính toán `ChunkFeatures`, cổng kiểm chứng liên quan câu trả lời (**Answer-Relevance Gate**), bộ suy luận bất đẳng thức số học `numeric_verdict` và máy trạng thái hội thoại rảnh tay có lọc dội âm (**Echo Guard**) cùng ngắt lời (**Barge-in**).
+Báo cáo này tổng hợp kết quả thực hiện đề tài nghiên cứu khoa học sinh viên của nhóm sinh viên Khoa Công nghệ Thông tin (dưới sự hướng dẫn của các giảng viên thuộc Trung tâm Giáo dục Quốc phòng và An ninh, Trường Đại học Hải Phòng) phục vụ đợt nghiệm thu Học kỳ I năm học 2026–2027 (tháng 12/2026). Đề tài thiết kế, xây dựng và đánh giá thực nghiệm hệ thống trợ lý ảo hội thoại tiếng Việt **HocVu AI** hỗ trợ sinh viên tra cứu quy chế và thông tin học vụ đại học bằng cả văn bản lẫn giọng nói hai chiều (nhận dạng tiếng nói và tổng hợp giọng đọc tiếng Việt kèm lọc dội âm loa và cho phép ngắt lời). Về bản chất kỹ thuật trong giai đoạn đánh giá Học kỳ I, hệ thống vận hành và được đo lường ở chế độ **truy xuất từ vựng BM25 kép + trả lời trích xuất tất định + kho FAQ tra cứu có kiểm chứng từ nguồn chính thức (Tầng B)**, trong đó mô hình ngôn ngữ lớn (LLM) và mô hình nhúng ngữ nghĩa đa ngôn ngữ (E5) là các lớp mở rộng tùy chọn được đặt ở trạng thái **tắt trong toàn bộ các phép đo định lượng** nhằm đảm bảo khả năng tái lập hoàn toàn trên máy chủ CPU phổ thông không cần GPU.
 
-Để định hướng thiết kế sát nhu cầu thật của sinh viên thay vì suy đoán chủ quan, nhóm quét toàn bộ lịch sử công khai 2019–2026 trên nhóm Facebook `sinhvien.dhhp` (~49.000 thành viên) qua 5 đợt thu thập (**832 bài hỏi thật ĐHHP → 314 câu hỏi chuẩn `dhhp_real`**), kết hợp tách bạch nguồn gốc (`provenance`) với **71 câu FAQ công khai trường khác (`other_university_real`, tần suất ĐHHP = 0)** và **115 câu tổng hợp (`synthetic`, tần suất ĐHHP = 0)** trong **Thư viện 1 — Nhu cầu (`500` câu chuẩn, không chứa câu trả lời)**. Để giải quyết bài toán văn bản quy chế thật phân tán và khó thu thập đồng bộ, **Thư viện 2 — Căn cứ** được tổ chức thành hai tầng kết nối qua **Bảng ánh xạ Cầu nối**: **Tầng B** biên soạn trực tiếp các câu trả lời tần suất cao từ thông báo, đề án tuyển sinh, hướng dẫn học vụ công khai thật của Trường ĐH Hải Phòng và văn bản pháp quy Bộ GD&ĐT (gắn mức tin cậy `A`/`B`/`C`, danh sách đầy đủ `source_urls`, ngày hết hiệu lực `valid_until` theo từng thông báo và hạn rà soát `review_deadline`), còn **Tầng A** lưu các văn bản cắt theo Điều – Khoản (gồm bộ **7 văn bản quy chế mô phỏng chuẩn hóa gắn nhãn tường minh `[MOCK]` cả ở tiêu đề lẫn cơ quan ban hành `issuer`, 41 điều, 73 đoạn chỉ mục** chờ thay bằng văn bản thật cùng luồng nạp PDF/DOCX/OCR).
+Thay vì giả định câu hỏi chủ quan, nhóm khảo sát lịch sử công khai 2019–2026 trên nhóm Facebook sinh viên Trường Đại học Hải Phòng qua 5 đợt thu thập, ghi nhận **832 bài hỏi thật** quy gọn thành **314 câu hỏi chuẩn** thuộc 12 chủ đề (đặt trong Thư viện Nhu cầu gồm 500 câu chuẩn có tách bạch 71 câu hỏi công khai từ 12 trường đại học khác và 115 câu tổng hợp, chỉ lưu câu hỏi và không chứa câu trả lời). Để giải quyết tình trạng văn bản quy định phân tán theo nhiều đợt thông báo, Thư viện Căn cứ được tách thành hai tầng rõ ràng: **Tầng B** là kho FAQ tra cứu có kiểm chứng được biên soạn đối chiếu trực tiếp từ thông báo, đề án tuyển sinh, hướng dẫn công khai của Trường Đại học Hải Phòng và văn bản pháp quy Bộ GD&ĐT (gắn mức tin cậy A/B/C, danh sách liên kết nguồn gốc và ngày hết hiệu lực riêng theo từng thông báo); **Tầng A** lưu các văn bản quy chế tách theo Điều – Khoản (hiện gồm 7 văn bản mô phỏng gắn nhãn tường minh `[MOCK]`, 41 điều, 73 đoạn chỉ mục để kiểm thử thuật toán, kèm cổng quản trị nạp PDF/DOCX/ảnh có OCR tiếng Việt cục bộ).
 
-Trên bản đồ 314 câu hỏi chuẩn ĐHHP (`dhhp_real`, 832 bài hỏi, đo chế độ `BM25-only`, `ref_date=2026-12-16`), cổng `Answer-Relevance` giảm tỷ lệ trả lời sai chủ đề từ **80,0% (20/25 câu)** ở bản 5-`[MOCK]` cũ và **26,3% (10/38 câu)** ở bản 7-`[MOCK]` trước nâng cấp xuống **0,0% (0/59 câu)**; đồng thời độ phủ theo cấu tạo của Tầng B nguồn chính thức còn hiệu lực đạt **36/314 câu (209/832 bài = 25,12% — sau khi thông báo xét bổ sung `3650/TB-ĐHHP` tự động hạ nhãn hết hạn từ `15/09/2026`)**, cộng thêm **23/314 câu (95/832 bài = 11,42%)** từ quy chế `[MOCK]` Tầng A (tổng **59/314 câu · 304/832 bài = 36,54%**) và từ chối an toàn **255/314 câu** đưa vào **Hàng chờ biên soạn**. Để tránh đánh giá tự tham chiếu, trên bộ **105 truy vấn khái quát hóa & hold-out viết mới ngoài tập chuẩn** (tắt khớp chuỗi chính xác ở Tầng B), hệ thống đạt **18/40 (45,0%)** thu hồi paraphrase Tầng B với **0 ca khớp nhầm mục**, chặn **15/15** bẫy gần chủ đề/thông báo hết hạn, và giảm lỗi sai chủ đề trên 30 bẫy Hold-out Tầng A từ **11/30 (36,7%) xuống 2/30 (6,7%)**. Trên bộ hồi quy A–D (106 tình huống, trung vị **79,05 ms**), tập con 217 câu nhãn vàng cấp Khoản (**26/29 câu [89,7%]**, độ chính xác trích dẫn cấp Điều **100%**) và 20 phát ngôn mô phỏng nhiễu STT (`WER` giảm từ **24,24% xuống 8,23%**, đúng điều tăng lên **70,0%**), mọi kết quả đều kèm tệp JSON thô tái lập.
+Kết quả thực nghiệm (đo ở chế độ truy xuất BM25 tất định, tắt LLM và E5) cho thấy: trên 314 câu hỏi chuẩn của sinh viên ĐH Hải Phòng tại mốc 16/12/2026, kho FAQ Tầng B còn hiệu lực đạt độ phủ theo cấu tạo **36/314 câu (209/832 bài = 25,12% — tự động loại thông báo xét bổ sung `3650/TB-ĐHHP` đã quá hạn 15/09/2026)** nhờ khớp chính xác câu chuẩn, kết hợp Tầng A mô phỏng (**23/314 câu · 11,42% bài hỏi**), và từ chối an toàn các câu thiếu nguồn để đưa vào Hàng chờ biên soạn. Trên bộ **105 câu diễn đạt mới và câu bẫy ngoài tập chuẩn** (tắt khớp chuỗi chính xác ở Tầng B), hệ thống thu hồi được **18/40 (45,0%)** câu diễn đạt lại với 0 ca khớp nhầm mục, chặn **15/15** bẫy hết hạn/gần chủ đề, và hạ tỷ lệ trả lời sai chủ đề trên 30 câu bẫy Tầng A từ **11/30 (36,7%) xuống 2/30 (6,7%)** (đồng thời ghi nhận rõ các giới hạn phương pháp luận về tập quy chế mô phỏng, độ tương đồng giữa câu bẫy và tập luật viết tay, cũng như việc chưa đánh giá thực nghiệm tầng sinh LLM và khảo sát người dùng thực địa). Toàn bộ mã nguồn, kết quả JSON thô và quy trình kiểm thử tự động đều được đóng gói tái lập.
 
-**Từ khóa:** *Trợ lý ảo hội thoại; RAG bảo thủ; thư viện tri thức hướng nhu cầu; quy chế đào tạo đại học; truy xuất BM25 kép; cổng kiểm chứng liên quan câu trả lời.*
+**Từ khóa:** *Trợ lý ảo hội thoại; truy xuất từ vựng BM25; FAQ tra cứu có kiểm chứng; RAG bảo thủ; quy chế đào tạo đại học; cổng kiểm chứng liên quan câu trả lời; nhận dạng và tổng hợp tiếng nói tiếng Việt.*
 
 
 ## 1. Tổng quan tình hình nghiên cứu
@@ -247,15 +247,21 @@ Trong đào tạo đại học theo hệ thống tín chỉ theo Thông tư số
 Mặt khác, tại cấp trường đại học, văn bản quy định chính thức thường phân tán ở nhiều thông báo lẻ theo từng đợt, không có một kho dữ liệu máy đọc được tập trung và cách hành văn pháp quy ít khi khớp trực tiếp với câu hỏi tình huống của sinh viên. Nếu chỉ dựa vào một kho quy chế tĩnh (hoặc tệ hơn là dùng chatbot LLM tổng quát tự suy diễn), hệ thống hoặc trả lời được rất ít câu hỏi thực tế, hoặc khớp nhầm từ khóa để trả lời sai chủ đề và gây **ảo giác thông tin (hallucination)**. Từ thực tiễn đó, nhóm thiết kế kiến trúc **HocVu AI** kết hợp **Hai thư viện tri thức (Nhu cầu ↔ Căn cứ 2 tầng) + Cầu nối ánh xạ**, cổng kiểm chứng liên quan câu trả lời và tương tác giọng nói tiếng Việt hai chiều.
 
 
-## 3. Mục tiêu đề tài
+## 3. Câu hỏi nghiên cứu, giả thuyết khoa học và mục tiêu đề tài
 
-Mục tiêu tổng quát của đề tài là thiết kế, xây dựng và đánh giá thực nghiệm một hệ thống trợ lý ảo hội thoại tiếng Việt hỗ trợ tra cứu quy chế đào tạo đại học theo hướng ưu tiên bằng chứng, hạn chế suy diễn ngoài nguồn và hỗ trợ tương tác thoại hai chiều. Năm mục tiêu cụ thể gồm:
+Xuất phát từ các khoảng trống kỹ thuật đã phân tích, đề tài đặt ra **ba câu hỏi nghiên cứu (RQ1–RQ3)** và **ba giả thuyết khoa học (H1–H3)** làm khung dẫn dắt quá trình thiết kế và kiểm chứng thực nghiệm:
 
-- **MT1 — Thiết kế lõi RAG bảo thủ và Kiến trúc Tri thức Hướng nhu cầu (Hai thư viện + Cầu nối):** Xây dựng **Thư viện 1 — Nhu cầu** (500 câu hỏi chuẩn tách bạch `provenance`), **Thư viện 2 — Căn cứ** gồm Tầng B (câu trả lời thực tế biên soạn từ nguồn chính thức công khai thật có nhãn tin cậy `A`/`B`/`C`, ngày kiểm chứng và hạn rà soát) và Tầng A (văn bản cắt theo Điều – Khoản gắn nhãn `[MOCK]` minh bạch khi dùng dữ liệu mô phỏng), nối qua **Bảng ánh xạ Cầu nối**, kết hợp BM25 kép + tùy chọn `Multilingual-E5-Small`, `ChunkFeatures` và cổng kiểm chứng liên quan câu trả lời (**Answer-Relevance Gate**).
+- **RQ1 (Tổ chức tri thức & kiểm soát thời hiệu):** *Trong bối cảnh văn bản quy chế và thông báo học vụ phân tán, làm thế nào kết hợp kho FAQ tra cứu có kiểm chứng (Tầng B có thời hạn hiệu lực riêng từng thông báo) với kho quy chế tách Điều – Khoản (Tầng A) để tăng độ phủ trên nhu cầu hỏi thật mà vẫn chặn được thông tin quá hạn hoặc chưa xác thực?*  **Giả thuyết H1:** Tách bạch Thư viện Nhu cầu và Thư viện Căn cứ hai tầng kèm cơ chế kiểm tra thời hiệu đóng mặc định (`fail-closed`) cho phép phục vụ ngay các nhóm câu hỏi theo đợt tần suất cao từ nguồn công khai chính thức, tự động hạ nhãn thông báo quá hạn và định lượng hóa thứ tự ưu tiên bổ sung văn bản gốc.
+- **RQ2 (Đánh đổi giữa độ an toàn từ chối và độ thu hồi ở chế độ BM25 bảo thủ):** *Việc bổ sung các ràng buộc kiểm chứng liên quan câu trả lời (Answer-Relevance Gate) lên truy xuất từ vựng BM25 tác động như thế nào đến tỷ lệ trả lời lệch chủ đề trên câu hỏi ngoài phạm vi và độ thu hồi trên câu hỏi diễn đạt tự nhiên?*  **Giả thuyết H2:** Kết hợp độ phủ từ vựng trên đặc trưng tiền tính toán với các ràng buộc cấu trúc về mệnh đề nghi vấn, đối tượng áp dụng và cụm khái niệm giúp giảm đáng kể phản hồi sai chủ đề mà không làm suy giảm độ thu hồi trên các câu hỏi nằm trong phạm vi từ vựng của BM25, đồng thời bộc lộ rõ điểm nghẽn lệch từ vựng khẩu ngữ cần mô hình ngữ nghĩa ở giai đoạn sau.
+- **RQ3 (Chuẩn hóa thuật ngữ học vụ cho đường ống giọng nói tiếng Việt):** *Tầng hậu xử lý lỗi đồng âm đặc thù miền học vụ trên chuỗi phiên âm nhận dạng tiếng nói (STT) cải thiện mức độ nào đối với tỷ lệ lỗi từ (WER) và độ chính xác truy xuất đầu-cuối?*  **Giả thuyết H3:** Chuẩn hóa ranh giới từ Unicode cho các mã chứng chỉ và viết tắt học vụ giúp giảm đáng kể lỗi phiên âm thuật ngữ và cứu các lượt truy vấn bị rớt do sai chính tả âm vị, tuy nhiên vẫn chịu ảnh hưởng của từ đệm hội thoại và lỗi phương ngữ phổ thông.
+
+Để trả lời ba câu hỏi nghiên cứu trên, mục tiêu tổng quát của đề tài là thiết kế, xây dựng và đánh giá thực nghiệm một hệ thống trợ lý ảo hội thoại tiếng Việt hỗ trợ tra cứu quy chế đào tạo đại học theo hướng ưu tiên bằng chứng, hạn chế suy diễn ngoài nguồn và hỗ trợ tương tác thoại hai chiều. Năm mục tiêu cụ thể gồm:
+
+- **MT1 — Thiết kế lõi truy xuất bảo thủ và Kiến trúc Tri thức Hướng nhu cầu (Hai thư viện + Cầu nối):** Xây dựng **Thư viện 1 — Nhu cầu** (500 câu hỏi chuẩn tách bạch nguồn gốc `provenance`), **Thư viện 2 — Căn cứ** gồm Tầng B (kho FAQ tra cứu có kiểm chứng biên soạn từ nguồn chính thức công khai thật có nhãn tin cậy `A`/`B`/`C`, ngày kiểm chứng, ngày hết hiệu lực `valid_until` và hạn rà soát) và Tầng A (văn bản cắt theo Điều – Khoản gắn nhãn `[MOCK]` minh bạch khi dùng dữ liệu mô phỏng), nối qua **Bảng ánh xạ Cầu nối**, kết hợp BM25 kép + tùy chọn `Multilingual-E5-Small`, `ChunkFeatures` và cổng kiểm chứng liên quan câu trả lời (**Answer-Relevance Gate**).
 - **MT2 — Xử lý hội thoại nhiều lượt và suy luận ngưỡng số học tất định:** Phát triển cơ chế kế thừa ngữ cảnh có kiểm soát giữa các lượt hỏi, phân tích trọng tâm câu hỏi (`QuestionFocus`), tách câu hỏi gộp nhiều vế và kiểm tra bất đẳng thức số học (GPA, ĐRL, tín chỉ, tỷ lệ vắng học) trực tiếp từ điều khoản nguồn.
 - **MT3 — Tích hợp tương tác giọng nói tiếng Việt hai chiều (STT/TTS & Live Mode):** Kết hợp nhận dạng tiếng nói `vi-VN` trên trình duyệt kèm bộ chuẩn hóa lỗi đồng âm thuật ngữ học vụ, tổng hợp giọng đọc neural bằng Edge-TTS có lưu đệm tệp MP3 và chế độ hội thoại rảnh tay tích hợp bộ lọc chống dội âm (**Echo Guard**) cùng ngắt lời (**Barge-in**).
-- **MT4 — Xây dựng ứng dụng web hoàn chỉnh, quản trị tài liệu OCR và hàng chờ biên soạn:** Phát triển giao diện React 19 / TypeScript [30] kết nối máy chủ FastAPI [37], hiển thị huy hiệu mức tin cậy (`Tin cậy A/B/[MOCK]`), ngày kiểm chứng, hạn rà soát, bảng truy vết **RAG Trace**, trang quản trị `/documents` xem **Hàng chờ biên soạn** xếp theo tần suất hỏi thật kèm nạp PDF/DOCX/ảnh có **Tesseract OCR cục bộ** [40] và tự động ghi câu hỏi thiếu căn cứ (đã ẩn PII) vào hàng chờ runtime.
-- **MT5 — Đánh giá định lượng đa chiều (tách rõ độ phủ theo cấu tạo và khái quát hóa độc lập) cùng giao thức khảo sát người dùng:** Thực nghiệm trước/sau trên **314 câu hỏi chuẩn ĐHHP (`dhhp_real`, 832 bài hỏi 2019–2026)** kết hợp **105 câu kiểm tra khái quát hóa Paraphrase & Hold-out viết mới ngoài tập chuẩn**, tập con **217 câu (500 bài)** có nhãn vàng tới từng Khoản kèm đo tỷ lệ trích dẫn thừa, 4 nhóm hồi quy A–D (106 tình huống), 20 câu mở rộng kèm nạp PDF động, 20 cặp phát ngôn mô phỏng nhiễu STT, bộ kiểm thử tự động hai tầng Python – TypeScript và bộ biểu mẫu khảo sát người dùng (WER thực địa, MOS, SUS, TTFA).
+- **MT4 — Xây dựng ứng dụng web hoàn chỉnh, quản trị tài liệu OCR và hàng chờ biên soạn:** Phát triển giao diện React 19 / TypeScript [30] kết nối máy chủ FastAPI [37], hiển thị huy hiệu mức tin cậy (`Tin cậy A/B/[MOCK]`), ngày kiểm chứng, hạn hiệu lực, bảng truy vết **RAG Trace**, trang quản trị `/documents` xem **Hàng chờ biên soạn** xếp theo tần suất hỏi thật kèm nạp PDF/DOCX/ảnh có **Tesseract OCR cục bộ** [40] và tự động ghi câu hỏi thiếu căn cứ (đã ẩn PII) vào hàng chờ runtime.
+- **MT5 — Đánh giá định lượng đa chiều có khoảng tin cậy, phân định rõ phạm vi đo và giao thức khảo sát người dùng:** Thực nghiệm trước/sau trên **314 câu hỏi chuẩn ĐHHP (`dhhp_real`, 832 bài hỏi 2019–2026)** kết hợp **105 câu kiểm tra Paraphrase & Hold-out viết mới ngoài tập chuẩn** (kèm khoảng tin cậy Wilson 95%), tập con **217 câu (500 bài)** có nhãn vàng tới từng Khoản đo cả Precision/Recall/F1 và tỷ lệ trích dẫn thừa, 4 nhóm hồi quy A–D (106 tình huống), 20 câu mở rộng kèm nạp PDF động, 20 cặp phát ngôn mô phỏng nhiễu STT, bộ kiểm thử tự động hai tầng Python – TypeScript và bộ biểu mẫu khảo sát người dùng (WER thực địa, MOS, SUS, TTFA).
 
 
 ## 4. Cách tiếp cận và phương pháp nghiên cứu
@@ -266,10 +272,11 @@ Mục tiêu tổng quát của đề tài là thiết kế, xây dựng và đá
 - **Phương pháp thực nghiệm định lượng:** Sử dụng 6 kịch bản đánh giá tự động (`evaluate_demand_library.py`, `evaluate_generalization_holdout.py`, `run_exp.py`, `evaluate_fanpage_probe.py`, `evaluate_blind_and_voice.py`, `benchmark_searcher.py`) cùng snapshot đối chứng `baseline_6f91184_snapshot.json` lưu trong `data/results/` để đo tách biệt độ phủ theo cấu tạo và khả năng khái quát hóa trên câu chưa xem, độ chính xác & độ đặc hiệu trích dẫn cấp văn bản/điều/khoản, hiệu năng CPU và tác động của bộ chuẩn hóa phiên âm STT.
 
 
-## 5. Đối tượng, phạm vi nghiên cứu và minh bạch dữ liệu
+## 5. Đối tượng, phạm vi nghiên cứu, minh bạch và đạo đức dữ liệu
 
-- **Đối tượng nghiên cứu:** Các thuật toán tiền xử lý, phân rã câu hỏi gộp và truy xuất văn bản quy chế tiếng Việt; kiến trúc RAG bảo thủ có cổng kiểm chứng chống lệch chủ đề; kỹ thuật chuẩn hóa phiên âm STT học vụ và điều phối hội thoại thoại rảnh tay trên nền tảng web.
-- **Phạm vi cơ sở tri thức và khai báo bộ quy chế mô phỏng (`MOCK`):** Để đảm bảo tính tự chứa và tái lập kiểm thử mà không đính kèm văn bản nội bộ có dấu đỏ, cơ sở tri thức mặc định trong `core/corpus.py` gồm **7 văn bản quy chế mô phỏng chuẩn hóa (41 điều, 73 đoạn chỉ mục)**. Các văn bản này mô phỏng khung học chế tín chỉ đại học theo Thông tư 08/2021/TT-BGDĐT [2] và Thông tư 16/2015/TT-BGDĐT [1], kết hợp một số ngưỡng nghiệp vụ giả định phục vụ kiểm thử (như vắng quá 25% số tiết bị cấm thi, chuẩn đầu ra TOEIC 450 / IELTS 5.0 / MOS 700, gom tối thiểu 15 sinh viên mở lớp học kỳ phụ, GPA học vượt ≥ 2,50). Đây **không phải** văn bản pháp quy chính thức của Trường Đại học Hải Phòng; khi triển khai thực tế, cán bộ nhà trường nạp văn bản thật (PDF, DOCX, ảnh quét) qua cổng quản trị `/documents`.
+- **Đối tượng nghiên cứu:** Các thuật toán tiền xử lý, phân rã câu hỏi gộp và truy xuất văn bản quy chế tiếng Việt; cơ chế tra cứu FAQ có kiểm chứng kết hợp truy xuất từ vựng bảo thủ có cổng kiểm chứng chống lệch chủ đề; kỹ thuật chuẩn hóa phiên âm STT học vụ và điều phối hội thoại thoại rảnh tay trên nền tảng web.
+- **Phạm vi cơ sở tri thức, cấu hình đánh giá và khai báo bộ quy chế mô phỏng (`MOCK`):** Để đảm bảo tính tự chứa và tái lập kiểm thử mà không đính kèm văn bản nội bộ có dấu đỏ, cơ sở tri thức mặc định trong `core/corpus.py` gồm **7 văn bản quy chế mô phỏng chuẩn hóa (41 điều, 73 đoạn chỉ mục)**. Các văn bản này mô phỏng khung học chế tín chỉ đại học theo Thông tư 08/2021/TT-BGDĐT [2] và Thông tư 16/2015/TT-BGDĐT [1], kết hợp một số ngưỡng nghiệp vụ giả định phục vụ kiểm thử (như vắng quá 25% số tiết bị cấm thi, chuẩn đầu ra TOEIC 450 / IELTS 5.0 / MOS 700, gom tối thiểu 15 sinh viên mở lớp học kỳ phụ, GPA học vượt ≥ 2,50). Đây **không phải** văn bản pháp quy chính thức của Trường Đại học Hải Phòng; khi triển khai thực tế cần thay thế bằng văn bản thật qua `/documents`. Đồng thời, toàn bộ các phép đo định lượng ở Chương 4 chạy ở chế độ **tắt LLM và tắt mô hình nhúng E5 (`HV_LLM=local`, `HV_SEMANTIC=0`)**, đo trực tiếp năng lực truy xuất từ vựng BM25, trả lời trích xuất tất định và kho FAQ Tầng B.
+- **Đạo đức dữ liệu, điều khoản nền tảng và quyền riêng tư (`permalink` Facebook):** Trong quá trình thu thập 832 bài hỏi công khai (gồm 857 liên kết bài đăng `permalink` lưu trong `data/library_1_demand.json` cho mục đích kiểm toán truy vết nguồn gốc câu hỏi), nhóm chỉ tổng hợp nội dung câu hỏi học vụ đã được biên tập khái quát hóa, **không sao chép họ tên, tài khoản, mã sinh viên, CCCD, số điện thoại hay email** vào các trường dữ liệu và không dùng bình luận cộng đồng làm căn cứ trả lời. Tuy vậy, nhóm nhìn nhận thẳng hai rủi ro đạo đức – pháp lý cần kiểm soát: (i) liên kết `permalink` vẫn trỏ ngược về bài đăng công khai trên Facebook nên bên thứ ba có thể tra cứu tài khoản người đăng gốc nếu bài viết còn tồn tại; và (ii) việc thu thập dữ liệu công khai trên mạng xã hội chịu ràng buộc bởi Điều khoản dịch vụ (ToS) của nền tảng Facebook và chưa có phiếu đồng thuận cá nhân của từng tác giả bài đăng. Để giảm thiểu rủi ro, bộ dữ liệu được tách khỏi giấy phép mã nguồn MIT sang điều khoản chỉ phục vụ nghiên cứu học thuật nội bộ tại `DATA_LICENSE.md`, đồng thời lộ trình phát hành công khai hoặc triển khai cấp trường bắt buộc loại bỏ hoàn toàn trường `permalink` (hoặc thay bằng mã băm một chiều nội bộ) và chỉ lưu câu hỏi đã khái quát hóa.
 - **Phạm vi thời gian thực hiện:** Báo cáo tổng hợp toàn bộ kết quả nghiên cứu, phát triển phần mềm và thực nghiệm định lượng tính đến **tháng 12/2026** (phục vụ đợt nghiệm thu Học kỳ I năm học 2026–2027); giai đoạn khảo sát thực địa diện rộng trên 30–50 sinh viên được chuẩn bị sẵn bộ giao thức và biểu mẫu tại Mục 4.4 và Phụ lục C.
 
 
@@ -361,19 +368,19 @@ Nhằm hạn chế tối đa hiện tượng sinh câu trả lời suy diễn ng
 
 ## 1.5. Đối chiếu các hệ thống liên quan và định vị đề tài
 
-Bảng 1.2 đối chiếu các công trình nghiên cứu và hệ thống chatbot học vụ đã khảo sát với kiến trúc **HocVu AI** được xây dựng trong đề tài (dựa trên thông tin trong bài báo và giao diện công khai tại thời điểm khảo sát).
+Bảng 1.2 đối chiếu đặc điểm kiến trúc công bố của các công trình nghiên cứu và hệ thống chatbot học vụ đã khảo sát với kiến trúc **HocVu AI** (lưu ý: đây là đối chiếu định tính về tính năng kiến trúc dựa trên bài báo và giao diện công khai tại thời điểm khảo sát, không phải phép đo thực nghiệm đối chứng trên cùng một tập dữ liệu).
 
 
-**Bảng 1.2. Đối chiếu các công trình nghiên cứu và hệ thống trợ lý học vụ tiêu biểu với HocVu AI**
+**Bảng 1.2. Đối chiếu đặc điểm kiến trúc của các công trình nghiên cứu và hệ thống trợ lý học vụ tiêu biểu với HocVu AI**
 
-| Hệ thống / Công trình | Cơ chế Truy xuất & RAG | Giọng nói STT/TTS & Live | Lọc thời hiệu & Trích Điều–Khoản | Kiểm chứng từ chối & Truy vết |
+| Hệ thống / Công trình | Cơ chế Truy xuất & Phản hồi | Giọng nói STT/TTS & Live | Lọc thời hiệu & Trích Điều–Khoản | Kiểm chứng từ chối & Truy vết |
 | --- | --- | --- | --- | --- |
 | NEU AI [6], UEH [7], HUIT [9] | Chatbot web tư vấn tuyển sinh, học vụ | Giao diện khảo sát dùng văn bản; chưa thấy công bố Live Voice | Chưa thấy công bố lọc ngày hiệu lực động | Chưa thấy công bố ngưỡng từ chối và bảng truy vết |
 | URAG (HCMUT) [32] | Hybrid RAG tư vấn tuyển sinh | Trình bày ở chế độ văn bản | Theo bộ tài liệu tuyển sinh | Chưa thấy đề cập OCR quản trị cục bộ |
 | Unimib Assistant [16] | RAG đa tài liệu hỗ trợ sinh viên | Giao tiếp văn bản trong phạm vi bài báo | Trích nguồn ở mức tài liệu | Dựa vào LLM sinh câu trả lời chính |
 | Marcel [43], Tamascelli [42] | Tác tử hội thoại hỗ trợ sinh viên | Giao tiếp văn bản trong phạm vi bài báo | Trích nguồn tài liệu nội bộ | Chưa đề cập bộ kiểm tra bất đẳng thức số học riêng |
 | WavRAG [21], VoxRAG [35] | RAG tích hợp biểu diễn âm thanh | Xử lý truy vấn tiếng nói trực tiếp | Chưa thiết kế riêng cho quy chế thời hiệu | Cần hạ tầng GPU huấn luyện và suy luận |
-| **HocVu AI (Đề tài này)** | **RAG bảo thủ + Hai thư viện (Tầng B nguồn thật + Tầng A Điều–Khoản)** | **STT/TTS vi-VN, Live Mode, Echo Guard, Barge-in** | **Lọc thời hiệu động, hạn rà soát & gắn nhãn [MOCK]** | **Cổng Answer-Relevance, Hàng chờ biên soạn & Trace** |
+| **HocVu AI (Đề tài này)** | **Truy xuất BM25 + trích xuất tất định + FAQ Tầng B có kiểm chứng (LLM/E5 tùy chọn)** | **STT/TTS vi-VN, Live Mode, Echo Guard, Barge-in** | **Lọc thời hiệu động, `valid_until` & gắn nhãn [MOCK]** | **Cổng Answer-Relevance, Hàng chờ biên soạn & Trace** |
 
 
 ## 1.6. Tiểu kết chương 1
@@ -403,7 +410,7 @@ Bài toán đặt ra cho **HocVu AI** là xây dựng ánh xạ F(q_t, H_{t−1}
 
 ### 2.2.1. Khảo sát 5 đợt toàn lịch sử nhóm Facebook sinhvien.dhhp (2019–2026), phân tách provenance và đạo đức dữ liệu
 
-Một hạn chế thường gặp ở các hệ thống chatbot học vụ cấp đề tài sinh viên là chỉ thiết kế kho văn bản và bộ câu hỏi kiểm thử theo suy đoán chủ quan của nhóm phát triển. Khi đưa ra trước câu hỏi thực tế của người học, hệ thống dễ rơi vào hai thái cực: bỏ sót những thủ tục học vụ được hỏi thường xuyên hoặc khớp nhầm từ khóa chung để trả lời lệch sang điều khoản không liên quan. Để khắc phục triệt để, nhóm đã tiến hành khảo sát thực chứng toàn bộ lịch sử bài đăng công khai trên **nhóm Facebook “Trường Đại học Hải Phòng” (`sinhvien.dhhp`, khoảng 49.000 thành viên)** và đối chiếu nhóm *“Sinh viên Khoa Công nghệ thông tin (Đại học Hải Phòng)”* qua **5 đợt thu thập bao phủ trọn giai đoạn 18/02/2019 – 15/12/2026** (Bảng 2.1), thu được **832 bài hỏi thật của sinh viên ĐHHP** gộp thành **314 câu hỏi chuẩn hóa (`dhhp_real`)**.
+Một hạn chế thường gặp ở các hệ thống chatbot học vụ cấp đề tài sinh viên là chỉ thiết kế kho văn bản và bộ câu hỏi kiểm thử theo suy đoán chủ quan của nhóm phát triển. Khi đưa ra trước câu hỏi thực tế của người học, hệ thống dễ rơi vào hai thái cực: bỏ sót những thủ tục học vụ được hỏi thường xuyên hoặc khớp nhầm từ khóa chung để trả lời lệch sang điều khoản không liên quan. Để khắc phục tình trạng này, nhóm đã tiến hành khảo sát thực chứng toàn bộ lịch sử bài đăng công khai trên **nhóm Facebook “Trường Đại học Hải Phòng” (`sinhvien.dhhp`, khoảng 49.000 thành viên)** và đối chiếu nhóm *“Sinh viên Khoa Công nghệ thông tin (Đại học Hải Phòng)”* qua **5 đợt thu thập bao phủ trọn giai đoạn 18/02/2019 – 15/12/2026** (Bảng 2.1), thu được **832 bài hỏi thật của sinh viên ĐHHP** gộp thành **314 câu hỏi chuẩn hóa (`dhhp_real`)**.
 
 Để mở rộng bản đồ kiểm tra độ phủ khái niệm mà **không làm nhiễu thống kê nhu cầu thật của ĐHHP**, nhóm bổ sung **71 câu hỏi thật từ FAQ công khai của 12 trường đại học Việt Nam (`other_university_real`, tần suất ĐHHP = 0)** và **115 câu hỏi tổng hợp lấp khoảng trống chủ đề (`synthetic`, tần suất ĐHHP = 0)**, tạo thành **Thư viện 1 — Nhu cầu (`data/library_1_demand.json`, 500 câu hỏi chuẩn thuộc 12 chủ đề)**. Quá trình xử lý tuân thủ năm nguyên tắc đạo đức và quản trị dữ liệu: (i) chỉ thu thập bài hỏi học tập đăng công khai; (ii) **không dùng bình luận cộng đồng chưa kiểm chứng** làm nguồn trả lời trực tiếp; (iii) **tách bạch nhất quán trường `provenance`**, chỉ tính `frequency` trên bài hỏi thật ĐHHP; (iv) Thư viện 1 **chỉ chứa câu hỏi, không chứa câu trả lời (`contains_answers = false`)** để làm bản đồ nhu cầu chuẩn hóa; và (v) giữ nguyên liên kết cố định tới bài đăng công khai gốc (`permalink`) phục vụ đối chiếu và truy vết nguồn (liên kết này dẫn tới bài viết công khai gốc trên Facebook), nhưng **không trích xuất và không lưu các trường dữ liệu cá nhân** như họ tên, tên tài khoản, mã sinh viên, số CCCD, số điện thoại hay địa chỉ email trong tệp dữ liệu, đồng thời tách riêng quy chế sử dụng dữ liệu nghiên cứu phi thương mại tại `DATA_LICENSE.md` khỏi giấy phép mã nguồn MIT (`LICENSE`).
 
@@ -442,7 +449,7 @@ Từ kết quả khảo sát nhu cầu và phân tích ca sử dụng, nhóm đ�
 
 | Mã | Nhóm chức năng | Mô tả yêu cầu chi tiết |
 | --- | --- | --- |
-| FR01 | Luồng trả lời 2 tầng | Ưu tiên khớp Tầng B (câu trả lời biên soạn từ nguồn chính thức thật, tin cậy A/B còn hiệu lực `valid_until` và hạn rà soát `review_deadline`); không khớp mới tra Tầng A (Điều – Khoản quy chế, gắn nhãn `[MOCK]` nếu là văn bản mô phỏng). |
+| FR01 | Luồng trả lời 2 tầng | Ưu tiên tra cứu Tầng B (kho FAQ tra cứu có kiểm chứng biên soạn từ nguồn chính thức thật, tin cậy A/B còn hiệu lực `[valid_from, valid_until]` và hạn rà soát `review_deadline`); không khớp mới tra Tầng A (Điều – Khoản quy chế, gắn nhãn `[MOCK]` nếu là văn bản mô phỏng). |
 | FR02 | Hội thoại đa lượt | Kế thừa ngữ cảnh cho câu hỏi nối tiếp rút gọn; hỗ trợ câu hỏi so sánh phiên bản quy chế và câu hỏi tình huống điều kiện. |
 | FR03 | Suy luận số học | Trích xuất giá trị số từ câu hỏi (GPA, ĐRL, tín chỉ, tỷ lệ vắng học, học kỳ) và đối chiếu với ngưỡng trong điều khoản nguồn để kết luận đạt/chưa đạt. |
 | FR04 | Từ chối & Hàng chờ | Từ chối trung thực câu hỏi thiếu căn cứ, chặn nguồn mức C, tự động hạ nhãn mục quá `valid_until` hoặc `review_deadline` xuống `qua_han_ra_soat`, và ghi câu hỏi (đã lọc thông tin cá nhân) vào hàng chờ biên soạn. |
@@ -462,7 +469,7 @@ Từ kết quả khảo sát nhu cầu và phân tích ca sử dụng, nhóm đ�
 | --- | --- | --- |
 | NFR01 | Độ chính xác & bảo thủ | Đạt ≥ 95% đúng điều trên bộ kiểm thử chuẩn có căn cứ, ≥ 95% từ chối đúng câu đối kháng và hạn chế tối đa phản hồi lệch chủ đề trên tập câu hỏi ngoài phạm vi từ `sinhvien.dhhp`. |
 | NFR02 | Độ trễ xử lý lõi | Thời gian xử lý `HocVuEngine.ask()` trung vị < 150 ms trên CPU phổ thông (chế độ BM25, tắt LLM ngoài) để đáp ứng tương tác nhanh. |
-| NFR03 | Bảo mật & cô lập phiên | Không lộ đường dẫn tệp nội bộ ở API công khai; cô lập lịch sử theo băm SHA-256 của `X-HocVu-Owner`; kiểm tra `Origin` chống CSRF; giới hạn 120 yêu cầu/phút; trả HTTP 410 cho phiên đã xóa. |
+| NFR03 | Bảo mật, sẵn sàng & cô lập phiên | Giới hạn kích thước yêu cầu toàn cục (`256 KiB` cho JSON, trả HTTP `413`); tách khóa đọc/đổi chỉ mục (`_swap_lock`) khỏi khóa nạp/OCR (`_corpus_lock`) để không treo `/api/ask` và `/api/health`; cô lập lịch sử theo băm SHA-256 của `X-HocVu-Owner`; kiểm tra `Origin` chống CSRF; giới hạn 120 yêu cầu/phút (nhóm IPv6 theo `/64`); chặn ảnh OCR quá `25 MP` và trả HTTP 410 cho phiên đã xóa. |
 | NFR04 | Vận hành linh hoạt mạng | Hoạt động không cần khóa API trả phí: BM25 kép, bộ sinh trích xuất (hoặc Ollama cục bộ [33]) và `speechSynthesis` dự phòng chạy nội bộ; tự nâng cấp lên Edge-TTS/Web Speech khi có Internet. |
 | NFR05 | Ranh giới riêng tư dữ liệu | Tệp PDF/ảnh quy chế tải lên tại `/documents` được OCR bằng binary `tesseract` cục bộ [40], không gửi lên dịch vụ OCR đám mây; tách bạch rõ với luồng Web Speech STT / Edge-TTS vốn gửi âm thanh/văn bản trả lời tới dịch vụ Google/Microsoft khi người học bật thoại trực tuyến. |
 | NFR06 | Độ bền lưu trữ | SQLite vận hành ở chế độ WAL [41] hoặc kết nối PostgreSQL [34]; có khóa bất đồng bộ khi cập nhật chỉ mục và kiểm băm SHA-256 cho tệp đệm vector `.npz`. |
@@ -479,7 +486,7 @@ Từ kết quả khảo sát nhu cầu và phân tích ca sử dụng, nhóm đ�
 *Hình 2.2. Kiến trúc phân tầng 6 tầng của hệ thống HocVu AI*
 
 - **Tầng 1 — Giao diện người dùng & Giọng nói (React 19 / TypeScript / Vite [30]):** Cung cấp 5 tuyến màn hình (`/`, `/library`, `/insights`, `/documents`, `/settings`), máy trạng thái Live Voice Mode, hàm hậu xử lý `normalizeSpeechTranscript()` và bộ lọc chống dội âm `Echo Guard` (đi kèm giao diện tĩnh dự phòng `ui/` khi cần).
-- **Tầng 2 — Cổng API & Bảo mật đa lớp (FastAPI / Uvicorn ASGI [37]):** Cung cấp REST API phi trạng thái, áp dụng giới hạn tốc độ cửa sổ trượt (`SlidingWindowLimiter`), kiểm tra `Origin`/`Sec-Fetch-Site`, băm mã sở hữu phiên `X-HocVu-Owner` và đối chiếu khóa quản trị `X-HocVu-Token` theo thời gian hằng.
+- **Tầng 2 — Cổng API & Bảo mật đa lớp (FastAPI / Uvicorn ASGI [37]):** Cung cấp REST API phi trạng thái, áp dụng giới hạn kích thước thân yêu cầu toàn cục (`256 KiB` cho tuyến JSON, HTTP `413`), giới hạn tốc độ cửa sổ trượt (`SlidingWindowLimiter`, gom địa chỉ IPv6 ngoài loopback theo tiền tố `/64`), kiểm tra `Origin`/`Sec-Fetch-Site`, băm mã sở hữu phiên `X-HocVu-Owner` và đối chiếu khóa quản trị `X-HocVu-Token` theo thời gian hằng.
 - **Tầng 3 — Điều phối hội thoại & Hiểu câu hỏi (Core Orchestration):** Gồm `HocVuEngine`, bộ phân loại ý định (`classifier.py`), xử lý hội thoại đa lượt và tách câu hỏi gộp (`scenarios.py`), phân tích trọng tâm câu hỏi (`question_focus.py`) và tiền xử lý tiếng Việt (`nlp.py`).
 - **Tầng 4 — Truy xuất & Kiểm chứng căn cứ (HybridSearcher & Evidence Gate):** Thực thi chỉ mục BM25 kép kết hợp tùy chọn `Multilingual-E5-Small` [46], lọc hiệu lực ngày τ, tái xếp hạng `rerank_by_coverage` trên cấu trúc `ChunkFeatures` tiền tính toán và cổng kiểm chứng `has_specific_evidence` / `_off_topic_guard_violated`.
 - **Tầng 5 — Sinh phản hồi có căn cứ & Tổng hợp giọng nói (Two-Tier Generation & TTS):** Gồm hai chế độ: (i) *chế độ trích xuất tất định mặc định (`Generator` + `numeric_verdict`)* lắp ghép trực tiếp mệnh đề điều khoản đã vượt qua Tầng 4 kèm thẻ nguồn `AnswerCard` nên không tự sinh thêm thông tin ngoài đoạn được chọn (dù độ đúng đắn vẫn phụ thuộc vào độ chính xác truy xuất của Tầng 4); và (ii) *chế độ diễn đạt lại có kiểm soát (`GroundedLLM`)* hỗ trợ mô hình mở chạy cục bộ qua **Ollama** [33] (mặc định `qwen2.5:3b` [47] tại `127.0.0.1:11434`, có kiểm tra giao thức `HTTP(S)` chống SSRF, tắt tự động redirect và hậu kiểm `verify_grounded_rewrite` đối chiếu mọi con số, URL, chỉ số `[n]` với đoạn trích xuất) hoặc API `Gemini` (`gemini-2.5-flash`) / `OpenAI`, tự hoàn nguyên về bản trích xuất nếu lỗi kết nối hoặc vi phạm hậu kiểm. Khối `VoiceManager` (`core/voice.py`) gọi `edge-tts` [38] (giới hạn danh sách giọng đọc, tốc độ, timeout 15 giây) và lưu đệm tệp MP3 trên đĩa theo khóa **HMAC-SHA-256 rút gọn 32 ký tự hex** kèm cơ chế xoay vòng LRU (`≤ 256` tệp, `≤ 64 MB`).
@@ -488,7 +495,7 @@ Từ kết quả khảo sát nhu cầu và phân tích ca sử dụng, nhóm đ�
 
 ## 2.4. Thiết kế Kiến trúc Tri thức Hướng nhu cầu (Hai thư viện + Cầu nối) và mô hình dữ liệu
 
-Để giải quyết triệt để mâu thuẫn giữa nhu cầu hỏi thực tế của sinh viên và tình trạng văn bản quy chế chính thức khó thu thập tập trung, hệ thống tách bạch cơ sở tri thức thành **hai thư viện độc lập nối với nhau qua bảng ánh xạ Cầu nối**, đồng thời duy trì lược đồ lưu trữ phiên và hàng chờ runtime trên SQLite WAL (Hình 2.3):
+Để giảm thiểu mâu thuẫn giữa nhu cầu hỏi thực tế của sinh viên và tình trạng văn bản quy chế chính thức khó thu thập tập trung, hệ thống tách bạch cơ sở tri thức thành **hai thư viện độc lập nối với nhau qua bảng ánh xạ Cầu nối**, đồng thời duy trì lược đồ lưu trữ phiên và hàng chờ runtime trên SQLite WAL (Hình 2.3):
 
 
 ![Hình 2.3. Mô hình dữ liệu Kiến trúc Hai thư viện + Cầu nối và lưu trữ phiên hội thoại, hàng chờ runtime](report_figs/fig2_3_data_model.png)
@@ -497,7 +504,7 @@ Từ kết quả khảo sát nhu cầu và phân tích ca sử dụng, nhóm đ�
 - **Thư viện 1 — Thư viện Nhu cầu (`data/library_1_demand.json`):** Lưu trữ đúng **500 câu hỏi chuẩn** thuộc 12 chủ đề gồm `question_id`, `category`, `canonical_question`, `frequency`, `provenance` (`314 dhhp_real`, `71 other_university_real`, `115 synthetic`) và `source_links` dẫn tới bài gốc công khai để truy vết. Thư viện 1 không lưu câu trả lời (`contains_answers = false`) nhằm giữ vai trò bản đồ nhu cầu độc lập với kho câu trả lời.
 - **Thư viện 2 — Thư viện Căn cứ (`data/library_2_grounding.json`) gồm hai tầng minh bạch:**
   • *Tầng A (`tier_a_regulations` — Văn bản quy định cắt theo Điều/Khoản):* Mỗi đối tượng `Regulation` và đoạn `Chunk` (≤ 800 ký tự, gối 1 câu, mã băm BLAKE2b) ghi rõ ngày ban hành, thời hiệu `[valid_from, valid_until]` và cờ `is_mock`. Toàn bộ **7 văn bản mặc định trong `core/corpus.py` (41 điều, 73 đoạn)** đều được gắn nhãn tường minh `is_mock = true` (`[MOCK]`) ở cả tiêu đề, trường cơ quan ban hành (`issuer = '[MOCK] Bộ quy chế mô phỏng phục vụ kiểm thử...'`), API và giao diện (tham chiếu khung học chế tín chỉ từ Thông tư 08/2021/TT-BGDĐT [2] và Thông tư 16/2015/TT-BGDĐT [1] kèm các ngưỡng giả định phục vụ kiểm thử thuật toán, chờ thay bằng văn bản thật qua `/documents`).
-  • *Tầng B (`tier_b_compiled_answers` — Câu hỏi thực tế đã biên soạn đối chiếu từ nguồn chính thức công khai):* Lấy các câu hỏi tần suất cao nhất trong Thư viện 1 làm khung để biên soạn câu trả lời từ các thông báo, đề án tuyển sinh, hướng dẫn học vụ công khai của Trường Đại học Hải Phòng (`dhhp.edu.vn`, `tuyensinh.dhhp.edu.vn`, `sv.dhhp.edu.vn`, `exam.dhhp.edu.vn`) [10], [11], [12], [13], [14] và văn bản pháp quy hiện hành (Luật Nghĩa vụ quân sự 2015 [5], Nghị định 116/2020/NĐ-CP [4], Thông tư 08/2021/TT-BGDĐT [2], Thông tư 08/2022/TT-BGDĐT [3]). Mỗi mục bắt buộc khai báo danh sách đầy đủ mọi nguồn thành phần đã tổng hợp (`sources` và mảng `source_urls`, không chỉ gắn một liên kết đại diện), `verified_date`, ngày hết hiệu lực riêng theo từng thông báo `valid_until` bên cạnh hạn rà soát định kỳ `review_deadline` (ví dụ `Thông báo 3650/TB-ĐHHP` [11] có hạn nhận hồ sơ `15/09/2026` nên được gán `valid_until = '2026-09-15'` và tự động hạ xuống `qua_han_ra_soat` khi truy vấn tại ngày `16/12/2026`), cùng `confidence_tier` (`A`: văn bản pháp quy có Điều/Khoản; `B`: thông báo chính thức của trường — mở đầu bằng *“Theo [Thông báo/Văn bản X] ngày [Y]...”*; `C`: câu trả lời cộng đồng chưa kiểm chứng — động cơ chặn không trả lời thẳng). Câu chưa xác minh được nguồn văn bản gốc giữ trạng thái `chua_co_du_lieu` kèm `needed_document`, không tự suy diễn nội dung.
+  • *Tầng B (`tier_b_compiled_answers` — Kho FAQ tra cứu có kiểm chứng từ nguồn chính thức công khai):* Lấy các câu hỏi tần suất cao nhất trong Thư viện 1 làm khung để biên soạn câu trả lời chuẩn hóa từ các thông báo, đề án tuyển sinh, hướng dẫn học vụ công khai của Trường Đại học Hải Phòng (`dhhp.edu.vn`, `tuyensinh.dhhp.edu.vn`, `sv.dhhp.edu.vn`, `exam.dhhp.edu.vn`) [10], [11], [12], [13], [14] và văn bản pháp quy hiện hành (Luật Nghĩa vụ quân sự 2015 [5], Nghị định 116/2020/NĐ-CP [4], Thông tư 08/2021/TT-BGDĐT [2], Thông tư 08/2022/TT-BGDĐT [3]). Về mặt cơ chế, Tầng B hoạt động như một **bảng FAQ tra cứu có kiểm chứng**: ưu tiên khớp chính xác câu hỏi chuẩn, dự phòng khớp theo nhóm từ khóa neo viết tay khi người dùng diễn đạt lại, và trả về nội dung đã biên soạn sẵn kèm toàn bộ danh sách nguồn thành phần (`sources` và mảng `source_urls`), `verified_date`, khoảng hiệu lực riêng `[valid_from, valid_until]` bên cạnh hạn rà soát định kỳ `review_deadline` (ví dụ `Thông báo 3650/TB-ĐHHP` [11] có hạn nhận hồ sơ `15/09/2026` nên được gán `valid_until = '2026-09-15'` và tự động hạ xuống `qua_han_ra_soat` khi truy vấn tại ngày `16/12/2026`), cùng `confidence_tier` (`A`: văn bản pháp quy có Điều/Khoản; `B`: thông báo chính thức của trường — mở đầu bằng *“Theo [Thông báo/Văn bản X] ngày [Y]...”*; `C`: câu trả lời cộng đồng chưa kiểm chứng — động cơ chặn không trả lời thẳng). Cần lưu ý 2 mục kiểm thử rào chắn (`TB-HPU-021-EXPIRED` hết hạn năm 2025 và `TB-HPU-022-TIERC` mức C) được gắn nhãn kiểm định trong tệp dữ liệu và mục `TB-HPU-012` có thời hạn `25/12/2026` cần cập nhật theo chu kỳ học kỳ mới. Câu chưa xác minh được nguồn văn bản gốc giữ trạng thái `chua_co_du_lieu` kèm `needed_document`, không tự suy diễn nội dung.
 - **Cầu nối (`data/library_bridge_mapping.json`) & Hàng chờ biên soạn (`data/authoring_queue_seed.json` + bảng `runtime_authoring_queue`):** Ánh xạ từng câu trong 500 câu của Thư viện 1 tới mã mục Tầng B hoặc Điều – Khoản Tầng A tương ứng, đo độ phủ tách riêng theo từng nhãn `provenance`, đồng thời xuất danh sách khoảng trống xếp ưu tiên theo `frequency` giảm dần (tách rõ câu trắng dữ liệu, câu hết hạn `valid_until` và câu đang dùng tạm `[MOCK]`). Ở phía SQLite (`core/session.py`), bên cạnh `session_owners` (băm SHA-256 của `X-HocVu-Owner`), `turns` và `closed_sessions` (HTTP `410 Gone`), bảng `runtime_authoring_queue` tự động cộng dồn tần suất các câu hỏi thực tế bị từ chối hoặc quá hạn hiệu lực sau khi đã lọc thông tin định danh trong nội dung câu hỏi qua hàm `redact_student_pii()`.
 
 
@@ -511,7 +518,7 @@ Trong mô-đun `core/nlp.py`, văn bản tiếng Việt đi qua chuỗi chuẩn 
 
 ### 2.5.2. Tối ưu truy xuất bằng cấu trúc đặc trưng tiền tính toán ChunkFeatures
 
-Khi tái xếp hạng độ phủ và kiểm chứng bằng chứng mà không lưu đệm đặc trưng, bộ tìm kiếm phải lặp lại việc chuẩn hóa văn bản, tách từ có dấu/không dấu, dựng cặp từ liền kề (*bigram*) và phân tích tiêu đề Điều trên mọi đoạn ứng viên ở từng lượt hỏi, tiêu tốn trung vị **496,09 ms CPU/câu** (đo trên kho 73 đoạn bằng `scripts/benchmark_searcher.py --compare-uncached`). Để khắc phục, mô-đun `core/retrieval_features.py` định nghĩa cấu trúc bất biến `@dataclass(frozen=True, slots=True) ChunkFeatures` được tính một lần và gắn trực tiếp lên từng đoạn trong bộ nhớ (thời gian CPU khởi tạo toàn bộ chỉ mục và đặc trưng cho 73 đoạn là **281,25 ms**), lưu sẵn tập từ bằng chứng (`evidence_words`), tập cặp từ liền kề (`evidence_pairs`), cặp bí danh viết tắt (`alias_pairs`), đặc trưng tiêu đề và mệnh đề điều kiện. Nhờ vậy, ở giai đoạn truy vấn trực tuyến, thời gian CPU truy xuất và kiểm chứng trung vị giảm xuống còn **21,88 ms/câu** (giảm **95,6%**).
+Khi tái xếp hạng độ phủ và kiểm chứng bằng chứng mà không lưu đệm đặc trưng, bộ tìm kiếm phải lặp lại việc chuẩn hóa văn bản, tách từ có dấu/không dấu, dựng cặp từ liền kề (*bigram*) và phân tích tiêu đề Điều trên mọi đoạn ứng viên ở từng lượt hỏi, tiêu tốn trung vị **~496 ms CPU/câu** (đo bằng `time.process_time()` trên kho 73 đoạn qua `scripts/benchmark_searcher.py --compare-uncached`; lưu ý đồng hồ CPU trên Windows có bước nhảy 15,6 ms nên báo cáo làm tròn tới mức mili-giây nguyên). Để khắc phục, mô-đun `core/retrieval_features.py` định nghĩa cấu trúc bất biến `@dataclass(frozen=True, slots=True) ChunkFeatures` được tính một lần và gắn trực tiếp lên từng đoạn trong bộ nhớ (thời gian CPU khởi tạo toàn bộ chỉ mục và đặc trưng cho 73 đoạn là **~281 ms**), lưu sẵn tập từ bằng chứng (`evidence_words`), tập cặp từ liền kề (`evidence_pairs`), cặp bí danh viết tắt (`alias_pairs`), đặc trưng tiêu đề và mệnh đề điều kiện. Nhờ vậy, ở giai đoạn truy vấn trực tuyến, thời gian CPU truy xuất và kiểm chứng trung vị giảm xuống còn **~22 ms/câu** (giảm khoảng **96%**).
 
 
 ### 2.5.3. Tái xếp hạng theo độ phủ, QuestionFocus và cổng kiểm chứng bằng chứng
@@ -523,7 +530,7 @@ Sau khi `HybridSearcher` thu được danh sách top-20 đoạn ứng viên hợ
 
 Trong đó `Cov(c, Q)` là tỷ lệ từ khóa nội dung của truy vấn Q được đoạn c hỗ trợ trực tiếp (tính trên `ChunkFeatures`), `HeadMatch(c, Q)` thưởng điểm khi truy vấn khớp tiêu đề Điều/Văn bản, `FocusBonus(c, Q)` thưởng cho đoạn chứa dạng thông tin khớp mục tiêu câu hỏi, và `P_mismatch(c, Q)` phạt điểm khi câu hỏi chỉ định một đối tượng áp dụng cụ thể không xuất hiện trong đoạn ứng viên (ví dụ hỏi *“hệ kỹ sư”* nhưng đoạn chỉ quy định cho *“hệ cử nhân”*).
 
-Mô-đun `QuestionFocus` (`core/question_focus.py`) phân loại trọng tâm câu hỏi theo 6 nhóm tại Bảng 2.4. Tiếp đó, để khắc phục triệt để hạn chế của cổng confidence cũ vốn chỉ kiểm tra khớp từ khóa mà không kiểm tra đoạn văn có thực sự trả lời câu hỏi hay không, nhóm nâng cấp cổng kiểm chứng thành **Cổng kiểm chứng liên quan câu trả lời (`Answer-Relevance Gate`: `has_joint_grounded_hit` + `has_specific_evidence` + `_off_topic_guard_violated`)** trên **cùng một đoạn ứng viên** (`lexical_coverage_floor = 0,50`) với 7 lớp ràng buộc cấu trúc tổng quát: (i) **kiểm tra mệnh đề nghi vấn sau liên từ tương phản `nhưng ... thì`** (ví dụ *“Đã đăng ký KTX rồi nhưng muốn hủy thì làm thế nào?”* bắt buộc đoạn văn phải hỗ trợ hành động được hỏi là *hủy đăng ký*, không để tiền đề *đăng ký KTX* khớp nhầm sang điều khoản ưu tiên ĐRL); (ii) **kiểm tra đối tượng áp dụng đặc thù** (*sư phạm, liên thông, vừa làm vừa học, văn bằng 2* — ngăn lấy chính sách giảm học phí *hộ nghèo* trả lời cho *sinh viên sư phạm*); (iii) **kiểm tra chiều thông tin tài chính** (câu hỏi về *học phí, lệ phí, phụ thu, hoàn tiền* không được trả lời bằng điều khoản phi tài chính); (iv) **kiểm tra đơn vị đếm của đại lượng nghi vấn** (*bao nhiêu người/sinh viên, bao nhiêu nguyện vọng, nợ bao nhiêu tín chỉ*); (v) **bảo toàn cụm khái niệm ghép liền kề** (*điểm chuẩn, xét tuyển, lịch thi, mở lớp, hủy đăng, hoàn lại, phụ thu, chuyên ngành*); (vi) **đối chiếu mã chứng chỉ/chương trình viết hoa** (`ICDL`, `APTIS`, `HSK`, `B2`, `C1`, `GDTX`, `CLC`, `HSA`, `TSA`); và (vii) từ chối câu hỏi xin lời khuyên cảm tính (*“Nên học ngành nào?”*) hoặc kiểm tra mệnh đề mục đích (*“chỉ để ngủ trưa”*).
+Mô-đun `QuestionFocus` (`core/question_focus.py`) phân loại trọng tâm câu hỏi theo 6 nhóm tại Bảng 2.4. Tiếp đó, để khắc phục cơ bản hạn chế của cổng confidence cũ vốn chỉ kiểm tra khớp từ khóa mà không kiểm tra đoạn văn có thực sự trả lời câu hỏi hay không, nhóm nâng cấp cổng kiểm chứng thành **Cổng kiểm chứng liên quan câu trả lời (`Answer-Relevance Gate`: `has_joint_grounded_hit` + `has_specific_evidence` + `_off_topic_guard_violated`)** trên **cùng một đoạn ứng viên** (`lexical_coverage_floor = 0,50`) với 7 lớp ràng buộc cấu trúc tổng quát: (i) **kiểm tra mệnh đề nghi vấn sau liên từ tương phản `nhưng ... thì`** (ví dụ *“Đã đăng ký KTX rồi nhưng muốn hủy thì làm thế nào?”* bắt buộc đoạn văn phải hỗ trợ hành động được hỏi là *hủy đăng ký*, không để tiền đề *đăng ký KTX* khớp nhầm sang điều khoản ưu tiên ĐRL); (ii) **kiểm tra đối tượng áp dụng đặc thù** (*sư phạm, liên thông, vừa làm vừa học, văn bằng 2* — ngăn lấy chính sách giảm học phí *hộ nghèo* trả lời cho *sinh viên sư phạm*); (iii) **kiểm tra chiều thông tin tài chính** (câu hỏi về *học phí, lệ phí, phụ thu, hoàn tiền* không được trả lời bằng điều khoản phi tài chính); (iv) **kiểm tra đơn vị đếm của đại lượng nghi vấn** (*bao nhiêu người/sinh viên, bao nhiêu nguyện vọng, nợ bao nhiêu tín chỉ*); (v) **bảo toàn cụm khái niệm ghép liền kề** (*điểm chuẩn, xét tuyển, lịch thi, mở lớp, hủy đăng, hoàn lại, phụ thu, chuyên ngành*); (vi) **đối chiếu mã chứng chỉ/chương trình viết hoa** (`ICDL`, `APTIS`, `HSK`, `B2`, `C1`, `GDTX`, `CLC`, `HSA`, `TSA`); và (vii) từ chối câu hỏi xin lời khuyên cảm tính (*“Nên học ngành nào?”*) hoặc kiểm tra mệnh đề mục đích (*“chỉ để ngủ trưa”*).
 
 
 **Bảng 2.4. Phân lớp nhóm trọng tâm câu hỏi (QuestionFocus) và yêu cầu bằng chứng tương ứng**
@@ -583,7 +590,7 @@ Chương 2 đã trình bày thiết kế kỹ thuật của hệ thống HocVu A
 
 ## 3.1. Môi trường phát triển và ngăn xếp công nghệ
 
-Hệ thống **HocVu AI** được triển khai theo mô hình ứng dụng web tách biệt giữa máy chủ xử lý tri thức/API viết bằng Python (yêu cầu **Python ≥ 3.12** theo `pyproject.toml` và `Dockerfile`; môi trường thực nghiệm phát triển chạy trên `Python 3.14.8`) và giao diện ứng dụng đơn trang (SPA) viết bằng React 19 / TypeScript [30] (yêu cầu **Node.js ≥ 20** khi biên dịch lại mã giao diện; môi trường phát triển dùng `Node.js v26.13.1`). Khi đóng gói bàn giao, thư mục giao diện đã biên dịch sẵn (`artifacts/hocvu/dist/public`) được kèm trực tiếp trong kho mã nguồn và phục vụ từ tiến trình FastAPI/Uvicorn [37] (nếu thư mục này vắng mặt, máy chủ tự động chuyển về giao diện HTML/JavaScript tĩnh dự phòng tại `ui/`).
+Hệ thống **HocVu AI** được triển khai theo mô hình ứng dụng web tách biệt giữa máy chủ xử lý tri thức/API viết bằng Python (yêu cầu **Python ≥ 3.12** theo `pyproject.toml` và `Dockerfile`; khuyến nghị **Python 3.12** khi triển khai Docker hoặc dùng gói tùy chọn Replit App Storage `replit-object-storage` chỉ hỗ trợ `< 3.13`, còn chế độ cục bộ SQLite/PostgreSQL đã được kiểm định đầy đủ trên `Python 3.14.8` với cơ chế nạp trễ driver `psycopg`) và giao diện ứng dụng đơn trang (SPA) viết bằng React 19 / TypeScript [30] (yêu cầu **Node.js ≥ 20** khi biên dịch lại mã giao diện; môi trường phát triển dùng `Node.js v26.13.1`). Khi đóng gói bàn giao, thư mục giao diện đã biên dịch sẵn (`artifacts/hocvu/dist/public`) được kèm trực tiếp trong kho mã nguồn và phục vụ từ tiến trình FastAPI/Uvicorn [37] (giao diện tĩnh cũ tại `ui/` chỉ giữ ở trạng thái đóng băng dự phòng khẩn cấp khi thiếu bản biên dịch React, không hỗ trợ đầy đủ huy hiệu tin cậy `[MOCK]`/`valid_until` của giao diện chính).
 
 Về cấu hình chế độ truy xuất khi khởi chạy: trong lớp cấu hình `AppConfig` (`core/settings.py`) và tệp mẫu `.env.example`, cờ `semantic_enabled` mặc định là `True` để ưu tiên truy xuất lai khi có mô hình nhúng; tập lệnh `run.bat` trên Windows tự kiểm tra thư mục `data/models` để bật `HV_SEMANTIC=1` nếu đã có cache mô hình `Multilingual-E5-Small` (~470 MB) hoặc đặt `HV_SEMANTIC=0` (BM25 kép thuần túy) nhằm khởi chạy ngay không chờ tải mạng; trong khi `run.sh` trên Linux/macOS đặt mặc định `HV_SEMANTIC=${HV_SEMANTIC:-0}` cho môi trường máy chủ gọn nhẹ và cho phép ghi đè qua biến môi trường. Bảng 3.1 tổng hợp ngăn xếp công nghệ thực tế của hệ thống.
 
@@ -592,35 +599,35 @@ Về cấu hình chế độ truy xuất khi khởi chạy: trong lớp cấu h�
 
 | Tầng hệ thống | Công nghệ / Thư viện sử dụng thật | Vai trò kỹ thuật và điều kiện vận hành |
 | --- | --- | --- |
-| Lõi NLP & RAG | Python ≥ 3.12 (đo trên 3.14.8), NumPy, BM25 kép tự cài đặt, tùy chọn `intfloat/multilingual-e5-small` [46] | Tiền xử lý tiếng Việt, tách đoạn Điều – Khoản, `ChunkFeatures`, kiểm chứng căn cứ và suy luận số học `numeric_verdict`. |
-| Diễn đạt LLM (tùy chọn) | Ollama cục bộ (`qwen2.5:3b` [33], [47]), hoặc API Gemini (`gemini-2.5-flash`) / OpenAI | Tầng 2 diễn đạt lại từ đoạn bằng chứng đã duyệt (mặc định tắt: `HV_LLM=local`); tắt redirect, chống SSRF và hậu kiểm `verify_grounded_rewrite`. |
-| Trích xuất tài liệu & OCR | PyMuPDF (`pymupdf`/`fitz`) [17], `pypdf`, thư viện chuẩn `zipfile` + `xml.etree.ElementTree`, `pytesseract` + binary hệ thống `tesseract` (`vie+eng`) [40] | Đọc PDF văn bản, giải nén kiểm soát hạn mức byte XML `word/document.xml` của tệp `.docx` (không dùng `python-docx`); OCR có trần trang & timeout. |
-| Máy chủ API & Bảo mật | FastAPI [37], Uvicorn (ASGI), Pydantic v2 | REST API bất đồng bộ, tiêu đề bảo mật (`CSP`, `X-Frame-Options`, `nosniff`), chống brute-force quản trị, giới hạn tần suất và cô lập phiên `X-HocVu-Owner`. |
-| Lưu trữ dữ liệu | SQLite 3 (chế độ WAL [41]), PostgreSQL (`psycopg` [34], có pool kết nối), tệp `.npz` | Lưu lịch sử phiên, `runtime_authoring_queue`, `closed_sessions`, chỉ mục JSON và bộ nhớ đệm vector kiểm băm SHA-256. |
+| Lõi NLP & RAG | Python ≥ 3.12 (khuyến nghị 3.12 cho Docker; cục bộ kiểm định trên 3.14.8), NumPy, BM25 kép tự cài đặt, tùy chọn `intfloat/multilingual-e5-small` [46] | Tiền xử lý tiếng Việt, tách đoạn Điều – Khoản, `ChunkFeatures`, kiểm chứng căn cứ, tách khóa `_swap_lock`/`_corpus_lock` và suy luận số học `numeric_verdict`. |
+| Diễn đạt LLM (tùy chọn) | Ollama cục bộ (`qwen2.5:3b` [33], [47]), hoặc API Gemini (`gemini-2.5-flash`) / OpenAI | Tầng 2 diễn đạt lại từ đoạn bằng chứng đã duyệt (mặc định tắt: `HV_LLM=local`, không đo trong thực nghiệm Chương 4); tắt redirect, chống SSRF và hậu kiểm `verify_grounded_rewrite`. |
+| Trích xuất tài liệu & OCR | PyMuPDF (`pymupdf`/`fitz`) [17], `pypdf`, thư viện chuẩn `zipfile` + `xml.etree.ElementTree`, `pytesseract` + binary hệ thống `tesseract` (`vie+eng`) [40] | Đọc PDF văn bản, giải nén kiểm soát hạn mức byte XML `word/document.xml` của tệp `.docx`; OCR cục bộ có giới hạn trần trang, kích thước ảnh `≤ 25 MP` (`≤ 4096 px`) chống bom giải nén và timeout. |
+| Máy chủ API & Bảo mật | FastAPI [37], Uvicorn (ASGI), Pydantic v2 | REST API bất đồng bộ, giới hạn kích thước yêu cầu JSON toàn cục `256 KiB` (HTTP `413`), tiêu đề bảo mật (`CSP`, `X-Frame-Options`, `nosniff`), chống brute-force, giới hạn tần suất (gom IPv6 `/64`) và cô lập phiên `X-HocVu-Owner`. |
+| Lưu trữ dữ liệu | SQLite 3 (chế độ WAL [41]), PostgreSQL (`psycopg` [34], nạp trễ khi dùng PG), tệp `.npz` | Lưu lịch sử phiên, `runtime_authoring_queue`, `closed_sessions`, chỉ mục JSON và bộ nhớ đệm vector kiểm băm SHA-256. |
 | Giọng nói STT & TTS | W3C Web Speech API (Draft) [45], `edge-tts` [38] (Hoài My / Nam Minh), Web Audio API | Nhận dạng `vi-VN` trực tuyến trên Chromium, tổng hợp giọng đọc neural MP3 có lưu đệm LRU khóa HMAC-SHA-256 32 ký tự và dự phòng `speechSynthesis`. |
-| Giao diện người dùng | React 19 [30], TypeScript 5, Vite 8 (`React.lazy` code-splitting), Tailwind CSS, Recharts, Wouter | Xây dựng 5 tuyến giao diện SPA tải lười theo trang, thanh/cửa sổ thoại Live đơn luồng micro, bảng RAG Trace; kèm UI tĩnh dự phòng `ui/`. |
-| Kiểm thử tự động | Python `unittest`, Vitest, Testing Library, Playwright [31], GitHub Actions CI, Node.js ≥ 20 | Thực thi 589 bài kiểm thử Python (56 mô-đun), 88 bài kiểm thử Vitest (10 tệp), 10 kịch bản Node CJS cho UI dự phòng và kịch bản Playwright. |
+| Giao diện người dùng | React 19 [30], TypeScript 5, Vite 8 (`React.lazy` code-splitting), Tailwind CSS, Recharts, Wouter | Xây dựng 5 tuyến giao diện SPA tải lười theo trang, thanh/cửa sổ thoại Live đơn luồng micro, bảng RAG Trace; UI tĩnh `ui/` ở chế độ dự phòng đóng băng. |
+| Kiểm thử tự động | Python `unittest`, Vitest, Testing Library, Playwright [31], GitHub Actions CI, Node.js ≥ 20 | Thực thi 591 bài kiểm thử Python (56 mô-đun), 88 bài kiểm thử Vitest (10 tệp), 10 kịch bản Node CJS cho UI dự phòng và kịch bản Playwright. |
 
 
 ## 3.2. Tổ chức mã nguồn đầy đủ của gói bàn giao và phân tách giấy phép
 
-Trong đợt hoàn thiện gói nghiệm thu `02_Ma_nguon`, nhóm đã loại bỏ các thư mục khung mẫu không sử dụng từ giai đoạn khởi tạo nguyên mẫu, tách bạch rõ giấy phép mã nguồn phần mềm theo chuẩn MIT (`LICENSE`) với điều khoản sử dụng dữ liệu nghiên cứu học thuật phi thương mại và thông báo công khai của cơ sở đào tạo (`DATA_LICENSE.md`), đồng thời giữ lại một cây mã nguồn thống nhất và tinh gọn 46 thành phần giao diện mẫu không sử dụng. Để đảm bảo tính minh bạch khi kiểm tra độc lập, Bảng 3.2 thống kê **toàn bộ 254 tệp được theo dõi và bàn giao** trong `02_Ma_nguon` (bao gồm cả tệp cấu hình, giao diện dự phòng `ui/`, 2 tệp di trú SQL và gói biên dịch tĩnh `dist/public`), với tổng cộng **92.380 dòng văn bản mã nguồn, dữ liệu hai thư viện và cấu hình**.
+Trong đợt hoàn thiện gói nghiệm thu `02_Ma_nguon`, nhóm đã loại bỏ các thư mục khung mẫu không sử dụng từ giai đoạn khởi tạo nguyên mẫu, tách bạch rõ giấy phép mã nguồn phần mềm theo chuẩn MIT (`LICENSE`) với điều khoản sử dụng dữ liệu nghiên cứu học thuật phi thương mại và thông báo công khai của cơ sở đào tạo (`DATA_LICENSE.md`), đồng thời giữ lại một cây mã nguồn thống nhất và tinh gọn 46 thành phần giao diện mẫu không sử dụng. Để đảm bảo tính minh bạch khi kiểm tra độc lập, Bảng 3.2 thống kê **toàn bộ 254 tệp được theo dõi và bàn giao** trong `02_Ma_nguon` (bao gồm cả tệp cấu hình, giao diện dự phòng `ui/`, 2 tệp di trú SQL và gói biên dịch tĩnh `dist/public`), với tổng cộng **92.667 dòng văn bản mã nguồn, dữ liệu hai thư viện và cấu hình**.
 
 
 **Bảng 3.2. Thống kê đầy đủ 254 tệp trong gói mã nguồn bàn giao 02_Ma_nguon theo từng phân hệ**
 
 | Thư mục / Phân hệ | Ngôn ngữ / Định dạng | Số tệp | Số dòng | Vai trò trong gói bàn giao |
 | --- | --- | --- | --- | --- |
-| `core/` | Python | 34 | 9.199 | Lõi RAG 2 tầng (`knowledge_library.py` fail-closed `valid_until` & `source_urls` + 7 văn bản `[MOCK]`), NLP tiếng Việt, Cổng `Answer-Relevance`, hậu kiểm `GroundedLLM`, SQLite/PG & TTS. |
-| `server/` & thư mục gốc | Python / Shell / Config | 25 | 5.780 | `server/app.py` (CSP & Security Headers), `security.py`, `manage.py`, `run_exp.py`, `run.bat`, `run.sh`, `Dockerfile` (non-root), `LICENSE` (MIT), `DATA_LICENSE.md`, `README.md`, tệp khóa phụ thuộc. |
-| `data/` & `scripts/` | JSON / Python | 21 | 52.666 | Thư viện 1 (`library_1_demand.json`, 500 câu), Thư viện 2 (`library_2_grounding.json`), Cầu nối, Hàng chờ seed, `fanpage_sinhvien_dhhp.json`, chỉ mục, 7 tệp JSON kết quả/snapshot và 7 kịch bản trong `scripts/`. |
+| `core/` | Python | 34 | 9.237 | Lõi truy xuất BM25 + FAQ Tầng B (`knowledge_library.py` kiểm tra `[valid_from, valid_until]`), 7 văn bản `[MOCK]`, NLP tiếng Việt, Cổng `Answer-Relevance`, tách khóa `_swap_lock`/`_corpus_lock`, OCR ≤ 25 MP, hậu kiểm `GroundedLLM`, SQLite/PG & TTS. |
+| `server/` & thư mục gốc | Python / Shell / Config | 25 | 5.793 | `server/app.py` (giới hạn thân `256 KiB` HTTP `413`, CSP & Security Headers), `security.py` (IPv6 `/64`), `manage.py`, `run_exp.py`, `run.bat`, `run.sh`, `Dockerfile` (non-root), `LICENSE` (MIT), `DATA_LICENSE.md`, `README.md`, tệp khóa phụ thuộc. |
+| `data/` & `scripts/` | JSON / Python | 21 | 52.835 | Thư viện 1 (`library_1_demand.json`, 500 câu), Thư viện 2 (`library_2_grounding.json`), Cầu nối, Hàng chờ seed, `fanpage_sinhvien_dhhp.json`, chỉ mục, 7 tệp JSON kết quả/snapshot (kèm Wilson 95% CI & F1) và 7 kịch bản trong `scripts/`. |
 | `artifacts/hocvu/` (mã gốc UI) | TS / TSX / CSS / JSON | 60 | 7.181 | 46 tệp mã nguồn React 19 trong `src/` & `public/theme-init.js` (5 trang `React.lazy`, huy hiệu `Tin cậy A/B/[MOCK]`, kiểm định `safeHttpUrl`, Hàng chờ biên soạn `/documents`, `useVoice`, `format.ts`) và 14 tệp cấu hình. |
 | `artifacts/hocvu/dist/public/` | HTML / JS / CSS / PNG | 19 | 174* | Gói giao diện SPA đã biên dịch tĩnh và tách chunk theo tuyến (`React.lazy`) để chạy ngay qua FastAPI trên máy không cài Node.js (*dòng văn bản không tính tệp ảnh nhị phân). |
-| `ui/`, `migrations/` & `docs/` | HTML / JS / SQL / MD | 12 | 2.626 | Giao diện HTML/JS dự phòng (`ui/`, 8 tệp), lược đồ PostgreSQL (`001_persistent_storage.sql`, `002_authoring_queue.sql`), báo cáo `docs/demand_coverage_report.md` và `docs/persistent-storage.md`. |
-| `tests/` (Python `unittest`) | Python | 59 | 11.018 | Gồm **56 mô-đun `test_*.py`** và **3 tệp phụ trợ** (`589` bài kiểm thử bao phủ Hai thư viện + Cầu nối, fail-closed `ref_date`, hậu kiểm LLM, CSP/anti-bruteforce, Zip-Bomb, SSRF, OCR, WAL/PG, TTS). |
+| `ui/`, `migrations/` & `docs/` | HTML / JS / SQL / MD | 12 | 2.624 | Giao diện HTML/JS dự phòng đóng băng (`ui/`, 8 tệp — đã bỏ lưu token vào `sessionStorage`), lược đồ PostgreSQL (`001_persistent_storage.sql`, `002_authoring_queue.sql`), `docs/demand_coverage_report.md` và `docs/persistent-storage.md`. |
+| `tests/` (Python `unittest`) | Python | 59 | 11.087 | Gồm **56 mô-đun `test_*.py`** và **3 tệp phụ trợ** (`591` bài kiểm thử bao phủ Hai thư viện + Cầu nối, fail-closed `ref_date`, HTTP `413`, tách khóa, IPv6 `/64`, ảnh OCR `25 MP`, hậu kiểm LLM, CSP, Zip-Bomb, SSRF, WAL/PG, TTS). |
 | `tests/` (Node CJS) | JavaScript | 10 | 1.883 | 9 kịch bản kiểm thử giao diện tĩnh dự phòng `ui/` (`105` bài đạt) và 1 bộ khung giả lập DOM (`tests/helpers/ui-harness.cjs`). |
 | `artifacts/hocvu/tests/` | TypeScript / TSX | 14 | 1.853 | Gồm **10 tệp `.test.ts/.tsx`** (`88` bài kiểm thử Vitest cho huy hiệu tin cậy, `safeHttpUrl`, hàng chờ biên soạn, chuẩn hóa STT, Echo Guard, upload quản trị), 2 tệp setup/harness và 2 kịch bản Playwright. |
-| **Tổng toàn bộ gói `02_Ma_nguon`** | **Đa ngôn ngữ** | **254** | **92.380** | **Khớp 100% danh sách tệp bàn giao: đủ mã gốc, Hai thư viện + Cầu nối, chỉ mục, 7 tệp JSON thực nghiệm/snapshot và gói giao diện biên dịch sẵn** |
+| **Tổng toàn bộ gói `02_Ma_nguon`** | **Đa ngôn ngữ** | **254** | **92.667** | **Khớp 100% danh sách tệp bàn giao: đủ mã gốc, Hai thư viện + Cầu nối, chỉ mục, 7 tệp JSON thực nghiệm/snapshot và gói giao diện biên dịch sẵn** |
 
 
 ## 3.3. Cài đặt phân hệ Backend (Lõi RAG, API và Quản trị tài liệu)
@@ -631,7 +638,7 @@ Trong đợt hoàn thiện gói nghiệm thu `02_Ma_nguon`, nhóm đã loại b�
 Phương thức `HocVuEngine.ask()` trong `core/engine.py` kết hợp `KnowledgeLibrary` (`core/knowledge_library.py`) thực thi luồng xử lý 2 tầng tri thức gồm 8 bước tuần tự và ghi nhận đầy đủ dữ liệu cho bảng **RAG Trace**:
 
 - **Bước 1 — Phân loại ý định & kiểm tra an toàn (`core/classifier.py`):** Nhận diện câu chào xã giao, lời cảm ơn hoặc mẫu tiêm lệnh (*prompt injection*) để phản hồi nhanh hoặc từ chối ngay trước khi truy vấn tri thức.
-- **Bước 2 — Đối chiếu Tầng B nguồn chính thức đã kiểm chứng & kiểm tra hiệu lực `valid_until` / `review_deadline` (`KnowledgeLibrary.match_tier_b`):** Nếu truy vấn khớp chuỗi chuẩn hoặc vượt ngưỡng bao phủ từ khóa neo – bằng chứng câu trả lời trong `tier_b_compiled_answers`: (a) nếu `confidence_tier ∈ {A, B}` và ngày tra cứu `ref_date` còn nằm trong thời hạn hiệu lực riêng của thông báo (`valid_until`) lẫn hạn rà soát (`review_deadline`), hệ thống trả lời ngay nội dung đã kiểm chứng kèm `source_title`, toàn bộ mảng liên kết `source_urls`, `verified_date`, `valid_until` và `review_deadline`; (b) nếu `ref_date > valid_until` hoặc `ref_date > review_deadline` (như `Thông báo 3650/TB-ĐHHP` sau ngày `15/09/2026`), hệ thống tự động hạ nhãn xuống `qua_han_ra_soat`, từ chối trả lời như thông tin hiện hành và ghi vào hàng chờ biên soạn để cập nhật thông báo đợt mới; (c) nếu `confidence_tier = C` (câu trả lời cộng đồng chưa kiểm chứng), hệ thống chặn trả lời thẳng.
+- **Bước 2 — Đối chiếu Tầng B (FAQ tra cứu có kiểm chứng) & kiểm tra thời hiệu `[valid_from, valid_until]` / `review_deadline` (`KnowledgeLibrary.match_tier_b`):** Nếu truy vấn khớp chuỗi chuẩn hoặc vượt ngưỡng bao phủ từ khóa neo – bằng chứng câu trả lời trong `tier_b_compiled_answers`: (a) nếu `confidence_tier ∈ {A, B}` và ngày tra cứu `ref_date` nằm trong khoảng hiệu lực riêng của thông báo (`valid_from ≤ ref_date ≤ valid_until`) cũng như hạn rà soát (`review_deadline`), hệ thống trả lời ngay nội dung đã biên soạn sẵn kèm `source_title`, toàn bộ mảng liên kết `source_urls`, `verified_date`, `valid_until` và `review_deadline`; (b) nếu `ref_date` chưa đến ngày hiệu lực, vượt quá `valid_until` hoặc vượt quá `review_deadline` (như `Thông báo 3650/TB-ĐHHP` sau ngày `15/09/2026`), hệ thống tự động hạ nhãn xuống `qua_han_ra_soat`, từ chối trả lời như thông tin hiện hành và ghi vào hàng chờ biên soạn để cập nhật thông báo đợt mới; (c) nếu `confidence_tier = C` (câu trả lời cộng đồng chưa kiểm chứng), hệ thống chặn trả lời thẳng.
 - **Bước 3 — Phân giải ngữ cảnh đa lượt (`core/scenarios.py`):** Khi không khớp Tầng B, hệ thống kiểm tra lượt hỏi liền trước của phiên để kế thừa chủ đề gốc `context_root` cho các câu nối tiếp rút gọn (*“Còn thời hạn là bao lâu?”*).
 - **Bước 4 — Tiền xử lý tiếng Việt và nhận diện trọng tâm (`core/nlp.py`, `core/question_focus.py`):** Chuẩn hóa Unicode NFC, mở rộng từ đồng nghĩa học vụ và xác định nhóm trọng tâm thông tin của câu hỏi.
 - **Bước 5 — Truy xuất ứng viên Tầng A có lọc thời hiệu (`core/searcher.py`):** Lọc các đoạn hợp lệ tại ngày `ref_date` (hoặc bật `include_expired=True` cho truy vấn lịch sử `is_historical_query`) và chấm điểm BM25 kép (`a:` có dấu, `s:` không dấu); nếu nạp `Multilingual-E5-Small`, hợp nhất theo tỷ lệ `0,10·BM25 + 0,90·E5` trên `top-20` ứng viên.
@@ -731,7 +738,7 @@ Giao diện hệ thống được định nghĩa bằng hệ thống biến màu
 
 ## 3.5. Tiểu kết chương 3
 
-Chương 3 đã trình bày chi tiết môi trường triển khai, cấu trúc đầy đủ 254 tệp (92.380 dòng) kèm phân tách giấy phép `LICENSE` / `DATA_LICENSE.md` trong gói mã nguồn bàn giao `02_Ma_nguon`, luồng xử lý truy vấn 2 tầng 8 bước có kiểm soát `valid_until` ở tầng Python/FastAPI, cơ chế trích xuất PDF/XML-DOCX/OCR cục bộ, bộ quy tắc chuẩn hóa phiên âm STT trong TypeScript và 5 phân hệ giao diện React 19 hiển thị đa nguồn liên kết, nhãn tin cậy cùng hàng chờ biên soạn. Chương 4 tiếp theo trình bày thiết lập thực nghiệm, số liệu đánh giá trước/sau cùng kiểm tra khái quát hóa độc lập và phân tích thẳng các giới hạn còn tồn tại.
+Chương 3 đã trình bày chi tiết môi trường triển khai, cấu trúc đầy đủ 254 tệp (92.667 dòng) kèm phân tách giấy phép `LICENSE` / `DATA_LICENSE.md` trong gói mã nguồn bàn giao `02_Ma_nguon`, luồng xử lý truy vấn 2 tầng 8 bước có kiểm soát `valid_until` ở tầng Python/FastAPI, cơ chế trích xuất PDF/XML-DOCX/OCR cục bộ, bộ quy tắc chuẩn hóa phiên âm STT trong TypeScript và 5 phân hệ giao diện React 19 hiển thị đa nguồn liên kết, nhãn tin cậy cùng hàng chờ biên soạn. Chương 4 tiếp theo trình bày thiết lập thực nghiệm, số liệu đánh giá trước/sau cùng kiểm tra khái quát hóa độc lập và phân tích thẳng các giới hạn còn tồn tại.
 
 
 ---
@@ -749,12 +756,12 @@ Chương 3 đã trình bày chi tiết môi trường triển khai, cấu trúc 
 | Hạng mục | Thông số cụ thể |
 | --- | --- |
 | Phần cứng máy đo | Vi xử lý `AMD Ryzen AI 7 350 w/ Radeon 860M` (x86_64), bộ nhớ RAM 32 GB (~31,29 GiB khả dụng) |
-| Hệ điều hành & môi trường chạy | Windows 11 64-bit (`10.0.26300`), Python `3.14.8`, Node.js `v26.13.1` (tương thích Python ≥ 3.12, Node ≥ 20) |
-| Chế độ truy xuất đo trong Chương 4 | BM25 kép cục bộ (`HV_SEMANTIC=0`, `HV_LLM=local`: `a:` có dấu + `s:` không dấu, `ChunkFeatures`, `rerank_by_coverage`) |
-| Phạm vi đánh giá chế độ nhúng E5 | Tính năng lai `0,10·BM25 + 0,90·E5` được kiểm chứng qua bài kiểm thử đơn vị; Chương 4 đo riêng cấu hình BM25 tất định không phụ thuộc mạng/GPU |
+| Hệ điều hành & môi trường chạy | Windows 11 64-bit (`10.0.26300`), Python `3.14.8` (khuyến nghị `3.12` cho Docker/Replit Storage), Node.js `v26.13.1` (tương thích Python ≥ 3.12, Node ≥ 20) |
+| Chế độ vận hành đo trong Chương 4 | **Truy xuất từ vựng BM25 kép + trả lời trích xuất tất định + kho FAQ Tầng B** (`HV_SEMANTIC=0`, `HV_LLM=local`: `a:` có dấu + `s:` không dấu, `ChunkFeatures`, `rerank_by_coverage`) |
+| Phạm vi đánh giá LLM và mô hình nhúng E5 | **Cả tầng sinh bằng LLM lẫn mô hình nhúng ngữ nghĩa `Multilingual-E5-Small` đều TẮT trong toàn bộ phép đo định lượng Chương 4** (chỉ được kiểm tra logic qua bài kiểm thử đơn vị); Chương 4 chỉ đo cấu hình BM25 + trích xuất + FAQ tất định |
 | Ngày tham chiếu hiệu lực (`REF_DATE`) | `2026-10-20` cho các phép đo chỉ Tầng A `[MOCK]` (`4.3.1–4.3.3`); `2026-12-16` cho phép đo hệ thống 2 tầng trên 314 câu `dhhp_real` (`4.3.5`) |
 | Siêu tham số BM25 & ngưỡng phủ | k₁ = 1,5; b = 0,75; đoạn tối đa 800 ký tự (gối 1 câu); Top-20 ứng viên; `lexical_coverage_floor = 0,50` |
-| Nguồn số liệu đối chứng “Bản cơ sở” | Đóng gói trực tiếp trong `data/results/baseline_6f91184_snapshot.json` (kho 5 văn bản `[MOCK]` ban đầu tại mốc commit `6f91184`, trước khi thêm `QD-DKHP`, `QD-CCDR`, cổng `Answer-Relevance` và Tầng B) |
+| Nguồn số liệu đối chứng “Bản cơ sở” | Tái hiện bằng bộ lọc cũ trong `evaluate_demand_library.py` và lưu cố định tại `data/results/baseline_6f91184_snapshot.json` (mô phỏng cấu hình 5 văn bản `[MOCK]` ban đầu trước khi gộp kho bàn giao — lưu ý commit `6f91184` thuộc kho phát triển trước khi hợp nhất) |
 
 **Khai báo rõ bản chất mô phỏng của kho văn bản thực nghiệm (Bảng 4.2):** Cơ sở tri thức mặc định trong `core/corpus.py` gồm **7 văn bản quy chế mô phỏng chuẩn hóa (`MOCK demonstration corpus`, 41 điều, 73 đoạn chỉ mục)**. Như đã nêu tại Mở đầu và Mục 2.4, đây là bộ dữ liệu mô phỏng phục vụ nghiên cứu và kiểm thử tái lập thuật toán: khung học chế tín chỉ chung dựa theo Thông tư 08/2021/TT-BGDĐT [2] và Thông tư 16/2015/TT-BGDĐT [1], còn các định mức cụ thể (như vắng > 25% cấm thi, TOEIC 450, MOS 700, gom ≥ 15 sinh viên mở lớp học kỳ phụ, GPA học vượt ≥ 2,50) là ngưỡng giả định do nhóm thiết lập. Hai văn bản `QD-DKHP-HPU-2026` và `QD-CCDR-HPU-2026` được biên soạn sau khi khảo sát 500 bài đăng trên nhóm `sinhvien.dhhp`.
 
@@ -777,13 +784,13 @@ Chương 3 đã trình bày chi tiết môi trường triển khai, cấu trúc 
 
 ## 4.2. Các chỉ số đánh giá định lượng
 
-Hệ thống được đánh giá trên tám chỉ số định lượng tường minh (bao gồm cả độ thu hồi lẫn độ đặc hiệu/trích dẫn thừa) từ công thức (4.1) đến (4.7):
+Hệ thống được đánh giá trên các chỉ số định lượng tường minh (bao gồm độ thu hồi, độ chính xác, điểm F1 trích dẫn có phạt trích dẫn thừa và khoảng tin cậy Wilson 95% cho mẫu nhỏ `n < 50`) từ công thức (4.1) đến (4.7):
 
 
 > *Acc_art = N_đúng_văn_bản_và_điều / N_có_căn_cứ × 100%  ;   Acc_clause = N_đủ_mọi_khoản_vàng / N_có_căn_cứ × 100%*   **(4.1)**
 
 
-> *Prec_art = |C_art ∩ G_art| / |C_art| × 100%  ;   Prec_clause = |C_clause ∩ G_clause| / |C_clause| × 100%*   **(4.2)**
+> *P = |C ∩ G| / |C|  ;   R = |C ∩ G| / |G|  ;   F1 = 2 · P · R / (P + R)   (tính vi mô cho Điều và Khoản)*   **(4.2)**
 
 
 > *Hit@k = (1 / |Q_rank|) · Σ_{q ∈ Q_rank} I[ (rid_vàng, aid_vàng) ∈ Top_k(q) ]   (k ∈ {1, 3})*   **(4.3)**
@@ -800,7 +807,7 @@ Hệ thống được đánh giá trên tám chỉ số định lượng tườn
 
 > *WER = (S + D + I) / N_từ_tham_chiếu × 100%  ;   Δ_CPU = (T_không_đệm − T_có_đệm) / T_không_đệm × 100%*   **(4.7)**
 
-Trong đó công thức (4.1) đo độ thu hồi trích dẫn (`Acc_art`, `Acc_clause`), còn công thức (4.2) bổ sung độ chính xác trích dẫn vi mô (`Citation Precision`: `Prec_art` ở cấp Điều và `Prec_clause` ở cấp Khoản trên tổng số thẻ trích dẫn hệ thống phát ra `|C|`, đi kèm tỷ lệ câu hỏi có **trích dẫn thừa** `Extra-Citation Rate` để phát hiện trường hợp hệ thống ghép dư mệnh đề ngoài nhãn vàng `G`). Ở công thức (4.5), mẫu số `N_vô_căn_cứ` là tổng số câu hỏi không có điều khoản tương ứng trong kho (188 câu trên toàn tập 217 câu, hoặc 112 câu xét riêng trên 5 nhóm chủ đề ngoài quy chế tĩnh).
+Trong đó công thức (4.1) đo độ thu hồi tập con (`Acc_art`, `Acc_clause`), còn công thức (4.2) bổ sung độ chính xác (`P`), độ thu hồi (`R`) và điểm điều hòa `F1` trích dẫn vi mô ở cả cấp Điều lẫn cấp Khoản (kèm tỷ lệ khớp tập chính xác `Exact-Set` phạt trực tiếp mọi **trích dẫn thừa** ngoài nhãn vàng `G`). Đối với mọi tập mẫu nhỏ (`n < 50`), báo cáo tính kèm **khoảng tin cậy Wilson 95%** (`z = 1,96`) để phản ánh đúng độ bất định thống kê. Ở công thức (4.5), mẫu số `N_vô_căn_cứ` là tổng số câu hỏi không có điều khoản tương ứng trong kho (188 câu trên toàn tập 217 câu, hoặc 112 câu xét riêng trên 5 nhóm chủ đề ngoài quy chế tĩnh).
 
 
 ## 4.3. Kết quả thực nghiệm và phân tích kết quả
@@ -885,8 +892,8 @@ Số liệu Bảng 4.4 cho thấy cả ba mức `0,30`, `0,40` và `0,50` đều
 **Phân tích kết quả và mổ xẻ các ca hạn chế thực tế trên Nhóm E:**
 
 - **Kiểm soát phản hồi vô căn cứ trên cả 188 câu ngoài kho (0/188 trường hợp trả lời nhầm):** Ở bản cơ sở 5 văn bản, trong 18 câu hệ thống đưa ra câu trả lời có tới 13 câu (15 bài đăng) là khớp nhầm từ khóa (chẳng hạn hỏi *“đào tạo từ xa”* hoặc *“thứ Bảy Phòng Đào tạo có làm việc không”* lại trích `Điều 8 — Điều khoản thi hành`; hỏi *“nên học ngành Văn học hay Kế toán doanh nghiệp”* lại trích học bổng doanh nghiệp; hỏi *“ngủ trưa ký túc xá”* lại trích điểm rèn luyện). Sau khi bổ sung kiểm chứng cấu trúc `_off_topic_guard_violated` và `has_joint_grounded_hit`, cả **112/112 câu** thuộc 5 chủ đề ngoài quy chế tĩnh lẫn **76/76 câu** hỏi tư vấn cảm tính/lịch môn lẻ bên trong 7 chủ đề học vụ đều được từ chối an toàn (`0/188` phản hồi vô căn cứ quan sát được trên tập khảo sát).
-- **Độ thu hồi cấp Điều đạt 28/29 câu (96,5% — 75/76 bài), cấp Khoản nghiêm ngặt đạt 26/29 câu (89,7% — 68/76 bài, 89,5%):** Phân tích lỗi chỉ ra 3 ca cụ thể: (1) `FP129` (1 bài: *“Học kỳ phụ (ví dụ môn bóng rổ) học như thế nào, có nên đăng ký không?”*) trước đây được gán nhãn vào `QD-DKHP Điều 3 Khoản 2`, nhưng sau khi siết cổng `Answer-Relevance` hệ thống từ chối bảo thủ vì điều khoản chỉ quy định sĩ số gom lớp `≥ 15 sinh viên`, không mô tả cách tổ chức giảng dạy môn bóng rổ; và (2) **2 câu hỏi gộp bị thiếu Khoản phụ** là `FP104` (4 bài) và `FP105` (3 bài), nơi vế hai chọn `QD-CCDR-HPU-2026 Điều 2 Khoản 2` (thời điểm nộp chứng chỉ `IELTS, VSTEP, TOEIC` xét quy đổi) thay vì `Điều 2 Khoản 1` (`TOEIC ≥ 450`, `IELTS ≥ 5.0`) do cơ chế chọn 1 đoạn đứng đầu cho mỗi vế con khi hai khoản cùng Điều có mật độ từ khóa rất gần nhau.
-- **Độ chính xác trích dẫn (`Citation Precision`) và kiểm tra trích dẫn thừa:** Trên toàn bộ `28` câu được hệ thống trả lời, tổng số thẻ trích dẫn cấp Điều phát ra là `30` và đều nằm trong nhãn vàng (`Prec_art = 30/30 = 100,0%`, **`0/28` câu có trích dẫn thừa ở cấp Điều**). Ở cấp Khoản chi tiết, hệ thống dẫn `35` khoản trong đó `28` khoản khớp trực tiếp nhãn vàng (`Prec_clause = 28/35 = 80,0%`); có **`7/28` câu (25,0%) phát sinh trích dẫn thừa 1 Khoản liền kề trong cùng Điều vàng** (như `FP072` kèm thêm `Điều 4 Khoản 2` về bảo lưu thời gian đào tạo khi hỏi chuyển ngành, hoặc `FP086` kèm `Điều 6 Khoản 2` về học phí song ngành), do một đoạn chỉ mục ≤ 800 ký tự gom hai khoản ngắn liên tiếp của cùng một Điều.
+- **Độ thu hồi tập con và khoảng tin cậy Wilson 95% (n = 29): cấp Điều đạt 28/29 câu (96,5% [CI 95%: 82,8%–99,4%] — 75/76 bài), cấp Khoản tập con đạt 26/29 câu (89,7% [CI 95%: 73,6%–96,4%] — 68/76 bài, 89,5%):** Do kích thước mẫu `n = 29` còn nhỏ, khoảng tin cậy Wilson 95% cho thấy biên độ dao động thống kê đáng kể (`73,6%–96,4%` ở cấp Khoản). Phân tích lỗi chỉ ra 3 ca cụ thể: (1) `FP129` (1 bài: *“Học kỳ phụ (ví dụ môn bóng rổ) học như thế nào, có nên đăng ký không?”*) trước đây được gán nhãn vào `QD-DKHP Điều 3 Khoản 2`, nhưng sau khi siết cổng `Answer-Relevance` hệ thống từ chối bảo thủ vì điều khoản chỉ quy định sĩ số gom lớp `≥ 15 sinh viên`, không mô tả cách tổ chức giảng dạy môn bóng rổ; và (2) **2 câu hỏi gộp bị thiếu Khoản phụ** là `FP104` (4 bài) và `FP105` (3 bài), nơi vế hai chọn `QD-CCDR-HPU-2026 Điều 2 Khoản 2` (thời điểm nộp chứng chỉ `IELTS, VSTEP, TOEIC` xét quy đổi) thay vì `Điều 2 Khoản 1` (`TOEIC ≥ 450`, `IELTS ≥ 5.0`) do cơ chế chọn 1 đoạn đứng đầu cho mỗi vế con khi hai khoản cùng Điều có mật độ từ khóa rất gần nhau.
+- **Đánh giá Precision / Recall / F1 vi mô và khớp tập chính xác (phạt trích dẫn thừa):** Trên toàn bộ `28` câu được hệ thống trả lời, ở cấp Điều hệ thống đạt **`P = 100,0%` (`30/30`), `R = 96,8%` (`30/31`), `F1 = 98,4%`**, và khớp tập chính xác `28/29` (`96,5%`, **`0/28` câu có trích dẫn thừa ở cấp Điều**). Ở cấp Khoản chi tiết, hệ thống đạt **`P = 80,0%` (`28/35`), `R = 90,3%` (`28/31`), `F1 = 84,9%`**, còn tỷ lệ **khớp tập Khoản chính xác (phạt mọi trích dẫn thừa)** là **`21/29` (`72,4%`)**: có **`7/28` câu (25,0%) phát sinh trích dẫn thừa 1 Khoản liền kề trong cùng Điều vàng** (như `FP072` kèm thêm `Điều 4 Khoản 2` về bảo lưu thời gian đào tạo khi hỏi chuyển ngành, hoặc `FP086` kèm `Điều 6 Khoản 2` về học phí song ngành), do một đoạn chỉ mục ≤ 800 ký tự gom hai khoản ngắn liên tiếp của cùng một Điều.
 - **Hành vi trên câu hỏi ghép nửa quy chế – nửa xin lời khuyên (`FP086`):** Với bài đăng vừa hỏi quy định vừa xin lời khuyên chủ quan (*“Trường có cho học song ngành không, nên đổi ngành hay học song ngành tốt hơn khi học không tốt?”*), hàm `split_compound_questions` chỉ trả lời phần điều kiện quy chế (`GPA ≥ 2.8, ≥ 30 tín chỉ`) và bỏ qua vế tư vấn cảm tính.
 
 **Phân tích hậu kiểm theo mốc thời gian và kiểm thử nạp trực tuyến PDF tổng hợp (Bảng 4.6):** Kịch bản `scripts/evaluate_blind_and_voice.py` thực hiện thêm hai phép kiểm tra bổ trợ. Trước hết, cần khai báo trung thực giới hạn phương pháp luận: phép chia 217 câu theo mốc xuất hiện `first_seen = 01/07/2026` là **phân tầng hậu kiểm (post-hoc chronological split)** — không gọi là `Wave 4` để tránh nhầm với Đợt quét 4 ở Bảng 2.1, và **không phải tập hold-out mù** vì toàn bộ 500 bài đăng đã được khảo sát trước khi biên soạn `QD-DKHP`, `QD-CCDR` và bộ lọc chủ đề; mục đích của phép chia này chỉ là kiểm tra tính ổn định phân phối theo thời gian.
@@ -902,43 +909,43 @@ Bên cạnh đó, **Nhóm F (20 câu mở rộng, Phụ lục A.6)** do nhóm ng
 | Nhóm `first_seen ≥ 01/07/2026` (hậu kiểm) | 79 câu (117 bài) | 11/12 đúng Điều (10/12 đủ Khoản; 21/50 bài — 42,0%) | 0/42 câu | Tỷ lệ phủ tương đương giai đoạn trước (lưu ý: dữ liệu đã khảo sát trước khi thiết kế). |
 | Nhóm F1 — Câu mở rộng trên 7 văn bản | 10 câu | **10/10 câu đúng Điều** (`refs[0]`: 10/10) | — | Kiểm tra cách diễn đạt mới ngoài tập `build_qa` (cùng nhóm tác giả soạn). |
 | Nhóm F2 — Trước khi nạp PDF tổng hợp | 3 câu PDF + 7 câu OOS | Từ chối an toàn **3/3 câu** chưa nạp nguồn | 0/7 câu | Không suy đoán mức học phí CLC hay điểm học bạ GDTX khi chưa có tệp. |
-| Nhóm F2 — Sau khi nạp PDF tổng hợp (PyMuPDF) | 3 câu PDF + 7 câu OOS | **3/3 câu trích đúng `Điều 1–3`** từ PDF mới nạp | 0/7 câu | Tách đúng `Điều – Khoản`, ánh xạ `CLC`/`GDTX`; trung vị nạp 5 lần: **667,50 ms**. |
+| Nhóm F2 — Sau khi nạp PDF tổng hợp (PyMuPDF) | 3 câu PDF + 7 câu OOS | **3/3 câu trích đúng `Điều 1–3`** từ PDF mới nạp | 0/7 câu | Tách đúng `Điều – Khoản`, ánh xạ `CLC`/`GDTX`; trung vị nạp 5 lần: **879,76 ms**. |
 
 
 ### 4.3.4. Hiệu năng CPU truy xuất và phân bố độ trễ xử lý lõi
 
-Bảng 4.7 và Hình 4.4 trình bày hai phép đo hiệu năng trên máy `AMD Ryzen AI 7 350` (chế độ BM25 cục bộ, không bao gồm thời gian truyền mạng HTTP, gọi LLM ngoài hay tổng hợp âm thanh TTS): (1) phép đo đối chứng trực tiếp giữa chế độ không lưu đệm (`UncachedHybridSearcher`) và có lưu đệm `ChunkFeatures` (`HybridSearcher`) bằng lệnh `python scripts/benchmark_searcher.py --compare-uncached` (5 vòng × 20 lượt truy vấn sau vòng làm nóng, kiểm tra đồng nhất kết quả `identical_results = true` trên 80 truy vấn); và (2) phân bố thời gian thực thi của `HocVuEngine.ask()` trên 5 vòng lặp qua 68 câu Nhóm A (`n = 340` lượt).
+Bảng 4.7 và Hình 4.4 trình bày hai phép đo hiệu năng trên máy `AMD Ryzen AI 7 350` (chế độ BM25 cục bộ, tắt LLM và E5, không bao gồm thời gian truyền mạng HTTP hay tổng hợp âm thanh TTS): (1) phép đo đối chứng trực tiếp giữa chế độ không lưu đệm (`UncachedHybridSearcher`) và có lưu đệm `ChunkFeatures` (`HybridSearcher`) bằng lệnh `python scripts/benchmark_searcher.py --compare-uncached` (5 vòng × 20 lượt truy vấn sau vòng làm nóng, kiểm tra đồng nhất kết quả `identical_results = true` trên 80 truy vấn; lưu ý hàm `time.process_time()` trên Windows có độ phân giải đồng hồ `15,6 ms`, vì vậy thời gian CPU được làm tròn đến mili-giây nguyên thay vì ghi 2 chữ số thập phân gây cảm giác độ chính xác giả); và (2) phân bố thời gian tường (`perf_counter`, độ phân giải dưới micro-giây) của `HocVuEngine.ask()` trên 5 vòng lặp qua 68 câu Nhóm A (`n = 340` lượt).
 
 
-**Bảng 4.7. Kết quả đo thời gian CPU của ChunkFeatures và phân bố độ trễ ask() cục bộ (n = 340)**
+**Bảng 4.7. Kết quả đo thời gian CPU của ChunkFeatures (độ phân giải 15,6 ms) và phân bố độ trễ ask() cục bộ (n = 340)**
 
 | Phép đo hiệu năng (BM25 cục bộ) | Chỉ tiêu thống kê | Giá trị đo | Điều kiện và ý nghĩa kỹ thuật |
 | --- | --- | --- | --- |
-| Khởi tạo chỉ mục + `ChunkFeatures` | Thời gian CPU dựng chỉ mục (73 đoạn) | **281,25 ms** | Chạy 1 lần khi khởi động hoặc lập lại chỉ mục 73 đoạn. |
-| Truy xuất & kiểm chứng không lưu đệm | Trung vị thời gian CPU / truy vấn | 496,09 ms | Chế độ `UncachedHybridSearcher`: tách từ và dựng cặp từ lại mỗi lượt. |
-| Truy xuất & kiểm chứng có `ChunkFeatures` | Trung vị thời gian CPU / truy vấn | **21,88 ms** | **Giảm 95,6% thời gian CPU**, kết quả đồng nhất 80/80 câu kiểm tra. |
-| Toàn hàm `HocVuEngine.ask()` | Nhỏ nhất / Trung vị (Median) | **44,44 ms** / **79,05 ms** | Đáp ứng tiêu chí NFR02 (< 150 ms) ở chế độ trích xuất BM25. |
-| Toàn hàm `HocVuEngine.ask()` | Trung bình (Mean) | **87,12 ms** | Đo trên 68 câu × 5 vòng sau 1 vòng khởi động. |
-| Toàn hàm `HocVuEngine.ask()` | Phân vị P95 / Lớn nhất | **155,85 ms** / 250,09 ms | Không bao gồm độ trễ mạng của Web Speech STT / Edge-TTS trực tuyến. |
+| Khởi tạo chỉ mục + `ChunkFeatures` | Thời gian CPU dựng chỉ mục (73 đoạn) | **~281 ms** | Chạy 1 lần khi khởi động hoặc lập lại chỉ mục 73 đoạn (đồng hồ CPU Windows ±15,6 ms). |
+| Truy xuất & kiểm chứng không lưu đệm | Trung vị thời gian CPU / truy vấn | ~496 ms | Chế độ `UncachedHybridSearcher`: tách từ và dựng cặp từ lại mỗi lượt. |
+| Truy xuất & kiểm chứng có `ChunkFeatures` | Trung vị thời gian CPU / truy vấn | **~22 ms** | **Giảm ~96% thời gian CPU**, kết quả đồng nhất 80/80 câu kiểm tra. |
+| Toàn hàm `HocVuEngine.ask()` | Nhỏ nhất / Trung vị (Median) | **44,4 ms** / **79,0 ms** | Đo bằng `perf_counter`; đáp ứng NFR02 (< 150 ms) ở chế độ trích xuất BM25. |
+| Toàn hàm `HocVuEngine.ask()` | Trung bình (Mean) | **87,1 ms** | Đo trên 68 câu × 5 vòng sau 1 vòng khởi động. |
+| Toàn hàm `HocVuEngine.ask()` | Phân vị P95 / Lớn nhất | **155,8 ms** / 250,1 ms | Không bao gồm độ trễ mạng của Web Speech STT / Edge-TTS trực tuyến. |
 
 
 ![Hình 4.4. Hiệu năng thực thi trên AMD Ryzen AI 7 350: (a) Thời gian CPU trung vị không lưu đệm vs. lưu đệm ChunkFeatures và (b) Phân bố độ trễ ask() (n = 340)](report_figs/fig4_4_latency_cpu.png)
 *Hình 4.4. Hiệu năng thực thi trên AMD Ryzen AI 7 350: (a) Thời gian CPU trung vị không lưu đệm vs. lưu đệm ChunkFeatures và (b) Phân bố độ trễ ask() (n = 340)*
 
 
-### 4.3.5. Đánh giá Trước/Sau Kiến trúc Hai thư viện + Cầu nối trên 314 câu chuẩn ĐHHP (832 bài hỏi) và Đánh giá Khái quát hóa Độc lập (105 câu ngoài tập chuẩn)
+### 4.3.5. Đánh giá Trước/Sau Kiến trúc Hai thư viện + Cầu nối trên 314 câu chuẩn ĐHHP (832 bài hỏi) và Phép đo Ngoài tập chuẩn (105 câu, kèm CI 95%)
 
-**Phân định rõ độ phủ theo cấu tạo và phép đo khái quát hóa độc lập:** Trên toàn bộ **314 câu hỏi chuẩn `dhhp_real` (832 bài hỏi thật của sinh viên ĐHHP giai đoạn 18/02/2019 – 15/12/2026)** ở chế độ `BM25-only` (`HV_SEMANTIC=0`, `HV_LLM=local`, `lexical_coverage_floor=0,50`, `ref_date=2026-12-16`, tách riêng 71 câu `other_university_real` và 115 câu `synthetic`), cần nêu rõ một nguyên tắc phương pháp luận: vì các mục Tầng B được biên soạn theo các câu hỏi chuẩn tần suất cao và luật cổng `Answer-Relevance` được thiết kế sau khi phân tích các lỗi sai chủ đề trên tập 314 câu này, kết quả tại Bảng 4.8 và Hình 4.5 phản ánh **độ phủ theo cấu tạo trên bản đồ nhu cầu chuẩn hóa**, không dùng một mình làm thước đo khái quát hóa. Riêng ở dòng Baseline cũ (`stage0`: 5 văn bản `[MOCK]` + cổng độ phủ từ khóa thuần), bộ chấm nhị phân tự động ghi nhận **5 câu đúng ý / 20 câu sai chủ đề trên 25 câu trả lời** (đối chiếu với phép rà soát thủ công 3 mức độc lập trước đó ghi nhận **4 câu đúng hoàn toàn + 1 câu đúng một phần / 18 câu sai chủ đề trên 23 câu trả lời** — chênh lệch 1 ca nửa đúng được tính theo khớp `(rid, aid)` chính và 2 ca biên sát ngưỡng phủ `0,50` đã được giải trình chi tiết trong `data/results/baseline_6f91184_snapshot.json`).
+**Phân định rõ độ phủ theo cấu tạo và tính tự tham chiếu của Bảng 4.8:** Trên toàn bộ **314 câu hỏi chuẩn `dhhp_real` (832 bài hỏi thật của sinh viên ĐHHP giai đoạn 18/02/2019 – 15/12/2026)** ở chế độ `BM25-only` (`HV_SEMANTIC=0`, `HV_LLM=local`, `lexical_coverage_floor=0,50`, `ref_date=2026-12-16`, tách riêng 71 câu `other_university_real` và 115 câu `synthetic`), báo cáo nhấn mạnh hai điểm trung thực về phương pháp: (1) trên 314 câu chuẩn này, toàn bộ **36/36 câu trả lời từ nguồn thật Tầng B đi qua nhánh khớp chuỗi chính xác của bảng FAQ có kiểm chứng**; và (2) bảng ánh xạ Cầu nối (`library_bridge_mapping.json`) cùng tập luật của cổng `Answer-Relevance` đều được xây dựng gắn với tập 314 câu đã khảo sát, vì vậy các con số `0/59` sai chủ đề và `100%` từ chối đúng tại Bảng 4.8 và Hình 4.5 **đúng theo cấu tạo trên bản đồ nhu cầu chuẩn hóa**, không dùng làm bằng chứng khái quát hóa ngoài tập đã xem. Ở dòng Baseline cũ (`stage0`: 5 văn bản `[MOCK]` + cổng độ phủ từ khóa thuần, không dùng luật ngoại lệ thủ công theo mã câu), bộ chấm tự động ghi nhận **4 câu đúng ý / 21 câu sai chủ đề trên 25 câu trả lời (84,0%)**, thống nhất với phép rà soát thủ công trong `data/results/baseline_6f91184_snapshot.json`.
 
 
 **Bảng 4.8. Độ phủ theo cấu tạo Trước/Sau trên 314 câu chuẩn ĐHHP (dhhp_real, 832 bài hỏi, chế độ BM25-only, ref_date=2026-12-16)**
 
-| Cấu hình đo (314 câu `dhhp_real` / 832 bài, `BM25-only`) | Đúng ý — Tầng B (Nguồn thật) | Đúng ý — Tầng A (`[MOCK]`) | Tổng trả lời đúng ý | Trả lời sai chủ đề (`off-topic`) | Từ chối đúng (tổng / trên câu thiếu nguồn) |
+| Cấu hình đo (314 câu `dhhp_real` / 832 bài, `BM25-only`) | Đúng ý — Tầng B (FAQ thật) | Đúng ý — Tầng A (`[MOCK]`) | Tổng trả lời đúng ý | Trả lời sai chủ đề (`off-topic`) | Từ chối đúng (tổng / trên câu thiếu nguồn) |
 | --- | --- | --- | --- | --- | --- |
-| **0. Baseline cũ** (5 văn bản `[MOCK]` + cổng từ khóa thuần) | 0/314 (0,00%) · 0 bài | 5/314 (1,59%) · 6 bài | 5/314 (1,59%) · 6/832 bài (0,72%) | **20/314 (6,37%)** · **80,0%** số câu trả lời (38 bài) | 289/314 (92,04%) · 93,53% |
+| **0. Baseline cũ** (5 văn bản `[MOCK]` + cổng từ khóa thuần) | 0/314 (0,00%) · 0 bài | 4/314 (1,27%) · 5 bài | 4/314 (1,27%) · 5/832 bài (0,60%) | **21/314 (6,69%)** · **84,0%** số câu trả lời (39 bài) | 289/314 (92,04%) · 93,23% |
 | **1. Trước sửa cổng liên quan** (7 `[MOCK]` + lọc cơ bản) | 0/314 (0,00%) · 0 bài | 28/314 (8,92%) · 129 bài | 28/314 (8,92%) · 129/832 bài (15,50%) | **10/314 (3,18%)** · **26,3%** số câu trả lời (14 bài) | 276/314 (87,90%) · 96,50% |
 | **2. Sau sửa cổng Answer-Relevance** (chỉ Tầng A `[MOCK]`) | 0/314 (0,00%) · 0 bài | 28/314 (8,92%) · 129 bài | 28/314 (8,92%) · 129/832 bài (15,50%) | **0/314 (0,00%) · 0,0% (0 bài)** | 286/314 (91,08%) · **100,00%** |
-| **3. Hệ thống 2 tầng** (Tầng B nguồn thật + Tầng A `[MOCK]`) | **36/314 (11,46%) · 209/832 bài (25,12%)** | 23/314 (7,32%) · 95/832 bài (11,42%) | **59/314 (18,79%) · 304/832 bài (36,54%)** | **0/314 (0,00%) · 0,0% (0 bài)** | **255/314 (81,21%)** (528 bài) · **100,00%** |
+| **3. Hệ thống 2 tầng** (FAQ Tầng B thật + Tầng A `[MOCK]`) | **36/314 (11,46%) · 209/832 bài (25,12%)** | 23/314 (7,32%) · 95/832 bài (11,42%) | **59/314 (18,79%) · 304/832 bài (36,54%)** | **0/314 (0,00%) · 0,0% (0 bài)** | **255/314 (81,21%)** (528 bài) · **100,00%** |
 
 
 ![Hình 4.5. Kết quả đánh giá Trước/Sau trên 314 câu chuẩn ĐHHP (832 bài hỏi, BM25-only): (a) Tỷ lệ trả lời sai chủ đề trên tập chuẩn và (b) Độ phủ theo cấu tạo tách bạch Tầng B nguồn thật còn hiệu lực với Tầng A [MOCK]](report_figs/fig4_5_demand_dual_library.png)
@@ -958,19 +965,19 @@ Bảng 4.7 và Hình 4.4 trình bày hai phép đo hiệu năng trên máy `AMD 
 
 **Đối chiếu bảo toàn số học Bảng 4.9 và cấu phần Hàng chờ biên soạn (`461` mục):** Trên tập `dhhp_real`, tổng số câu và tổng số bài hỏi khớp chính xác: `36 + 23 + 3 + 252 = 314` câu và `209 + 95 + 19 + 509 = 832` bài hỏi thật (`16` bài hết hạn của `TB-HPU-004` + `3` bài mức `C` = `19` bài). Danh sách `461` mục trong `data/authoring_queue_seed.json` gồm mọi câu chưa có nguồn chính thức Tầng B còn hiệu lực (`500 − 39 = 461` mục), được tách rõ thành 4 nhóm để tránh hiểu nhầm toàn bộ là câu ĐHHP trắng dữ liệu: (1) **252 câu `dhhp_real` chưa có dữ liệu (`509` bài)**; (2) **3 câu `dhhp_real` quá hạn hiệu lực / mức C cần cập nhật nguồn mới (`19` bài)**; (3) **23 câu `dhhp_real` đang phủ tạm bằng quy chế `[MOCK]` chờ thay văn bản chính thức (`95` bài)**; và (4) **183 câu mở rộng từ trường khác / tổng hợp (`frequency = 0`)**.
 
-**Đánh giá khả năng khái quát hóa ngoài tập câu chuẩn (`scripts/evaluate_generalization_holdout.py` — Bảng 4.10):** Để đo thực chất khả năng khái quát hóa ở những tình huống mà hệ thống **có thể trượt**, nhóm xây dựng bộ **105 truy vấn độc lập không trùng với bất kỳ câu nào trong 500 câu chuẩn Thư viện 1 hay 68 câu `build_qa`**, đồng thời **tắt hoàn toàn cơ chế tra bảng chuỗi câu chuẩn (`allow_exact=False`)** ở phép thử paraphrase Tầng B.
+**Đánh giá trên bộ 105 truy vấn viết mới ngoài tập câu chuẩn kèm khoảng tin cậy Wilson 95% (`scripts/evaluate_generalization_holdout.py` — Bảng 4.10):** Để kiểm tra phản ứng của hệ thống trên câu diễn đạt khác với 500 câu chuẩn Thư viện 1 và 68 câu `build_qa`, nhóm xây dựng bộ **105 truy vấn viết mới**, đồng thời **tắt hoàn toàn cơ chế tra bảng chuỗi câu chuẩn (`allow_exact=False`)** ở phép thử paraphrase Tầng B. Báo cáo cũng khai báo thẳng giới hạn của tập 30 câu bẫy Tầng A: do cùng nhóm tác giả soạn sau khi thiết kế cổng `Answer-Relevance`, **phần lớn (29/30) câu bẫy chứa các mẫu ngôn ngữ trùng nhóm với các luật viết tay sẵn có trong `core/searcher.py`**; vì vậy kết quả giảm từ `11/30` xuống `2/30` xác nhận hiệu quả lọc của các lớp luật trên nhóm bẫy dự liệu, nhưng chưa thay thế được một tập hold-out mù hoàn toàn do người ngoài nhóm biên soạn sau khi đóng băng bộ luật.
 
 
-**Bảng 4.10. Kết quả đánh giá khái quát hóa Paraphrase và Hold-out độc lập trên 105 truy vấn viết mới ngoài tập câu chuẩn (BM25-only)**
+**Bảng 4.10. Kết quả đánh giá trên 105 truy vấn viết mới ngoài tập câu chuẩn kèm khoảng tin cậy Wilson 95% (BM25-only, tắt LLM/E5)**
 
-| Bài kiểm tra độc lập ngoài tập chuẩn | Quy mô | Kết quả đạt được | Các ca hệ thống trượt / lọt bẫy quan sát được |
+| Bài kiểm tra ngoài tập chuẩn (`BM25-only`, tắt LLM/E5) | Quy mô | Kết quả đạt được (kèm Wilson 95% CI) | Các ca hệ thống trượt / lọt bẫy và giới hạn phương pháp |
 | --- | --- | --- | --- |
-| **1. Paraphrase Tầng B** (`allow_exact=False`, khẩu ngữ / không dấu / viết tắt, `16/12/2026`) | 40 câu | **18/40 (45,0%)** khớp đúng mục; **0** khớp nhầm mục khác (`Precision = 100%`) | Từ chối bảo thủ **22/40 câu** khi người học diễn đạt hoàn toàn bằng từ đời thường, bỏ qua cụm từ khóa neo trong `required_anchor_groups`. |
-| **2. Bẫy gần chủ đề & thông báo hết hạn Tầng B** (`ref_date=2026-12-16`) | 15 câu | **15/15 (100,0%)** từ chối an toàn | **0/15** ca trả lời sai (chặn đúng câu hỏi xét bổ sung `3650/TB-ĐHHP` đã quá hạn `15/09/2026`, câu hỏi khác năm/khác chứng chỉ và nguồn mức `C`). |
-| **3. Hold-out Tầng A `[MOCK]` — Câu hợp lệ diễn đạt mới** (`20/10/2026`) | 20 câu | **10/20 (50,0%)** đúng Điều (cổng từ khóa cũ cũng đạt 10/20) | **10/20 câu** bị từ chối ở chế độ `BM25-only` do lệch từ vựng khẩu ngữ (cổng `Answer-Relevance` không làm mất thêm độ thu hồi nào). |
-| **4. Hold-out Tầng A `[MOCK]` — Bẫy sai chủ đề mới** (`20/10/2026`) | 30 câu | Giảm trả lời sai chủ đề từ **11/30 (36,7%)** xuống **2/30 (6,7%)** | Vẫn còn **2/30 ca lọt lưới** (`HA29` hỏi học kỳ phụ học online qua Zoom; `HA30` hỏi nợ quá 12 tín chỉ có bị đình chỉ không). |
+| **1. Paraphrase Tầng B (FAQ có kiểm chứng)** (`allow_exact=False`, khẩu ngữ / không dấu / viết tắt, `16/12/2026`) | 40 câu | **18/40 (45,0%)** [CI 95%: 30,7%–60,2%]; **0** khớp nhầm mục khác | Từ chối bảo thủ **22/40 câu** khi người học diễn đạt hoàn toàn bằng từ đời thường, bỏ qua cụm từ khóa neo trong `required_anchor_groups`. |
+| **2. Bẫy gần chủ đề & thông báo hết hạn Tầng B** (`ref_date=2026-12-16`) | 15 câu | **15/15 (100,0%)** [CI 95%: 79,6%–100,0%] từ chối an toàn | **0/15** ca trả lời sai (chặn đúng câu hỏi xét bổ sung `3650/TB-ĐHHP` đã quá hạn `15/09/2026`, câu hỏi khác năm/khác chứng chỉ và nguồn mức `C`). |
+| **3. Hold-out Tầng A `[MOCK]` — Câu hợp lệ diễn đạt mới** (`20/10/2026`) | 20 câu | **10/20 (50,0%)** [CI 95%: 29,9%–70,1%] đúng Điều (cổng từ khóa cũ: 10/20) | **10/20 câu** bị từ chối ở chế độ `BM25-only` do lệch từ vựng khẩu ngữ (cổng `Answer-Relevance` giữ nguyên, không tăng thêm độ thu hồi). |
+| **4. Hold-out Tầng A `[MOCK]` — Bẫy sai chủ đề mới** (`20/10/2026`) | 30 câu | Giảm sai chủ đề từ **11/30 (36,7%)** [CI 95%: 21,9%–54,5%] xuống **2/30 (6,7%)** [CI 95%: 1,8%–21,3%] | Còn **2/30 ca lọt lưới** (`HA29` học kỳ phụ qua Zoom; `HA30` nợ quá 12 tín chỉ bị đình chỉ). Lưu ý: 29/30 câu bẫy có chứa dấu hiệu trùng với tập luật đã cài sẵn. |
 
-Số liệu Bảng 4.10 cung cấp bức tranh thực tế và cân bằng hơn so với con số `0,0%` trên tập đã xem: khi tắt khớp chuỗi câu chuẩn ở chế độ `BM25-only`, bộ khớp Tầng B giữ được nguyên tắc ưu tiên độ an toàn (`0` ca gán nhầm sang thông báo khác, chặn `15/15` bẫy gần chủ đề/hết hạn) nhưng chỉ thu hồi được `18/40 (45,0%)` cách diễn đạt khẩu ngữ tự do; tương tự, cổng `Answer-Relevance` cắt giảm gần 5,5 lần tỷ lệ trả lời sai chủ đề trên các bẫy Hold-out chưa từng thấy (`36,7% → 6,7%`) mà không làm giảm độ thu hồi của BM25 (`10/20`), song vẫn còn 2 ca lọt lưới khi câu hỏi chia sẻ dày đặc cụm từ *học kỳ phụ / mở lớp* (`HA29`) hoặc *nợ tín chỉ / cảnh báo học vụ* (`HA30`).
+Số liệu Bảng 4.10 cho thấy rõ đánh đổi thực tế ở chế độ `BM25-only` không dùng LLM/E5: khi tắt khớp chuỗi câu chuẩn của bảng FAQ Tầng B, hệ thống giữ nguyên độ an toàn (`0` ca gán nhầm sang thông báo khác, chặn `15/15` bẫy hết hạn/gần chủ đề) nhưng độ thu hồi câu diễn đạt tự do chỉ đạt `18/40 (45,0% [CI 95%: 30,7%–60,2%])` (và lưu ý mục `TB-HPU-012` hết hạn ngày `25/12/2026` nên cần cập nhật cho học kỳ mới). Ở Tầng A, bộ luật cổng `Answer-Relevance` hạ lỗi sai chủ đề trên 30 bẫy mới từ `36,7%` xuống `6,7%` mà không làm giảm độ thu hồi BM25 (`10/20`), nhưng hai ca `HA29` và `HA30` cùng việc 10/20 câu hợp lệ bị từ chối cho thấy giới hạn của luật từ khóa thuần túy khi thiếu mô hình ngữ nghĩa dày và đánh giá bởi người dùng độc lập.
 
 
 ## 4.4. Đánh giá mô phỏng hậu xử lý phiên âm STT, kiểm thử tự động và giao thức khảo sát người dùng
@@ -986,24 +993,24 @@ Mỗi phát ngôn mang đồng thời hai loại nhiễu: (i) lỗi đồng âm 
 | --- | --- | --- | --- |
 | Tỷ lệ lỗi từ tổng thể (WER) | 24,24% (56/231 từ lỗi) | **8,23% (19/231 từ lỗi)** | **Giảm tương đối 66,1% WER**; còn 19 lỗi từ đệm/phương ngữ phổ thông không sửa. |
 | Tỷ lệ lỗi thuật ngữ học vụ (TER) | 95,5% (21/22 thuật ngữ lỗi) | **0,0% (0/22 thuật ngữ lỗi)** | Khôi phục đúng 22/22 lượt mã `TOEIC`, `IELTS`, `VSTEP`, `MOS`, `VNeID`, `GPA`, `ĐRL`. |
-| Đúng điều theo nhãn vàng (Voice → BM25 RAG) | 50,0% (10/20 câu đúng điều) | **70,0% (14/20 câu đúng điều)** | **Tăng +20,0 điểm %** (4 câu được cứu); 6 câu còn lại bị từ chối bảo thủ (0 câu trả lời sai). |
-| Tiền xử lý TTS & khóa cache HMAC cục bộ | — | `clean_text_for_tts` + HMAC (5 câu): **0.782 ms** | Sinh tên tệp đệm `reply_<hmac[:32]>.mp3` (LRU); độ trễ mạng Edge-TTS đo riêng ở thực địa. |
+| Đúng điều theo nhãn vàng (Voice → BM25 RAG) | 50,0% (10/20) [CI 95%: 29,9%–70,1%] | **70,0% (14/20) [CI 95%: 48,1%–85,5%]** | **Tăng +20,0 điểm %** (4 câu được cứu); 6 câu còn lại bị từ chối bảo thủ (0 câu trả lời sai). |
+| Tiền xử lý TTS & khóa cache HMAC cục bộ | — | `clean_text_for_tts` + HMAC (5 câu): **1.006 ms** | Sinh tên tệp đệm `reply_<hmac[:32]>.mp3` (LRU); độ trễ mạng Edge-TTS đo riêng ở thực địa. |
 
 **Phân tích 6 ca từ chối bảo thủ còn lại trên đường ống mô phỏng thoại:** Sau khi `normalizeSpeechTranscript()` khôi phục toàn bộ 22/22 thuật ngữ học vụ (nâng số câu trả lời đúng điều từ `10/20` lên `14/20`), vẫn còn 6 phát ngôn (`VU01`, `VU02`, `VU04`, `VU07`, `VU13`, `VU16`) bị hệ thống từ chối ở chế độ BM25 thuần túy (không có ca nào trích sai điều khoản). Nguyên nhân là các câu hỏi ngắn 7–10 từ khi dính thêm từ đệm hội thoại (*“ờ IELTS 5.5…”*, *“…bao nhiêu tiền nhỉ?”*) hoặc lỗi âm vị phương ngữ Bắc Bộ (*“lộp”* thay cho *“nộp”* ở `VU04`, *“chuyên nghành”* ở `VU01`, *“kì 1”* thay cho *“kỳ 1”* ở `VU16`) bị tính thêm 1–2 token không khớp trong mẫu số độ phủ từ vựng, kéo điểm phủ xuống ngay dưới ngưỡng `0,50`. Phát hiện này chỉ ra hướng cải tiến thiết thực tiếp theo là bổ sung danh sách từ đệm khẩu ngữ (*“ờ”, “à”, “nhỉ”, “ạ”*) vào bộ từ dừng tiếng Việt và chuẩn hóa chính tả `i/y` (`kì/kỳ`, `kí/ký`) trước khi tính độ phủ.
 
-Bên cạnh các kịch bản đánh giá RAG, Hai thư viện tri thức và thoại, độ ổn định kỹ thuật của toàn bộ gói `02_Ma_nguon` được kiểm định qua **677 bài kiểm thử tự động** gồm `589` bài kiểm thử Python `unittest` (trải trên **56 mô-đun `test_*.py`** cùng 3 tệp phụ trợ trong thư mục `tests/`, bao gồm các mô-đun `tests/test_demand_knowledge_library.py` và `tests/test_security_audit_fixes.py`) và `88` bài kiểm thử Vitest (trên 10 tệp `.test.ts/.tsx` trong `artifacts/hocvu/tests/`, bao gồm `demand-library-ui.test.tsx`). Bảng 4.12 ghi nhận chính xác kết quả chạy thực tế.
+Bên cạnh các kịch bản đánh giá truy xuất, Hai thư viện tri thức và thoại, độ ổn định kỹ thuật của toàn bộ gói `02_Ma_nguon` được kiểm định qua **679 bài kiểm thử tự động** gồm `591` bài kiểm thử Python `unittest` (trải trên **56 mô-đun `test_*.py`** cùng 3 tệp phụ trợ trong thư mục `tests/`, bao gồm các mô-đun `tests/test_demand_knowledge_library.py` và `tests/test_security_audit_fixes.py`) và `88` bài kiểm thử Vitest (trên 10 tệp `.test.ts/.tsx` trong `artifacts/hocvu/tests/`, kèm `105` bài Node CJS đạt cho giao diện tĩnh dự phòng). Bảng 4.12 ghi nhận chính xác kết quả chạy thực tế.
 
 
-**Bảng 4.12. Tổng hợp kết quả chạy thực tế 677 bài kiểm thử tự động trên gói mã nguồn bàn giao**
+**Bảng 4.12. Tổng hợp kết quả chạy thực tế 679 bài kiểm thử tự động trên gói mã nguồn bàn giao**
 
 | Phân hệ kiểm thử | Công cụ & Quy mô tệp | Tổng số bài | Kết quả chạy thực tế | Nội dung kiểm chứng trọng tâm |
 | --- | --- | --- | --- | --- |
-| Lõi RAG, Hai thư viện + Cầu nối & 314 câu `dhhp_real` | Python `unittest` (19 mô-đun `test_*.py`) | 223 | **Đạt (0 lỗi)** | Tách 2 thư viện, hạ bậc `valid_until` / `review_deadline`, đa nguồn `source_urls`, chặn mức C, chống SSRF Ollama. |
-| Quản trị tài liệu, XML DOCX, PDF Điều–Khoản & OCR | Python `unittest` (13 mô-đun `test_*.py`) | 144 | **Đạt (có skip khi thiếu Tesseract)** | Tải lô PDF/DOCX/ảnh, chống XML/Zip-Bomb, tách `Điều – Khoản` không lặp dòng, kiểm thử tích hợp OCR. |
-| Máy chủ FastAPI, bảo mật AppSec & WAL/PostgreSQL | Python `unittest` (21 mô-đun `test_*.py`) | 193 | **Đạt (có skip khi không mở PG)** | Tiêu đề CSP/HSTS, chống brute-force, hậu kiểm LLM, fail-closed `ref_date`, `runtime_authoring_queue`, HTTP 410. |
+| Lõi RAG, Hai thư viện + Cầu nối & 314 câu `dhhp_real` | Python `unittest` (19 mô-đun `test_*.py`) | 223 | **Đạt (0 lỗi)** | Tách 2 thư viện, kiểm tra `[valid_from, valid_until]` / `review_deadline`, đa nguồn `source_urls`, chặn mức C, chống SSRF Ollama. |
+| Quản trị tài liệu, XML DOCX, PDF Điều–Khoản & OCR | Python `unittest` (13 mô-đun `test_*.py`) | 144 | **Đạt (có skip khi thiếu Tesseract)** | Tải lô PDF/DOCX/ảnh, chống XML/Zip-Bomb & ảnh OCR quá `25 MP`, tách `Điều – Khoản`, kiểm thử tích hợp OCR. |
+| Máy chủ FastAPI, bảo mật AppSec & WAL/PostgreSQL | Python `unittest` (21 mô-đun `test_*.py`) | 195 | **Đạt (có skip khi không mở PG)** | Giới hạn thân JSON `256 KiB` (HTTP `413`), tách khóa `_swap_lock`/`_corpus_lock`, gom IPv6 `/64`, CSP/HSTS, hậu kiểm LLM, HTTP 410. |
 | Tổng hợp giọng nói (TTS) & định tuyến giao diện | Python `unittest` (3 mô-đun `test_*.py`) | 29 | **Đạt (0 lỗi)** | Allowlist giọng & biên tốc độ đọc TTS, khóa cache HMAC-SHA-256 32 ký tự + LRU, dự phòng khi lỗi mạng, phục vụ SPA. |
 | Giao diện React 19, Huy hiệu tin cậy, Hàng chờ & Thoại | Vitest (10 tệp `.test.ts/.tsx`) | 88 | **88/88 đạt (0 lỗi)** | Huy hiệu `Tin cậy A/B/[MOCK]`, kiểm định `safeHttpUrl`, Hàng chờ biên soạn `/documents`, chuẩn hóa STT, Echo Guard. |
-| **Tổng cộng toàn hệ thống** | **56 mô-đun Python + 10 tệp Vitest** | **677** | **660 đạt, 17 skipped, 0 lỗi** | **17 bài Python bỏ qua có điều kiện khi máy chạy không cấu hình PostgreSQL/Tesseract ngoài; `tsc` & `vite build` 0 lỗi** |
+| **Tổng cộng toàn hệ thống** | **56 mô-đun Python + 10 tệp Vitest** | **679** | **662 đạt, 17 skipped, 0 lỗi** | **17 bài Python bỏ qua có điều kiện khi máy chạy không cấu hình PostgreSQL/Tesseract ngoài; `tsc` & `vite build` 0 lỗi (+105/106 Node CJS)** |
 
 Đối với các phép đo cần người tham gia thực tế — gồm **điểm cảm nhận chất lượng giọng nói trung bình (MOS)** theo khuyến nghị **ITU-T P.800** [24], **thang đo khả dụng hệ thống (SUS)** của Brooke [19] được Bangor và cộng sự kiểm định thực nghiệm [18], cũng như tỷ lệ lỗi từ (WER) qua micro phòng học và thời gian phát âm thanh đầu tiên (TTFA) — báo cáo phân định rõ: đề tài chưa thực hiện khảo sát người dùng trong học kỳ I mà thiết kế hoàn chỉnh giao thức đánh giá thí điểm cho 30–50 sinh viên tại Bảng 4.13 và bộ biểu mẫu đầy đủ ở Phụ lục C.
 
@@ -1020,7 +1027,7 @@ Bên cạnh các kịch bản đánh giá RAG, Hai thư viện tri thức và th
 
 ## 4.5. Tiểu kết chương 4
 
-Chương 4 đã trình bày kết quả thực nghiệm kèm 7 tệp JSON kết quả thô và snapshot đối chứng trên phần cứng `AMD Ryzen AI 7 350`. Ở chế độ BM25 tất định, hệ thống vượt qua bộ kiểm thử hồi quy A–D (106 tình huống) với độ trễ `ask()` trung vị **79,05 ms**, đồng thời giảm **95,6% thời gian CPU truy xuất – kiểm chứng trung vị mỗi câu trên kho 73 đoạn khi đối chứng trực tiếp giữa chế độ không lưu đệm và có lưu đệm `ChunkFeatures`** (`496,09 ms → 21,88 ms`, đồng nhất 80/80 câu). Trên bản đồ **314 câu chuẩn ĐHHP (`dhhp_real`, 832 bài hỏi 2019–2026, `ref_date=2026-12-16`)**, độ phủ theo cấu tạo của Tầng B nguồn chính thức còn hiệu lực đạt **36/314 câu (209/832 bài = 25,12%**, sau khi tự động hạ nhãn thông báo xét bổ sung `3650/TB-ĐHHP` đã hết hạn `15/09/2026`), kết hợp Tầng A `[MOCK]` (**23/314 câu · 95/832 bài = 11,42%**) đạt tổng **59/314 câu (304/832 bài = 36,54%)** và **0/59** ca sai chủ đề trên tập chuẩn. Trên bộ **105 câu khái quát hóa & hold-out viết mới ngoài tập chuẩn**, Tầng B (tắt khớp chuỗi chính xác) đạt **18/40 (45,0%)** với `0` ca nhầm mục và chặn `15/15` bẫy hết hạn/gần chủ đề, còn cổng `Answer-Relevance` giảm sai chủ đề trên 30 bẫy mới từ **11/30 (36,7%) xuống 2/30 (6,7%)**. Trên tập 217 câu nhãn vàng Khoản, độ thu hồi đạt **28/29 (96,5%)** cấp Điều và **26/29 (89,7%)** cấp Khoản (độ chính xác trích dẫn cấp Điều **100,0%**, cấp Khoản **80,0%**); trên 20 phát ngôn mô phỏng nhiễu STT, WER giảm từ **24,24% xuống 8,23%** và đúng điều tăng lên **70,0%**.
+Chương 4 đã trình bày kết quả thực nghiệm (đo hoàn toàn ở chế độ **truy xuất BM25 + trích xuất tất định + kho FAQ Tầng B**, tắt LLM và E5) kèm 7 tệp JSON kết quả thô trên phần cứng `AMD Ryzen AI 7 350`. Hệ thống vượt qua bộ kiểm thử hồi quy A–D (106 tình huống) với độ trễ `ask()` trung vị **79,0 ms**, đồng thời giảm **~96% thời gian CPU truy xuất trung vị mỗi câu trên kho 73 đoạn** (`~496 ms → ~22 ms`, lưu ý đồng hồ CPU Windows ±15,6 ms). Trên bản đồ **314 câu chuẩn ĐHHP (`dhhp_real`, 832 bài hỏi 2019–2026, `ref_date=2026-12-16`)**, độ phủ theo cấu tạo của kho FAQ Tầng B còn hiệu lực đạt **36/314 câu (209/832 bài = 25,12%**, sau khi tự động hạ nhãn thông báo `3650/TB-ĐHHP` quá hạn `15/09/2026`, toàn bộ 36/36 câu khớp qua nhánh tra cứu chính xác), kết hợp Tầng A `[MOCK]` (**23/314 câu · 11,42%**) đạt tổng **59/314 câu (304/832 bài = 36,54%)**. Trên bộ **105 câu ngoài tập chuẩn**, Tầng B khi tắt khớp chính xác thu hồi **18/40 (45,0% [CI 95%: 30,7%–60,2%])** với 0 ca nhầm mục và chặn `15/15` [CI 95%: 79,6%–100,0%] bẫy hết hạn/gần chủ đề; trên 30 bẫy Tầng A, tỷ lệ sai chủ đề giảm từ **11/30 (36,7%) xuống 2/30 (6,7% [CI 95%: 1,8%–21,3%])**. Trên tập 217 câu nhãn vàng Khoản (n = 29), cấp Điều đạt **F1 = 98,4%** (`28/29` [CI 95%: 82,8%–99,4%]), cấp Khoản đạt **F1 = 84,9%** (thu hồi tập con `26/29` [CI 95%: 73,6%–96,4%], khớp tập chính xác phạt trích dẫn thừa `21/29 = 72,4%`); và trên 20 phát ngôn mô phỏng nhiễu STT, WER giảm từ **24,24% xuống 8,23%** cùng độ đúng điều tăng từ `10/20` lên `14/20` [CI 95%: 48,1%–85,5%].
 
 
 ---
@@ -1031,54 +1038,58 @@ Chương 4 đã trình bày kết quả thực nghiệm kèm 7 tệp JSON kết 
 ## 1. Kết luận
 
 
-### 1.1. Kết luận về các nội dung nghiên cứu đã thực hiện
+### 1.1. Kết luận về các nội dung nghiên cứu và câu hỏi nghiên cứu
 
-Trong khuôn khổ đợt nghiệm thu Học kỳ I năm học 2026–2027 (tháng 12/2026), đề tài *“Xây dựng trợ lý ảo hội thoại (voice assistant) tư vấn quy chế đào tạo cho sinh viên, ứng dụng kiến trúc RAG (Retrieval-Augmented Generation) kết hợp Speech-to-Text/Text-to-Speech”* đã hoàn thành xây dựng hệ thống phần mềm **HocVu AI** (gói bàn giao gồm **254 tệp, 92.380 dòng mã nguồn, dữ liệu Hai thư viện + Cầu nối, cấu hình, phân tách giấy phép `LICENSE`/`DATA_LICENSE.md` và giao diện biên dịch sẵn**) gắn với khảo sát toàn lịch sử **832 bài hỏi thật của sinh viên ĐHHP (314 câu chuẩn `dhhp_real`)** trong Thư viện nhu cầu 500 câu chuẩn. Bảng tổng hợp dưới đây đối chiếu mức độ hoàn thành của 5 mục tiêu nghiên cứu.
+Trong khuôn khổ đợt nghiệm thu Học kỳ I năm học 2026–2027 (tháng 12/2026), đề tài đã xây dựng hoàn chỉnh nguyên mẫu phần mềm trợ lý ảo hội thoại tiếng Việt **HocVu AI** gắn với bản đồ nhu cầu thực chứng từ **832 bài hỏi thật của sinh viên Trường Đại học Hải Phòng (314 câu chuẩn)** và bộ kiểm thử tự động hai tầng Python – TypeScript (**662 đạt, 17 bỏ qua có điều kiện, 0 lỗi trên 679 bài khai báo**). Đối chiếu với ba câu hỏi nghiên cứu đặt ra ở phần Mở đầu:
+
+- **Trả lời RQ1 (Tổ chức tri thức hai tầng và kiểm soát thời hiệu):** Việc tách riêng Thư viện Nhu cầu và Thư viện Căn cứ hai tầng (kho FAQ tra cứu có kiểm chứng từ nguồn chính thức công khai ở Tầng B kết hợp kho quy chế tách Điều – Khoản ở Tầng A) kèm cơ chế tự động hạ nhãn khi hết hiệu lực theo từng thông báo cho phép hệ thống phục vụ ngay **209/832 bài hỏi thật (25,12%)** từ nguồn công khai còn hiệu lực, tự động chặn thông báo tuyển sinh đã hết hạn (`3650/TB-ĐHHP`) và nguồn cộng đồng chưa kiểm chứng, đồng thời lập danh sách ưu tiên bổ sung văn bản gốc theo tần suất hỏi thật.
+- **Trả lời RQ2 (Đánh đổi giữa an toàn từ chối và độ thu hồi ở chế độ BM25 bảo thủ):** Các ràng buộc kiểm chứng liên quan câu trả lời giảm mạnh tỷ lệ trả lời lệch chủ đề trên câu hỏi ngoài phạm vi mà không làm mất thêm câu trả lời đúng trong phạm vi từ vựng BM25 (`10/20` trên tập câu mới). Tuy nhiên, thực nghiệm cũng chỉ rõ giới hạn của cơ chế từ khóa thuần túy khi tắt khớp chuỗi chính xác: hệ thống mới thu hồi được `18/40` câu diễn đạt lại ở Tầng B và `10/20` câu diễn đạt mới ở Tầng A, đồng thời vẫn để lọt `2/30` câu bẫy có mật độ từ khóa trùng dày đặc.
+- **Trả lời RQ3 (Chuẩn hóa thuật ngữ học vụ cho đường ống giọng nói):** Tầng hậu xử lý lỗi đồng âm tiếng Việt theo ranh giới từ Unicode khôi phục đúng toàn bộ 22/22 thuật ngữ học vụ thử nghiệm, giảm tỷ lệ lỗi từ mô phỏng từ **24,24% xuống 8,23%** và tăng số câu tra cứu đúng điều từ `10/20` lên `14/20` [CI 95%: 48,1%–85,5%]; 6 câu còn lại bị từ chối bảo thủ chủ yếu do từ đệm hội thoại và lỗi âm vị phương ngữ nằm ngoài phạm vi từ điển thuật ngữ.
 
 
 **Bảng tổng hợp mức độ hoàn thành 5 mục tiêu nghiên cứu (MT1–MT5) tính đến tháng 12/2026**
 
-| Mục tiêu | Nội dung nghiên cứu cốt lõi | Trạng thái hoàn thành và minh chứng thực nghiệm |
+| Mục tiêu | Nội dung nghiên cứu cốt lõi | Trạng thái hoàn thành và minh chứng thực nghiệm (tắt LLM/E5) |
 | --- | --- | --- |
-| MT1 | Lõi RAG bảo thủ & Hai thư viện + Cầu nối | **Hoàn thành:** Tách Thư viện 1 (500 câu `provenance` rõ ràng) & Thư viện 2 (Tầng B có `valid_until`/đa nguồn + Tầng A `[MOCK]`); `ChunkFeatures` giảm 95,6% CPU truy xuất – kiểm chứng mỗi câu trên kho 73 đoạn so với không lưu đệm; cổng `Answer-Relevance` giảm sai chủ đề xuống `0/59` trên tập chuẩn và `11/30 → 2/30` trên bẫy Hold-out mới. |
-| MT2 | Hội thoại đa lượt, câu gộp & suy luận số học | **Hoàn thành (có phân tích giới hạn cấp Khoản):** Đạt 8/8 kịch bản Nhóm C, kiểm tra bất đẳng thức tất định `numeric_verdict`; trên 217 câu nhãn vàng đạt 28/29 (96,5%) cấp Điều, 26/29 (89,7%) cấp Khoản, độ chính xác trích dẫn Điều 100,0% (Khoản 80,0%). |
-| MT3 | Tương tác giọng nói STT/TTS & Live Mode | **Hoàn thành phần mềm & đánh giá mô phỏng văn bản:** Cài đặt Live Voice 6 trạng thái, Echo Guard, Barge-in, cache TTS HMAC-SHA-256 (LRU); hàm TS `normalizeSpeechTranscript()` giảm WER mô phỏng 24,24% → 8,23% (Voice-to-RAG: 50,0% → 70,0%). |
-| MT4 | Ứng dụng web React 19 / FastAPI, OCR & Hàng chờ | **Hoàn thành:** Hiển thị huy hiệu `Tin cậy A/B/[MOCK]`, danh sách đa nguồn & `valid_until`, bảng Hàng chờ biên soạn trên `/documents`, `runtime_authoring_queue` (SQLite/PostgreSQL) lọc thông tin cá nhân, nạp PDF động trung vị 667,50 ms và Tesseract OCR cục bộ. |
-| MT5 | Thực nghiệm định lượng & giao thức người dùng | **Hoàn thành thực nghiệm tự động (tách rõ theo cấu tạo vs. khái quát hóa); khảo sát người dùng ở mức giao thức:** Kèm 7 tệp JSON kết quả/snapshot tái lập; 660 bài test đạt + 17 skipped có điều kiện / 677 bài khai báo (0 lỗi); hoàn thiện biểu mẫu tại Phụ lục C. |
+| MT1 | Lõi truy xuất bảo thủ & Hai thư viện + Cầu nối | **Hoàn thành phần mềm & đo chế độ BM25:** Tách Thư viện Nhu cầu (500 câu) và Thư viện Căn cứ (FAQ Tầng B có kiểm soát thời hiệu + 7 quy chế `[MOCK]` Tầng A); giảm ~96% CPU truy xuất trên 73 đoạn; hạ sai chủ đề xuống `0/59` trên tập chuẩn và `11/30 → 2/30` trên 30 bẫy Tầng A. |
+| MT2 | Hội thoại đa lượt, câu gộp & suy luận số học | **Hoàn thành (có phân tích giới hạn cấp Khoản):** Đạt 8/8 kịch bản hội thoại 2 lượt, kiểm tra bất đẳng thức số học tất định; trên 29 câu nhãn vàng đạt **F1 cấp Điều 98,4%** (`28/29`) và **F1 cấp Khoản 84,9%** (khớp tập chính xác `21/29`). |
+| MT3 | Tương tác giọng nói STT/TTS & hội thoại rảnh tay | **Hoàn thành phần mềm & mô phỏng cấp văn bản:** Cài đặt chế độ thoại rảnh tay 6 trạng thái có lọc dội âm và ngắt lời, lưu đệm âm thanh an toàn; chuẩn hóa phiên âm giảm WER mô phỏng 24,24% → 8,23% (đúng điều 10/20 → 14/20). |
+| MT4 | Ứng dụng web quản trị tài liệu OCR & Hàng chờ | **Hoàn thành:** Giao diện React 19 hiển thị huy hiệu mức tin cậy, danh sách đa nguồn và thời hạn hiệu lực, trang quản trị Hàng chờ biên soạn, lọc thông tin cá nhân câu hỏi phát sinh, nạp PDF động (~879,76 ms) và OCR tiếng Việt cục bộ. |
+| MT5 | Thực nghiệm định lượng & giao thức người dùng | **Hoàn thành thực nghiệm tự động BM25 (kèm CI 95%); khảo sát người dùng ở mức giao thức:** Kèm 7 tệp JSON thô tái lập; 662 bài test đạt + 17 bỏ qua có điều kiện / 679 bài (0 lỗi); hoàn thiện bộ biểu mẫu thí điểm tại Phụ lục C. |
 
 
-### 1.2. Những đóng góp chính và khả năng ứng dụng
+### 1.2. Những đóng góp chính và điều kiện để triển khai thực tế
 
-- **Về kỹ thuật và phương pháp đánh giá:** Đề tài chỉ ra rằng một hệ thống RAG đạt kết quả cao trên bộ câu hỏi hồi quy tự soạn vẫn có thể trả lời lệch chủ đề nhiều hơn trả lời đúng (13 câu lệch so với 5 câu đúng ở bản cơ sở) khi gặp câu hỏi tự nhiên của sinh viên trên mạng xã hội. Việc kết hợp đặc trưng tiền tính toán `ChunkFeatures`, kiểm chứng cụm từ ghép cố định (*điểm chuẩn, xét tuyển, lịch thi*) trong `_off_topic_guard_violated`, suy luận số học `numeric_verdict` và chấm điểm theo nhãn vàng đến cấp Khoản tạo ra một khung kiến trúc và kiểm định chặt chẽ, vận hành nhẹ trên CPU phổ thông.
-- **Về khả năng triển khai ứng dụng:** Hệ thống **HocVu AI** đã sẵn sàng về mặt kiến trúc phần mềm, giao diện đa phương thức, cơ chế cô lập lịch sử người dùng và cổng quản trị `/documents` hỗ trợ nạp văn bản PDF/DOCX/ảnh quét. Để đưa vào phục vụ chính thức sinh viên Trường Đại học Hải Phòng, các phòng ban chỉ cần thay thế bộ 7 văn bản mô phỏng mặc định bằng các quyết định, quy chế và thông báo chính thức đang có hiệu lực của Nhà trường.
+- **Về kỹ thuật phần mềm và kiểm soát an toàn phản hồi:** Đề tài xây dựng một sản phẩm phần mềm hoàn chỉnh về kiến trúc đa tầng, bảo mật dịch vụ web (kiểm soát xác thực quản trị, chống giả mạo nguồn gốc, giới hạn dung lượng yêu cầu và tách khóa xử lý để nạp tài liệu không làm treo hội thoại), giao diện đa phương thức và bộ kiểm thử tự động rộng. Thực nghiệm cũng chứng minh một bài học quan trọng: một hệ thống đạt điểm cao trên câu hỏi tự soạn vẫn có thể trả lời sai chủ đề rất nhiều khi gặp câu hỏi đời thực trên mạng xã hội nếu thiếu cơ chế kiểm chứng liên quan câu trả lời và đối chiếu tới cấp Khoản.
+- **Về khả năng ứng dụng và các điều kiện tiên quyết trước khi triển khai chính thức:** Sản phẩm hiện đạt mức **nguyên mẫu kỹ thuật hoàn chỉnh cho môi trường thử nghiệm học thuật**, nhưng **chưa đủ điều kiện đưa ngay vào phục vụ chính thức sinh viên** nếu chưa hoàn tất bốn điều kiện tiên quyết: (1) thay thế toàn bộ 7 văn bản mô phỏng `[MOCK]` bằng quy chế chính thức do Trường Đại học Hải Phòng ban hành và mở rộng kho văn bản cho 252 câu hỏi đang thiếu nguồn; (2) đánh giá định lượng mô hình nhúng ngữ nghĩa E5 và tầng sinh ngôn ngữ tự nhiên (LLM) để khắc phục tỷ lệ bỏ sót câu diễn đạt tự do (`18/40` ở Tầng B và `10/20` ở Tầng A); (3) loại bỏ hoặc ẩn danh hoàn toàn các liên kết bài đăng Facebook khỏi tệp dữ liệu công bố; và (4) hoàn thành đợt đánh giá độc lập với người gán ngoài nhóm cùng thử nghiệm thực địa trên 30–50 sinh viên.
 
 
 ### 1.3. Các hạn chế của đề tài
 
-- **Kho văn bản Tầng A vẫn là dữ liệu mô phỏng (`[MOCK]`), còn 252/314 câu `dhhp_real` chưa có văn bản gốc và tồn tại tính tự tham chiếu trên tập câu chuẩn:** 7 văn bản trong `core/corpus.py` dùng ngưỡng giả định để kiểm thử chứ chưa phải văn bản pháp quy chính thức của Trường Đại học Hải Phòng, và 252/314 câu hỏi thật (`509/832` bài) vẫn ở trạng thái `chua_co_du_lieu` chờ văn bản nội bộ của Trường. Đồng thời, do các mục Tầng B, từ khóa neo `required_anchor_groups` và quy tắc cổng `Answer-Relevance` được thiết kế sau khi nhóm đã phân tích 314 câu chuẩn `dhhp_real`, phép đo trên chính 314 câu đó chỉ phản ánh độ phủ theo cấu tạo; dù báo cáo đã bổ sung bộ 105 truy vấn Paraphrase & Hold-out độc lập (cho thấy Tầng B trượt `22/40` câu paraphrase tự do ở chế độ BM25 và cổng `Answer-Relevance` còn lọt `2/30` bẫy mới), cả nhãn vàng 217 câu lẫn bộ 105 câu này vẫn do các **người gán** nội bộ trong nhóm tác giả thực hiện, chưa có hội đồng gán nhãn mù độc lập bên ngoài.
-- **Phạm vi đo thực nghiệm Chương 4 mới dừng ở chế độ BM25 cục bộ và bộ câu hỏi nội bộ ở Nhóm A–D, F:** Các nhóm A–D và F do cùng nhóm tác giả biên soạn nên chỉ mang giá trị kiểm thử hồi quy; cấu hình truy xuất lai `BM25 + Multilingual-E5-Small` mới được xác nhận qua kiểm thử đơn vị, chưa có bảng đối chiếu định lượng riêng với BM25 trên tập 314 câu thực tế và tập 105 câu paraphrase/hold-out.
-- **Hạn chế chọn Khoản ở câu hỏi gộp nhiều vế (`FP104`, `FP105`) và trích dẫn thừa Khoản liền kề (`7/28` câu):** Khi câu hỏi gộp có vế phụ trùng nhiều từ khóa với một Khoản thủ tục lân cận trong cùng Điều (`QD-CCDR-HPU-2026 Điều 2`), hệ thống chọn Khoản 2 mà bỏ sót Khoản 1 chứa ngưỡng điểm số (độ thu hồi cấp Khoản đạt `26/29 = 89,7%`); đồng thời việc gom 2 khoản ngắn liên tiếp trong một đoạn ≤ 800 ký tự làm `7/28` câu trả lời kèm thêm 1 Khoản anh em trong cùng Điều vàng (`Prec_clause = 80,0%`).
-- **Đánh giá giọng nói mới ở mức mô phỏng văn bản và còn nhạy với từ đệm khẩu ngữ:** Phép đo WER (`24,24% → 8,23%`) chưa thu âm micro thực tế; ở chế độ BM25, các từ đệm thoại (*“ờ”, “nhỉ”*) và lỗi âm vị phương ngữ (*“lộp/nộp”, “nghành/ngành”, “kì/kỳ”*) vẫn làm 6/20 câu ngắn bị từ chối bảo thủ (`70,0%` đúng điều).
-- **Phụ thuộc dịch vụ đám mây trình duyệt ở luồng thoại trực tuyến:** Chức năng Web Speech API STT và giọng đọc neural Edge-TTS cần kết nối Internet tới máy chủ Google/Microsoft và tương thích tốt nhất trên trình duyệt nhân Chromium (Chrome, Edge).
-- **Chưa thực hiện khảo sát người dùng thực địa trong Học kỳ I:** Các chỉ số cảm nhận và thực địa (`MOS` theo ITU-T P.800, `SUS`, `WER` qua micro, `TTFA`) mới hoàn thành ở mức giao thức và biểu mẫu chuẩn bị sẵn.
+- **Chưa đánh giá định lượng tầng sinh LLM và mô hình nhúng ngữ nghĩa E5:** Dù tên đề tài và kiến trúc hỗ trợ tầng diễn đạt lại bằng mô hình ngôn ngữ lớn và truy xuất ngữ nghĩa E5, toàn bộ số liệu định lượng tại Chương 4 đều được đo khi **tắt LLM và tắt E5**. Vì vậy, hiệu quả thực chất của hệ thống trong báo cáo này mới đại diện cho tổ hợp *truy xuất từ vựng BM25 + trả lời trích xuất tất định + bảng FAQ tra cứu có kiểm chứng*, chưa đo độ trung thực hay nguy cơ ảo giác khi bật LLM sinh câu trả lời.
+- **Kho văn bản Tầng A vẫn là dữ liệu mô phỏng (`[MOCK]`) và độ phủ nguồn thật còn khiêm tốn:** 7 văn bản mặc định dùng ngưỡng giả định để kiểm thử thuật toán chứ chưa phải văn bản pháp quy của Trường; 252/314 câu hỏi thật của sinh viên (509/832 bài) vẫn ở trạng thái chưa có văn bản gốc trong kho, và một số mục thông báo theo đợt (như lịch học vụ cuối năm 2026) sẽ hết hiệu lực nếu không có quy trình cập nhật định kỳ.
+- **Tính tự tham chiếu của phép đo độ phủ và sự thiếu độc lập của nhãn vàng, tập hold-out:** Trên 314 câu chuẩn, 36/36 câu Tầng B khớp qua nhánh tra cứu chính xác do chính nhóm biên soạn; trên bộ 30 bẫy Tầng A, 29/30 câu chứa các dấu hiệu từ khóa trùng nhóm với tập luật viết tay đã cài đặt trước đó. Cả nhãn vàng 217 câu lẫn bộ 105 câu ngoài tập chuẩn đều do các **người gán** trong nhóm tác giả thực hiện, chưa có quy trình gán nhãn mù từ chuyên gia độc lập và chưa đo hệ số đồng thuận giữa hai người gán (Cohen's κ).
+- **Hạn chế trích xuất cấp Khoản và trích dẫn thừa (`7/28` câu):** Ở câu hỏi gộp nhiều vế, hệ thống đôi khi chọn nhầm Khoản thủ tục thay vì Khoản định mức điểm trong cùng một Điều, còn cách cắt đoạn tối đa 800 ký tự gộp hai khoản ngắn liền kề làm `7/28` câu trả lời phát sinh **trích dẫn thừa** 1 Khoản anh em (kéo tỷ lệ khớp tập Khoản chính xác xuống `21/29 = 72,4%`, `F1 = 84,9%`).
+- **Rủi ro đạo đức dữ liệu liên quan đến liên kết bài đăng mạng xã hội:** Tệp Thư viện Nhu cầu phục vụ kiểm toán hiện vẫn giữ khoảng 857 liên kết bài đăng công khai trên Facebook (`permalink`), từ đó có thể truy ngược tài khoản người đăng gốc và chịu ràng buộc bởi Điều khoản nền tảng (ToS) cũng như thiếu sự đồng thuận cá nhân của từng người đăng.
+- **Đánh giá giọng nói mới dừng ở mô phỏng văn bản, phụ thuộc dịch vụ trình duyệt và chưa khảo sát người dùng thực địa:** Phép đo tỷ lệ lỗi từ (`24,24% → 8,23%`) chưa ghi âm qua micro thực tế, vẫn còn 6/20 câu ngắn bị từ chối bảo thủ do từ đệm khẩu ngữ và lỗi phương ngữ; chức năng nhận dạng và đọc giọng neural mặc định phụ thuộc Internet; còn các chỉ số trải nghiệm thực địa (`MOS`, `SUS`, `WER` micro, `TTFA`) mới hoàn thiện ở mức giao thức khảo sát.
 
 
 ## 2. Kiến nghị
 
 
-### 2.1. Lộ trình thay thế kho mô phỏng và làm dày Tầng B bằng văn bản chính thức theo mẫu số 832 bài hỏi thật
+### 2.1. Lộ trình thay thế kho mô phỏng và chuẩn hóa quản trị dữ liệu tại đơn vị
 
-Khi triển khai thử nghiệm tại đơn vị, nhóm kiến nghị nạp văn bản chính thức của Trường Đại học Hải Phòng vào phân hệ Quản trị `/documents` và cập nhật Hàng chờ biên soạn theo thứ tự ưu tiên lưu lượng đã ghi nhận trên **832 bài hỏi thật (`314` câu `dhhp_real`)**:
+Để chuyển tiếp nguyên mẫu nghiên cứu sang giai đoạn thử nghiệm tại Trường Đại học Hải Phòng, nhóm kiến nghị phối hợp với các phòng ban chức năng triển khai theo ba nhóm ưu tiên dựa trên tần suất nhu cầu thực chứng (832 bài hỏi thật):
 
-- **Ưu tiên 1 — Quy chế học chế tín chỉ, mở lớp học lại theo nhu cầu và chuẩn đầu ra ngoại ngữ – tin học (346/832 bài — 41,59% nhu cầu thuộc 7 chủ đề học vụ đang học):** Nạp toàn văn `Văn bản hợp nhất số 5205/VBHN-ĐHHP`, `Quyết định 4046/QĐ-ĐHHP` và `Quyết định 3189/QĐ-ĐHHP` để thay thế hoàn toàn 7 văn bản `[MOCK]` ở Tầng A (đặc biệt giải quyết ngay câu hỏi số 1 trong hàng chờ là `Q0290` với `35` bài hỏi về sĩ số mở lớp học lại).
-- **Ưu tiên 2 — Đề án tuyển sinh, quy tắc quy đổi điểm và hướng dẫn hồ sơ nhập học hằng năm (336/832 bài — 40,38% nhu cầu):** Cập nhật định kỳ thông báo xét tuyển, thời điểm phát giấy báo trúng tuyển (`Q0002` — `31` bài) và danh mục hồ sơ nhập học (`Q0004` — `16` bài) trước mỗi mùa tuyển sinh kèm trường ngày hết hiệu lực `valid_until` riêng cho từng đợt thông báo.
-- **Ưu tiên 3 — Biểu phí tín chỉ từng ngành, nội quy Ký túc xá, thủ tục một cửa và GDQP-AN (150/832 bài — 18,03% nhu cầu còn lại: KTX 49 bài, Hành chính 47 bài, Học phí 41 bài, Quân sự 13 bài):** Bổ sung thông báo mức thu học phí theo tín chỉ của Phòng Kế hoạch – Tài chính, biểu phí nội trú K1/K2 của Trung tâm Phục vụ & Nội trú và quy trình đối soát thanh toán QR.
+- **Ưu tiên 1 — Thay thế toàn bộ 7 văn bản `[MOCK]` bằng văn bản quy chế chính thức (346/832 bài — 41,59% nhu cầu thuộc 7 chủ đề học vụ đang học):** Nạp toàn văn Quy chế đào tạo trình độ đại học hiện hành (`Văn bản hợp nhất 5205/VBHN-ĐHHP`, các quyết định về đăng ký học phần, mở lớp học lại theo nhu cầu và chuẩn đầu ra Ngoại ngữ – Tin học), qua đó giải quyết câu hỏi đứng đầu hàng chờ là quy định mở lớp học lại theo nhu cầu (35 bài hỏi).
+- **Ưu tiên 2 — Thiết lập quy trình cập nhật định kỳ thông báo tuyển sinh và học vụ theo thời hạn hiệu lực (336/832 bài — 40,38% nhu cầu):** Giao đầu mối Phòng Đào tạo / Ban Tuyển sinh cập nhật đề án tuyển sinh, mốc nhận giấy báo trúng tuyển (31 bài) và hồ sơ nhập học (16 bài) trước mỗi kỳ tuyển sinh, gắn ngày hết hiệu lực rõ ràng để hệ thống tự động dừng trả lời thông tin cũ.
+- **Ưu tiên 3 — Hoàn thiện biểu phí, ký túc xá, thủ tục một cửa và quy trình ẩn danh dữ liệu (150/832 bài — 18,03% nhu cầu còn lại):** Bổ sung biểu phí tín chỉ, nội quy ký túc xá, quy trình đối soát học phí trực tuyến; đồng thời loại bỏ hoàn toàn các liên kết bài đăng Facebook khỏi kho dữ liệu nhu cầu trước khi công bố rộng rãi hoặc triển khai nội bộ.
 
 
 ### 2.2. Hướng nghiên cứu tiếp theo
 
-- **Khắc phục thiếu Khoản ở câu hỏi gộp và lọc từ đệm khẩu ngữ tiếng Việt:** Mở rộng bộ sinh trích xuất để tự động gộp thêm Khoản định mức số học cùng Điều khi `QuestionFocus` phát hiện câu hỏi *“bao nhiêu điểm”*, đồng thời bổ sung từ đệm thoại (*“ờ”, “ờm”, “nhỉ”, “ạ”*) và chuẩn hóa chính tả `i/y` vào `core/nlp.py`.
-- **Thực nghiệm đối chứng Hybrid E5 + ASR nội bộ và khảo sát 30–50 sinh viên:** Thực hiện bảng đo so sánh trực tiếp `BM25` với `BM25 + Multilingual-E5-Small`, tích hợp Whisper lượng tử hóa [36] chạy cục bộ để bỏ phụ thuộc đám mây ở khâu STT, và triển khai đợt khảo sát thực địa theo đúng bộ công cụ tại Phụ lục C.
+- **Đánh giá thực nghiệm đối chứng đầy đủ (BM25 vs. E5 vs. Hybrid + LLM) và gán nhãn mù độc lập:** Thiết lập thực nghiệm so sánh trực tiếp giữa BM25 thuần, nhúng ngữ nghĩa E5, truy xuất lai và sinh phản hồi có kiểm chứng bằng mô hình ngôn ngữ lớn trên ít nhất một quy chế chính thức thật của Nhà trường; tổ chức gán nhãn vàng bởi tối thiểu 2 người gán độc lập không tham gia viết luật (báo cáo hệ số Cohen's κ) và đóng băng toàn bộ luật trước khi thu thập bộ câu hỏi kiểm tra mới từ sinh viên ngoài nhóm.
+- **Nâng cao độ chính xác cấp Khoản, lọc từ đệm thoại và khảo sát thực địa 30–50 sinh viên:** Tách cấu trúc đoạn tránh gộp Khoản anh em để giảm trích dẫn thừa, bổ sung từ đệm khẩu ngữ (*“ờ”, “nhỉ”, “ạ”*) và chuẩn hóa `i/y` vào khâu tiền xử lý, thử nghiệm nhận dạng tiếng nói cục bộ (Whisper lượng tử hóa [36]) nhằm giảm phụ thuộc đám mây, và triển khai đợt khảo sát thực địa đo `WER` micro, `MOS`, `SUS`, `TTFA` theo bộ biểu mẫu tại Phụ lục C.
 
 
 ---
@@ -1436,7 +1447,7 @@ Toàn văn 217 câu hỏi chuẩn hóa (500 bài đăng) kèm tần suất, ngà
 
 ## B.1. Yêu cầu môi trường và khởi chạy hệ thống
 
-- **Python ≥ 3.12** (khớp `pyproject.toml` và `Dockerfile`; đã kiểm định trên Python 3.14.8).
+- **Python ≥ 3.12** (khuyến nghị **Python 3.12** cho Docker và chế độ tùy chọn Replit App Storage `replit-object-storage < 3.13`; chế độ cục bộ SQLite/PostgreSQL đã kiểm định trên Python 3.14.8 với cơ chế nạp trễ `psycopg`).
 - **Node.js ≥ 20** và `pnpm` khi cần chạy kiểm thử Vitest, kịch bản `evaluate_blind_and_voice.py` hoặc biên dịch lại giao diện (gói `artifacts/hocvu/dist/public` đã được biên dịch sẵn trong repo để chạy máy chủ ngay).
 - Trình duyệt Google Chrome hoặc Microsoft Edge khi sử dụng nhận dạng giọng nói trực tuyến Web Speech API (`vi-VN`).
 - Tùy chọn cài đặt chương trình hệ thống **Tesseract OCR** kèm gói dữ liệu tiếng Việt (`vie`) khi cần nhận dạng PDF/ảnh quét tại trang `/documents`.
@@ -1461,34 +1472,20 @@ python manage.py serve --host 127.0.0.1 --port 8000
 ## B.2. Tập lệnh tái lập toàn bộ số liệu thực nghiệm và kiểm thử
 
 ```powershell
-# 0. Tái tạo Hai thư viện + Cầu nối, Đo khái quát hóa (105 câu mới) & Đo độ phủ trên 314 câu dhhp_real (832 bài hỏi ĐHHP)
+# 1. Hai thư viện + Cầu nối, Khái quát hóa (105 câu) & Độ phủ 314 câu dhhp_real
 $env:HV_SEMANTIC = "0"
 python scripts/build_knowledge_libraries.py
 python scripts/evaluate_generalization_holdout.py --out data/results/generalization_holdout_eval.json
 python scripts/evaluate_demand_library.py --out-json data/results/demand_library_eval.json --out-md docs/demand_coverage_report.md
-
-# 1. Tái lập kết quả hồi quy 4 nhóm A–D, khảo sát ngưỡng và độ trễ 5 vòng (n = 340)
+# 2. Hồi quy A–D (5 vòng), Nhãn vàng 217 câu (P/R/F1 & CI 95%), Mô phỏng STT & CPU ChunkFeatures
 python run_exp.py --rounds 5 --out data/results/exp_result.json
-
-# 2. Tái lập đánh giá nhãn vàng cấp Điều, Khoản & độ chính xác trích dẫn trên 217 câu (500 bài) sinhvien.dhhp
 python scripts/evaluate_fanpage_probe.py --out data/results/fanpage_probe_result.json
-
-# 3. Tái lập phân tầng hậu kiểm 01/07/2026, nạp PDF tổng hợp & đo hàm TypeScript normalizeSpeechTranscript()
 python scripts/evaluate_blind_and_voice.py --out data/results/blind_and_voice_eval.json
-
-# 4. Tái lập phép đo đối chứng CPU không lưu đệm vs. lưu đệm ChunkFeatures trên kho 73 đoạn (80 truy vấn parity)
 python scripts/benchmark_searcher.py --compare-uncached
-
-# 5. Kiểm toán tự động sự đồng bộ 3 định dạng báo cáo (DOCX, PDF, Markdown)
+# 3. Kiểm toán đồng bộ 3 định dạng báo cáo & Toàn bộ kiểm thử tự động (591 Python + 88 Vitest)
 python scripts/verify_report_sync.py --report-dir ../01_Bao_cao
-
-# 6. Chạy 589 bài kiểm thử Python unittest (572 đạt + 17 skipped có điều kiện, 0 lỗi)
 python -m unittest discover -s tests -p "test_*.py"
-
-# 7. Kiểm tra kiểu tĩnh TypeScript, chạy 88/88 bài kiểm thử Vitest và biên dịch giao diện sản xuất
-npx.cmd --prefix artifacts/hocvu tsc --noEmit
-npx.cmd --prefix artifacts/hocvu vitest run
-npm.cmd --prefix artifacts/hocvu run build
+npx.cmd --prefix artifacts/hocvu tsc --noEmit; npx.cmd --prefix artifacts/hocvu vitest run
 ```
 
 

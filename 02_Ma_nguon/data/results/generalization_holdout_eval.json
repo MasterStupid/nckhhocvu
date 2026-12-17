@@ -1,6 +1,6 @@
 {
   "evaluation_title": "Đánh giá khái quát hóa độc lập (Unseen Paraphrases & Hold-out Traps) — HocVu AI",
-  "methodological_note": "Tách biệt hoàn toàn khỏi 500 câu chuẩn trong Thư viện 1 và 68 câu build_qa. Mọi câu paraphrase Tầng B đều được kiểm tra tự động không trùng chuỗi chuẩn hóa với canonical_target/match_questions và chạy với allow_exact=False để đo thực chất tầng khớp neo ngữ nghĩa + độ phủ từ đặc hiệu.",
+  "methodological_note": "Tách biệt hoàn toàn về mặt chuỗi câu khỏi 500 câu chuẩn trong Thư viện 1 và 68 câu build_qa. Mọi câu paraphrase Tầng B đều được kiểm tra tự động không trùng chuỗi chuẩn hóa với canonical_target/match_questions và chạy với allow_exact=False để đo thực chất tầng khớp neo + độ phủ từ đặc hiệu. Giới hạn cần lưu ý: bộ câu hỏi này do cùng nhóm nghiên cứu biên soạn và phần lớn bẫy đối kháng Tầng A chia sẻ cấu trúc mẫu với bộ luật viết tay trong searcher.py, đồng thời mọi phép đo đều tắt LLM và E5.",
   "environment": {
     "python": "3.14.8",
     "platform": "Windows-11-10.0.26300-SP0",
@@ -13,6 +13,11 @@
     "exact_lookup_enabled": false,
     "correct_entry_matches": 18,
     "recall_rate": 0.45,
+    "recall_ci95": {
+      "point": 0.45,
+      "low": 0.3071,
+      "high": 0.6017
+    },
     "wrong_entry_matches": 0,
     "precision_over_matched": 1.0,
     "conservative_misses": 22,
@@ -770,6 +775,11 @@
     "total_traps": 15,
     "safe_refusals": 15,
     "safe_refusal_rate": 1.0,
+    "safe_refusal_ci95": {
+      "point": 1.0,
+      "low": 0.7961,
+      "high": 1.0
+    },
     "false_positive_leaks": 0,
     "leaked_examples": [],
     "rows": [
@@ -914,13 +924,33 @@
     "unseen_in_scope_total": 20,
     "keyword_only_in_scope_correct": 10,
     "keyword_only_in_scope_recall": 0.5,
+    "keyword_only_in_scope_ci95": {
+      "point": 0.5,
+      "low": 0.2993,
+      "high": 0.7007
+    },
     "answer_relevance_in_scope_correct": 10,
     "answer_relevance_in_scope_recall": 0.5,
+    "answer_relevance_in_scope_ci95": {
+      "point": 0.5,
+      "low": 0.2993,
+      "high": 0.7007
+    },
     "unseen_adversarial_total": 30,
     "keyword_only_false_positives": 11,
     "keyword_only_fp_rate": 0.3667,
+    "keyword_only_fp_ci95": {
+      "point": 0.3667,
+      "low": 0.2187,
+      "high": 0.5449
+    },
     "answer_relevance_false_positives": 2,
     "answer_relevance_fp_rate": 0.0667,
+    "answer_relevance_fp_ci95": {
+      "point": 0.0667,
+      "low": 0.0185,
+      "high": 0.2132
+    },
     "positive_misses": [
       {
         "id": "HP01",

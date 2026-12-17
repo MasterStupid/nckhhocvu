@@ -18,8 +18,8 @@
     "posts_answered": 75,
     "question_coverage_rate": 0.129,
     "post_coverage_rate": 0.15,
-    "avg_latency_ms": 114.284,
-    "median_latency_ms": 89.122
+    "avg_latency_ms": 141.835,
+    "median_latency_ms": 102.439
   },
   "enrolled_academic_domain": {
     "questions_total": 105,
@@ -53,21 +53,49 @@
     "article_exact_questions": 28,
     "article_exact_posts": 75,
     "article_exact_question_rate": 0.9655,
+    "article_exact_question_ci95": {
+      "point": 0.9655,
+      "low": 0.8282,
+      "high": 0.9939
+    },
     "article_exact_post_rate": 0.9868,
+    "article_strict_set_exact_questions": 28,
+    "article_strict_set_exact_ci95": {
+      "point": 0.9655,
+      "low": 0.8282,
+      "high": 0.9939
+    },
     "primary_citation_in_gold_questions": 28,
     "strict_clause_exact_questions": 26,
     "strict_clause_exact_posts": 68,
     "strict_clause_exact_question_rate": 0.8966,
+    "strict_clause_exact_question_ci95": {
+      "point": 0.8966,
+      "low": 0.7361,
+      "high": 0.9642
+    },
     "strict_clause_exact_post_rate": 0.8947,
+    "clause_strict_set_exact_questions": 21,
+    "clause_strict_set_exact_ci95": {
+      "point": 0.7241,
+      "low": 0.5428,
+      "high": 0.853
+    },
     "citation_precision": {
+      "gold_article_citations_total": 31,
       "predicted_article_citations_total": 30,
       "matched_article_citations": 30,
       "micro_article_precision": 1.0,
+      "micro_article_recall": 0.9677,
+      "micro_article_f1": 0.9836,
       "questions_with_extra_article_citations": 0,
       "extra_article_citation_question_rate": 0.0,
+      "gold_clause_citations_total": 31,
       "predicted_clause_citations_total": 35,
       "matched_clause_citations": 28,
       "micro_clause_precision": 0.8,
+      "micro_clause_recall": 0.9032,
+      "micro_clause_f1": 0.8485,
       "questions_with_extra_clause_citations": 7,
       "extra_clause_citation_question_rate": 0.25,
       "extra_citation_items": [

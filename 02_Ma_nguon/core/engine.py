@@ -102,6 +102,7 @@ class HocVuEngine:
         self.session = session_store(SESSION_DB)
         self.documents = documents if documents is not None else document_repository(DOCS)
         self._corpus_lock = threading.RLock()
+        self._swap_lock = threading.Lock()
         self._eval_lock = threading.Lock()
         self._indexed_revision = getattr(self.documents, "revision", None)
         self._builtin_corpus = build_corpus(seed=config.seed)
@@ -143,6 +144,13 @@ class HocVuEngine:
         _, searcher = build_index(config, return_searcher=True, index_path=index_path)
         return searcher
 
+    def _get_swap_lock(self) -> threading.Lock:
+        lock = getattr(self, "_swap_lock", None)
+        if lock is None:
+            lock = threading.Lock()
+            self._swap_lock = lock
+        return lock
+
     def _refresh_corpus(self):
         """Other processes may have committed a new durable document revision."""
         repository = self.documents
@@ -153,8 +161,9 @@ class HocVuEngine:
                 if repository.state.revision() != self._indexed_revision:
                     with rollback_index(repository, INDEX_JSON), writing(repository):
                         _, searcher = build_index(self.config, return_searcher=True)
-                    self.searcher = searcher
-                    self._indexed_revision = repository.revision
+                    with self._get_swap_lock():
+                        self.searcher = searcher
+                        self._indexed_revision = repository.revision
 
     def _safe_record_authoring_gap(
         self,
@@ -191,7 +200,7 @@ class HocVuEngine:
     ) -> Response:
         started = time.perf_counter()
         self._refresh_corpus()
-        with self._corpus_lock:
+        with self._get_swap_lock():
             searcher = self.searcher
         if record_session:
             self.ensure_session_open(session_id)
@@ -741,14 +750,11 @@ class HocVuEngine:
         return response
 
     def health_document_count(self, ttl_seconds: float = 5.0) -> int:
-        now = time.monotonic()
-        cached = self._health_doc_cache
-        chunk_len = len(self.searcher.chunks)
-        if cached and now < cached[0] and cached[1] == self._indexed_revision and cached[2] == chunk_len:
-            return cached[3]
-        count = len(self.list_documents())
-        self._health_doc_cache = (now + ttl_seconds, self._indexed_revision, chunk_len, count)
-        return count
+        # Read purely from the in-memory searcher snapshot via the short _swap_lock so
+        # /api/health never blocks behind slow document uploads/OCR or hits disk/DB.
+        with self._get_swap_lock():
+            chunks = self.searcher.chunks
+        return len({chunk.rid for chunk in chunks})
 
     def suggestion_topics(self) -> list[dict]:
         return self._suggestion_topics
@@ -788,8 +794,9 @@ class HocVuEngine:
         with self._corpus_lock, rollback_index(self.documents, INDEX_JSON):
             with self.documents.adding_many(uploads) as items:
                 stats, searcher = build_index(self.config, return_searcher=True)
-            self.searcher = searcher
-            self._indexed_revision = getattr(self.documents, "revision", None)
+            with self._get_swap_lock():
+                self.searcher = searcher
+                self._indexed_revision = getattr(self.documents, "revision", None)
         return {"items": items, "index": stats}
 
     def remove_document(self, item_id: str) -> None:
@@ -799,16 +806,18 @@ class HocVuEngine:
         with self._corpus_lock, rollback_index(self.documents, INDEX_JSON):
             with self.documents.removing_many(item_ids) as result:
                 stats, searcher = build_index(self.config, return_searcher=True)
-            self.searcher = searcher
-            self._indexed_revision = getattr(self.documents, "revision", None)
+            with self._get_swap_lock():
+                self.searcher = searcher
+                self._indexed_revision = getattr(self.documents, "revision", None)
         return {**result, "index": stats}
 
     def update_document_date(self, item_id: str, document_date: str) -> dict:
         with self._corpus_lock, rollback_index(self.documents, INDEX_JSON):
             with self.documents.change_date(item_id, document_date) as item:
                 _, searcher = build_index(self.config, return_searcher=True)
-            self.searcher = searcher
-            self._indexed_revision = getattr(self.documents, "revision", None)
+            with self._get_swap_lock():
+                self.searcher = searcher
+                self._indexed_revision = getattr(self.documents, "revision", None)
         return item
 
     def document_text(self, item_id: str) -> dict:
@@ -823,8 +832,9 @@ class HocVuEngine:
         with self._corpus_lock:
             with rollback_index(self.documents, INDEX_JSON), writing(self.documents):
                 result, searcher = build_index(self.config, return_searcher=True)
-            self.searcher = searcher
-            self._indexed_revision = getattr(self.documents, "revision", None)
+            with self._get_swap_lock():
+                self.searcher = searcher
+                self._indexed_revision = getattr(self.documents, "revision", None)
         return result
 
     def storage_status(self) -> dict:

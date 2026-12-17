@@ -20,29 +20,29 @@
       "questions_total": 314,
       "posts_total": 832,
       "answered_total_questions": 25,
-      "on_topic_total_questions": 5,
-      "on_topic_total_posts": 6,
-      "on_topic_question_rate": 0.0159,
-      "on_topic_post_rate": 0.0072,
+      "on_topic_total_questions": 4,
+      "on_topic_total_posts": 5,
+      "on_topic_question_rate": 0.0127,
+      "on_topic_post_rate": 0.006,
       "on_topic_real_tier_b_questions": 0,
       "on_topic_real_tier_b_posts": 0,
       "on_topic_real_tier_b_question_rate": 0.0,
       "on_topic_real_tier_b_post_rate": 0.0,
-      "on_topic_mock_tier_a_questions": 5,
-      "on_topic_mock_tier_a_posts": 6,
-      "on_topic_mock_tier_a_question_rate": 0.0159,
-      "on_topic_mock_tier_a_post_rate": 0.0072,
-      "off_topic_questions": 20,
-      "off_topic_posts": 38,
-      "off_topic_rate_over_all_questions": 0.0637,
-      "off_topic_rate_over_answered": 0.8,
+      "on_topic_mock_tier_a_questions": 4,
+      "on_topic_mock_tier_a_posts": 5,
+      "on_topic_mock_tier_a_question_rate": 0.0127,
+      "on_topic_mock_tier_a_post_rate": 0.006,
+      "off_topic_questions": 21,
+      "off_topic_posts": 39,
+      "off_topic_rate_over_all_questions": 0.0669,
+      "off_topic_rate_over_answered": 0.84,
       "correct_refusal_questions": 289,
       "correct_refusal_posts": 788,
       "correct_refusal_rate_over_all_questions": 0.9204,
-      "correct_refusal_rate_over_ungrounded": 0.9353,
+      "correct_refusal_rate_over_ungrounded": 0.9323,
       "missed_answerable_questions": 0,
-      "avg_latency_ms": 89.33,
-      "median_latency_ms": 71.41,
+      "avg_latency_ms": 117.07,
+      "median_latency_ms": 93.03,
       "off_topic_examples": [
         {
           "question_id": "Q0086",
@@ -270,6 +270,20 @@
           "answer_preview": "Học cùng lúc hai chương trình (Song ngành)\nSinh viên được đăng ký học song ngành khi điểm trung bình tích lũy đạt từ 2.8 trở lên và tín chỉ tích lũy đạt từ 30 tín chỉ.\n\nCảnh báo họ"
         },
         {
+          "question_id": "Q0293",
+          "frequency": 1,
+          "category": "Học lại, nợ môn & cải thiện điểm",
+          "question": "Học phần bị điểm F thì có bắt buộc đăng ký học lại không?",
+          "wrong_citations": [
+            {
+              "rid": "QD-DTDC-HPU-2026",
+              "aid": "Điều 4",
+              "heading": "Thi lại và học lại"
+            }
+          ],
+          "answer_preview": "Thi lại và học lại\nSinh viên có điểm học phần dưới 4.0 (thang điểm 10) phải đăng ký học lại học phần đó."
+        },
+        {
           "question_id": "Q0330",
           "frequency": 1,
           "category": "Ký túc xá & đời sống",
@@ -367,24 +381,6 @@
           ]
         },
         {
-          "question_id": "Q0293",
-          "frequency": 1,
-          "category": "Học lại, nợ môn & cải thiện điểm",
-          "question": "Học phần bị điểm F thì có bắt buộc đăng ký học lại không?",
-          "grounding_layer": "tier_a_mock_regulation",
-          "confidence_tier": "MOCK",
-          "is_mock": true,
-          "citations": [
-            {
-              "rid": "QD-DTDC-HPU-2026",
-              "aid": "Điều 4",
-              "clauses": [
-                "1"
-              ]
-            }
-          ]
-        },
-        {
           "question_id": "Q0474",
           "frequency": 1,
           "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
@@ -473,8 +469,8 @@
       "correct_refusal_rate_over_all_questions": 0.879,
       "correct_refusal_rate_over_ungrounded": 0.965,
       "missed_answerable_questions": 0,
-      "avg_latency_ms": 92.58,
-      "median_latency_ms": 68.99,
+      "avg_latency_ms": 120.32,
+      "median_latency_ms": 91.43,
       "off_topic_examples": [
         {
           "question_id": "Q0159",
@@ -1223,8 +1219,8 @@
       "correct_refusal_rate_over_all_questions": 0.9108,
       "correct_refusal_rate_over_ungrounded": 1.0,
       "missed_answerable_questions": 0,
-      "avg_latency_ms": 99.58,
-      "median_latency_ms": 74.01,
+      "avg_latency_ms": 129.73,
+      "median_latency_ms": 98.36,
       "off_topic_examples": [],
       "answered_examples": [
         {
@@ -1815,8 +1811,8 @@
       "correct_refusal_rate_over_all_questions": 0.8121,
       "correct_refusal_rate_over_ungrounded": 1.0,
       "missed_answerable_questions": 0,
-      "avg_latency_ms": 89.41,
-      "median_latency_ms": 67.34,
+      "avg_latency_ms": 113.49,
+      "median_latency_ms": 86.5,
       "off_topic_examples": [],
       "answered_examples": [
         {

@@ -244,6 +244,17 @@ class TierBCompiledEntry:
                 return True
         return False
 
+    def is_active_at(self, at_date: date | str | None) -> bool:
+        """Return True iff the entry is both effective (valid_from <= at_date) and not expired."""
+        parsed_at = at_date if isinstance(at_date, date) else _parse_iso_date(at_date)
+        if parsed_at is None:
+            return False
+        if self.valid_from:
+            vf = _parse_iso_date(self.valid_from)
+            if vf is None or parsed_at < vf:
+                return False
+        return not self.is_expired_at(parsed_at)
+
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
 

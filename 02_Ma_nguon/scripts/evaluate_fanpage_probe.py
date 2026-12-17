@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import platform
 import shutil
@@ -29,6 +30,22 @@ OUT_OF_SCOPE_CATEGORIES = {
     "Ký túc xá & đời sống",
     "Quân sự (GDQP-AN)",
 }
+
+
+def wilson_ci_95(k: int, n: int) -> dict[str, float]:
+    """Compute exact 95% Wilson score confidence interval for binomial proportion k/n."""
+    if n <= 0:
+        return {"point": 0.0, "low": 0.0, "high": 0.0}
+    z = 1.959963984540054
+    p = k / n
+    denom = 1.0 + (z * z) / n
+    center = (p + (z * z) / (2.0 * n)) / denom
+    half = z * math.sqrt((p * (1.0 - p) + (z * z) / (4.0 * n)) / n) / denom
+    return {
+        "point": round(p, 4),
+        "low": round(max(0.0, center - half), 4),
+        "high": round(min(1.0, center + half), 4),
+    }
 
 
 def run_probe(*, semantic: bool = False, ref_date: str = "2026-10-20") -> dict:
@@ -74,6 +91,10 @@ def run_probe(*, semantic: bool = False, ref_date: str = "2026-10-20") -> dict:
         gold_primary_article_q = 0
         gold_clause_exact_q = 0
         gold_clause_exact_p = 0
+        gold_article_strict_set_q = 0
+        gold_clause_strict_set_q = 0
+        total_gold_article_refs = 0
+        total_gold_clause_refs = 0
         total_predicted_article_refs = 0
         matched_predicted_article_refs = 0
         total_predicted_clause_refs = 0
@@ -149,6 +170,8 @@ def run_probe(*, semantic: bool = False, ref_date: str = "2026-10-20") -> dict:
             clause_exact = bool(gold_list) and answered and req_clauses.issubset(pred_clauses)
 
             if gold_list:
+                total_gold_article_refs += len(req_articles)
+                total_gold_clause_refs += len(req_clauses)
                 if answered:
                     gold_answered_q += 1
                     gold_answered_p += freq
@@ -156,6 +179,10 @@ def run_probe(*, semantic: bool = False, ref_date: str = "2026-10-20") -> dict:
                     matched_predicted_article_refs += len(pred_articles & req_articles)
                     total_predicted_clause_refs += len(pred_clauses)
                     matched_predicted_clause_refs += len(pred_clauses & req_clauses)
+                    if pred_articles == req_articles:
+                        gold_article_strict_set_q += 1
+                    if pred_clauses == req_clauses:
+                        gold_clause_strict_set_q += 1
                     extra_arts = sorted(f"{r} {a}" for (r, a) in (pred_articles - req_articles))
                     extra_cls = sorted(f"{r} {a} Khoản {c}" for (r, a, c) in (pred_clauses - req_clauses))
                     if extra_arts:
@@ -318,26 +345,50 @@ def run_probe(*, semantic: bool = False, ref_date: str = "2026-10-20") -> dict:
                 "article_exact_questions": gold_article_exact_q,
                 "article_exact_posts": gold_article_exact_p,
                 "article_exact_question_rate": round(gold_article_exact_q / max(1, gold_q_total), 4),
+                "article_exact_question_ci95": wilson_ci_95(gold_article_exact_q, gold_q_total),
                 "article_exact_post_rate": round(gold_article_exact_p / max(1, gold_p_total), 4),
+                "article_strict_set_exact_questions": gold_article_strict_set_q,
+                "article_strict_set_exact_ci95": wilson_ci_95(gold_article_strict_set_q, gold_q_total),
                 "primary_citation_in_gold_questions": gold_primary_article_q,
                 "strict_clause_exact_questions": gold_clause_exact_q,
                 "strict_clause_exact_posts": gold_clause_exact_p,
                 "strict_clause_exact_question_rate": round(gold_clause_exact_q / max(1, gold_q_total), 4),
+                "strict_clause_exact_question_ci95": wilson_ci_95(gold_clause_exact_q, gold_q_total),
                 "strict_clause_exact_post_rate": round(gold_clause_exact_p / max(1, gold_p_total), 4),
+                "clause_strict_set_exact_questions": gold_clause_strict_set_q,
+                "clause_strict_set_exact_ci95": wilson_ci_95(gold_clause_strict_set_q, gold_q_total),
                 "citation_precision": {
+                    "gold_article_citations_total": total_gold_article_refs,
                     "predicted_article_citations_total": total_predicted_article_refs,
                     "matched_article_citations": matched_predicted_article_refs,
                     "micro_article_precision": round(
                         matched_predicted_article_refs / max(1, total_predicted_article_refs), 4
                     ),
+                    "micro_article_recall": round(
+                        matched_predicted_article_refs / max(1, total_gold_article_refs), 4
+                    ),
+                    "micro_article_f1": round(
+                        (2 * matched_predicted_article_refs)
+                        / max(1, total_predicted_article_refs + total_gold_article_refs),
+                        4,
+                    ),
                     "questions_with_extra_article_citations": extra_article_citation_q,
                     "extra_article_citation_question_rate": round(
                         extra_article_citation_q / max(1, gold_answered_q), 4
                     ),
+                    "gold_clause_citations_total": total_gold_clause_refs,
                     "predicted_clause_citations_total": total_predicted_clause_refs,
                     "matched_clause_citations": matched_predicted_clause_refs,
                     "micro_clause_precision": round(
                         matched_predicted_clause_refs / max(1, total_predicted_clause_refs), 4
+                    ),
+                    "micro_clause_recall": round(
+                        matched_predicted_clause_refs / max(1, total_gold_clause_refs), 4
+                    ),
+                    "micro_clause_f1": round(
+                        (2 * matched_predicted_clause_refs)
+                        / max(1, total_predicted_clause_refs + total_gold_clause_refs),
+                        4,
                     ),
                     "questions_with_extra_clause_citations": extra_clause_citation_q,
                     "extra_clause_citation_question_rate": round(

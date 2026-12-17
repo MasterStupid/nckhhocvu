@@ -161,7 +161,7 @@ def verify_sync(report_dir: Path) -> dict:
     pdf_main = report_dir / "Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.pdf"
     md_main = report_dir / "Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.md"
 
-    for p in (docx_main, docx_copy, pdf_main, md_main):
+    for p in (docx_main, pdf_main, md_main):
         if not p.is_file():
             raise FileNotFoundError(f"Missing report artifact: {p}")
 
@@ -170,8 +170,9 @@ def verify_sync(report_dir: Path) -> dict:
     m_info = extract_md_text_and_structure(md_main)
 
     docx_sha = sha256_file(docx_main)
-    copy_sha = sha256_file(docx_copy)
-    if docx_sha != copy_sha:
+    copy_present = docx_copy.is_file()
+    copy_sha = sha256_file(docx_copy) if copy_present else None
+    if copy_present and docx_sha != copy_sha:
         raise AssertionError("Main .docx and ' - Copy.docx' SHA-256 mismatch!")
 
     if not p_info["cover_fits_page_1"]:
@@ -192,7 +193,7 @@ def verify_sync(report_dir: Path) -> dict:
             f"Bibliography numbering mismatch! DOCX={len(d_info['bibliography_numbers'])} | PDF={len(p_info['bibliography_numbers'])} | MD={len(m_info['bibliography_numbers'])}"
         )
 
-    forbidden_phrases = ["100/100", "0 pii", "tuyệt đối"]
+    forbidden_phrases = ["100/100", "0 pii", "tuyệt đối", "triệt để", "đã sẵn sàng", "chỉ cần thay"]
     forbidden_hits: dict[str, dict[str, int]] = {}
     for fmt_name, raw_txt in (("docx", d_info["full_text"]), ("pdf", p_info["flat_text"]), ("md", m_info["full_text"])):
         low = raw_txt.lower()
@@ -240,12 +241,21 @@ def verify_sync(report_dir: Path) -> dict:
                 "size_bytes": docx_main.stat().st_size,
                 "sha256": docx_sha,
             },
-            "docx_copy": {
-                "filename": docx_copy.name,
-                "size_bytes": docx_copy.stat().st_size,
-                "sha256": copy_sha,
-                "identical_to_main_docx": docx_sha == copy_sha,
-            },
+            "docx_copy": (
+                {
+                    "filename": docx_copy.name,
+                    "present": True,
+                    "size_bytes": docx_copy.stat().st_size,
+                    "sha256": copy_sha,
+                    "identical_to_main_docx": docx_sha == copy_sha,
+                }
+                if copy_present
+                else {
+                    "filename": docx_copy.name,
+                    "present": False,
+                    "note": "Optional local duplicate excluded by .gitignore in clean clones/CI.",
+                }
+            ),
             "pdf": {
                 "filename": pdf_main.name,
                 "size_bytes": pdf_main.stat().st_size,

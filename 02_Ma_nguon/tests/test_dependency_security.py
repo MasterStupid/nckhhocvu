@@ -23,11 +23,9 @@ SECURITY_FLOORS = {
     "idna": "3.15",
     "torch": "2.13.0",
     "transformers": "5.10.0",
-    "httpcore2": "2.10.0",
-    "httpx2": "2.12.0",
 }
 SEMANTIC_PACKAGES = {
-    "sentence-transformers", "torch", "transformers", "httpcore2", "httpx2",
+    "sentence-transformers", "torch", "transformers",
 }
 WORKSPACE = next(
     parent for parent in (ROOT, *ROOT.parents) if (parent / "pnpm-lock.yaml").exists()

@@ -228,8 +228,6 @@ def run_evaluation(ref_date: str = REF_DATE) -> dict:
                     has_valid_in_stage = bool(valid_ta or (eng.enable_tier_b and valid_tb))
                     if stage_key == "stage0_keyword_gate_5_mock":
                         valid_ta_5 = {(r, a) for (r, a) in valid_ta if r not in {"QD-DKHP-HPU-2026", "QD-CCDR-HPU-2026"}}
-                        if qid == "Q0293":
-                            valid_ta_5 = {("QD-DTDC-HPU-2026", "Điều 4")}
                         has_valid_in_stage = bool(valid_ta_5)
                         check_ta = valid_ta_5
                     else:
@@ -375,9 +373,9 @@ def build_markdown_report(result: dict) -> str:
         "## 1. Điều kiện đo & Phân định rõ Độ phủ theo cấu tạo vs. Độ phủ khái quát hóa",
         f"- **Tập dữ liệu nhu cầu chính:** **314 câu hỏi chuẩn `dhhp_real`** đại diện cho **832 bài hỏi thật** của sinh viên Trường Đại học Hải Phòng trên nhóm công khai `facebook.com/groups/sinhvien.dhhp` (quét lịch sử 2019-02-18 → 2026-12-15).",
         "- **Tách bạch nguồn gốc (`provenance`):** **71 câu `other_university_real`** (`frequency = 0`) và **115 câu `synthetic`** (`frequency = 0`) được báo cáo ở bảng riêng, không cộng vào tần suất hay tỷ lệ nhu cầu ĐHHP.",
-        f"- **Cấu hình Engine:** `BM25-only` (`HV_SEMANTIC=0`, `HV_LLM=local`, `lexical_coverage_floor=0.50`, `ref_date={result['generated_at']}`).",
-        "- **Tách bạch nguồn thật và `[MOCK]`:** Kết quả ở cấu hình 2 tầng tách rõ giữa **Tầng B (nguồn chính thức công khai có `valid_until` theo từng thông báo và danh sách đầy đủ `source_urls`, `is_mock=false`)** và **Tầng A (7 văn bản quy chế mô phỏng `[MOCK]`, `issuer` và nội dung đều gắn nhãn `[MOCK]`, `is_mock=true`)**.",
-        "- **Khai báo trung thực về tính tự tham chiếu khi đo trên 314 câu chuẩn:** Các mục Tầng B được biên soạn cho những câu hỏi chuẩn tần suất cao và cổng `Answer-Relevance` được thiết kế sau khi phân tích tập 314 câu này. Do đó, số đo ở Mục 2 là **độ phủ theo cấu tạo trên bản đồ nhu cầu chuẩn hóa** (tại ngày `2026-12-16`, thông báo xét tuyển bổ sung `TB-HPU-004` đã quá hạn `valid_until=2026-09-15` nên tự động hạ xuống `qua_han_ra_soat`, không tính vào số câu đang trả lời). Để đánh giá khách quan khả năng khái quát hóa ngoài tập đã xem, Mục 2B trình bày kết quả trên **tập Paraphrase và Hold-out độc lập** (`scripts/evaluate_generalization_holdout.py`).",
+        f"- **Cấu hình Engine:** `BM25-only` (`HV_SEMANTIC=0`, `HV_LLM=local`, `lexical_coverage_floor=0.50`, `ref_date={result['generated_at']}`). Mọi phép đo định lượng giai đoạn 1 đều **tắt LLM và mô hình nhúng E5** (đo trực tiếp lớp truy xuất BM25 + trích xuất tất định + FAQ tra cứu có kiểm chứng Tầng B).",
+        "- **Tách bạch nguồn thật và `[MOCK]`:** Kết quả ở cấu hình 2 tầng tách rõ giữa **Tầng B (FAQ tra cứu có kiểm chứng từ nguồn chính thức công khai có `valid_until` theo từng thông báo và danh sách đầy đủ `source_urls`, `is_mock=false` — trên 314 câu chuẩn ĐHHP, 36/36 câu khớp qua nhánh tra cứu chính xác)** và **Tầng A (7 văn bản quy chế mô phỏng `[MOCK]`, `issuer` và nội dung đều gắn nhãn `[MOCK]`, `is_mock=true`)**.",
+        "- **Khai báo trung thực về tính tự tham chiếu khi đo trên 314 câu chuẩn:** Bảng ánh xạ Cầu nối (`library_bridge_mapping.json`) và các mục Tầng B được xây dựng gắn với 314 câu hỏi chuẩn tần suất cao; đồng thời cổng `Answer-Relevance` được thiết kế sau khi phân tích các lỗi sai chủ đề trên tập này. Do đó, số đo ở Mục 2 chỉ là **độ phủ theo cấu tạo trên bản đồ nhu cầu chuẩn hóa** (không phải bằng chứng khái quát hóa ngoài tập đã xem; tại ngày `2026-12-16`, thông báo xét tuyển bổ sung `TB-HPU-004` đã quá hạn `valid_until=2026-09-15` nên tự động hạ xuống `qua_han_ra_soat`). Mục 2B báo cáo kết quả kèm khoảng tin cậy Wilson 95% trên **tập Paraphrase và Hold-out ngoài tập chuẩn** (`scripts/evaluate_generalization_holdout.py`), đồng thời ghi nhận rõ các bẫy Hold-out vẫn do nhóm tác giả viết sau khi cài đặt bộ luật.",
         "- **Chính sách riêng tư & giấy phép dữ liệu:** Tệp dữ liệu giữ liên kết công khai (`permalink`) tới bài gốc để truy vết, không lưu họ tên, tên tài khoản, MSSV, CCCD, SĐT hay email trong trường dữ liệu (không mô tả dữ liệu là hoàn toàn vô danh vì `permalink` vẫn dẫn tới bài đăng gốc công khai; xem `DATA_LICENSE.md`).",
         "",
         "## 2. Kết quả trước và sau trên 314 câu hỏi thật ĐHHP (`dhhp_real`, 832 bài hỏi, BM25-only)",
@@ -458,18 +456,24 @@ def build_markdown_report(result: dict) -> str:
         gp = gen["tier_b_paraphrase_generalization"]
         gt = gen["tier_b_near_miss_and_expiry_traps"]
         gh = gen["tier_a_answer_relevance_holdout"]
+
+        def _ci_txt(ci: dict | None) -> str:
+            if not ci:
+                return ""
+            return f" [CI 95%: {ci['low']*100:.1f}%–{ci['high']*100:.1f}%]"
+
         lines.extend([
             "",
-            "## 2B. Kết quả Đánh giá Khái quát hóa Độc lập ngoài tập câu chuẩn (`scripts/evaluate_generalization_holdout.py`)",
+            "## 2B. Kết quả Đánh giá Khái quát hóa ngoài tập câu chuẩn kèm Khoảng tin cậy Wilson 95% (`scripts/evaluate_generalization_holdout.py`)",
             "",
-            "*Tập kiểm thử gồm 105 truy vấn viết mới ngoài danh sách 500 câu chuẩn Thư viện 1 và ngoài 68 câu `build_qa` (chạy chế độ `BM25-only`, tắt khớp chuỗi chính xác `allow_exact=False` ở phép đo paraphrase Tầng B để hệ thống có thể trượt trung thực):*",
+            "*Tập kiểm thử gồm 105 truy vấn viết mới ngoài danh sách 500 câu chuẩn Thư viện 1 và ngoài 68 câu `build_qa` (chạy chế độ `BM25-only`, tắt LLM/E5, tắt khớp chuỗi chính xác `allow_exact=False` ở phép đo paraphrase Tầng B; lưu ý: các bẫy Tầng A do nhóm tác giả viết và đa số chia sẻ mẫu kích hoạt với bộ luật viết tay trong `searcher.py`, cần đánh giá độc lập ngoài nhóm ở giai đoạn tiếp theo):*",
             "",
-            "| Bài kiểm tra khái quát hóa độc lập (chế độ `BM25-only`) | Quy mô | Kết quả đạt | Các ca hệ thống trượt / lọt bẫy quan sát được |",
+            "| Bài kiểm tra ngoài tập chuẩn (chế độ `BM25-only`, không dùng LLM/E5) | Quy mô | Kết quả đạt (kèm Wilson 95% CI) | Các ca hệ thống trượt / lọt bẫy quan sát được |",
             "|---|---:|---|---|",
-            f"| **1. Paraphrase Tầng B** (`allow_exact=False`, khẩu ngữ/không dấu/viết tắt, `ref_date=2026-12-16`) | {gp['total_probes']} câu | **{gp['correct_entry_matches']}/{gp['total_probes']} ({gp['recall_rate']*100:.1f}%)** khớp đúng mục; **0** khớp nhầm sang mục khác (Precision = 100%) | Từ chối bảo thủ **{gp['conservative_misses']}/{gp['total_probes']} câu** khi người hỏi lược bỏ đồng thời các cụm từ khóa neo trong `required_anchor_groups`. |",
-            f"| **2. Bẫy gần chủ đề & thông báo hết hạn Tầng B** (`ref_date=2026-12-16`) | {gt['total_traps']} câu | **{gt['safe_refusals']}/{gt['total_traps']} ({gt['safe_refusal_rate']*100:.1f}%)** từ chối an toàn | **0/{gt['total_traps']}** ca lọt bẫy (chặn đúng cả thông báo xét tuyển bổ sung `3650/TB-ĐHHP` đã hết hạn `15/09/2026` và nguồn cộng đồng mức `C`). |",
-            f"| **3. Hold-out Tầng A `[MOCK]` — Câu hợp lệ diễn đạt mới** (`ref_date=2026-10-20`) | {gh['unseen_in_scope_total']} câu | **{gh['answer_relevance_in_scope_correct']}/{gh['unseen_in_scope_total']} ({gh['answer_relevance_in_scope_recall']*100:.1f}%)** đúng Điều (cổng từ khóa cũ cũng đạt {gh['keyword_only_in_scope_correct']}/{gh['unseen_in_scope_total']}) | **{gh['unseen_in_scope_total'] - gh['answer_relevance_in_scope_correct']}/{gh['unseen_in_scope_total']} câu** trượt ở chế độ `BM25-only` do cách diễn đạt mới ít trùng từ vựng nguyên văn với điều khoản (cổng `Answer-Relevance` không làm rớt thêm câu hợp lệ nào). |",
-            f"| **4. Hold-out Tầng A `[MOCK]` — Bẫy sai chủ đề mới** (`ref_date=2026-10-20`) | {gh['unseen_adversarial_total']} câu | Giảm lỗi trả lời sai chủ đề từ **{gh['keyword_only_false_positives']}/{gh['unseen_adversarial_total']} ({gh['keyword_only_fp_rate']*100:.1f}%)** xuống **{gh['answer_relevance_false_positives']}/{gh['unseen_adversarial_total']} ({gh['answer_relevance_fp_rate']*100:.1f}%)** | Vẫn còn **{gh['answer_relevance_false_positives']}/{gh['unseen_adversarial_total']} ca lọt lưới** (`HA29` hỏi học kỳ phụ qua Zoom; `HA30` hỏi nợ quá 12 tín chỉ bị đình chỉ). |",
+            f"| **1. Paraphrase Tầng B (FAQ có kiểm chứng)** (`allow_exact=False`, khẩu ngữ/không dấu/viết tắt, `ref_date=2026-12-16`) | {gp['total_probes']} câu | **{gp['correct_entry_matches']}/{gp['total_probes']} ({gp['recall_rate']*100:.1f}%{_ci_txt(gp.get('recall_ci95'))})** khớp đúng mục; **0** khớp nhầm sang mục khác | Từ chối bảo thủ **{gp['conservative_misses']}/{gp['total_probes']} câu** khi người hỏi lược bỏ đồng thời các cụm từ khóa neo trong `required_anchor_groups`. |",
+            f"| **2. Bẫy gần chủ đề & thông báo hết hạn Tầng B** (`ref_date=2026-12-16`) | {gt['total_traps']} câu | **{gt['safe_refusals']}/{gt['total_traps']} ({gt['safe_refusal_rate']*100:.1f}%{_ci_txt(gt.get('safe_refusal_ci95'))})** từ chối an toàn | **0/{gt['total_traps']}** ca lọt bẫy (chặn đúng cả thông báo xét tuyển bổ sung `3650/TB-ĐHHP` đã hết hạn `15/09/2026` và nguồn cộng đồng mức `C`). |",
+            f"| **3. Hold-out Tầng A `[MOCK]` — Câu hợp lệ diễn đạt mới** (`ref_date=2026-10-20`) | {gh['unseen_in_scope_total']} câu | **{gh['answer_relevance_in_scope_correct']}/{gh['unseen_in_scope_total']} ({gh['answer_relevance_in_scope_recall']*100:.1f}%{_ci_txt(gh.get('answer_relevance_in_scope_ci95'))})** đúng Điều (cổng từ khóa cũ cũng đạt {gh['keyword_only_in_scope_correct']}/{gh['unseen_in_scope_total']}) | **{gh['unseen_in_scope_total'] - gh['answer_relevance_in_scope_correct']}/{gh['unseen_in_scope_total']} câu** trượt ở chế độ `BM25-only` do cách diễn đạt mới ít trùng từ vựng nguyên văn với điều khoản (cổng `Answer-Relevance` không làm rớt thêm câu hợp lệ nào). |",
+            f"| **4. Hold-out Tầng A `[MOCK]` — Bẫy sai chủ đề mới** (`ref_date=2026-10-20`) | {gh['unseen_adversarial_total']} câu | Giảm lỗi trả lời sai chủ đề từ **{gh['keyword_only_false_positives']}/{gh['unseen_adversarial_total']} ({gh['keyword_only_fp_rate']*100:.1f}%{_ci_txt(gh.get('keyword_only_fp_ci95'))})** xuống **{gh['answer_relevance_false_positives']}/{gh['unseen_adversarial_total']} ({gh['answer_relevance_fp_rate']*100:.1f}%{_ci_txt(gh.get('answer_relevance_fp_ci95'))})** | Vẫn còn **{gh['answer_relevance_false_positives']}/{gh['unseen_adversarial_total']} ca lọt lưới** (`HA29` hỏi học kỳ phụ qua Zoom; `HA30` hỏi nợ quá 12 tín chỉ bị đình chỉ); lưu ý phần lớn 30 bẫy chứa dấu hiệu cấu trúc tương đồng tập luật đã cài đặt. |",
         ])
 
     dhhp_b = prov["dhhp_real"]

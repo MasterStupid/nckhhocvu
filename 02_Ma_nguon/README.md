@@ -6,7 +6,7 @@ HocVu AI is a Vietnamese, grounded voice assistant for looking up academic regul
 
 - **Kiến trúc Tri thức Hướng nhu cầu (Hai thư viện + Cầu nối — Demand-Driven Dual-Library + Bridge):**
   - **Thư viện 1 — Nhu cầu (`data/library_1_demand.json`):** `500` câu hỏi chuẩn hóa thuộc 12 chủ đề, tách bạch nhất quán nhãn nguồn gốc `provenance`: **`314` câu `dhhp_real`** (`832` bài hỏi thật trên nhóm Facebook công khai `sinhvien.dhhp` giai đoạn 2019–2026), **`71` câu `other_university_real`** (`frequency = 0`), **`115` câu `synthetic`** (`frequency = 0`); chỉ lưu câu hỏi và liên kết bài gốc công khai (`permalink`) để đối chiếu truy vết nguồn, không chứa câu trả lời (`contains_answers: false`), không trích xuất hay lưu trường họ tên, tên tài khoản, mã sinh viên, CCCD, số điện thoại hoặc email (xem thêm phân tách giấy phép mã nguồn MIT và dữ liệu nghiên cứu tại [`DATA_LICENSE.md`](./DATA_LICENSE.md)).
-  - **Thư viện 2 — Căn cứ (`data/library_2_grounding.json`):** Gồm **Tầng A (`tier_a_regulations`)** cắt theo Điều/Khoản có gắn nhãn tường minh `is_mock: true` (`[MOCK]`) ở cả tiêu đề lẫn `issuer` cho 7 văn bản mô phỏng mặc định, và **Tầng B (`tier_b_compiled_answers`)** biên soạn đối chiếu từ các thông báo/văn bản chính thức công khai của Trường ĐH Hải Phòng & Bộ GD&ĐT (`dhhp.edu.vn`, `tuyensinh.dhhp.edu.vn`, `sv.dhhp.edu.vn`, `exam.dhhp.edu.vn`, `Luật NVQS 2015`, `NĐ 116/2020/NĐ-CP`, `TT 08/2021/TT-BGDĐT`, `TT 08/2022/TT-BGDĐT`) kèm mức tin cậy (`A` / `B` / `C`), danh sách đầy đủ `sources` / `source_urls`, `verified_date`, ngày hết hiệu lực riêng theo từng thông báo `valid_until` và hạn rà soát `review_deadline`.
+  - **Thư viện 2 — Căn cứ (`data/library_2_grounding.json`):** Gồm **Tầng A (`tier_a_regulations`)** cắt theo Điều/Khoản có gắn nhãn tường minh `is_mock: true` (`[MOCK]`) ở cả tiêu đề lẫn `issuer` cho 7 văn bản mô phỏng mặc định, và **Tầng B (`tier_b_compiled_answers` — kho FAQ tra cứu có kiểm chứng)** biên soạn đối chiếu từ các thông báo/văn bản chính thức công khai của Trường ĐH Hải Phòng & Bộ GD&ĐT (`dhhp.edu.vn`, `tuyensinh.dhhp.edu.vn`, `sv.dhhp.edu.vn`, `exam.dhhp.edu.vn`, `Luật NVQS 2015`, `NĐ 116/2020/NĐ-CP`, `TT 08/2021/TT-BGDĐT`, `TT 08/2022/TT-BGDĐT`) kèm mức tin cậy (`A` / `B` / `C`), danh sách đầy đủ `sources` / `source_urls`, `verified_date`, khoảng hiệu lực riêng `[valid_from, valid_until]` và hạn rà soát `review_deadline`.
   - **Cầu nối & Hàng chờ biên soạn (`data/library_bridge_mapping.json`, `data/authoring_queue_seed.json`, SQLite/PostgreSQL `runtime_authoring_queue`):** Ánh xạ 500 câu hỏi tới căn cứ Tầng B / Tầng A, tự động hạ câu trả lời quá `valid_until` hoặc `review_deadline` xuống `qua_han_ra_soat` theo cơ chế fail-closed (ví dụ `Thông báo 3650/TB-ĐHHP` tự động hạ nhãn sau hạn nộp `2026-09-15`), chặn nguồn cộng đồng mức `C`, ghi câu hỏi bị từ chối (đã lọc thông tin cá nhân qua `redact_student_pii`) vào hàng chờ biên soạn xếp giảm dần theo tần suất (`GET /api/knowledge/stats`, `GET /api/admin/authoring-queue`).
 - **Hội thoại giọng nói rảnh tay (Live Voice Mode & VoiceStageModal):** Chu trình liên tục *STT (`vi-VN`) → RAG có trích dẫn → Edge-TTS Neural (cache đĩa HMAC-SHA-256 32 ký tự có giới hạn LRU, dự phòng giọng trình duyệt) → Bộ lọc dội âm loa (Echo Guard) → Tự mở micro lượt tiếp theo*, hỗ trợ ngắt lời (Barge-in), chọn giọng Hoài My / Nam Minh, tốc độ đọc và tự chuẩn hóa lỗi đồng âm thuật ngữ học vụ (`TOEIC`, `IELTS`, `VSTEP`, `MOS`, `VNeID`, `GPA`, `ĐRL`, `tín chỉ`, `bảo lưu`).
 - **RAG bảo thủ & Cổng kiểm chứng liên quan câu trả lời (`Answer-Relevance Gate`):** Truy xuất *BM25 kép (có dấu + không dấu) kết hợp tùy chọn Multilingual-E5*, đặc trưng tiền tính toán `ChunkFeatures`, cổng kiểm chứng liên quan câu trả lời (`_off_topic_guard_violated` + `has_specific_evidence` — giảm tỷ lệ trả lời sai chủ đề xuống `0/59` trên tập 314 câu chuẩn đã xem và giảm từ `11/30 [36,7%]` xuống `2/30 [6,7%]` trên tập bẫy Hold-out mới), hiển thị huy hiệu mức tin cậy (`Tin cậy A`, `Tin cậy B`, `[MOCK] Quy chế mô phỏng`), toàn bộ danh sách liên kết nguồn, ngày kiểm chứng, ngày hết hiệu lực `valid_until`, bảng truy vết RAG Trace và tô sáng từ khóa.
@@ -15,23 +15,23 @@ HocVu AI is a Vietnamese, grounded voice assistant for looking up academic regul
 
 ## Tái lập Kiến trúc Hai thư viện + Cầu nối, Đo độ phủ & Đánh giá Khái quát hóa (Clone mới)
 
-Toàn bộ dữ liệu hai thư viện, bảng cầu nối, hàng chờ biên soạn, phép đo **độ phủ theo cấu tạo** trên **314 câu `dhhp_real` (832 bài hỏi thật, chế độ `BM25-only`, `HV_SEMANTIC=0`, `HV_LLM=local`, `ref_date=2026-12-16`)** và phép đo **khái quát hóa Paraphrase & Hold-out độc lập (`105` câu viết mới ngoài tập chuẩn)** được tái lập bằng các lệnh sau:
+Toàn bộ dữ liệu hai thư viện, bảng cầu nối, hàng chờ biên soạn, phép đo **độ phủ theo cấu tạo** trên **314 câu `dhhp_real` (832 bài hỏi thật, chế độ `BM25-only` + trích xuất tất định + FAQ Tầng B, tắt LLM & E5: `HV_SEMANTIC=0`, `HV_LLM=local`, `ref_date=2026-12-16`)** và phép đo **khái quát hóa Paraphrase & Hold-out ngoài tập chuẩn (`105` câu viết mới, kèm Wilson 95% CI)** được tái lập bằng các lệnh sau:
 
 ```powershell
 $env:HV_SEMANTIC = "0"
 
-# 1. Tái tạo Thư viện 1 (Nhu cầu), Thư viện 2 (Căn cứ Tầng A [MOCK] + Tầng B nguồn thật), Cầu nối & Hàng chờ
+# 1. Tái tạo Thư viện 1 (Nhu cầu), Thư viện 2 (Căn cứ Tầng A [MOCK] + Tầng B FAQ nguồn thật), Cầu nối & Hàng chờ
 python scripts/build_knowledge_libraries.py
 
-# 2. Đánh giá khái quát hóa Paraphrase Tầng B (allow_exact=False) & Hold-out độc lập cho cổng Answer-Relevance (105 câu ngoài tập chuẩn)
+# 2. Đánh giá khái quát hóa Paraphrase Tầng B (allow_exact=False) & Hold-out cho cổng Answer-Relevance (105 câu ngoài tập chuẩn)
 python scripts/evaluate_generalization_holdout.py --out data/results/generalization_holdout_eval.json
 
 # 3. Đánh giá độ phủ trước/sau trên 314 câu chuẩn dhhp_real -> xuất JSON thô & báo cáo Markdown
 python scripts/evaluate_demand_library.py --out-json data/results/demand_library_eval.json --out-md docs/demand_coverage_report.md
 
-# 4. Chạy bộ kiểm thử tự động: 660 đạt + 17 skipped / 677 bài kiểm thử khai báo (589 Python unittest + 88 Vitest, 0 lỗi)
+# 4. Chạy bộ kiểm thử tự động: 662 đạt + 17 skipped / 679 bài kiểm thử khai báo (591 Python unittest + 88 Vitest, 0 lỗi)
 python -m unittest discover -s tests -p "test_*.py"
-npx.cmd --prefix artifacts/hocvu vitest run
+npm.cmd --prefix artifacts/hocvu run test
 ```
 
 Tệp kết quả và quản trị dữ liệu đi kèm:
@@ -85,8 +85,8 @@ when you want to rebuild the search index.
 ### Reverse proxies and request limits
 
 The request limit (`HV_RATE_LIMIT_PER_MINUTE`, default 120) runs before
-authentication, including invalid Basic/token attempts. HTTP 429 includes
-`Retry-After`. Protected UI assets also count when browser login is enabled.
+authentication, including invalid Basic/token attempts (bucketing non-loopback IPv6 clients by `/64`). HTTP 429 includes
+`Retry-After`. Non-upload mutating endpoints enforce a global `256 KiB` body limit (HTTP `413`). Corpus upload/OCR locks are separated from the short search swap lock so `/api/ask` and `/api/health` remain responsive during large uploads. Protected UI assets also count when browser login is enabled.
 
 `HV_TRUSTED_PROXIES` is a comma-separated list of immediate/internal proxy IPs
 or CIDRs. Only loopback (`127.0.0.1,::1`) is trusted by default; an empty value
@@ -215,7 +215,7 @@ On startup or returning to a tab, the UI also checks server status to detect
 deletions by API clients or missed notifications. Failed checks leave the
 current view intact; the server still rejects writes to a closed ID.
 
-DOCX works with the Python standard library. Install the dependencies before the first run:
+DOCX works with the Python standard library. **Python 3.12** is recommended for Docker and optional Replit App Storage (`replit-object-storage` is gated to `python_version < "3.13"`), while local SQLite/PostgreSQL modes are verified on **Python 3.14.8** (`psycopg` is imported lazily). Install the dependencies before the first run:
 
 ```powershell
 python -m pip install -r requirements.txt
