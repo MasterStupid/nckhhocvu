@@ -3,8 +3,10 @@ import { useLocation, useSearch } from 'wouter';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertTriangle, Download, FileCode2, FileText, History, Loader2,
+  PanelLeftOpen, PanelRightClose, PanelRightOpen,
   Printer, Radio, RotateCw, Square, Trash2, Volume2, VolumeX,
 } from 'lucide-react';
+import { useSidebar } from '@/components/app-shell';
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { AnswerCard } from '@/components/chat/answer-card';
@@ -24,18 +26,38 @@ import { cn } from '@/lib/utils';
 
 const DISCLAIMER = 'Kho văn bản có thể gồm dữ liệu minh họa. Hãy đối chiếu bản gốc với phòng Đào tạo trước khi quyết định.';
 
+const CONVERSATIONS_STORAGE_KEY = 'hv_conversations_open';
+
+function loadConversationsOpen(): boolean {
+  try {
+    return localStorage.getItem(CONVERSATIONS_STORAGE_KEY) !== 'false';
+  } catch {
+    return true;
+  }
+}
+
 export default function ChatPage() {
   const chat = useChat();
   const health = useHealth();
   const prefs = usePrefs();
+  const sidebar = useSidebar();
   const { toast } = useToast();
   const speaker = useSpeaker(prefs.voice, prefs.rate);
   const conversations = useConversations();
   const [draft, setDraft] = useState('');
   const [refDate, setRefDate] = useState('');
   const [listOpen, setListOpen] = useState(false);
+  const [rightOpen, setRightOpen] = useState<boolean>(loadConversationsOpen);
   const [stageOpen, setStageOpen] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+
+  const toggleRightPanel = useCallback(() => {
+    setRightOpen((prev) => {
+      const next = !prev;
+      try { localStorage.setItem(CONVERSATIONS_STORAGE_KEY, String(next)); } catch { /* ignore */ }
+      return next;
+    });
+  }, []);
   const bottom = useRef<HTMLDivElement>(null);
   const search = useSearch();
   const [, navigate] = useLocation();
@@ -173,24 +195,21 @@ export default function ChatPage() {
   let answerIndex = 0;
 
   return (
-    <div className="lg:grid lg:grid-cols-[288px_1fr] min-h-[calc(100dvh-3.5rem)] md:min-h-[100dvh]">
-      <aside className="hidden lg:flex flex-col sticky top-0 h-[100dvh] border-r border-border bg-muted/30 print:hidden" aria-label="Hội thoại đã lưu">
-        <div className="px-4 pt-5"><span className="kicker">Hội thoại đã lưu</span></div>
-        {list}
-      </aside>
-      <Sheet open={listOpen} onOpenChange={setListOpen}>
-        <SheetContent side="left" className="w-[300px] p-0 bg-background flex flex-col">
-          <SheetTitle className="px-4 pt-5 font-serif text-xl">Hội thoại đã lưu</SheetTitle>
-          <SheetDescription className="sr-only">Chọn hội thoại để mở lại</SheetDescription>
-          {list}
-        </SheetContent>
-      </Sheet>
-
+    <div className={cn('min-h-[calc(100dvh-3.5rem)] md:min-h-[100dvh]', rightOpen ? 'lg:grid lg:grid-cols-[1fr_296px]' : 'lg:grid lg:grid-cols-[1fr]')}>
       <section className="flex flex-col min-h-[calc(100dvh-3.5rem)] md:min-h-[100dvh] min-w-0">
         <div className="sticky top-14 md:top-0 z-20 flex items-center gap-2 px-4 sm:px-8 h-14 border-b border-border bg-background/90 backdrop-blur print:hidden">
-          <button type="button" className="btn btn-ghost btn-sm lg:hidden -ml-2" onClick={() => setListOpen(true)} data-testid="button-open-conversations">
-            <History /> <span className="hidden sm:inline">Hội thoại</span>
-          </button>
+          {sidebar.collapsed && (
+            <button
+              type="button"
+              className="hidden md:inline-flex btn btn-ghost btn-icon btn-sm -ml-2"
+              onClick={() => sidebar.setCollapsed(false)}
+              aria-label="Hiện thanh điều hướng"
+              title="Hiện thanh điều hướng (Ctrl+B)"
+              data-testid="button-expand-sidebar"
+            >
+              <PanelLeftOpen className="w-4 h-4" />
+            </button>
+          )}
           <h1 className="flex-1 min-w-0 truncate font-serif text-lg" data-testid="text-conversation-title">
             {current?.title || (chat.restore.state === 'loading' ? 'Đang mở hội thoại…' : 'Phiên tra cứu mới')}
           </h1>
@@ -224,6 +243,30 @@ export default function ChatPage() {
           <button type="button" className="btn btn-danger-ghost btn-sm" onClick={() => setConfirmDelete(true)}
             disabled={chat.sending || chat.deleting || chat.restore.state === 'loading'} data-testid="button-delete-history">
             <Trash2 /> <span className="hidden sm:inline">Xóa lịch sử</span>
+          </button>
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm lg:hidden -mr-2"
+            onClick={() => setListOpen(true)}
+            aria-label="Mở hội thoại đã lưu"
+            data-testid="button-open-conversations"
+          >
+            <History /> <span className="hidden sm:inline">Hội thoại</span>
+          </button>
+          <button
+            type="button"
+            className={cn(
+              'hidden lg:inline-flex btn btn-sm -mr-2',
+              rightOpen ? 'btn-ghost text-foreground' : 'btn-outline',
+            )}
+            onClick={toggleRightPanel}
+            aria-pressed={rightOpen}
+            aria-label={rightOpen ? 'Ẩn hội thoại đã lưu' : 'Hiện hội thoại đã lưu'}
+            title={rightOpen ? 'Ẩn hộp thoại đã lưu' : 'Hiện hộp thoại đã lưu'}
+            data-testid="button-toggle-conversations"
+          >
+            {rightOpen ? <PanelRightClose className="w-4 h-4" /> : <PanelRightOpen className="w-4 h-4" />}
+            <span className="hidden xl:inline">Hội thoại</span>
           </button>
         </div>
 
@@ -371,6 +414,32 @@ export default function ChatPage() {
             screen, so the fixed composer leaves more room for the answer. */}
         <p className="sm:hidden px-6 pb-4 text-[.7rem] text-muted-foreground text-center print:hidden" data-testid="text-disclaimer-mobile">{DISCLAIMER}</p>
       </section>
+
+      {rightOpen && (
+        <aside className="hidden lg:flex flex-col sticky top-0 h-[100dvh] border-l border-border bg-muted/30 print:hidden" aria-label="Hội thoại đã lưu" data-testid="aside-conversations">
+          <div className="flex items-center justify-between px-4 pt-4">
+            <span className="kicker">Hội thoại đã lưu</span>
+            <button
+              type="button"
+              className="btn btn-ghost btn-icon btn-sm -mr-1.5 text-muted-foreground hover:text-foreground"
+              onClick={toggleRightPanel}
+              aria-label="Ẩn hội thoại đã lưu"
+              title="Ẩn hộp thoại đã lưu"
+              data-testid="button-collapse-conversations"
+            >
+              <PanelRightClose className="w-4 h-4" />
+            </button>
+          </div>
+          {list}
+        </aside>
+      )}
+      <Sheet open={listOpen} onOpenChange={setListOpen}>
+        <SheetContent side="right" className="w-[300px] p-0 bg-background flex flex-col">
+          <SheetTitle className="px-4 pt-5 font-serif text-xl">Hội thoại đã lưu</SheetTitle>
+          <SheetDescription className="sr-only">Chọn hội thoại để mở lại</SheetDescription>
+          {list}
+        </SheetContent>
+      </Sheet>
 
       <VoiceStageModal
         open={stageOpen}

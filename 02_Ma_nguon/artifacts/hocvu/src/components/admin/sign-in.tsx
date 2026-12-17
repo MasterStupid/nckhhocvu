@@ -1,12 +1,14 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
-import { Eye, EyeOff, KeyRound, Loader2, LockKeyhole } from 'lucide-react';
+import { Eye, EyeOff, KeyRound, Loader2, LockKeyhole, PanelLeftOpen } from 'lucide-react';
+import { useSidebar } from '@/components/app-shell';
 import { Seal } from '@/components/brand';
 import { ApiError, describeError } from '@/lib/api';
 import { useAdminAuth } from '@/lib/admin-auth';
 
 export function SignIn() {
   const { signIn } = useAdminAuth();
+  const sidebar = useSidebar();
   const [password, setPassword] = useState('');
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -37,7 +39,19 @@ export function SignIn() {
         <Seal size={56} className="relative" />
       </div>
 
-      <div className="flex items-center justify-center px-5 py-12">
+      <div className="relative flex items-center justify-center px-5 py-12">
+        {sidebar.collapsed && (
+          <button
+            type="button"
+            onClick={() => sidebar.setCollapsed(false)}
+            aria-label="Hiện thanh điều hướng"
+            title="Hiện thanh điều hướng (Ctrl+B)"
+            data-testid="button-expand-sidebar"
+            className="hidden md:inline-flex fixed top-4 left-4 z-30 btn btn-outline btn-icon btn-sm bg-paper/90 backdrop-blur shadow-sm"
+          >
+            <PanelLeftOpen className="w-4 h-4" />
+          </button>
+        )}
         <motion.form onSubmit={submit} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-sm">
           <div className="w-12 h-12 rounded-md bg-seal/10 text-seal grid place-items-center"><LockKeyhole className="w-5 h-5" /></div>
           <h1 className="font-serif text-4xl mt-5 font-medium">Đăng nhập quản trị</h1>
