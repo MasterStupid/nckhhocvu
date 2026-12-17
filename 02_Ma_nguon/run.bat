@@ -30,8 +30,7 @@ if not defined HV_UI_DIR (
     )
 )
 
-rem manage.py auto-provisions a local-only session token (saved to data/.local_admin_token)
-rem when HV_API_TOKEN is not configured in environment or .env.
+rem Default admin password for /documents is hocvu@2026 unless overridden by HV_API_TOKEN in .env.
 
 echo Starting HocVu AI (RAG + Voice Assistant) at http://127.0.0.1:8000 ...
 echo Keep this window open while using the project. Press Ctrl+C to stop.

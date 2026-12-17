@@ -198,32 +198,41 @@ class LocalQwenRuntime:
         return MODELS / "llm"
 
     @staticmethod
+    def shared_cache_dir() -> Path:
+        hf_home = Path(os.environ.get("HF_HOME", Path.home() / ".cache" / "huggingface"))
+        return hf_home / "hub"
+
+    @staticmethod
     def packages_available() -> bool:
         return bool(importlib.util.find_spec("torch") and importlib.util.find_spec("transformers"))
 
     @classmethod
-    def is_model_cached(cls, model_id: str) -> bool:
+    def find_cached_snapshot(cls, model_id: str) -> Path | None:
         model_id = (model_id or "").strip()
         if not model_id:
-            return False
+            return None
         local_path = Path(model_id)
         if local_path.is_dir() and (local_path / "config.json").is_file():
-            return True
+            return local_path
         repo_folder = "models--" + model_id.replace("/", "--")
-        candidates = [cls.cache_dir() / repo_folder]
-        hf_home = Path(os.environ.get("HF_HOME", Path.home() / ".cache" / "huggingface"))
-        candidates.append(hf_home / "hub" / repo_folder)
+        candidates = [cls.cache_dir() / repo_folder, cls.shared_cache_dir() / repo_folder]
         for root in candidates:
             snapshots = root / "snapshots"
             if snapshots.is_dir():
-                for snap in snapshots.iterdir():
+                for snap in sorted(snapshots.iterdir(), reverse=True):
                     if snap.is_dir() and (snap / "config.json").is_file():
                         has_weights = any(
-                            snap.glob(pat) for pat in ("*.safetensors", "*.bin", "model.safetensors.index.json")
+                            p.is_file() and p.stat().st_size > 0
+                            for pat in ("*.safetensors", "*.bin", "model.safetensors.index.json")
+                            for p in snap.glob(pat)
                         )
                         if has_weights:
-                            return True
-        return False
+                            return snap
+        return None
+
+    @classmethod
+    def is_model_cached(cls, model_id: str) -> bool:
+        return cls.find_cached_snapshot(model_id) is not None
 
     @classmethod
     def download_model(cls, model_id: str = DEFAULT_LOCAL_QWEN_HF_MODEL) -> dict:
@@ -231,7 +240,7 @@ class LocalQwenRuntime:
             raise LLMError("Cần cài `torch` và `transformers` để tải và chạy Qwen cục bộ.")
         from huggingface_hub import snapshot_download
 
-        target_cache = cls.cache_dir()
+        target_cache = cls.shared_cache_dir()
         target_cache.mkdir(parents=True, exist_ok=True)
         local_dir = snapshot_download(
             repo_id=model_id,
@@ -242,36 +251,41 @@ class LocalQwenRuntime:
 
     @classmethod
     def _load(cls, model_id: str, *, allow_download: bool) -> tuple[object, object, str]:
-        cache_dir = cls.cache_dir()
-        cache_key = (model_id, str(cache_dir))
+        if not cls.packages_available():
+            raise LLMError(
+                "Chưa cài thư viện `torch`/`transformers` để chạy Qwen cục bộ; đã dùng bản trích xuất an toàn."
+            )
+        if not allow_download and not cls.is_model_cached(model_id):
+            raise LLMError(
+                f"Chưa tải trọng số Qwen cục bộ ({model_id}). "
+                "Hãy chạy `python manage.py download-qwen` (hoặc bật Ollama với `qwen2.5:3b`); "
+                "đã dùng câu trả lời từ tài liệu."
+            )
+        snapshot = cls.find_cached_snapshot(model_id)
+        cache_key = (model_id, str(snapshot or cls.shared_cache_dir()))
         with cls._lock:
             cached = cls._cache.get(cache_key)
             if cached is not None:
                 return cached
-            if not cls.packages_available():
-                raise LLMError(
-                    "Chưa cài thư viện `torch`/`transformers` để chạy Qwen cục bộ; đã dùng bản trích xuất an toàn."
-                )
-            if not allow_download and not cls.is_model_cached(model_id):
-                raise LLMError(
-                    f"Chưa tải trọng số Qwen cục bộ ({model_id}). "
-                    "Hãy chạy `python manage.py download-qwen` (hoặc bật Ollama với `qwen2.5:3b`); "
-                    "đã dùng câu trả lời từ tài liệu."
-                )
             import torch
             from transformers import AutoModelForCausalLM, AutoTokenizer
 
-            cache_dir.mkdir(parents=True, exist_ok=True)
-            local_only = not allow_download
-            kwargs: dict = {"cache_dir": str(cache_dir), "local_files_only": local_only}
+            if snapshot is not None:
+                load_target = str(snapshot)
+                kwargs: dict = {"local_files_only": True}
+            else:
+                target_cache = cls.shared_cache_dir()
+                target_cache.mkdir(parents=True, exist_ok=True)
+                load_target = model_id
+                kwargs = {"cache_dir": str(target_cache), "local_files_only": False}
             device = "cuda" if torch.cuda.is_available() else "cpu"
             dtype = torch.float16 if device == "cuda" else torch.bfloat16
             try:
-                tokenizer = AutoTokenizer.from_pretrained(model_id, **kwargs)
-                model = AutoModelForCausalLM.from_pretrained(model_id, dtype=dtype, **kwargs)
+                tokenizer = AutoTokenizer.from_pretrained(load_target, **kwargs)
+                model = AutoModelForCausalLM.from_pretrained(load_target, dtype=dtype, **kwargs)
             except TypeError:
-                tokenizer = AutoTokenizer.from_pretrained(model_id, **kwargs)
-                model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=dtype, **kwargs)
+                tokenizer = AutoTokenizer.from_pretrained(load_target, **kwargs)
+                model = AutoModelForCausalLM.from_pretrained(load_target, torch_dtype=dtype, **kwargs)
             except Exception as exc:
                 raise LLMError(
                     f"Không thể nạp mô hình Qwen cục bộ ({model_id}); đã dùng câu trả lời từ tài liệu."

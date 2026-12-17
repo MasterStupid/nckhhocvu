@@ -174,6 +174,44 @@ class GroundedLLMTests(unittest.TestCase):
             with self.assertRaisesRegex(LLMError, "download-qwen"):
                 llm.rewrite("Bảo lưu?", "Thời gian bảo lưu tối đa là 4 học kỳ chính.", [ref], mode="local_qwen")
 
+    def test_local_qwen_find_cached_snapshot_resolves_shared_hf_cache(self):
+        import os
+        import tempfile
+        from pathlib import Path
+        from core.llm import LocalQwenRuntime
+
+        with tempfile.TemporaryDirectory() as tmp:
+            hf_home = Path(tmp) / "hf"
+            snap = hf_home / "hub" / "models--Qwen--Qwen2.5-1.5B-Instruct" / "snapshots" / "rev123"
+            snap.mkdir(parents=True)
+            (snap / "config.json").write_text("{}", encoding="utf-8")
+            (snap / "model.safetensors").write_bytes(b"weights")
+            empty_local = Path(tmp) / "empty_local"
+            empty_local.mkdir()
+            with patch.dict(os.environ, {"HF_HOME": str(hf_home)}), \
+                 patch.object(LocalQwenRuntime, "cache_dir", return_value=empty_local):
+                found = LocalQwenRuntime.find_cached_snapshot("Qwen/Qwen2.5-1.5B-Instruct")
+                self.assertEqual(found, snap)
+                self.assertTrue(LocalQwenRuntime.is_model_cached("Qwen/Qwen2.5-1.5B-Instruct"))
+
+    def test_local_qwen_snapshot_without_weight_file_is_not_marked_cached(self):
+        import os
+        import tempfile
+        from pathlib import Path
+        from core.llm import LocalQwenRuntime
+
+        with tempfile.TemporaryDirectory() as tmp:
+            hf_home = Path(tmp) / "hf"
+            snap = hf_home / "hub" / "models--Qwen--Qwen2.5-1.5B-Instruct" / "snapshots" / "incomplete"
+            snap.mkdir(parents=True)
+            (snap / "config.json").write_text("{}", encoding="utf-8")
+            empty_local = Path(tmp) / "empty_local"
+            empty_local.mkdir()
+            with patch.dict(os.environ, {"HF_HOME": str(hf_home)}), \
+                 patch.object(LocalQwenRuntime, "cache_dir", return_value=empty_local):
+                self.assertIsNone(LocalQwenRuntime.find_cached_snapshot("Qwen/Qwen2.5-1.5B-Instruct"))
+                self.assertFalse(LocalQwenRuntime.is_model_cached("Qwen/Qwen2.5-1.5B-Instruct"))
+
 
 if __name__ == "__main__":
     unittest.main()
