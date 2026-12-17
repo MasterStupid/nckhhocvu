@@ -13,7 +13,7 @@
 | Thư mục / Tệp | Nội dung bàn giao |
 | --- | --- |
 | [`01_Bao_cao/`](./01_Bao_cao/) | Báo cáo tổng kết đề tài NCKH sinh viên chuẩn Quy định Trường ĐH Hải Phòng:<br>• [`Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.pdf`](./01_Bao_cao/Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.pdf)<br>• [`Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.docx`](./01_Bao_cao/Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.docx)<br>• [`Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.md`](./01_Bao_cao/Bao_cao_Tong_ket_NCKH_HocVu_AI_2026_2027.md) (đủ mục lục, số trang thực tế và 17 hình tại [`01_Bao_cao/report_figs/`](./01_Bao_cao/report_figs/))<br>• [`report_format_sync_audit.json`](./01_Bao_cao/report_format_sync_audit.json) (bằng chứng kiểm toán đồng bộ tự động 3 định dạng DOCX/PDF/MD kèm mã băm SHA-256) |
-| [`02_Ma_nguon/`](./02_Ma_nguon/) | Gói mã nguồn, dữ liệu Hai thư viện + Cầu nối và giao diện biên dịch sẵn của **HocVu AI** (254 tệp, 92.667 dòng):<br>• Lõi Python/FastAPI (`core/`, `server/`), mô-đun Tri thức Hướng nhu cầu (`core/knowledge_library.py`), React 19 / TypeScript (`artifacts/hocvu/src/`) và gói biên dịch sẵn có tách chunk `React.lazy` (`artifacts/hocvu/dist/public/`)<br>• **Thư viện 1 — Nhu cầu** [`data/library_1_demand.json`](./02_Ma_nguon/data/library_1_demand.json) (`500` câu chuẩn = `314 dhhp_real` [`832` bài hỏi thật ĐHHP 2019–2026] + `71 other_university_real` + `115 synthetic`, `contains_answers: false`; giữ `permalink` bài đăng công khai để truy vết nguồn — cần ẩn/loại bỏ trước khi công bố rộng rãi — không lưu trường họ tên, tài khoản, MSSV, CCCD, SĐT hay email)<br>• **Thư viện 2 — Căn cứ** [`data/library_2_grounding.json`](./02_Ma_nguon/data/library_2_grounding.json) (Tầng A: 7 văn bản `[MOCK]` gắn nhãn `[MOCK]` cả ở tiêu đề và `issuer`; Tầng B: kho FAQ tra cứu có kiểm chứng từ thông báo/văn bản chính thức công khai ĐHHP & Bộ GD&ĐT kèm `confidence_tier` A/B/C, danh sách đầy đủ `sources`/`source_urls`, `verified_date`, `[valid_from, valid_until]` riêng từng thông báo và `review_deadline`)<br>• **Cầu nối & Hàng chờ biên soạn** [`data/library_bridge_mapping.json`](./02_Ma_nguon/data/library_bridge_mapping.json), [`data/authoring_queue_seed.json`](./02_Ma_nguon/data/authoring_queue_seed.json), di trú PostgreSQL [`migrations/`](./02_Ma_nguon/migrations/) và báo cáo đo độ phủ + tự kiểm định kỹ thuật [`docs/demand_coverage_report.md`](./02_Ma_nguon/docs/demand_coverage_report.md)<br>• Chỉ mục dựng sẵn [`data/index/index.json`](./02_Ma_nguon/data/index/index.json) và 7 tệp JSON kết quả thực nghiệm thô (đo ở chế độ BM25 + trích xuất + FAQ, tắt LLM/E5, kèm Wilson 95% CI và Clause P/R/F1) tại [`data/results/`](./02_Ma_nguon/data/results/)<br>• **Kiểm thử tự động & CI/CD (`.github/workflows/ci.yml`):** **662 đạt + 17 skipped có điều kiện / 679 bài kiểm thử khai báo, 0 lỗi** (`574 đạt + 17 skipped / 591 bài Python unittest` trên 56 mô-đun + `88/88 bài Vitest` trên 10 tệp + `105/106 bài Node CJS` cho UI cũ đóng băng) |
+| [`02_Ma_nguon/`](./02_Ma_nguon/) | Gói mã nguồn, dữ liệu Hai thư viện + Cầu nối, Thư viện song song 500 câu hỏi mẫu và giao diện biên dịch sẵn dùng font **`Be Vietnam Pro`** của **HocVu AI** (280 tệp):<br>• Lõi Python/FastAPI (`core/`, `server/`), **2 chế độ LLM** (`Cách 1: API` Gemini/OpenAI/OpenAI-compatible & `Cách 2: Local Qwen` qua Ollama `qwen2.5:3b` hoặc Python `transformers` `Qwen/Qwen2.5-1.5B-Instruct`), React 19 / TypeScript (`artifacts/hocvu/src/`) và gói biên dịch sẵn kèm font `Be Vietnam Pro` tự đóng gói (`artifacts/hocvu/dist/public/`)<br>• **Thư viện kiến thức song song (`/library`):** (1) *Văn bản quy định* + (2) *Thư viện 500 câu hỏi & câu trả lời mẫu* [`data/library_sample_qa_500.json`](./02_Ma_nguon/data/library_sample_qa_500.json) (`39` chính thức Tầng B, `28` `[MOCK]` Tầng A, `433` câu trả lời mẫu tham khảo/chờ cập nhật; API công khai `GET /api/knowledge/qa-library`)<br>• **Mật khẩu quản trị mặc định (`/documents`):** `hocvu@2026` (đặt `HV_API_TOKEN` trong `.env` để đổi mật khẩu riêng)<br>• **Thư viện 1 — Nhu cầu** [`data/library_1_demand.json`](./02_Ma_nguon/data/library_1_demand.json) (`500` câu chuẩn = `314 dhhp_real` [`832` bài hỏi thật ĐHHP 2019–2026] + `71 other_university_real` + `115 synthetic`, `contains_answers: false`) & **Thư viện 2 — Căn cứ** [`data/library_2_grounding.json`](./02_Ma_nguon/data/library_2_grounding.json) + **Cầu nối & Hàng chờ biên soạn** [`data/library_bridge_mapping.json`](./02_Ma_nguon/data/library_bridge_mapping.json), [`data/authoring_queue_seed.json`](./02_Ma_nguon/data/authoring_queue_seed.json)<br>• Chỉ mục dựng sẵn [`data/index/index.json`](./02_Ma_nguon/data/index/index.json) và 7 tệp JSON kết quả thực nghiệm thô (kèm Wilson 95% CI và Clause P/R/F1) tại [`data/results/`](./02_Ma_nguon/data/results/)<br>• **Kiểm thử tự động & CI/CD (`.github/workflows/ci.yml`):** **668 đạt + 17 skipped có điều kiện / 685 bài kiểm thử khai báo, 0 lỗi** (`578 đạt + 17 skipped / 595 bài Python unittest` trên 56 mô-đun + `90/90 bài Vitest` trên 10 tệp + `105/106 bài Node CJS`) |
 
 > **Lưu ý minh bạch về cơ sở tri thức mặc định (`[MOCK] Demonstration Corpus` vs. Tầng B Nguồn chính thức công khai) và Giấy phép dữ liệu:**
 > - **Tầng A (`core/corpus.py`):** Bộ 7 văn bản quy chế tích hợp sẵn là **bộ quy chế mô phỏng chuẩn hóa gắn nhãn `[MOCK]` (`is_mock: true`)** ở cả tiêu đề, trường `issuer`, API, giao diện và báo cáo, **không phải** văn bản pháp quy chính thức của Trường Đại học Hải Phòng.
@@ -41,10 +41,19 @@ python manage.py serve --host 127.0.0.1 --port 8000 --open
 
 Truy cập `http://127.0.0.1:8000` (khuyến nghị Google Chrome hoặc Microsoft Edge khi sử dụng nhận dạng giọng nói trực tuyến Web Speech API `vi-VN`).
 
-### Tùy chọn bật LLM mở cục bộ qua Ollama
+### Cấu hình 2 chế độ LLM (Cách 1: API · Cách 2: Local Qwen) & Mật khẩu quản trị mặc định
+- **Mật khẩu quản trị `/documents` mặc định:** `hocvu@2026` (đổi qua `HV_API_TOKEN` trong `.env`).
+- **Kiểm tra trạng thái 2 chế độ LLM:** `python manage.py llm-status`
+
 ```powershell
-$env:HV_LLM = "ollama"
-$env:OLLAMA_MODEL = "qwen2.5:3b"
+# Cách 1 — API (Gemini / OpenAI / hoặc cổng OpenAI-compatible /chat/completions)
+$env:HV_LLM = "api"
+$env:GEMINI_API_KEY = "your_api_key"
+python manage.py serve --host 127.0.0.1 --port 8000
+
+# Cách 2 — Local Qwen (ưu tiên Ollama qwen2.5:3b nếu chạy, hoặc Python transformers Qwen/Qwen2.5-1.5B-Instruct)
+python manage.py download-qwen
+$env:HV_LLM = "local_qwen"
 python manage.py serve --host 127.0.0.1 --port 8000
 ```
 
@@ -76,10 +85,10 @@ python scripts/benchmark_searcher.py --compare-uncached
 # 5. Kiểm toán đồng bộ tự động 3 định dạng báo cáo DOCX – PDF – Markdown (chạy sạch trên clone không có file - Copy.docx)
 python scripts/verify_report_sync.py --report-dir ../01_Bao_cao
 
-# 6. Chạy 591 bài kiểm thử Python unittest (574 đạt + 17 skipped có điều kiện khi không cấu hình PostgreSQL/Tesseract ngoài, 0 lỗi)
+# 6. Chạy 595 bài kiểm thử Python unittest (578 đạt + 17 skipped có điều kiện khi không cấu hình PostgreSQL/Tesseract ngoài, 0 lỗi)
 python -m unittest discover -s tests -p "test_*.py"
 
-# 7. Kiểm tra kiểu tĩnh TypeScript, chạy 88/88 bài kiểm thử Vitest và biên dịch lại giao diện (Node.js ≥ 20)
+# 7. Kiểm tra kiểu tĩnh TypeScript, chạy 90/90 bài kiểm thử Vitest và biên dịch lại giao diện (Node.js ≥ 20)
 npm.cmd --prefix artifacts/hocvu run typecheck
 npm.cmd --prefix artifacts/hocvu run test
 npm.cmd --prefix artifacts/hocvu run build

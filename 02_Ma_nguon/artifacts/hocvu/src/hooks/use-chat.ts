@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { ApiError, api, describeError, isAbort, type AnswerCard, type AskMetadata, type AskResponse, type Conversation, type HistoryRow, type Reference } from '@/lib/api';
+import { ApiError, api, describeError, isAbort, type AnswerCard, type AskMetadata, type AskResponse, type Conversation, type HistoryRow, type LlmMode, type Reference } from '@/lib/api';
 import { DELETED_STORAGE_KEY, announceDeletion, ownerKey, storeSessionId, storedSessionId, uuid } from '@/lib/identity';
 
 export type Presentation = 'answer' | 'refusal' | 'greeting' | 'legacy';
@@ -178,7 +178,7 @@ export function useChat() {
   }, [open]);
 
   type SendResult = { ok: true; answer: Answer } | { ok: false; restoreText?: string };
-  const ask = useCallback(async (question: string, opts: { refDate: string; useAi: boolean }): Promise<SendResult> => {
+  const ask = useCallback(async (question: string, opts: { refDate: string; useAi: boolean; llmMode?: LlmMode }): Promise<SendResult> => {
     const q = question.trim();
     if (!q || sending || deleting || restore.state !== 'ready') return { ok: false, restoreText: question };
     const v = version.current;
@@ -191,8 +191,14 @@ export function useChat() {
     setSending(true);
     setNotice(null);
     try {
+      const effectiveMode: LlmMode = opts.llmMode ?? (opts.useAi ? 'api' : 'off');
       const res = await api.ask(ownerKey(), {
-        question: q, session_id: id, ref_date: opts.refDate || null, use_ai: opts.useAi, with_audio: false,
+        question: q,
+        session_id: id,
+        ref_date: opts.refDate || null,
+        use_ai: effectiveMode !== 'off',
+        llm_mode: effectiveMode,
+        with_audio: false,
       }, askCtrl.signal);
       void qc.invalidateQueries({ queryKey: conversationsKey });
       if (v !== version.current) return { ok: false };

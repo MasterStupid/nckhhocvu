@@ -1,6 +1,7 @@
 import { useEffect, useRef, type FormEvent, type KeyboardEvent } from 'react';
-import { ArrowUp, CalendarDays, Mic, MicOff, Radio, Sparkles, Square, X } from 'lucide-react';
+import { ArrowUp, CalendarDays, Cloud, Cpu, Mic, MicOff, Radio, Sparkles, Square, X } from 'lucide-react';
 import { useDictation } from '@/hooks/use-voice';
+import type { LlmMode, LlmModesStatus } from '@/lib/api';
 import { normalizeSpeechTranscript } from '@/lib/format';
 import { cn } from '@/lib/utils';
 
@@ -14,6 +15,9 @@ interface Props {
   onRefDate: (v: string) => void;
   useAi: boolean;
   onUseAi: (v: boolean) => void;
+  llmMode?: LlmMode;
+  onLlmMode?: (m: LlmMode) => void;
+  llmModes?: LlmModesStatus | null;
   onVoiceStart?: () => void;
   /** Increment to request starting dictation (e.g. welcome CTA). */
   voiceRequest?: number;
@@ -31,9 +35,16 @@ const PHASE_TEXT: Record<MicPhase, string> = {
 
 export function Composer({
   value, onChange, onSubmit, canSend, blockedReason, refDate, onRefDate,
-  useAi, onUseAi, onVoiceStart, voiceRequest = 0, sttPostProcess = false,
+  useAi, onUseAi, llmMode, onLlmMode, llmModes, onVoiceStart, voiceRequest = 0, sttPostProcess = false,
   liveActive = false, onToggleLive, llmConfigured,
 }: Props) {
+  const effectiveMode: LlmMode = llmMode ?? (useAi ? 'api' : 'off');
+  const setMode = (next: LlmMode) => {
+    if (onLlmMode) onLlmMode(next);
+    else onUseAi(next !== 'off');
+  };
+  const apiInfo = llmModes?.modes?.api;
+  const qwenInfo = llmModes?.modes?.local_qwen;
   const area = useRef<HTMLTextAreaElement>(null);
   const base = useRef('');
   const onChangeRef = useRef(onChange);
@@ -136,14 +147,66 @@ export function Composer({
             className="bg-transparent text-foreground text-xs outline-none w-[7.4rem]" data-testid="input-ref-date" />
           {refDate && <button type="button" onClick={() => onRefDate('')} aria-label="Xóa ngày hiệu lực" className="p-0.5"><X className="w-3 h-3" /></button>}
         </label>
-        <button type="button" onClick={() => onUseAi(!useAi)} aria-pressed={useAi}
-          className={cn('flex items-center gap-1.5 h-8 px-2.5 rounded-md text-xs border transition-colors',
-            useAi ? 'border-seal/50 bg-seal/10 text-seal' : 'border-transparent text-muted-foreground hover:bg-foreground/5')}
-          title={llmConfigured === false
-            ? 'Chưa cấu hình API key AI — khi bật, hệ thống sẽ giữ nguyên câu trả lời trích xuất an toàn'
-            : 'AI chỉ diễn đạt lại nội dung từ nguồn đã truy xuất'} data-testid="button-toggle-ai">
-          <Sparkles className="w-3.5 h-3.5" aria-hidden="true" /> AI diễn đạt {useAi ? 'bật' : 'tắt'}
-        </button>
+        <div className="inline-flex items-center rounded-md border border-border/80 bg-muted/40 p-0.5" role="group" aria-label="Chọn chế độ LLM">
+          <button
+            type="button"
+            onClick={() => setMode(effectiveMode === 'off' ? 'api' : 'off')}
+            aria-pressed={effectiveMode === 'off'}
+            className={cn(
+              'flex items-center gap-1 h-7 px-2 rounded text-[.72rem] transition-colors',
+              effectiveMode === 'off'
+                ? 'bg-paper text-foreground shadow-xs font-medium'
+                : 'text-muted-foreground hover:text-foreground',
+            )}
+            title="Chỉ trích xuất nguyên văn từ nguồn quy chế (tắt LLM)"
+            data-testid="button-toggle-ai"
+          >
+            <Sparkles className="w-3 h-3" aria-hidden="true" />
+            <span>Trích xuất</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode(effectiveMode === 'api' ? 'off' : 'api')}
+            aria-pressed={effectiveMode === 'api'}
+            className={cn(
+              'flex items-center gap-1 h-7 px-2 rounded text-[.72rem] transition-colors',
+              effectiveMode === 'api'
+                ? 'bg-seal/12 text-seal font-medium'
+                : 'text-muted-foreground hover:text-foreground',
+            )}
+            title={
+              apiInfo?.ready
+                ? `Cách 1 · API (${apiInfo.provider}: ${apiInfo.model})`
+                : (llmConfigured === false
+                  ? 'Cách 1 · API chưa cấu hình khóa (Gemini / OpenAI / OpenAI-compatible) — nếu bật sẽ tự giữ bản trích xuất'
+                  : 'Cách 1 · Diễn đạt qua API (Gemini / OpenAI)')
+            }
+            data-testid="button-llm-mode-api"
+          >
+            <Cloud className="w-3 h-3" aria-hidden="true" />
+            <span>API</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode(effectiveMode === 'local_qwen' ? 'off' : 'local_qwen')}
+            aria-pressed={effectiveMode === 'local_qwen'}
+            className={cn(
+              'flex items-center gap-1 h-7 px-2 rounded text-[.72rem] transition-colors',
+              effectiveMode === 'local_qwen'
+                ? 'bg-jade/15 text-jade font-medium'
+                : 'text-muted-foreground hover:text-foreground',
+            )}
+            title={
+              qwenInfo?.ready
+                ? `Cách 2 · Local Qwen sẵn sàng (${qwenInfo.engine}: ${qwenInfo.model})`
+                : `Cách 2 · Local Qwen (${qwenInfo?.model || 'Qwen/Qwen2.5-1.5B-Instruct'}) — chạy 'python manage.py download-qwen' hoặc bật Ollama`
+            }
+            data-testid="button-llm-mode-local_qwen"
+          >
+            <Cpu className="w-3 h-3" aria-hidden="true" />
+            <span>Local Qwen</span>
+          </button>
+        </div>
         <span className="flex-1" />
         <span className={cn('text-[.7rem] text-muted-foreground font-mono mr-1', value.length <= 3500 && 'hidden sm:inline')}
           role={value.length > 3500 ? 'status' : undefined}>{value.length > 3500 ? `${value.length}/${MAX}` : 'Enter gửi · Shift+Enter xuống dòng'}</span>

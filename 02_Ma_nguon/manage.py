@@ -3,7 +3,7 @@ import json
 import os
 import sys
 import uuid
-from core.settings import load_config, ensure_dirs, INDEX_JSON, EVAL_JSON, DOCS, SERVER_META, RAW, DATA, ROOT
+from core.settings import DEFAULT_ADMIN_PASSWORD, load_config, ensure_dirs, INDEX_JSON, EVAL_JSON, DOCS, SERVER_META, RAW, DATA, ROOT
 from core.corpus import build_corpus, build_qa, build_markdown
 from core.index_storage import atomic_write, index_write_lock
 from core.documents import DocumentError, DocumentRepository
@@ -63,6 +63,11 @@ def main():
     
     ask_parser = subparsers.add_parser("ask", help="Ask a question")
     ask_parser.add_argument("question", help="The question to ask")
+    ask_parser.add_argument("--llm-mode", choices=("off", "api", "local_qwen"), default=None, help="Select LLM mode: off, api, or local_qwen")
+
+    subparsers.add_parser("llm-status", help="Inspect status of Mode 1 (API) and Mode 2 (Local Qwen)")
+    dl_qwen = subparsers.add_parser("download-qwen", help="Download suitable local Qwen model weights for offline transformers mode")
+    dl_qwen.add_argument("--model", default="", help="HuggingFace model ID (default: HV_LOCAL_QWEN_MODEL or Qwen/Qwen2.5-1.5B-Instruct)")
     
     subparsers.add_parser("chat", help="Interactive terminal chat")
     
@@ -169,10 +174,29 @@ def main():
             build_index(config)
         print("Done.")
         
+    elif args.command == "llm-status":
+        from core.llm import GroundedLLM
+        print(json.dumps(GroundedLLM(config).status(probe_ollama=True), ensure_ascii=False, indent=2))
+
+    elif args.command == "download-qwen":
+        from core.llm import LLMError, LocalQwenRuntime
+        model_id = (args.model or config.local_qwen_model).strip()
+        try:
+            info = LocalQwenRuntime.download_model(model_id)
+            print(json.dumps(info, ensure_ascii=False, indent=2))
+        except (LLMError, Exception) as exc:
+            print(f"Không tải được model Qwen ({model_id}): {exc}", file=sys.stderr)
+            raise SystemExit(1) from None
+
     elif args.command == "ask":
         engine = HocVuEngine.load_or_build(config, INDEX_JSON)
-        resp = engine.ask(args.question, str(uuid.uuid4()))
-        print(f"\nQ: {resp.query}\nA: {resp.answer}\nConfidence: {resp.confidence:.2f}")
+        resp = engine.ask(
+            args.question,
+            str(uuid.uuid4()),
+            use_ai=bool(args.llm_mode and args.llm_mode != "off"),
+            llm_mode=args.llm_mode,
+        )
+        print(f"\nQ: {resp.query}\nA: {resp.answer}\nConfidence: {resp.confidence:.2f} | LLM: {resp.metadata.get('ai_mode')} ({resp.metadata.get('ai_provider') or 'extractive'})")
         
     elif args.command == "chat":
         engine = HocVuEngine.load_or_build(config, INDEX_JSON)
@@ -189,23 +213,14 @@ def main():
             print("\nĐã kết thúc hội thoại.")
             
     elif args.command == "serve":
-        import secrets
         react_dist = ROOT / "artifacts" / "hocvu" / "dist" / "public"
         if not args.legacy_ui and "HV_UI_DIR" not in os.environ and (react_dist / "index.html").is_file():
             os.environ["HV_UI_DIR"] = str(react_dist)
-        if not os.environ.get("HV_API_TOKEN") and not config.api_token and args.host in {"127.0.0.1", "localhost"}:
-            temp_token = secrets.token_urlsafe(16)
-            os.environ["HV_API_TOKEN"] = temp_token
-            token_file = DATA / ".local_admin_token"
-            try:
-                token_file.parent.mkdir(parents=True, exist_ok=True)
-                token_file.write_text(temp_token + "\n", encoding="utf-8")
-                os.chmod(token_file, 0o600)
-            except OSError:
-                pass
+        if not os.environ.get("HV_API_TOKEN") and not config.api_token:
+            os.environ["HV_API_TOKEN"] = DEFAULT_ADMIN_PASSWORD
+        if os.environ.get("HV_API_TOKEN", config.api_token) == DEFAULT_ADMIN_PASSWORD:
             print(
-                f"[HocVu AI] Generated temporary local admin token in {token_file} "
-                "(set HV_API_TOKEN in .env for a fixed password)."
+                "[HocVu AI] Trang quản trị đang dùng mật khẩu mặc định (đặt HV_API_TOKEN trong .env để đổi mật khẩu riêng)."
             )
         from server.app import main as serve_main
         serve_main(host=args.host, port=args.port, verbose=args.verbose, open_browser=args.open_browser)

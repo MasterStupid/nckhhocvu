@@ -1,11 +1,11 @@
 import type { ReactNode } from 'react';
-import { Loader2, Monitor, Moon, RotateCw, Square, Sun, Volume2 } from 'lucide-react';
+import { Cloud, Cpu, Loader2, Monitor, Moon, RotateCw, Sparkles, Square, Sun, Volume2 } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { PageHeader } from '@/components/app-shell';
 import { ErrorPanel, SkeletonLines } from '@/components/states';
 import { useHealth } from '@/hooks/use-public';
 import { useSpeaker } from '@/hooks/use-voice';
-import { describeError } from '@/lib/api';
+import { describeError, type LlmMode } from '@/lib/api';
 import { retrievalLabel } from '@/lib/format';
 import { RATES, VOICES, usePrefs, type ThemePref } from '@/lib/prefs';
 import { cn } from '@/lib/utils';
@@ -52,9 +52,54 @@ export default function SettingsPage() {
             { id: 'system', label: 'Theo máy', icon: <Monitor className="w-3.5 h-3.5" /> },
           ]} />
         </Row>
-        <Row title="AI diễn đạt theo nguồn" hint="Mặc định cho ô hỏi đáp. AI chỉ viết lại nội dung đã truy xuất, không thêm quy định mới.">
-          <Switch checked={p.aiEnabled} onCheckedChange={(v) => p.set('aiEnabled', v)} aria-label="AI diễn đạt theo nguồn" data-testid="switch-ai" />
+        <Row
+          title="Chế độ AI diễn đạt theo nguồn (2 chế độ LLM)"
+          hint="Chọn 1 trong 2 cách chạy LLM (Cách 1: API từ xa, Cách 2: Local Qwen cục bộ) hoặc tắt để giữ nguyên bản trích xuất. AI chỉ viết lại từ bằng chứng đã truy xuất."
+        >
+          <Segmented
+            label="llm-mode"
+            value={p.llmMode}
+            onChange={(v: LlmMode) => p.set('llmMode', v)}
+            options={[
+              { id: 'off', label: 'Tắt (Trích xuất)', icon: <Sparkles className="w-3.5 h-3.5" /> },
+              { id: 'api', label: '1. API', icon: <Cloud className="w-3.5 h-3.5" /> },
+              { id: 'local_qwen', label: '2. Local Qwen', icon: <Cpu className="w-3.5 h-3.5" /> },
+            ]}
+          />
         </Row>
+        {health.data?.llm_modes && (
+          <div className="grid sm:grid-cols-2 gap-3 py-4 border-b border-border text-xs">
+            <div className="rounded-md border border-border bg-paper p-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-medium text-foreground flex items-center gap-1.5">
+                  <Cloud className="w-3.5 h-3.5 text-seal" /> Cách 1 · API (Cloud / Gateway)
+                </span>
+                <span className={cn('rounded px-1.5 py-0.5 font-mono text-[.66rem]', health.data.llm_modes.modes.api.ready ? 'bg-jade/12 text-jade' : 'bg-muted text-muted-foreground')}>
+                  {health.data.llm_modes.modes.api.ready ? 'Sẵn sàng' : 'Chưa cấu hình key'}
+                </span>
+              </div>
+              <p className="text-muted-foreground mt-1.5">
+                {health.data.llm_modes.modes.api.ready
+                  ? `Nhà cung cấp: ${health.data.llm_modes.modes.api.provider} · Model: ${health.data.llm_modes.modes.api.model}`
+                  : 'Hỗ trợ Gemini (GEMINI_API_KEY), OpenAI (OPENAI_API_KEY) hoặc mọi API tương thích OpenAI (LLM_API_KEY + LLM_API_BASE_URL + LLM_API_MODEL) trong .env.'}
+              </p>
+            </div>
+            <div className="rounded-md border border-border bg-paper p-3.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-medium text-foreground flex items-center gap-1.5">
+                  <Cpu className="w-3.5 h-3.5 text-jade" /> Cách 2 · Local Qwen
+                </span>
+                <span className={cn('rounded px-1.5 py-0.5 font-mono text-[.66rem]', health.data.llm_modes.modes.local_qwen.ready ? 'bg-jade/12 text-jade' : 'bg-ochre/15 text-ochre')}>
+                  {health.data.llm_modes.modes.local_qwen.ready ? 'Sẵn sàng cục bộ' : 'Chưa tải trọng số'}
+                </span>
+              </div>
+              <p className="text-muted-foreground mt-1.5">
+                Động cơ: <span className="font-mono text-foreground">{health.data.llm_modes.modes.local_qwen.engine}</span> · Model: <span className="font-mono text-foreground">{health.data.llm_modes.modes.local_qwen.model}</span>.
+                {!health.data.llm_modes.modes.local_qwen.ready && ' Chạy python manage.py download-qwen hoặc bật Ollama (qwen2.5:3b).'}
+              </p>
+            </div>
+          </div>
+        )}
       </section>
 
       <section className="mt-10">
@@ -98,7 +143,9 @@ export default function SettingsPage() {
               ['Trạng thái', health.data.status === 'ok' ? 'Hoạt động' : health.data.status],
               ['Văn bản lập chỉ mục', `${health.data.documents}${health.data.chunks ? ` (${health.data.chunks} đoạn)` : ''}`],
               ['Truy xuất', retrievalLabel(health.data.retrieval)],
-              ['AI diễn đạt', health.data.llm_configured ? `${health.data.llm_backend || 'LLM'} · Sẵn sàng` : 'Trích xuất cục bộ (tắt LLM)'],
+              ['AI diễn đạt', health.data.llm_modes
+                ? `API: ${health.data.llm_modes.modes.api.ready ? health.data.llm_modes.modes.api.model : 'chưa có key'} · Local Qwen: ${health.data.llm_modes.modes.local_qwen.ready ? health.data.llm_modes.modes.local_qwen.model : 'chưa tải'}`
+                : (health.data.llm_configured ? `${health.data.llm_backend || 'LLM'} · Sẵn sàng` : 'Trích xuất cục bộ (tắt LLM)')],
               ['Giọng đọc', health.data.voice || 'Chưa rõ'],
               ['Nền tảng API', `${health.data.api_framework || 'FastAPI'}${health.data.api_version ? ` · ${health.data.api_version}` : ''}`],
             ].map(([k, v]) => (

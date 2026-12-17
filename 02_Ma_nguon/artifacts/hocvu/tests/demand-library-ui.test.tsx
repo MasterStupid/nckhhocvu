@@ -2,6 +2,9 @@ import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AnswerCard } from '@/components/chat/answer-card';
+import { Composer } from '@/components/chat/composer';
+import LibraryPage from '@/pages/library';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { Answer } from '@/hooks/use-chat';
 import { click, json, mockHttp, mountAdmin } from './admin-harness';
 
@@ -223,5 +226,90 @@ describe('Demand-driven knowledge UI (Confidence Tier, Verified Date, MOCK badge
 
     await click(user, 'button-queue-filter-other_university_real');
     expect(screen.getByTestId('queue-freq-Q0102')).toHaveTextContent('0 bài ĐHHP (không tính nhu cầu)');
+  });
+
+  it('switches between Regulations and the parallel 500-question Sample QA Library on /library', async () => {
+    mockHttp((path) => {
+      if (path === '/api/health') return json({ status: 'ok', documents: 7, chunks: 73, sample_qa_count: 500, retrieval: 'bm25' });
+      if (path === '/api/catalog') return json([{ rid: 'QD-DTDC-HPU-2026', title: 'Quy định Đào tạo Đại cương', version: '2026', is_mock: true }]);
+      if (path === '/api/system-overview') {
+        return json({
+          corpus: { total_documents: 7, active_documents: 6, expired_documents: 1, total_articles: 41, total_chunks: 73, categories: [], documents: [] },
+          pipeline: { retrieval_provider: 'bm25', semantic_enabled: false, semantic_active: false, semantic_error: null, embedding_model: '', llm_backend: 'local', llm_configured: false, top_k: 5, lexical_coverage_floor: 0.5, semantic_floor: 0.2, max_chunk_chars: 800, overlap_sents: 1, max_history: 8, tts_engine: '', stt_engine: '' },
+        });
+      }
+      if (path.startsWith('/api/knowledge/qa-library')) {
+        return json({
+          library_name: 'Thư viện 500 câu hỏi & câu trả lời mẫu',
+          description: '',
+          grounding_policy: '',
+          summary: {
+            total_questions: 500,
+            by_origin: { verified_tier_b: 39, tier_a_mock: 28, sample_draft: 430, expired_or_unverified: 3 },
+            by_provenance: { dhhp_real: 314, other_university_real: 71, synthetic: 115 },
+            by_category: [{ category: 'Tuyển sinh & nhập học', count: 146 }],
+          },
+          page: 1,
+          page_size: 20,
+          total_filtered: 2,
+          total_pages: 1,
+          items: [
+            {
+              question_id: 'Q0002',
+              category: 'Tuyển sinh & nhập học',
+              provenance: 'dhhp_real',
+              frequency: 31,
+              question: 'Giấy báo trúng tuyển khi nào nhận được?',
+              answer_origin: 'sample_draft',
+              confidence_tier: 'SAMPLE',
+              is_sample_draft: true,
+              sample_answer: '[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\nTra cứu trên tuyensinh.dhhp.edu.vn.',
+              office_contact: 'Hội đồng Tuyển sinh ĐHHP',
+              source_title: '',
+              source_urls: ['https://tuyensinh.dhhp.edu.vn/'],
+              verified_date: '',
+              valid_until: '',
+              citations: [],
+              needed_document: 'Hướng dẫn nhập học ĐHCQ',
+            },
+          ],
+        });
+      }
+      return undefined;
+    });
+
+    const user = userEvent.setup();
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(<QueryClientProvider client={qc}><LibraryPage /></QueryClientProvider>);
+
+    expect(await screen.findByTestId('tab-library-sample-qa')).toHaveTextContent('500');
+    await user.click(screen.getByTestId('tab-library-sample-qa'));
+    expect(await screen.findByTestId('card-sample-qa-Q0002')).toHaveTextContent('Giấy báo trúng tuyển khi nào nhận được?');
+    expect(screen.getByTestId('card-sample-qa-Q0002')).toHaveTextContent('Câu trả lời mẫu · Chờ xác minh');
+  });
+
+  it('allows selecting Mode 1 (API) and Mode 2 (Local Qwen) directly in Composer', async () => {
+    const user = userEvent.setup();
+    const onLlmMode = vi.fn();
+    render(
+      <Composer
+        value=""
+        onChange={vi.fn()}
+        onSubmit={vi.fn()}
+        canSend
+        blockedReason={null}
+        refDate=""
+        onRefDate={vi.fn()}
+        useAi={false}
+        onUseAi={vi.fn()}
+        llmMode="off"
+        onLlmMode={onLlmMode}
+      />,
+    );
+
+    await user.click(screen.getByTestId('button-llm-mode-api'));
+    expect(onLlmMode).toHaveBeenCalledWith('api');
+    await user.click(screen.getByTestId('button-llm-mode-local_qwen'));
+    expect(onLlmMode).toHaveBeenCalledWith('local_qwen');
   });
 });

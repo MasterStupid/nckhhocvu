@@ -90,6 +90,8 @@ def _b(name: str, fallback: bool) -> bool:
     raise ValueError(f"{name} phải là true/false (hoặc 1/0).")
 
 
+DEFAULT_ADMIN_PASSWORD = "hocvu@2026"
+
 def clean_api_key(value: str | None) -> str:
     """Treat old example values as unconfigured without assuming a key format."""
     value = (value or "").strip()
@@ -125,25 +127,40 @@ class AppConfig:
     max_history: int = 8
 
     # ── Backends ────────────────────────────────
-    llm_backend: str = "local"     # local | ollama | openai | gemini
+    # Supported values:
+    #   - local        : tắt LLM (chỉ trích xuất tất định, mặc định an toàn)
+    #   - api          : Cách 1 — gọi API LLM từ xa (tự chọn Gemini / OpenAI / OpenAI-compatible)
+    #   - local_qwen   : Cách 2 — chạy model Qwen cục bộ (Ollama qwen2.5:3b hoặc Python transformers Qwen2.5-1.5B-Instruct)
+    #   - Legacy aliases: gemini | openai | openai_compat | ollama | qwen | transformers
+    llm_backend: str = "local"
 
-    # ── Ollama (chỉ khi llm_backend=ollama) ────
-    ollama_url: str = "http://127.0.0.1:11434"
-    ollama_model: str = "qwen2.5:3b"
+    # ── Cách 1: API LLM (Gemini / OpenAI / OpenAI-compatible) ──
+    api_provider: str = "auto"      # auto | gemini | openai | openai_compat
+    api_llm_key: str = ""           # Khóa API dùng chung cho mọi cổng tương thích OpenAI (/chat/completions)
+    api_llm_url: str = ""           # Ví dụ: https://api.groq.com/openai/v1 | https://api.deepseek.com/v1 | https://openrouter.ai/api/v1
+    api_llm_model: str = ""         # Ví dụ: qwen-plus | deepseek-chat | llama-3.3-70b-versatile
 
-    # ── OpenAI (chỉ khi llm_backend=openai) ────
+    # ── OpenAI (Cách 1 — provider=openai) ───────
     openai_key: str = ""
     openai_url: str = "https://api.openai.com/v1"
     openai_model: str = "gpt-4o-mini"
     openai_embed: str = "text-embedding-3-small"
 
-    # ── Gemini (chỉ khi llm_backend=gemini) ────
+    # ── Gemini (Cách 1 — provider=gemini) ───────
     gemini_key: str = ""
     gemini_url: str = "https://generativelanguage.googleapis.com/v1beta"
     gemini_model: str = "gemini-2.5-flash"
 
+    # ── Cách 2: Local Qwen (Ollama hoặc Python transformers) ──
+    local_llm_engine: str = "auto"  # auto | ollama | transformers
+    local_qwen_model: str = "Qwen/Qwen2.5-1.5B-Instruct"
+    local_qwen_allow_download: bool = False
+    local_qwen_max_tokens: int = 320
+    ollama_url: str = "http://127.0.0.1:11434"
+    ollama_model: str = "qwen2.5:3b"
+
     # ── API access ─────────────────────────────
-    api_token: str = ""
+    api_token: str = DEFAULT_ADMIN_PASSWORD
     rate_limit_per_minute: int = 120
 
     # ── Corpus & Misc ──────────────────────────
@@ -165,6 +182,10 @@ class AppConfig:
             "semantic_floor": self.semantic_floor,
             "lexical_coverage_floor": self.lexical_coverage_floor,
             "llm": self.llm_backend,
+            "api_provider": self.api_provider,
+            "local_llm_engine": self.local_llm_engine,
+            "local_qwen_model": self.local_qwen_model,
+            "ollama_model": self.ollama_model,
             "include_mock_corpus": self.include_mock_corpus,
             "rate_limit_per_minute": self.rate_limit_per_minute,
         }
@@ -187,7 +208,15 @@ def load_config() -> AppConfig:
         lexical_coverage_floor=_f("HV_LEXICAL_COVERAGE_FLOOR", 0.50),
         max_units=_i("HV_MAX_UNITS", 2),
         max_history=_i("HV_MAX_HISTORY", 8),
-        llm_backend=_e("HV_LLM", "local").lower(),
+        llm_backend=_e("HV_LLM", "local").strip().lower(),
+        api_provider=_e("HV_API_PROVIDER", "auto").strip().lower(),
+        api_llm_key=clean_api_key(_e("LLM_API_KEY", "")),
+        api_llm_url=_e("LLM_API_BASE_URL", "").strip(),
+        api_llm_model=_e("LLM_API_MODEL", "").strip(),
+        local_llm_engine=_e("HV_LOCAL_LLM_ENGINE", "auto").strip().lower(),
+        local_qwen_model=_e("HV_LOCAL_QWEN_MODEL", "Qwen/Qwen2.5-1.5B-Instruct").strip(),
+        local_qwen_allow_download=_b("HV_LOCAL_QWEN_ALLOW_DOWNLOAD", False),
+        local_qwen_max_tokens=_i("HV_LOCAL_QWEN_MAX_TOKENS", 320),
         ollama_url=_e("OLLAMA_BASE_URL", "http://127.0.0.1:11434"),
         ollama_model=_e("OLLAMA_MODEL", "qwen2.5:3b"),
         openai_key=clean_api_key(_e("OPENAI_API_KEY", "")),
@@ -197,12 +226,12 @@ def load_config() -> AppConfig:
         gemini_key=clean_api_key(_e("GEMINI_API_KEY", "")),
         gemini_url=_e("GEMINI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta"),
         gemini_model=_e("GEMINI_MODEL", "gemini-2.5-flash"),
-        api_token=_e("HV_API_TOKEN", ""),
+        api_token=DEFAULT_ADMIN_PASSWORD if os.environ.get("HV_API_TOKEN") is None else os.environ.get("HV_API_TOKEN", "").strip(),
         rate_limit_per_minute=_i("HV_RATE_LIMIT_PER_MINUTE", 120),
         include_mock_corpus=_b("HV_INCLUDE_MOCK_CORPUS", True),
         seed=_i("HV_SEED", 20262027),
     )
-    for name in ("top_k", "bm25_pool", "vec_pool", "embed_dim", "max_chunk_chars", "max_units", "max_history", "rate_limit_per_minute"):
+    for name in ("top_k", "bm25_pool", "vec_pool", "embed_dim", "max_chunk_chars", "max_units", "max_history", "rate_limit_per_minute", "local_qwen_max_tokens"):
         if getattr(config, name) <= 0:
             raise ValueError(f"{name} phải lớn hơn 0.")
     if config.overlap_sents < 0:

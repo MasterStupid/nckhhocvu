@@ -66,11 +66,13 @@ export default function ChatPage() {
   refDateRef.current = refDate;
   const aiRef = useRef(prefs.aiEnabled);
   aiRef.current = prefs.aiEnabled;
+  const llmModeRef = useRef(prefs.llmMode);
+  llmModeRef.current = prefs.llmMode;
   const chatAskRef = useRef(chat.ask);
   chatAskRef.current = chat.ask;
 
   const handleLiveTurn = useCallback(async (text: string) => {
-    const res = await chatAskRef.current(text, { refDate: refDateRef.current, useAi: aiRef.current });
+    const res = await chatAskRef.current(text, { refDate: refDateRef.current, useAi: aiRef.current, llmMode: llmModeRef.current });
     if (!res.ok) return { ok: false as const };
     return { ok: true as const, speech: answerSpeech(res.answer) };
   }, []);
@@ -132,7 +134,7 @@ export default function ChatPage() {
     if (live.active) live.stopLive();
     speaker.stop();
     setDraft('');
-    const res = await chat.ask(text, { refDate, useAi: prefs.aiEnabled });
+    const res = await chat.ask(text, { refDate, useAi: prefs.aiEnabled, llmMode: prefs.llmMode });
     if (!res.ok && res.restoreText) setDraft(res.restoreText);
     if (res.ok && autoRef.current) speaker.speak(`auto-${Date.now()}`, answerSpeech(res.answer));
   };
@@ -347,6 +349,8 @@ export default function ChatPage() {
               value={draft} onChange={setDraft} onSubmit={() => void send(draft)} canSend={chat.canSend}
               blockedReason={blockedReason} refDate={refDate} onRefDate={setRefDate}
               useAi={prefs.aiEnabled} onUseAi={(v) => prefs.set('aiEnabled', v)}
+              llmMode={prefs.llmMode} onLlmMode={(m) => prefs.set('llmMode', m)}
+              llmModes={health.data?.llm_modes}
               sttPostProcess={prefs.sttPostProcess}
               liveActive={live.active}
               onToggleLive={toggleLive}

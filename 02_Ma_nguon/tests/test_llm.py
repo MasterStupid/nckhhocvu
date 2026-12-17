@@ -98,6 +98,82 @@ class GroundedLLMTests(unittest.TestCase):
                     llm.rewrite("Câu hỏi?", "Trích xuất.", [ref])
                 request.assert_not_called()
 
+    def test_mode_1_api_supports_openai_compatible_chat_completions_and_mode_override(self):
+        cfg = AppConfig(
+            llm_backend="local",
+            api_llm_key="synthetic-compat-key",
+            api_llm_url="https://api.example.test/v1",
+            api_llm_model="qwen-plus",
+        )
+        llm = GroundedLLM(cfg)
+        self.assertFalse(llm.configured)  # default HV_LLM=local stays off unless requested
+        self.assertTrue(llm.api_configured)
+        status = llm.status(probe_ollama=False)
+        self.assertTrue(status["modes"]["api"]["ready"])
+        self.assertEqual(status["modes"]["api"]["provider"], "openai_compat")
+        self.assertEqual(status["modes"]["api"]["model"], "qwen-plus")
+
+        ref = Reference(
+            rid="QD-DKHP-HPU-2026", reg_title="Quy định ĐKHP", aid="3", art_heading="Học lại",
+            clause_ids=["2"], excerpt="Tối thiểu 15 sinh viên đăng ký.",
+        )
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = json.dumps({
+            "choices": [{"message": {"role": "assistant", "content": "Cần ít nhất 15 sinh viên đăng ký [1]."}}]
+        }).encode()
+        with patch("core.llm.urllib.request.urlopen", return_value=response) as req:
+            out = llm.rewrite("Mở lớp cần mấy SV?", "Tối thiểu 15 sinh viên đăng ký.", [ref], mode="api")
+        self.assertEqual(req.call_args.args[0].full_url, "https://api.example.test/v1/chat/completions")
+        self.assertEqual(out, "Cần ít nhất 15 sinh viên đăng ký [1].")
+        self.assertEqual(llm.last_mode, "api")
+        self.assertEqual(llm.last_provider, "api:openai_compat:qwen-plus")
+
+    def test_mode_2_local_qwen_transformers_strips_think_and_enforces_grounding(self):
+        cfg = AppConfig(
+            llm_backend="local_qwen",
+            local_llm_engine="transformers",
+            local_qwen_model="Qwen/Qwen2.5-1.5B-Instruct",
+        )
+        llm = GroundedLLM(cfg)
+        ref = Reference(
+            rid="QD-DTDC-HPU-2026", reg_title="Quy định Đào tạo", aid="5", art_heading="Bảo lưu",
+            clause_ids=["1"], excerpt="Thời gian bảo lưu tối đa là 4 học kỳ chính.",
+        )
+        with patch("core.llm.LocalQwenRuntime.packages_available", return_value=True), \
+             patch("core.llm.LocalQwenRuntime.is_model_cached", return_value=True), \
+             patch("core.llm.LocalQwenRuntime.generate", return_value="<think>nháp nội bộ</think>Thời gian bảo lưu tối đa 4 học kỳ chính [1]."):
+            status = llm.status(probe_ollama=False)
+            self.assertTrue(status["modes"]["local_qwen"]["ready"])
+            self.assertEqual(status["modes"]["local_qwen"]["engine"], "transformers")
+            out = llm.rewrite("Bảo lưu tối đa mấy kỳ?", "Thời gian bảo lưu tối đa là 4 học kỳ chính.", [ref], mode="local_qwen")
+        self.assertEqual(out, "Thời gian bảo lưu tối đa 4 học kỳ chính [1].")
+        self.assertEqual(llm.last_mode, "local_qwen")
+        self.assertEqual(llm.last_provider, "local_qwen:transformers:Qwen/Qwen2.5-1.5B-Instruct")
+
+        # Ungrounded hallucinated number from local Qwen must still be rejected by verify_grounded_rewrite
+        with patch("core.llm.LocalQwenRuntime.packages_available", return_value=True), \
+             patch("core.llm.LocalQwenRuntime.is_model_cached", return_value=True), \
+             patch("core.llm.LocalQwenRuntime.generate", return_value="Bạn được bảo lưu tối đa 99 học kỳ [1]."):
+            with self.assertRaises(LLMError):
+                llm.rewrite("Bảo lưu tối đa mấy kỳ?", "Thời gian bảo lưu tối đa là 4 học kỳ chính.", [ref], mode="local_qwen")
+
+    def test_mode_2_local_qwen_without_cached_weights_fails_cleanly_without_network(self):
+        cfg = AppConfig(
+            llm_backend="local_qwen",
+            local_llm_engine="transformers",
+            local_qwen_model="Qwen/Qwen2.5-1.5B-Instruct",
+            local_qwen_allow_download=False,
+        )
+        llm = GroundedLLM(cfg)
+        ref = Reference(
+            rid="QD-DTDC-HPU-2026", reg_title="Quy định Đào tạo", aid="5", art_heading="Bảo lưu",
+            clause_ids=["1"], excerpt="Thời gian bảo lưu tối đa là 4 học kỳ chính.",
+        )
+        with patch("core.llm.LocalQwenRuntime.packages_available", return_value=True), \
+             patch("core.llm.LocalQwenRuntime.is_model_cached", return_value=False):
+            with self.assertRaisesRegex(LLMError, "download-qwen"):
+                llm.rewrite("Bảo lưu?", "Thời gian bảo lưu tối đa là 4 học kỳ chính.", [ref], mode="local_qwen")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -11,7 +11,11 @@ HocVu AI is a Vietnamese, grounded voice assistant for looking up academic regul
 - **Hội thoại giọng nói rảnh tay (Live Voice Mode & VoiceStageModal):** Chu trình liên tục *STT (`vi-VN`) → RAG có trích dẫn → Edge-TTS Neural (cache đĩa HMAC-SHA-256 32 ký tự có giới hạn LRU, dự phòng giọng trình duyệt) → Bộ lọc dội âm loa (Echo Guard) → Tự mở micro lượt tiếp theo*, hỗ trợ ngắt lời (Barge-in), chọn giọng Hoài My / Nam Minh, tốc độ đọc và tự chuẩn hóa lỗi đồng âm thuật ngữ học vụ (`TOEIC`, `IELTS`, `VSTEP`, `MOS`, `VNeID`, `GPA`, `ĐRL`, `tín chỉ`, `bảo lưu`).
 - **RAG bảo thủ & Cổng kiểm chứng liên quan câu trả lời (`Answer-Relevance Gate`):** Truy xuất *BM25 kép (có dấu + không dấu) kết hợp tùy chọn Multilingual-E5*, đặc trưng tiền tính toán `ChunkFeatures`, cổng kiểm chứng liên quan câu trả lời (`_off_topic_guard_violated` + `has_specific_evidence` — giảm tỷ lệ trả lời sai chủ đề xuống `0/59` trên tập 314 câu chuẩn đã xem và giảm từ `11/30 [36,7%]` xuống `2/30 [6,7%]` trên tập bẫy Hold-out mới), hiển thị huy hiệu mức tin cậy (`Tin cậy A`, `Tin cậy B`, `[MOCK] Quy chế mô phỏng`), toàn bộ danh sách liên kết nguồn, ngày kiểm chứng, ngày hết hiệu lực `valid_until`, bảng truy vết RAG Trace và tô sáng từ khóa.
 - **Trang Kiến trúc & Đánh giá (`/insights`):** Trực quan hóa đường ống RAG + Kiến trúc 2 thư viện, biểu đồ phân bố kho văn bản và bảng điểm đánh giá tự động trực tiếp từ động cơ đang chạy (`/api/system-overview`, `/api/knowledge/stats`, `/api/evaluation`).
-- **Thư viện công khai (`/library`) & Quản trị tài liệu + Hàng chờ biên soạn (`/documents`):** Lọc văn bản theo lĩnh vực/hiệu lực (gắn rõ huy hiệu `[MOCK]` cho kho mô phỏng), xem **Hàng chờ biên soạn** xếp theo tần suất hỏi thật ĐHHP giảm dần với bộ lọc tách bạch `provenance`, tải lên hàng loạt PDF/DOCX/ảnh kèm OCR tiếng Việt cục bộ, sao lưu dữ liệu và bảo vệ riêng quyền sở hữu hội thoại theo trình duyệt (`X-HocVu-Owner`).
+- **2 chế độ LLM diễn đạt theo nguồn (chọn trực tiếp trên giao diện Hỏi đáp / Cài đặt hoặc `.env`):**
+  1. **Cách 1 — API (`llm_mode="api"` / `HV_LLM=api`):** Hỗ trợ tự động **Gemini** (`gemini-2.5-flash`), **OpenAI** (`gpt-4o-mini`) và mọi cổng **OpenAI-compatible `/chat/completions`** (`LLM_API_KEY`, `LLM_API_BASE_URL`, `LLM_API_MODEL` — như Qwen DashScope, DeepSeek, Groq, OpenRouter, vLLM, LM Studio).
+  2. **Cách 2 — Local Qwen (`llm_mode="local_qwen"` / `HV_LLM=local_qwen`):** Tự ưu tiên **Ollama cục bộ** (`qwen2.5:3b` 4-bit GGUF) khi đang chạy, hoặc chạy trực tiếp bằng **Python `transformers`** với **`Qwen/Qwen2.5-1.5B-Instruct`** (phù hợp máy CPU/GPU 8–32 GB RAM; tải trước bằng `python manage.py download-qwen`, kiểm tra bằng `python manage.py llm-status`). Cả hai chế độ đều qua hậu kiểm chống bịa số liệu/URL `verify_grounded_rewrite()`.
+- **Thư viện kiến thức song song (`/library` & `GET /api/knowledge/qa-library`):** Kết hợp song song **(1) Văn bản quy định** và **(2) Thư viện 500 câu hỏi & câu trả lời mẫu** (`data/library_sample_qa_500.json` — phân tách rõ 39 câu nguồn chính thức Tầng B, 28 câu quy chế `[MOCK]` Tầng A và 433 câu trả lời mẫu tham khảo/chờ cập nhật), giao diện sử dụng đồng nhất bộ font **`Be Vietnam Pro`** tự đóng gói ngoại tuyến (`@fontsource/be-vietnam-pro`).
+- **Mật khẩu quản trị mặc định (`/documents`):** `hocvu@2026` khi chưa thiết lập biến môi trường `HV_API_TOKEN` (khuyến nghị đổi khóa mạnh trong `.env` khi triển khai công khai).
 
 ## Tái lập Kiến trúc Hai thư viện + Cầu nối, Đo độ phủ & Đánh giá Khái quát hóa (Clone mới)
 
@@ -29,7 +33,7 @@ python scripts/evaluate_generalization_holdout.py --out data/results/generalizat
 # 3. Đánh giá độ phủ trước/sau trên 314 câu chuẩn dhhp_real -> xuất JSON thô & báo cáo Markdown
 python scripts/evaluate_demand_library.py --out-json data/results/demand_library_eval.json --out-md docs/demand_coverage_report.md
 
-# 4. Chạy bộ kiểm thử tự động: 662 đạt + 17 skipped / 679 bài kiểm thử khai báo (591 Python unittest + 88 Vitest, 0 lỗi)
+# 4. Chạy bộ kiểm thử tự động: 668 đạt + 17 skipped / 685 bài kiểm thử khai báo (595 Python unittest + 90 Vitest, 0 lỗi)
 python -m unittest discover -s tests -p "test_*.py"
 npm.cmd --prefix artifacts/hocvu run test
 ```
@@ -109,27 +113,28 @@ shared between workers or replicas. Expired client buckets are reclaimed;
 the bounded in-memory table rejects new clients at capacity instead of
 evicting active buckets and resetting their quotas.
 
-## AI-assisted answers and Live conversation
+## AI-assisted answers (2 modes: API & Local Qwen) and Live conversation
 
-The **AI** switch on the main page is off by default. When enabled, the
-system first retrieves grounded excerpts, then asks the configured LLM to make
-the answer more natural for speech. Citations still come from the local
-retrieval result. If no LLM key is configured or the request fails, HocVu AI
-keeps the extractive answer and labels it as a fallback.
-
-To enable the optional Gemini integration, place these variables in the local
-`.env` file (it is ignored by Git) or set them in the current PowerShell
-session before starting the server:
+The AI selector on the chat bar and `/settings` starts in **Trích xuất (tắt LLM)** by default. You can switch directly between **2 grounded LLM modes**:
+1. **Cách 1 — API (`llm_mode="api"` / `HV_LLM=api`):** Supports **Gemini** (`GEMINI_API_KEY`, `gemini-2.5-flash`), **OpenAI** (`OPENAI_API_KEY`, `gpt-4o-mini`), and any **OpenAI-compatible `/chat/completions` gateway** (`LLM_API_KEY` + `LLM_API_BASE_URL` + `LLM_API_MODEL`, e.g., Qwen DashScope, DeepSeek, Groq, OpenRouter).
+2. **Cách 2 — Local Qwen (`llm_mode="local_qwen"` / `HV_LLM=local_qwen`):** Runs a suitable local Qwen model with zero cloud transfer — automatically using **Ollama** (`qwen2.5:3b`) if running locally, or direct in-process Python **`transformers`** (`Qwen/Qwen2.5-1.5B-Instruct` by default, ideal for 8–32 GB CPU laptops or GPUs).
 
 ```powershell
-$env:HV_LLM = "gemini"
+# Kiểm tra trạng thái cả 2 chế độ LLM (API & Local Qwen)
+python manage.py llm-status
+
+# Cách 1 — Bật mặc định bằng API (Gemini, OpenAI hoặc cổng tương thích OpenAI)
+$env:HV_LLM = "api"
 $env:GEMINI_API_KEY = "your_api_key"
-# Optional: $env:GEMINI_MODEL = "gemini-2.5-flash"
+python manage.py serve
+
+# Cách 2 — Tải trước model Qwen phù hợp (Qwen2.5-1.5B-Instruct) và chạy cục bộ không cần API key
+python manage.py download-qwen
+$env:HV_LLM = "local_qwen"
 python manage.py serve
 ```
 
-OpenAI Responses remains available by setting `HV_LLM=openai` and
-`OPENAI_API_KEY` instead. For completely local open-weight generation without cloud API keys, run Ollama locally and set `HV_LLM=ollama` (optional `OLLAMA_BASE_URL=http://127.0.0.1:11434`, `OLLAMA_MODEL=qwen2.5:3b`).
+In both modes, the system first retrieves grounded excerpts, verifies the rewrite against numbers, URLs and `[n]` citations via `verify_grounded_rewrite()`, and falls back safely to the extractive answer on error or violation.
 
 When the AI switch is on, the user's question and only the retrieved excerpts
 for that turn are sent to the configured LLM provider. Do not enable it for

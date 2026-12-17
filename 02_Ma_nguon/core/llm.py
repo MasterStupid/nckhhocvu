@@ -1,12 +1,26 @@
-"""Optional grounded LLM response layer with redirect blocking, bounded concurrency, and post-generation verification.
+"""Optional grounded LLM response layer supporting two clean operating modes:
 
-The LLM never searches the web or invents regulations. It receives only the
-retrieved excerpts, its output is verified against the grounded evidence before
-returning, and the extractive answer remains the deterministic fallback.
+1. Mode `api` (Cloud / Remote API):
+   - Gemini (`generateContent`, default `gemini-2.5-flash`)
+   - OpenAI (`responses`, default `gpt-4o-mini`)
+   - Any OpenAI-compatible `/chat/completions` gateway (`LLM_API_KEY` + `LLM_API_BASE_URL` + `LLM_API_MODEL`,
+     e.g. Qwen DashScope, DeepSeek, Groq, OpenRouter, vLLM, LM Studio)
+2. Mode `local_qwen` (Local Qwen model on the user's machine):
+   - Local Ollama (`/api/chat`, default `qwen2.5:3b` quantized GGUF) when running
+   - Direct in-process Python `transformers` (`Qwen/Qwen2.5-1.5B-Instruct` default — balanced for
+     CPU-only 8–32 GB RAM laptops and GPUs alike, cached under `HV_DATA_DIR/models/llm`)
+
+In BOTH modes, the LLM never searches the web or invents regulations: it receives only the
+selected grounded excerpts, every output passes `verify_grounded_rewrite()` (blocking ungrounded
+numbers, URLs, invalid `[n]` indices, and injection leaks), and the deterministic extractive
+answer remains the safe fallback.
 """
 from __future__ import annotations
 
+import importlib.util
 import json
+import os
+from pathlib import Path
 import re
 import threading
 import time
@@ -15,19 +29,54 @@ import urllib.request
 from urllib.parse import quote, urlsplit, urlunsplit
 
 from .models import Reference
-from .settings import clean_api_key
+from .settings import MODELS, clean_api_key
 
 
 MAX_LLM_RESPONSE_BYTES = 262_144  # 256 KiB cap on LLM HTTP payload
 LLM_TIMEOUT_SECONDS = 15
+LOCAL_LLM_TIMEOUT_SECONDS = 90
 _LLM_SEMAPHORE = threading.BoundedSemaphore(6)
+
+DEFAULT_LOCAL_QWEN_HF_MODEL = "Qwen/Qwen2.5-1.5B-Instruct"
+DEFAULT_LOCAL_QWEN_OLLAMA_MODEL = "qwen2.5:3b"
+RECOMMENDED_LOCAL_QWEN_MODELS = (
+    {
+        "id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "engine": "transformers",
+        "ram_gb": "4–8 GB",
+        "note": "Mặc định chạy trực tiếp bằng Python trên CPU/GPU, nhẹ và tiếng Việt ổn định.",
+    },
+    {
+        "id": "qwen2.5:3b",
+        "engine": "ollama",
+        "ram_gb": "4–8 GB",
+        "note": "Bản lượng tử hóa 4-bit qua Ollama, nhanh trên CPU và diễn đạt tự nhiên hơn.",
+    },
+    {
+        "id": "Qwen/Qwen2.5-3B-Instruct",
+        "engine": "transformers",
+        "ram_gb": "8–16 GB",
+        "note": "Chất lượng diễn đạt cao hơn, phù hợp máy RAM ≥ 16 GB hoặc có GPU.",
+    },
+    {
+        "id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "engine": "transformers",
+        "ram_gb": "2–4 GB",
+        "note": "Siêu nhẹ cho máy cấu hình thấp hoặc cần tốc độ phản hồi nhanh nhất.",
+    },
+)
 
 _URL_RE = re.compile(r"https?://[^\s<>)\"'\]]+")
 _CITATION_RE = re.compile(r"\[(\d+)\]")
 _NUMBER_RE = re.compile(r"(?<![A-Za-z0-9_/.-])\d+(?:[.,]\d+)*%?(?![A-Za-z0-9_/-])")
+_THINK_BLOCK_RE = re.compile(r"(?is)<think>.*?</think>")
 _INJECTION_LEAK_RE = re.compile(
     r"(?i)(?:ignore\s+previous\s+instructions|<script\b|javascript:|system\s*prompt\s*:)"
 )
+
+_API_ALIASES = frozenset({"api", "gemini", "openai", "openai_compat"})
+_LOCAL_QWEN_ALIASES = frozenset({"local_qwen", "qwen", "ollama", "transformers"})
+_OFF_ALIASES = frozenset({"", "local", "off", "none", "disabled"})
 
 
 class LLMError(RuntimeError):
@@ -46,6 +95,16 @@ class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
 _NO_REDIRECT_OPENER = urllib.request.build_opener(_NoRedirectHandler())
 
 
+def normalize_llm_mode(value: str | None) -> str:
+    """Normalize any legacy or new mode name into 'off' | 'api' | 'local_qwen'."""
+    raw = (value or "").strip().lower()
+    if raw in _API_ALIASES:
+        return "api"
+    if raw in _LOCAL_QWEN_ALIASES:
+        return "local_qwen"
+    return "off"
+
+
 def _canonical_number_forms(token: str) -> set[str]:
     """Normalize Vietnamese/English decimal & thousand-separator forms for comparison."""
     raw = token.strip().rstrip(".,;:")
@@ -56,7 +115,6 @@ def _canonical_number_forms(token: str) -> set[str]:
     forms = {raw, core}
     forms.add(core.replace(",", ".") + ("%" if is_pct else ""))
     forms.add(core.replace(".", ",") + ("%" if is_pct else ""))
-    # Thousand-grouped integer like 500.000 or 500,000 -> 500000
     if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", core):
         digits_only = re.sub(r"[.,]", "", core)
         forms.add(digits_only)
@@ -77,22 +135,18 @@ def verify_grounded_rewrite(
     references: list[Reference],
 ) -> str:
     """Verify that the LLM rewrite introduces no ungrounded numbers, URLs, invalid [n], or injection payloads."""
-    cleaned = (rewritten or "").strip()
+    cleaned = _THINK_BLOCK_RE.sub("", rewritten or "").strip()
     if not cleaned:
         raise LLMError("Mô hình AI không trả về nội dung hợp lệ; đã dùng câu trả lời từ tài liệu.")
     if len(cleaned) > 6000 or _INJECTION_LEAK_RE.search(cleaned):
         raise LLMError("Phản hồi AI không vượt qua kiểm định an toàn; đã giữ bản trích xuất.")
 
-    # 1. Verify every [n] citation index lies in 1..len(references)
     max_ref = len(references)
-    cited_indices: set[str] = set()
     for match in _CITATION_RE.finditer(cleaned):
         idx = int(match.group(1))
         if idx < 1 or idx > max_ref:
             raise LLMError("Phản hồi AI trích dẫn chỉ số nguồn ngoài phạm vi; đã giữ bản trích xuất.")
-        cited_indices.add(match.group(1))
 
-    # Build grounded text & URL allowlist from extractive answer + selected references (+ user question for echoed numbers)
     allowed_urls: set[str] = set()
     evidence_parts = [extractive_answer, question]
     for ref in references:
@@ -110,13 +164,11 @@ def verify_grounded_rewrite(
     for u in _URL_RE.findall(evidence_blob):
         allowed_urls.add(u.rstrip(".,;:"))
 
-    # 2. Every URL in the LLM output must exist in the grounded evidence
     for out_url in _URL_RE.findall(cleaned):
         norm_u = out_url.rstrip(".,;:")
         if norm_u not in allowed_urls:
             raise LLMError("Phản hồi AI chứa liên kết ngoài bằng chứng; đã giữ bản trích xuất.")
 
-    # 3. Every substantive numeric value in the LLM output (outside URLs and [n] markers) must appear in evidence/question
     allowed_numbers: set[str] = set()
     evidence_no_urls = _URL_RE.sub(" ", evidence_blob)
     for tok in _NUMBER_RE.findall(evidence_no_urls):
@@ -124,7 +176,6 @@ def verify_grounded_rewrite(
     for idx in range(1, max_ref + 1):
         allowed_numbers.add(str(idx))
 
-    # Strip URLs, [n] citations, and leading bullet numbers ("1. ", "2) ") before checking numbers
     scrubbed_out = _URL_RE.sub(" ", cleaned)
     scrubbed_out = _CITATION_RE.sub(" ", scrubbed_out)
     scrubbed_out = re.sub(r"(?m)^\s*[1-9][.)]\s+", " ", scrubbed_out)
@@ -136,50 +187,375 @@ def verify_grounded_rewrite(
     return cleaned
 
 
+class LocalQwenRuntime:
+    """Thread-safe lazy in-process HuggingFace `transformers` runtime for local Qwen Instruct models."""
+
+    _lock = threading.Lock()
+    _cache: dict[tuple[str, str], tuple[object, object, str]] = {}
+
+    @staticmethod
+    def cache_dir() -> Path:
+        return MODELS / "llm"
+
+    @staticmethod
+    def packages_available() -> bool:
+        return bool(importlib.util.find_spec("torch") and importlib.util.find_spec("transformers"))
+
+    @classmethod
+    def is_model_cached(cls, model_id: str) -> bool:
+        model_id = (model_id or "").strip()
+        if not model_id:
+            return False
+        local_path = Path(model_id)
+        if local_path.is_dir() and (local_path / "config.json").is_file():
+            return True
+        repo_folder = "models--" + model_id.replace("/", "--")
+        candidates = [cls.cache_dir() / repo_folder]
+        hf_home = Path(os.environ.get("HF_HOME", Path.home() / ".cache" / "huggingface"))
+        candidates.append(hf_home / "hub" / repo_folder)
+        for root in candidates:
+            snapshots = root / "snapshots"
+            if snapshots.is_dir():
+                for snap in snapshots.iterdir():
+                    if snap.is_dir() and (snap / "config.json").is_file():
+                        has_weights = any(
+                            snap.glob(pat) for pat in ("*.safetensors", "*.bin", "model.safetensors.index.json")
+                        )
+                        if has_weights:
+                            return True
+        return False
+
+    @classmethod
+    def download_model(cls, model_id: str = DEFAULT_LOCAL_QWEN_HF_MODEL) -> dict:
+        if not cls.packages_available():
+            raise LLMError("Cần cài `torch` và `transformers` để tải và chạy Qwen cục bộ.")
+        from huggingface_hub import snapshot_download
+
+        target_cache = cls.cache_dir()
+        target_cache.mkdir(parents=True, exist_ok=True)
+        local_dir = snapshot_download(
+            repo_id=model_id,
+            cache_dir=str(target_cache),
+            allow_patterns=["*.json", "*.safetensors", "*.txt", "*.model", "tokenizer*", "vocab*", "merges*"],
+        )
+        return {"model": model_id, "cache_dir": str(target_cache), "snapshot_dir": str(local_dir)}
+
+    @classmethod
+    def _load(cls, model_id: str, *, allow_download: bool) -> tuple[object, object, str]:
+        cache_dir = cls.cache_dir()
+        cache_key = (model_id, str(cache_dir))
+        with cls._lock:
+            cached = cls._cache.get(cache_key)
+            if cached is not None:
+                return cached
+            if not cls.packages_available():
+                raise LLMError(
+                    "Chưa cài thư viện `torch`/`transformers` để chạy Qwen cục bộ; đã dùng bản trích xuất an toàn."
+                )
+            if not allow_download and not cls.is_model_cached(model_id):
+                raise LLMError(
+                    f"Chưa tải trọng số Qwen cục bộ ({model_id}). "
+                    "Hãy chạy `python manage.py download-qwen` (hoặc bật Ollama với `qwen2.5:3b`); "
+                    "đã dùng câu trả lời từ tài liệu."
+                )
+            import torch
+            from transformers import AutoModelForCausalLM, AutoTokenizer
+
+            cache_dir.mkdir(parents=True, exist_ok=True)
+            local_only = not allow_download
+            kwargs: dict = {"cache_dir": str(cache_dir), "local_files_only": local_only}
+            device = "cuda" if torch.cuda.is_available() else "cpu"
+            dtype = torch.float16 if device == "cuda" else torch.bfloat16
+            try:
+                tokenizer = AutoTokenizer.from_pretrained(model_id, **kwargs)
+                model = AutoModelForCausalLM.from_pretrained(model_id, dtype=dtype, **kwargs)
+            except TypeError:
+                tokenizer = AutoTokenizer.from_pretrained(model_id, **kwargs)
+                model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=dtype, **kwargs)
+            except Exception as exc:
+                raise LLMError(
+                    f"Không thể nạp mô hình Qwen cục bộ ({model_id}); đã dùng câu trả lời từ tài liệu."
+                ) from exc
+            model.to(device)
+            model.eval()
+            entry = (tokenizer, model, device)
+            cls._cache[cache_key] = entry
+            return entry
+
+    @classmethod
+    def generate(
+        cls,
+        *,
+        model_id: str,
+        instructions: str,
+        prompt: str,
+        max_new_tokens: int = 320,
+        allow_download: bool = False,
+    ) -> str:
+        tokenizer, model, device = cls._load(model_id, allow_download=allow_download)
+        import torch
+
+        messages = [
+            {"role": "system", "content": instructions},
+            {"role": "user", "content": prompt},
+        ]
+        if hasattr(tokenizer, "apply_chat_template"):
+            rendered = tokenizer.apply_chat_template(
+                messages, tokenize=False, add_generation_prompt=True,
+            )
+        else:
+            rendered = f"{instructions}\n\n{prompt}\n"
+        encoded = tokenizer([rendered], return_tensors="pt")
+        encoded = {k: v.to(device) for k, v in encoded.items()}
+        input_len = int(encoded["input_ids"].shape[1])
+        pad_id = getattr(tokenizer, "pad_token_id", None) or getattr(tokenizer, "eos_token_id", None)
+        with torch.inference_mode():
+            output_ids = model.generate(
+                **encoded,
+                max_new_tokens=max(32, min(int(max_new_tokens), 600)),
+                do_sample=False,
+                pad_token_id=pad_id,
+            )
+        gen_tokens = output_ids[0][input_len:]
+        return str(tokenizer.decode(gen_tokens, skip_special_tokens=True)).strip()
+
+
 class GroundedLLM:
+    _ollama_probe_lock = threading.Lock()
+    _ollama_probe_cache: dict[str, tuple[float, bool, list[str]]] = {}
+
     def __init__(self, config):
         self.config = config
+        self.last_provider: str = ""
+        self.last_mode: str = "off"
 
     @staticmethod
     def _valid_http_url(url: str) -> bool:
         parts = urlsplit((url or "").strip())
         return parts.scheme in {"http", "https"} and bool(parts.netloc) and not parts.username and not parts.password
 
+    # ── Cách 1: API resolution ──────────────────────────────────────────────
+    def _resolve_api_provider(self) -> tuple[str | None, str]:
+        """Resolve which cloud/remote API provider is configured for Mode 1 (`api`)."""
+        backend = (getattr(self.config, "llm_backend", "local") or "local").strip().lower()
+        pref = (getattr(self.config, "api_provider", "auto") or "auto").strip().lower()
+
+        if backend in {"gemini", "openai", "openai_compat"}:
+            candidates = [backend]
+        elif pref in {"gemini", "openai", "openai_compat"}:
+            candidates = [pref]
+        else:
+            candidates = ["openai_compat", "gemini", "openai"]
+
+        for cand in candidates:
+            if cand == "openai_compat":
+                key = clean_api_key(getattr(self.config, "api_llm_key", ""))
+                url = (getattr(self.config, "api_llm_url", "") or "").strip()
+                model = (getattr(self.config, "api_llm_model", "") or "").strip()
+                if key and self._valid_http_url(url) and model:
+                    return "openai_compat", model
+            elif cand == "gemini":
+                key = clean_api_key(getattr(self.config, "gemini_key", ""))
+                url = getattr(self.config, "gemini_url", "")
+                model = (getattr(self.config, "gemini_model", "") or "gemini-2.5-flash").strip()
+                if key and self._valid_http_url(url) and model:
+                    return "gemini", model
+            elif cand == "openai":
+                key = clean_api_key(getattr(self.config, "openai_key", ""))
+                url = getattr(self.config, "openai_url", "")
+                model = (getattr(self.config, "openai_model", "") or "gpt-4o-mini").strip()
+                if key and self._valid_http_url(url) and model:
+                    return "openai", model
+        return None, ""
+
+    @property
+    def api_configured(self) -> bool:
+        provider, _ = self._resolve_api_provider()
+        return provider is not None
+
+    # ── Cách 2: Local Qwen resolution ───────────────────────────────────────
+    @classmethod
+    def probe_ollama(cls, base_url: str, *, ttl_seconds: float = 20.0) -> tuple[bool, list[str]]:
+        if not cls._valid_http_url(base_url):
+            return False, []
+        now = time.monotonic()
+        with cls._ollama_probe_lock:
+            cached = cls._ollama_probe_cache.get(base_url)
+            if cached is not None and (now - cached[0]) < ttl_seconds:
+                return cached[1], list(cached[2])
+        tags_url = cls._ollama_tags_endpoint(base_url)
+        running = False
+        models: list[str] = []
+        try:
+            req = urllib.request.Request(tags_url, method="GET")
+            with _NO_REDIRECT_OPENER.open(req, timeout=0.45) as resp:
+                raw = resp.read(65536)
+                data = json.loads(raw.decode("utf-8"))
+                running = True
+                for item in data.get("models", []) or []:
+                    name = str(item.get("name") or item.get("model") or "").strip()
+                    if name:
+                        models.append(name)
+        except Exception:
+            running = False
+        with cls._ollama_probe_lock:
+            cls._ollama_probe_cache[base_url] = (now, running, models)
+        return running, models
+
+    def _resolve_local_qwen(self, *, probe: bool = True) -> dict:
+        backend = (getattr(self.config, "llm_backend", "local") or "local").strip().lower()
+        engine_pref = (getattr(self.config, "local_llm_engine", "auto") or "auto").strip().lower()
+        if backend == "ollama":
+            engine_pref = "ollama"
+        elif backend == "transformers":
+            engine_pref = "transformers"
+
+        ollama_url = (getattr(self.config, "ollama_url", "") or "").strip()
+        ollama_model = (getattr(self.config, "ollama_model", DEFAULT_LOCAL_QWEN_OLLAMA_MODEL) or "").strip()
+        ollama_valid = self._valid_http_url(ollama_url) and bool(ollama_model)
+
+        hf_model = (getattr(self.config, "local_qwen_model", DEFAULT_LOCAL_QWEN_HF_MODEL) or DEFAULT_LOCAL_QWEN_HF_MODEL).strip()
+        tf_installed = LocalQwenRuntime.packages_available()
+        tf_cached = LocalQwenRuntime.is_model_cached(hf_model) if tf_installed else False
+        allow_download = bool(getattr(self.config, "local_qwen_allow_download", False))
+
+        ollama_running = False
+        ollama_models: list[str] = []
+        if probe and ollama_valid and engine_pref in {"auto", "ollama"}:
+            ollama_running, ollama_models = self.probe_ollama(ollama_url)
+
+        if engine_pref == "ollama":
+            return {
+                "engine": "ollama" if ollama_valid else "unavailable",
+                "configured": ollama_valid,
+                "ready": bool(ollama_valid and ollama_running),
+                "model": ollama_model,
+                "ollama_running": ollama_running,
+                "ollama_models": ollama_models,
+                "transformers_installed": tf_installed,
+                "weights_cached": tf_cached,
+            }
+        if engine_pref == "transformers":
+            return {
+                "engine": "transformers" if tf_installed else "unavailable",
+                "configured": tf_installed and bool(hf_model),
+                "ready": bool(tf_installed and (tf_cached or allow_download)),
+                "model": hf_model,
+                "ollama_running": ollama_running,
+                "ollama_models": ollama_models,
+                "transformers_installed": tf_installed,
+                "weights_cached": tf_cached,
+            }
+
+        # Auto: prefer live local Ollama Qwen if running, otherwise local Python transformers Qwen
+        if ollama_valid and ollama_running:
+            chosen_ollama_model = ollama_model
+            if ollama_models and ollama_model not in ollama_models:
+                qwen_match = next((m for m in ollama_models if "qwen" in m.lower()), None)
+                if qwen_match:
+                    chosen_ollama_model = qwen_match
+            return {
+                "engine": "ollama",
+                "configured": True,
+                "ready": True,
+                "model": chosen_ollama_model,
+                "ollama_running": True,
+                "ollama_models": ollama_models,
+                "transformers_installed": tf_installed,
+                "weights_cached": tf_cached,
+            }
+        if tf_installed and bool(hf_model):
+            return {
+                "engine": "transformers",
+                "configured": True,
+                "ready": bool(tf_cached or allow_download),
+                "model": hf_model,
+                "ollama_running": False,
+                "ollama_models": [],
+                "transformers_installed": True,
+                "weights_cached": tf_cached,
+            }
+        if ollama_valid:
+            return {
+                "engine": "ollama",
+                "configured": True,
+                "ready": False,
+                "model": ollama_model,
+                "ollama_running": False,
+                "ollama_models": [],
+                "transformers_installed": False,
+                "weights_cached": False,
+            }
+        return {
+            "engine": "unavailable",
+            "configured": False,
+            "ready": False,
+            "model": hf_model,
+            "ollama_running": False,
+            "ollama_models": [],
+            "transformers_installed": False,
+            "weights_cached": False,
+        }
+
+    @property
+    def local_qwen_configured(self) -> bool:
+        return bool(self._resolve_local_qwen(probe=False)["configured"])
+
     @property
     def configured(self) -> bool:
-        return (
-            self.config.llm_backend == "openai"
-            and bool(clean_api_key(self.config.openai_key))
-            and self._valid_http_url(self.config.openai_url)
-        ) or (
-            self.config.llm_backend == "gemini"
-            and bool(clean_api_key(self.config.gemini_key))
-            and self._valid_http_url(self.config.gemini_url)
-        ) or (
-            self.config.llm_backend == "ollama"
-            and self._valid_http_url(getattr(self.config, "ollama_url", ""))
-            and bool((getattr(self.config, "ollama_model", "") or "").strip())
-        )
+        backend = (getattr(self.config, "llm_backend", "local") or "local").strip().lower()
+        if backend in _OFF_ALIASES:
+            return False
+        if backend in _API_ALIASES:
+            return self.api_configured
+        if backend in _LOCAL_QWEN_ALIASES:
+            return self.local_qwen_configured
+        return False
+
+    def status(self, *, probe_ollama: bool = True) -> dict:
+        """Safe non-secret status summary for both Mode 1 (API) and Mode 2 (Local Qwen)."""
+        api_provider, api_model = self._resolve_api_provider()
+        qwen = self._resolve_local_qwen(probe=probe_ollama)
+        default_mode = normalize_llm_mode(getattr(self.config, "llm_backend", "local"))
+        if default_mode == "api" and api_provider:
+            active_label = f"API ({api_provider}: {api_model})"
+        elif default_mode == "local_qwen" and qwen["configured"]:
+            active_label = f"Local Qwen ({qwen['engine']}: {qwen['model']})"
+        else:
+            active_label = "Trích xuất cục bộ (tắt LLM)"
+        return {
+            "default_mode": default_mode,
+            "configured": self.configured,
+            "active_label": active_label,
+            "modes": {
+                "api": {
+                    "label": "Cách 1 · API (Cloud)",
+                    "configured": api_provider is not None,
+                    "ready": api_provider is not None,
+                    "provider": api_provider,
+                    "model": api_model,
+                },
+                "local_qwen": {
+                    "label": "Cách 2 · Local Qwen",
+                    "configured": qwen["configured"],
+                    "ready": qwen["ready"],
+                    "engine": qwen["engine"],
+                    "model": qwen["model"],
+                    "ollama_running": qwen["ollama_running"],
+                    "transformers_installed": qwen["transformers_installed"],
+                    "weights_cached": qwen["weights_cached"],
+                    "recommended_models": list(RECOMMENDED_LOCAL_QWEN_MODELS),
+                },
+            },
+        }
 
     @staticmethod
     def _open_request(request: urllib.request.Request, *, timeout: float = LLM_TIMEOUT_SECONDS):
-        # Preserve unittest.mock patches on urllib.request.urlopen while blocking 30x redirects in live runtime.
         if getattr(urllib.request.urlopen, "__module__", "") == "unittest.mock":
             return urllib.request.urlopen(request, timeout=timeout)
         return _NO_REDIRECT_OPENER.open(request, timeout=timeout)
 
-    def rewrite(
-        self,
-        question: str,
-        extractive_answer: str,
-        references: list[Reference],
-        hits: list | None = None,
-    ) -> str:
-        if not self.configured:
-            raise LLMError("Chế độ AI chưa được cấu hình API key.")
-
-        if not references or any(not ref.excerpt.strip() for ref in references):
-            raise LLMError("Không đủ trích dẫn để diễn đạt bằng AI; đã giữ câu trả lời từ tài liệu.")
+    def _build_prompts(self, question: str, extractive_answer: str, references: list[Reference]) -> tuple[str, str]:
         evidence = json.dumps([
             {
                 "source": index + 1,
@@ -213,74 +589,141 @@ class GroundedLLM:
             f"BẰNG CHỨNG:\n{evidence}\n\n"
             "Hãy trả lời trực tiếp và súc tích nhất theo các nguyên tắc trên."
         )
-        if self.config.llm_backend == "openai":
-            payload = {
-                "model": self.config.openai_model,
-                "instructions": instructions,
-                "input": prompt,
-                "max_output_tokens": 450,
-                "store": False,
-            }
-            endpoint = self._responses_endpoint(self.config.openai_url)
-            headers = {
-                "Authorization": f"Bearer {self.config.openai_key}",
-                "Content-Type": "application/json",
-            }
-            extract = self._output_text
-        elif self.config.llm_backend == "gemini":
-            payload = {
-                "systemInstruction": {"parts": [{"text": instructions}]},
-                "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                "generationConfig": {"maxOutputTokens": 450, "temperature": 0.2},
-            }
-            endpoint = self._gemini_endpoint(self.config.gemini_url, self.config.gemini_model)
-            headers = {
-                "x-goog-api-key": self.config.gemini_key,
-                "Content-Type": "application/json",
-            }
-            extract = self._gemini_output_text
-        elif self.config.llm_backend == "ollama":
-            payload = {
-                "model": self.config.ollama_model,
-                "stream": False,
-                "options": {"temperature": 0.1, "num_predict": 450},
-                "messages": [
-                    {"role": "system", "content": instructions},
-                    {"role": "user", "content": prompt},
-                ],
-            }
-            endpoint = self._ollama_endpoint(self.config.ollama_url)
-            headers = {"Content-Type": "application/json"}
-            extract = self._ollama_output_text
+        return instructions, prompt
+
+    def _call_http_json(self, endpoint: str, payload: dict, headers: dict, *, timeout: float) -> dict:
+        request = urllib.request.Request(
+            endpoint, data=json.dumps(payload).encode("utf-8"), method="POST", headers=headers,
+        )
+        body = None
+        for attempt in range(2):
+            try:
+                with self._open_request(request, timeout=timeout) as response:
+                    raw_bytes = response.read(MAX_LLM_RESPONSE_BYTES + 1)
+                    if len(raw_bytes) > MAX_LLM_RESPONSE_BYTES:
+                        raise LLMError("Phản hồi từ mô hình AI vượt quá kích thước cho phép.")
+                    body = json.loads(raw_bytes.decode("utf-8"))
+                break
+            except urllib.error.HTTPError as exc:
+                if exc.code in {429, 500, 502, 503, 504} and attempt == 0:
+                    time.sleep(0.4)
+                    continue
+                raise LLMError("Không thể gọi mô hình AI lúc này; đã dùng câu trả lời từ tài liệu.") from exc
+            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, UnicodeDecodeError) as exc:
+                raise LLMError("Không thể gọi mô hình AI lúc này; đã dùng câu trả lời từ tài liệu.") from exc
+        return body or {}
+
+    def rewrite(
+        self,
+        question: str,
+        extractive_answer: str,
+        references: list[Reference],
+        hits: list | None = None,
+        *,
+        mode: str | None = None,
+    ) -> str:
+        requested_mode = normalize_llm_mode(mode) if mode is not None else normalize_llm_mode(self.config.llm_backend)
+        if requested_mode == "off":
+            raise LLMError("Chế độ AI chưa được bật hoặc chưa cấu hình API key / model Qwen cục bộ.")
+
+        if requested_mode == "api":
+            api_provider, api_model = self._resolve_api_provider()
+            if api_provider is None:
+                raise LLMError("Chế độ AI API chưa được cấu hình API key (Gemini, OpenAI hoặc cổng tương thích OpenAI).")
         else:
-            raise LLMError("Chế độ AI chưa hỗ trợ nhà cung cấp đã chọn.")
+            qwen_info = self._resolve_local_qwen(probe=getattr(self.config, "llm_backend", "") != "ollama")
+            if not qwen_info["configured"] or qwen_info["engine"] == "unavailable":
+                raise LLMError("Chế độ Local Qwen chưa sẵn sàng (cần cài `torch`/`transformers` hoặc chạy Ollama).")
+
+        if not references or any(not ref.excerpt.strip() for ref in references):
+            raise LLMError("Không đủ trích dẫn để diễn đạt bằng AI; đã giữ câu trả lời từ tài liệu.")
+
+        instructions, prompt = self._build_prompts(question, extractive_answer, references)
 
         if not _LLM_SEMAPHORE.acquire(timeout=2.0):
             raise LLMError("Máy chủ đang xử lý tối đa lượt AI đồng thời; đã dùng bản trích xuất an toàn.")
         try:
-            request = urllib.request.Request(
-                endpoint, data=json.dumps(payload).encode("utf-8"), method="POST", headers=headers,
-            )
-            body = None
-            for attempt in range(2):
-                try:
-                    with self._open_request(request, timeout=LLM_TIMEOUT_SECONDS) as response:
-                        raw_bytes = response.read(MAX_LLM_RESPONSE_BYTES + 1)
-                        if len(raw_bytes) > MAX_LLM_RESPONSE_BYTES:
-                            raise LLMError("Phản hồi từ mô hình AI vượt quá kích thước cho phép.")
-                        body = json.loads(raw_bytes.decode("utf-8"))
-                    break
-                except urllib.error.HTTPError as exc:
-                    if exc.code in {429, 500, 502, 503, 504} and attempt == 0:
-                        time.sleep(0.4)
-                        continue
-                    raise LLMError("Không thể gọi mô hình AI lúc này; đã dùng câu trả lời từ tài liệu.") from exc
-                except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, UnicodeDecodeError) as exc:
-                    raise LLMError("Không thể gọi mô hình AI lúc này; đã dùng câu trả lời từ tài liệu.") from exc
+            if requested_mode == "api":
+                self.last_mode = "api"
+                self.last_provider = f"api:{api_provider}:{api_model}"
+                if api_provider == "openai":
+                    payload = {
+                        "model": api_model,
+                        "instructions": instructions,
+                        "input": prompt,
+                        "max_output_tokens": 450,
+                        "store": False,
+                    }
+                    endpoint = self._responses_endpoint(self.config.openai_url)
+                    headers = {
+                        "Authorization": f"Bearer {self.config.openai_key}",
+                        "Content-Type": "application/json",
+                    }
+                    text = self._output_text(self._call_http_json(endpoint, payload, headers, timeout=LLM_TIMEOUT_SECONDS))
+                elif api_provider == "gemini":
+                    payload = {
+                        "systemInstruction": {"parts": [{"text": instructions}]},
+                        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                        "generationConfig": {"maxOutputTokens": 450, "temperature": 0.2},
+                    }
+                    endpoint = self._gemini_endpoint(self.config.gemini_url, api_model)
+                    headers = {
+                        "x-goog-api-key": self.config.gemini_key,
+                        "Content-Type": "application/json",
+                    }
+                    text = self._gemini_output_text(self._call_http_json(endpoint, payload, headers, timeout=LLM_TIMEOUT_SECONDS))
+                else:
+                    payload = {
+                        "model": api_model,
+                        "temperature": 0.15,
+                        "max_tokens": 450,
+                        "messages": [
+                            {"role": "system", "content": instructions},
+                            {"role": "user", "content": prompt},
+                        ],
+                    }
+                    endpoint = self._chat_completions_endpoint(self.config.api_llm_url)
+                    headers = {
+                        "Authorization": f"Bearer {self.config.api_llm_key}",
+                        "Content-Type": "application/json",
+                    }
+                    text = self._chat_completions_output_text(
+                        self._call_http_json(endpoint, payload, headers, timeout=LLM_TIMEOUT_SECONDS)
+                    )
+            else:
+                self.last_mode = "local_qwen"
+                engine = qwen_info["engine"]
+                model_name = qwen_info["model"]
+                self.last_provider = f"local_qwen:{engine}:{model_name}"
+                if engine == "ollama":
+                    payload = {
+                        "model": model_name,
+                        "stream": False,
+                        "options": {
+                            "temperature": 0.1,
+                            "num_predict": int(getattr(self.config, "local_qwen_max_tokens", 320)),
+                        },
+                        "messages": [
+                            {"role": "system", "content": instructions},
+                            {"role": "user", "content": prompt},
+                        ],
+                    }
+                    endpoint = self._ollama_endpoint(self.config.ollama_url)
+                    headers = {"Content-Type": "application/json"}
+                    text = self._ollama_output_text(
+                        self._call_http_json(endpoint, payload, headers, timeout=LOCAL_LLM_TIMEOUT_SECONDS)
+                    )
+                else:
+                    text = LocalQwenRuntime.generate(
+                        model_id=model_name,
+                        instructions=instructions,
+                        prompt=prompt,
+                        max_new_tokens=int(getattr(self.config, "local_qwen_max_tokens", 320)),
+                        allow_download=bool(getattr(self.config, "local_qwen_allow_download", False)),
+                    )
         finally:
             _LLM_SEMAPHORE.release()
 
-        text = extract(body or {})
         return verify_grounded_rewrite(
             text,
             question=question,
@@ -305,12 +748,40 @@ class GroundedLLM:
         return urlunsplit((parts.scheme, parts.netloc, path, parts.query, parts.fragment))
 
     @classmethod
+    def _chat_completions_endpoint(cls, base_url: str) -> str:
+        """Append `/chat/completions` for OpenAI-compatible API gateways."""
+        parts = cls._require_http_parts(base_url)
+        path = parts.path.rstrip("/")
+        if not path.endswith("/chat/completions"):
+            path = f"{path}/chat/completions"
+        return urlunsplit((parts.scheme, parts.netloc, path, parts.query, parts.fragment))
+
+    @classmethod
     def _gemini_endpoint(cls, base_url: str, model: str) -> str:
         """Build the REST `generateContent` endpoint from a Gemini base URL."""
         parts = cls._require_http_parts(base_url)
         path = parts.path.rstrip("/")
         if not path.endswith(":generateContent"):
             path = f"{path}/models/{quote(model, safe='-._')}:generateContent"
+        return urlunsplit((parts.scheme, parts.netloc, path, parts.query, parts.fragment))
+
+    @classmethod
+    def _ollama_endpoint(cls, base_url: str) -> str:
+        """Build the local Ollama `/api/chat` endpoint with strict HTTP(S) validation."""
+        parts = cls._require_http_parts(base_url)
+        path = parts.path.rstrip("/")
+        if not path.endswith("/api/chat"):
+            path = f"{path}/api/chat"
+        return urlunsplit((parts.scheme, parts.netloc, path, parts.query, parts.fragment))
+
+    @classmethod
+    def _ollama_tags_endpoint(cls, base_url: str) -> str:
+        parts = cls._require_http_parts(base_url)
+        path = parts.path.rstrip("/")
+        if path.endswith("/api/chat"):
+            path = path[:-len("/api/chat")]
+        if not path.endswith("/api/tags"):
+            path = f"{path}/api/tags"
         return urlunsplit((parts.scheme, parts.netloc, path, parts.query, parts.fragment))
 
     @staticmethod
@@ -326,6 +797,23 @@ class GroundedLLM:
         return "\n".join(parts)
 
     @staticmethod
+    def _chat_completions_output_text(body: dict) -> str:
+        for choice in body.get("choices", []) or []:
+            msg = choice.get("message") or {}
+            content = msg.get("content")
+            if isinstance(content, str) and content.strip():
+                return content
+            if isinstance(content, list):
+                joined = "".join(
+                    str(part.get("text", ""))
+                    for part in content
+                    if isinstance(part, dict) and isinstance(part.get("text"), str)
+                )
+                if joined.strip():
+                    return joined
+        return ""
+
+    @staticmethod
     def _gemini_output_text(body: dict) -> str:
         parts: list[str] = []
         for candidate in body.get("candidates", []):
@@ -336,15 +824,6 @@ class GroundedLLM:
             if parts:
                 break
         return "\n".join(parts)
-
-    @classmethod
-    def _ollama_endpoint(cls, base_url: str) -> str:
-        """Build the local Ollama `/api/chat` endpoint with strict HTTP(S) validation."""
-        parts = cls._require_http_parts(base_url)
-        path = parts.path.rstrip("/")
-        if not path.endswith("/api/chat"):
-            path = f"{path}/api/chat"
-        return urlunsplit((parts.scheme, parts.netloc, path, parts.query, parts.fragment))
 
     @staticmethod
     def _ollama_output_text(body: dict) -> str:

@@ -59,8 +59,8 @@ export function SignIn() {
           </button>
 
           <div className="mt-8 rounded-md border border-border bg-muted/40 px-4 py-3 text-xs text-muted-foreground leading-relaxed">
-            <p className="font-medium text-foreground text-[.8rem] mb-1">Chưa có mật khẩu?</p>
-            Chủ dự án cần đặt biến <code className="font-mono text-foreground">HV_API_TOKEN</code> trong mục Secrets của Replit, sau đó khởi động lại ứng dụng. Giá trị đó chính là mật khẩu đăng nhập tại đây. Ứng dụng không có mật khẩu mặc định.
+            <p className="font-medium text-foreground text-[.8rem] mb-1">Mật khẩu quản trị</p>
+            Khi chạy mặc định chưa cấu hình khóa riêng, máy chủ sử dụng mật khẩu mặc định của hệ thống. Để đổi mật khẩu quản trị khi triển khai, đặt biến môi trường <code className="font-mono text-foreground">HV_API_TOKEN</code> trong tệp <code className="font-mono text-foreground">.env</code> rồi khởi động lại máy chủ.
           </div>
         </motion.form>
       </div>

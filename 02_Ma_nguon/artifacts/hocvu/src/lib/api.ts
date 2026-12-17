@@ -89,11 +89,47 @@ export interface AskResponse {
   metadata: AskMetadata;
   card: AnswerCard;
 }
+export type LlmMode = 'off' | 'api' | 'local_qwen';
+
+export interface LlmRecommendedModel {
+  id: string;
+  engine: string;
+  ram_gb: string;
+  note: string;
+}
+
+export interface LlmModesStatus {
+  default_mode: LlmMode;
+  configured: boolean;
+  active_label: string;
+  modes: {
+    api: {
+      label: string;
+      configured: boolean;
+      ready: boolean;
+      provider: string | null;
+      model: string;
+    };
+    local_qwen: {
+      label: string;
+      configured: boolean;
+      ready: boolean;
+      engine: string;
+      model: string;
+      ollama_running: boolean;
+      transformers_installed: boolean;
+      weights_cached: boolean;
+      recommended_models?: LlmRecommendedModel[];
+    };
+  };
+}
+
 export interface AskRequest {
   question: string;
   session_id: string;
   ref_date: string | null;
   use_ai: boolean;
+  llm_mode?: LlmMode;
   with_audio: false;
 }
 /** One saved turn: question AND answer live in the same row. */
@@ -118,11 +154,13 @@ export interface Health {
   status: string;
   documents: number;
   chunks?: number;
+  sample_qa_count?: number;
   voice?: string;
   retrieval?: string;
   semantic_error?: string | null;
   llm_backend?: string;
   llm_configured?: boolean;
+  llm_modes?: LlmModesStatus | null;
   api_framework?: string;
   api_version?: string;
 }
@@ -163,6 +201,7 @@ export interface SystemOverview {
     embedding_model: string;
     llm_backend: string;
     llm_configured: boolean;
+    llm_modes?: LlmModesStatus | null;
     top_k: number;
     lexical_coverage_floor: number;
     semantic_floor: number;
@@ -265,6 +304,51 @@ export interface KnowledgeStats {
   tier_a_regulations_total: number;
   headline_dhhp_real: KnowledgeProvenanceBucket;
   by_provenance: Record<string, KnowledgeProvenanceBucket>;
+}
+
+export interface SampleQaItem {
+  question_id: string;
+  category: string;
+  provenance: 'dhhp_real' | 'other_university_real' | 'synthetic' | string;
+  frequency: number;
+  question: string;
+  answer_origin: 'verified_tier_b' | 'tier_a_mock' | 'sample_draft' | 'expired_or_unverified' | string;
+  confidence_tier: string;
+  is_sample_draft: boolean;
+  sample_answer: string;
+  office_contact: string;
+  source_title: string;
+  source_urls: string[];
+  verified_date: string;
+  valid_until: string;
+  citations: { rid: string; aid: string; clause_ids?: string[] }[];
+  needed_document: string;
+}
+
+export interface SampleQaLibraryResponse {
+  library_name: string;
+  description: string;
+  grounding_policy: string;
+  summary: {
+    total_questions: number;
+    by_origin: Record<string, number>;
+    by_provenance: Record<string, number>;
+    by_category: { category: string; count: number }[];
+  };
+  page: number;
+  page_size: number;
+  total_filtered: number;
+  total_pages: number;
+  items: SampleQaItem[];
+}
+
+export interface SampleQaQuery {
+  q?: string;
+  category?: string;
+  provenance?: string;
+  origin?: string;
+  page?: number;
+  page_size?: number;
 }
 
 /* ---------- Errors ---------- */
@@ -413,6 +497,17 @@ export const api = {
   systemOverview: (signal?: AbortSignal) => request<SystemOverview>('/api/system-overview', { signal }),
   evaluation: (signal?: AbortSignal) => request<EvaluationSummary>('/api/evaluation', { signal }),
   knowledgeStats: (signal?: AbortSignal) => request<KnowledgeStats>('/api/knowledge/stats', { signal }),
+  sampleQaLibrary: (params: SampleQaQuery = {}, signal?: AbortSignal) => {
+    const qs = new URLSearchParams();
+    if (params.q) qs.set('q', params.q);
+    if (params.category && params.category !== 'ALL') qs.set('category', params.category);
+    if (params.provenance && params.provenance !== 'ALL') qs.set('provenance', params.provenance);
+    if (params.origin && params.origin !== 'ALL') qs.set('origin', params.origin);
+    if (params.page) qs.set('page', String(params.page));
+    if (params.page_size) qs.set('page_size', String(params.page_size));
+    const suffix = qs.toString() ? `?${qs.toString()}` : '';
+    return request<SampleQaLibraryResponse>(`/api/knowledge/qa-library${suffix}`, { signal });
+  },
 
   ask: (owner: string, body: AskRequest, signal?: AbortSignal) =>
     request<AskResponse>('/api/ask', { method: 'POST', json: body, owner, signal, fallback: 'Không nhận được câu trả lời.' }),

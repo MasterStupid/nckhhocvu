@@ -459,6 +459,39 @@ class ApiSecurityHeadersAndAbuseProtectionTests(unittest.IsolatedAsyncioTestCase
         locked = await self.untrusted_client.get("/api/documents", headers={"X-HocVu-Token": "wrong-guess-11"})
         self.assertEqual(locked.status_code, 429)
 
+    async def test_parallel_500_sample_qa_library_and_two_mode_llm_health_endpoint(self):
+        import os
+        from core.settings import DEFAULT_ADMIN_PASSWORD, load_config
+
+        # Default admin password is hocvu@2026 when HV_API_TOKEN is unset, while explicit "" still fails closed
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(load_config().api_token, DEFAULT_ADMIN_PASSWORD)
+            self.assertEqual(DEFAULT_ADMIN_PASSWORD, "hocvu@2026")
+        with patch.dict(os.environ, {"HV_API_TOKEN": ""}, clear=True):
+            self.assertEqual(load_config().api_token, "")
+
+        health = await self.untrusted_client.get("/api/health")
+        self.assertEqual(health.status_code, 200)
+        hdata = health.json()
+        self.assertEqual(hdata["sample_qa_count"], 500)
+        self.assertIn("api", hdata["llm_modes"]["modes"])
+        self.assertIn("local_qwen", hdata["llm_modes"]["modes"])
+
+        qa_res = await self.untrusted_client.get("/api/knowledge/qa-library", params={"page": 1, "page_size": 10})
+        self.assertEqual(qa_res.status_code, 200)
+        qdata = qa_res.json()
+        self.assertEqual(qdata["summary"]["total_questions"], 500)
+        self.assertEqual(len(qdata["items"]), 10)
+        self.assertTrue(all(it["sample_answer"] for it in qdata["items"]))
+
+        # Filtering by origin & query works and stays read-only public
+        filtered = await self.untrusted_client.get(
+            "/api/knowledge/qa-library",
+            params={"origin": "verified_tier_b", "q": "học phí"},
+        )
+        self.assertEqual(filtered.status_code, 200)
+        self.assertTrue(all(it["answer_origin"] == "verified_tier_b" for it in filtered.json()["items"]))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -16,7 +16,7 @@ from .document_overview import answer_overview, overview_card, overview_request
 from .generator import DECLINE_MSG, Generator
 from .index_version import index_fingerprint
 from .knowledge_library import KnowledgeLibrary, _parse_iso_date, is_mock_regulation
-from .llm import GroundedLLM, LLMError
+from .llm import GroundedLLM, LLMError, normalize_llm_mode
 from .models import Reference, Regulation, Response
 from .question_focus import question_focus
 from .regulation_queries import answer_metadata
@@ -195,6 +195,7 @@ class HocVuEngine:
         with_audio: bool = False,
         use_context: bool = True,
         use_ai: bool = False,
+        llm_mode: str | None = None,
         record_session: bool = True,
         use_tier_b: bool | None = None,
     ) -> Response:
@@ -208,8 +209,13 @@ class HocVuEngine:
         intent = self.classifier.classify(question)
         refused, reason, references, hits, confidence = False, "", [], [], 0.0
         lexical_coverage = 0.0
+        requested_llm_mode = normalize_llm_mode(llm_mode) if llm_mode is not None else (
+            normalize_llm_mode(self.config.llm_backend) if use_ai else "off"
+        )
+        should_use_ai = (requested_llm_mode != "off") if llm_mode is not None else bool(use_ai)
         ai_status = "off"
         ai_error = ""
+        ai_provider = ""
         using_semantic = False
         context_used = False
         if ref_date is not None:
@@ -293,11 +299,15 @@ class HocVuEngine:
                 source_url = entry.source_url
                 source_urls = urls_list
                 is_mock_grounding = False
-                if use_ai:
+                if should_use_ai:
                     t_llm = time.perf_counter()
                     try:
-                        answer = self.llm.rewrite(question, answer, references, hits=[])
+                        answer = self.llm.rewrite(
+                            question, answer, references, hits=[],
+                            mode=requested_llm_mode if llm_mode is not None else None,
+                        )
                         ai_status = "on"
+                        ai_provider = self.llm.last_provider
                     except LLMError as exc:
                         ai_status = "fallback"
                         ai_error = str(exc)
@@ -583,11 +593,15 @@ class HocVuEngine:
                     )
                 refused = not bool(references)
                 reason = "Insufficient grounded context" if refused else ""
-                if use_ai and not refused:
+                if should_use_ai and not refused:
                     t_llm = time.perf_counter()
                     try:
-                        answer = self.llm.rewrite(question, answer, references, hits=hits)
+                        answer = self.llm.rewrite(
+                            question, answer, references, hits=hits,
+                            mode=requested_llm_mode if llm_mode is not None else None,
+                        )
                         ai_status = "on"
+                        ai_provider = self.llm.last_provider
                     except LLMError as exc:
                         ai_status = "fallback"
                         ai_error = str(exc)
@@ -687,6 +701,8 @@ class HocVuEngine:
                 "tier_c_blocked": tier_c_blocked,
                 "ai_mode": ai_status,
                 "ai_error": ai_error or None,
+                "llm_mode": requested_llm_mode,
+                "ai_provider": ai_provider or None,
                 "lexical_coverage": round(lexical_coverage, 4),
                 "retrieval_provider": active_provider,
                 "ref_date": today_str,
@@ -939,6 +955,7 @@ class HocVuEngine:
                 "embedding_model": self.config.embedding_model,
                 "llm_backend": self.config.llm_backend,
                 "llm_configured": self.llm.configured,
+                "llm_modes": self.llm.status(probe_ollama=True),
                 "top_k": self.config.top_k,
                 "lexical_coverage_floor": self.config.lexical_coverage_floor,
                 "semantic_floor": self.config.semantic_floor,
@@ -1046,6 +1063,26 @@ class HocVuEngine:
     def knowledge_stats(self, ref_date: str | None = None) -> dict:
         """Public demand-library vs grounding-library coverage breakdown by provenance."""
         return self.knowledge.coverage_summary(ref_date=ref_date or date.today().isoformat())
+
+    def sample_qa_library(
+        self,
+        *,
+        query: str = "",
+        category: str = "ALL",
+        provenance: str = "ALL",
+        origin: str = "ALL",
+        page: int = 1,
+        page_size: int = 24,
+    ) -> dict:
+        """Browse the parallel 500-question sample QA library alongside regulation documents."""
+        return self.knowledge.sample_qa_library(
+            query=query,
+            category=category,
+            provenance=provenance,
+            origin=origin,
+            page=page,
+            page_size=page_size,
+        )
 
     def authoring_queue(
         self,

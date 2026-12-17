@@ -32,6 +32,7 @@ logger = logging.getLogger("hocvu.knowledge")
 LIBRARY_1_PATH = ROOT / "data" / "library_1_demand.json"
 LIBRARY_2_PATH = ROOT / "data" / "library_2_grounding.json"
 BRIDGE_PATH = ROOT / "data" / "library_bridge_mapping.json"
+SAMPLE_QA_500_PATH = ROOT / "data" / "library_sample_qa_500.json"
 
 MOCK_REGULATION_RIDS: frozenset[str] = frozenset({
     "QD-DTDC-HPU-2026",
@@ -758,4 +759,84 @@ class KnowledgeLibrary:
             "non_dhhp_zero_freq_questions": len(non_dhhp),
             "runtime_live_questions": len(standalone_runtime),
             "items": sliced_items,
+        }
+
+    def _load_sample_qa_payload(self) -> dict:
+        cached = getattr(self, "_sample_qa_cache", None)
+        if cached is not None:
+            return cached
+        path = getattr(self, "sample_qa_path", SAMPLE_QA_500_PATH)
+        if path.is_file():
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                data = {"summary": {"total_questions": 0, "by_origin": {}, "by_provenance": {}, "by_category": []}, "items": []}
+        else:
+            data = {"summary": {"total_questions": 0, "by_origin": {}, "by_provenance": {}, "by_category": []}, "items": []}
+        self._sample_qa_cache = data
+        return data
+
+    def sample_qa_count(self) -> int:
+        return len(self._load_sample_qa_payload().get("items") or [])
+
+    def sample_qa_library(
+        self,
+        *,
+        query: str = "",
+        category: str = "ALL",
+        provenance: str = "ALL",
+        origin: str = "ALL",
+        page: int = 1,
+        page_size: int = 24,
+    ) -> dict:
+        """Browse and filter the 500-question parallel Knowledge QA Library (read-only public view)."""
+        payload = self._load_sample_qa_payload()
+        all_items: list[dict] = list(payload.get("items") or [])
+        q_norm = strip_accents(normalize(query or "").lower()).strip()
+        cat_f = (category or "ALL").strip()
+        prov_f = (provenance or "ALL").strip()
+        orig_f = (origin or "ALL").strip()
+
+        filtered: list[dict] = []
+        for it in all_items:
+            if cat_f and cat_f != "ALL" and it.get("category") != cat_f:
+                continue
+            if prov_f and prov_f != "ALL" and it.get("provenance") != prov_f:
+                continue
+            if orig_f and orig_f != "ALL" and it.get("answer_origin") != orig_f:
+                continue
+            if q_norm:
+                hay = strip_accents(
+                    normalize(
+                        f"{it.get('question_id', '')} {it.get('question', '')} "
+                        f"{it.get('sample_answer', '')} {it.get('category', '')} "
+                        f"{it.get('office_contact', '')} {it.get('needed_document', '')}"
+                    ).lower()
+                )
+                if q_norm not in hay:
+                    continue
+            filtered.append(it)
+
+        safe_size = max(1, min(int(page_size), 100))
+        total_filtered = len(filtered)
+        total_pages = max(1, (total_filtered + safe_size - 1) // safe_size)
+        safe_page = max(1, min(int(page), total_pages))
+        start = (safe_page - 1) * safe_size
+        page_items = filtered[start: start + safe_size]
+
+        return {
+            "library_name": payload.get("library_name", "Thư viện 500 câu hỏi & câu trả lời mẫu"),
+            "description": payload.get("description", ""),
+            "grounding_policy": payload.get("grounding_policy", ""),
+            "summary": payload.get("summary") or {
+                "total_questions": len(all_items),
+                "by_origin": {},
+                "by_provenance": {},
+                "by_category": [],
+            },
+            "page": safe_page,
+            "page_size": safe_size,
+            "total_filtered": total_filtered,
+            "total_pages": total_pages,
+            "items": page_items,
         }

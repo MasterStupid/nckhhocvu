@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 
 const NAV = [
   { href: '/', label: 'Hỏi đáp', hint: 'Trợ lý giọng nói & RAG', icon: MessagesSquare, match: (p: string) => p === '/' },
-  { href: '/library', label: 'Thư viện', hint: 'Danh mục văn bản', icon: BookOpenText, match: (p: string) => p.startsWith('/library') },
+  { href: '/library', label: 'Thư viện', hint: 'Quy định & 500 câu hỏi mẫu', icon: BookOpenText, match: (p: string) => p.startsWith('/library') },
   { href: '/insights', label: 'Kiến trúc', hint: 'RAG & đánh giá', icon: BarChart3, match: (p: string) => p.startsWith('/insights') },
   { href: '/documents', label: 'Quản trị', hint: 'Tài liệu được bảo vệ', icon: FolderLock, match: (p: string) => p.startsWith('/documents') },
   { href: '/settings', label: 'Cài đặt', hint: 'Giao diện, giọng đọc', icon: Settings2, match: (p: string) => p.startsWith('/settings') },

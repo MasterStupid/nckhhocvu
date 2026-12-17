@@ -16,7 +16,7 @@ import threading
 import uuid
 import webbrowser
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Literal, Optional
 from urllib.parse import urlsplit
 
 import uvicorn
@@ -172,7 +172,11 @@ class AskRequest(BaseModel):
     session_id: Optional[str] = Field(None, min_length=1, max_length=MAX_SESSION_ID_LENGTH, description="Mã định danh phiên hội thoại")
     ref_date: Optional[str] = Field(None, max_length=32, description="Ngày tra cứu hiệu lực văn bản (YYYY-MM-DD)")
     with_audio: Optional[bool] = Field(False, description="Yêu cầu sinh kèm URL âm thanh phản hồi")
-    use_ai: Optional[bool] = Field(False, description="Bật mô hình LLM đã cấu hình (Ollama cục bộ / Gemini / OpenAI) diễn đạt lại câu trả lời")
+    use_ai: Optional[bool] = Field(False, description="Bật mô hình LLM đã cấu hình diễn đạt lại câu trả lời")
+    llm_mode: Optional[Literal["off", "api", "local_qwen"]] = Field(
+        None,
+        description="Chọn 1 trong 2 chế độ LLM: 'api' (Gemini/OpenAI/tương thích OpenAI), 'local_qwen' (Qwen cục bộ), hoặc 'off' (trích xuất)",
+    )
 
     @field_validator("ref_date")
     @classmethod
@@ -280,6 +284,7 @@ PUBLIC_CHAT_API = {
     ("GET", "/api/system-overview"),
     ("GET", "/api/evaluation"),
     ("GET", "/api/knowledge/stats"),
+    ("GET", "/api/knowledge/qa-library"),
     ("POST", "/api/ask"),
     ("GET", "/api/history"),
     ("DELETE", "/api/history"),
@@ -544,15 +549,21 @@ def health_check():
         if callable(fast_count_fn) and isinstance(eng, HocVuEngine)
         else len(eng.list_documents())
     )
+    llm_status_fn = getattr(eng_llm, "status", None)
+    llm_modes = llm_status_fn(probe_ollama=True) if callable(llm_status_fn) else None
+    kb = getattr(eng, "knowledge", None)
+    sample_qa_count = kb.sample_qa_count() if kb is not None and hasattr(kb, "sample_qa_count") else 0
     return {
         "status": "ok",
         "documents": doc_count,
         "chunks": len(chunks) if chunks is not None else 0,
+        "sample_qa_count": sample_qa_count,
         "voice": "edge-tts+browser",
         "retrieval": eng.searcher.provider,
         "semantic_error": _sanitize_public_semantic_error(eng.searcher.semantic_error),
         "llm_backend": getattr(eng_cfg, "llm_backend", config.llm_backend),
         "llm_configured": bool(getattr(eng_llm, "configured", False)),
+        "llm_modes": llm_modes,
         "api_framework": "FastAPI/Uvicorn",
         "api_version": "answer-cards-2",
     }
@@ -575,7 +586,8 @@ async def ask_question(payload: AskRequest, request: Request):
         validate_session_id(session_id)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
-    if payload.use_ai:
+    ai_requested = bool(payload.use_ai) or (payload.llm_mode is not None and payload.llm_mode != "off")
+    if ai_requested:
         ai_retry = request_limiter.consume(
             f"llm-ai:{rate_limit_key(client_address(request, trusted_proxies))}",
             min(config.rate_limit_per_minute, MAX_LLM_REQUESTS_PER_MINUTE),
@@ -588,14 +600,16 @@ async def ask_question(payload: AskRequest, request: Request):
             )
     owner = conversation_owner(request)
     await run_in_threadpool(_call_engine, "authorize_session", session_id, owner, create=True)
-    response = await run_in_threadpool(
-        _call_engine, "ask",
-        question=payload.question,
-        session_id=session_id,
-        ref_date=payload.ref_date,
-        with_audio=bool(payload.with_audio),
-        use_ai=bool(payload.use_ai),
-    )
+    ask_kwargs = {
+        "question": payload.question,
+        "session_id": session_id,
+        "ref_date": payload.ref_date,
+        "with_audio": bool(payload.with_audio),
+        "use_ai": bool(payload.use_ai),
+    }
+    if payload.llm_mode is not None:
+        ask_kwargs["llm_mode"] = payload.llm_mode
+    response = await run_in_threadpool(_call_engine, "ask", **ask_kwargs)
     result = response.to_dict()
 
     # Nếu client yêu cầu kèm âm thanh server
@@ -639,6 +653,27 @@ async def knowledge_stats(ref_date: Optional[str] = Query(None, max_length=32, d
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     return await run_in_threadpool(_call_engine, "knowledge_stats", checked_date)
+
+
+@app.get("/api/knowledge/qa-library", summary="Thư viện song song 500 câu hỏi & câu trả lời mẫu (công khai)")
+async def knowledge_qa_library(
+    q: str = Query("", max_length=200, description="Từ khóa tìm kiếm trong 500 câu hỏi & câu trả lời mẫu"),
+    category: str = Query("ALL", max_length=120, description="Lọc theo 12 chủ đề học vụ"),
+    provenance: str = Query("ALL", max_length=64, description="Lọc theo nguồn gốc (dhhp_real | other_university_real | synthetic)"),
+    origin: str = Query("ALL", max_length=64, description="Lọc theo nguồn câu trả lời (verified_tier_b | tier_a_mock | sample_draft | expired_or_unverified)"),
+    page: int = Query(1, ge=1, le=500, description="Số trang"),
+    page_size: int = Query(24, ge=1, le=100, description="Số câu mỗi trang"),
+):
+    return await run_in_threadpool(
+        _call_engine,
+        "sample_qa_library",
+        query=q,
+        category=category,
+        provenance=provenance,
+        origin=origin,
+        page=page,
+        page_size=page_size,
+    )
 
 
 @app.get("/api/admin/authoring-queue", summary="Hàng chờ biên soạn xếp ưu tiên theo tần suất hỏi thật (chỉ quản trị)")

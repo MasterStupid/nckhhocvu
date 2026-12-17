@@ -68,7 +68,11 @@ export default function InsightsPage() {
       icon: Sparkles,
       title: 'Sinh câu trả lời kèm trích dẫn',
       tech: 'Extractive + Grounded LLM',
-      status: pipe?.llm_configured ? `LLM ${pipe.llm_backend.toUpperCase()} sẵn sàng` : 'Trích xuất nguyên văn',
+      status: pipe?.llm_modes
+        ? (pipe.llm_modes.modes.api.ready || pipe.llm_modes.modes.local_qwen.ready
+          ? `2 chế độ: API ${pipe.llm_modes.modes.api.ready ? '✓' : '—'} · Qwen ${pipe.llm_modes.modes.local_qwen.ready ? '✓' : '—'}`
+          : 'Trích xuất (API / Local Qwen sẵn sàng cấu hình)')
+        : (pipe?.llm_configured ? `LLM ${pipe.llm_backend.toUpperCase()} sẵn sàng` : 'Trích xuất nguyên văn'),
       active: true,
       detail: 'Trả về phiếu kết luận gắn số nguồn [1], [2] đối chiếu thẳng tới Điều, Khoản và trích đoạn gốc; tùy chọn LLM chỉ diễn đạt lại trên đúng đoạn đã truy xuất.',
     },
@@ -303,7 +307,9 @@ export default function InsightsPage() {
                   ['Câu gối đầu (overlap)', `${pipe.overlap_sents} câu`],
                   ['Bộ nhớ hội thoại', `${pipe.max_history} lượt`],
                   ['Mô hình vector', pipe.embedding_model],
-                  ['Chế độ LLM', pipe.llm_configured ? `${pipe.llm_backend} (sẵn sàng)` : `${pipe.llm_backend} (trích xuất)`],
+                  ['Chế độ LLM', pipe.llm_modes
+                    ? `Cách 1 API (${pipe.llm_modes.modes.api.ready ? pipe.llm_modes.modes.api.model : 'chưa key'}) | Cách 2 Local Qwen (${pipe.llm_modes.modes.local_qwen.model})`
+                    : (pipe.llm_configured ? `${pipe.llm_backend} (sẵn sàng)` : `${pipe.llm_backend} (trích xuất)`)],
                 ].map(([label, val]) => (
                   <div key={label} className="border-b border-border/60 pb-2">
                     <dt className="text-muted-foreground">{label}</dt>
