@@ -196,6 +196,7 @@ class HocVuEngine:
         use_context: bool = True,
         use_ai: bool = False,
         llm_mode: str | None = None,
+        allow_open_ai: bool = False,
         record_session: bool = True,
         use_tier_b: bool | None = None,
     ) -> Response:
@@ -647,6 +648,33 @@ class HocVuEngine:
         elif refused and not invalid_ref_date and question and intent == Intent.ACADEMIC_RULES and not tier_c_blocked:
             sample_reference = self.knowledge.match_sample_qa_reference(question)
 
+        open_ai_explanation: dict | None = None
+        if refused and allow_open_ai and not invalid_ref_date and question and intent != Intent.TOXIC:
+            t_open = time.perf_counter()
+            open_mode = requested_llm_mode if requested_llm_mode in {"api", "local_qwen"} else None
+            try:
+                explained = self.llm.open_explain(
+                    question,
+                    mode=open_mode,
+                    sample_reference=sample_reference,
+                )
+                ai_status = "open_advisory"
+                ai_provider = self.llm.last_provider
+                open_ai_explanation = {
+                    "text": explained,
+                    "provider": self.llm.last_provider,
+                    "mode": self.llm.last_mode,
+                    "based_on_sample_id": sample_reference["question_id"] if sample_reference else None,
+                    "disclaimer": (
+                        "Nội dung do AI diễn giải mở theo câu hỏi tùy biến để tham khảo, chưa được xác minh "
+                        "bằng văn bản quy chế gốc của Trường Đại học Hải Phòng và không thay thế thông báo/quy chế chính thức."
+                    ),
+                }
+            except LLMError as exc:
+                ai_status = "fallback"
+                ai_error = str(exc)
+            llm_ms += (time.perf_counter() - t_open) * 1000
+
         follow_ups = (
             build_follow_ups(question, references, searcher.chunks, self._qa_index)
             if references and not refused and intent == Intent.ACADEMIC_RULES and not overview_request(question)
@@ -663,6 +691,8 @@ class HocVuEngine:
         )
         if sample_reference is not None:
             card["sample_reference"] = sample_reference
+        if open_ai_explanation is not None:
+            card["open_ai_explanation"] = open_ai_explanation
         if repeated_follow_up and card.get("verdict_segments"):
             last_segment = card["verdict_segments"][-1]
             if last_segment.get("text") == FOLLOW_UP_COMPLETE_NOTE:
@@ -707,6 +737,7 @@ class HocVuEngine:
                 "is_mock": is_mock_grounding,
                 "tier_c_blocked": tier_c_blocked,
                 "sample_reference": sample_reference,
+                "open_ai_explanation": open_ai_explanation,
                 "ai_mode": ai_status,
                 "ai_error": ai_error or None,
                 "llm_mode": requested_llm_mode,

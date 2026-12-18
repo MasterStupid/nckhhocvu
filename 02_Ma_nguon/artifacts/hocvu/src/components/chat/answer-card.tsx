@@ -1,8 +1,8 @@
 import { useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
-  Activity, BookMarked, CalendarClock, Check, ChevronDown, Copy, ExternalLink,
-  FileText, Loader2, Repeat2, ScanSearch, ShieldCheck, Sparkles, Square, Volume2,
+  Activity, AlertTriangle, BookMarked, CalendarClock, Check, ChevronDown, Copy, ExternalLink,
+  FileText, Loader2, Repeat2, ScanSearch, ShieldCheck, Sparkles, Square, Volume2, Wand2,
 } from 'lucide-react';
 import { RichText } from '@/components/chat/rich-text';
 import { answerMarkdown, citeLabel, type Answer } from '@/hooks/use-chat';
@@ -173,12 +173,15 @@ export function AnswerCard({ answer, question, index, turnKey, onFollowUp, follo
   const hasTrace = Boolean(answer.timing?.total_ms !== undefined || answer.metadata?.top_hits?.length);
 
   const copy = async () => {
-    const sampleRef = answer.card.sample_reference;
+    const openAi = answer.card.open_ai_explanation || answer.metadata?.open_ai_explanation;
+    const sampleRef = answer.card.sample_reference || answer.metadata?.sample_reference;
     const text = answer.presentation === 'answer'
       ? answerMarkdown(answer)
-      : sampleRef
-        ? `${answer.text}\n\n${sampleRef.sample_answer}${sampleRef.office_contact ? `\nĐầu mối liên hệ: ${sampleRef.office_contact}` : ''}`
-        : answer.text;
+      : openAi?.text
+        ? `${openAi.text}\n\n[Miễn trừ trách nhiệm] ${openAi.disclaimer || 'Nội dung do AI diễn giải tham khảo, không thay thế quy chế chính thức của Trường ĐH Hải Phòng.'}`
+        : sampleRef
+          ? `${answer.text}\n\n${sampleRef.sample_answer}${sampleRef.office_contact ? `\nĐầu mối liên hệ: ${sampleRef.office_contact}` : ''}`
+          : answer.text;
     try { await navigator.clipboard.writeText(text); setCopied(true); onCopied(true); setTimeout(() => setCopied(false), 1600); }
     catch { onCopied(false); }
   };
@@ -230,11 +233,64 @@ export function AnswerCard({ answer, question, index, turnKey, onFollowUp, follo
 
   if (answer.presentation === 'refusal') {
     const expiredReview = answer.refusalReason === 'Expired review deadline' || answer.refusalReason === 'Expired notice validity';
+    const openAi = answer.card.open_ai_explanation || answer.metadata?.open_ai_explanation || null;
     const sampleRef = answer.card.sample_reference || answer.metadata?.sample_reference || null;
     const sampleBody = sampleRef
       ? sampleRef.sample_answer.replace(/^\[CÂU TRẢ LỜI MẪU THAM KHẢO[^\]]*\]\s*/i, '').trim()
       : '';
     const sampleLinks = (sampleRef?.source_urls || []).map((u) => safeHttpUrl(u)).filter(Boolean) as string[];
+
+    if (openAi?.text) {
+      return (
+        <div className="paper border-ochre/55 overflow-hidden" data-testid="panel-open-ai-explanation">
+          <div className="px-5 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 kicker text-ochre">
+                <Wand2 className="w-3.5 h-3.5" aria-hidden="true" />
+                AI diễn giải mở · Tham khảo (chưa xác minh quy chế gốc)
+              </span>
+              <div className="flex items-center gap-2 font-mono text-[.68rem] text-muted-foreground">
+                {openAi.provider && <span>{openAi.provider}</span>}
+                {answer.timing?.total_ms !== undefined && <span>{formatLatency(answer.timing.total_ms)}</span>}
+              </div>
+            </div>
+
+            <div className="mt-3 text-[.96rem] leading-relaxed"><RichText text={openAi.text} /></div>
+
+            <div
+              className="mt-4 flex items-start gap-2.5 rounded-md border border-ochre/35 bg-ochre/10 px-3.5 py-2.5 text-xs leading-relaxed text-foreground/90"
+              role="note"
+              data-testid="note-open-ai-disclaimer"
+            >
+              <AlertTriangle className="w-4 h-4 text-ochre shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="space-y-1">
+                <p>
+                  <strong className="font-semibold text-ochre">Miễn trừ trách nhiệm:</strong>{' '}
+                  {openAi.disclaimer || 'Nội dung do AI diễn giải mở theo câu hỏi tùy biến để tham khảo, chưa được xác minh bằng văn bản quy chế gốc và không thay thế thông báo chính thức của Trường Đại học Hải Phòng.'}
+                </p>
+                {sampleRef?.office_contact && (
+                  <p className="text-muted-foreground">
+                    <strong className="font-medium text-foreground">Đầu mối xác nhận chính thức:</strong> {sampleRef.office_contact}
+                    {sampleLinks[0] && (
+                      <>
+                        {' · '}
+                        <a href={sampleLinks[0]} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-seal hover:underline">
+                          Cổng thông tin <ExternalLink className="w-3 h-3" />
+                        </a>
+                      </>
+                    )}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1 mt-3 -ml-2">{copyBtn}{listen}{traceBtn}</div>
+          </div>
+          {traceOpen && hasTrace && <RagTracePanel answer={answer} />}
+        </div>
+      );
+    }
+
     return (
       <div className="paper border-ochre/50 overflow-hidden bg-[repeating-linear-gradient(135deg,transparent_0_10px,hsl(var(--ochre)/.04)_10px_20px)]">
         <div className="px-5 py-4">

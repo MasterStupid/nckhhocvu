@@ -178,7 +178,7 @@ export function useChat() {
   }, [open]);
 
   type SendResult = { ok: true; answer: Answer } | { ok: false; restoreText?: string };
-  const ask = useCallback(async (question: string, opts: { refDate: string; useAi: boolean; llmMode?: LlmMode }): Promise<SendResult> => {
+  const ask = useCallback(async (question: string, opts: { refDate: string; useAi: boolean; llmMode?: LlmMode; allowOpenAi?: boolean }): Promise<SendResult> => {
     const q = question.trim();
     if (!q || sending || deleting || restore.state !== 'ready') return { ok: false, restoreText: question };
     const v = version.current;
@@ -198,6 +198,7 @@ export function useChat() {
         ref_date: opts.refDate || null,
         use_ai: effectiveMode !== 'off',
         llm_mode: effectiveMode,
+        allow_open_ai: Boolean(opts.allowOpenAi),
         with_audio: false,
       }, askCtrl.signal);
       void qc.invalidateQueries({ queryKey: conversationsKey });
@@ -349,11 +350,16 @@ export function exportMarkdown(turns: ChatTurn[]): string {
     const a = t.answer as Answer;
     lines.push(`## Lượt ${++n}: ${t.question}`, '');
     if (a.presentation === 'refusal') {
-      lines.push('> **Trạng thái:** Từ chối trả lời — chưa đủ căn cứ trong kho quy chế.', '', a.text, '');
-      const sampleRef = a.card.sample_reference || a.metadata?.sample_reference;
-      if (sampleRef?.sample_answer) {
-        lines.push(`> **Gợi ý tham khảo từ Thư viện mẫu (${sampleRef.question_id}, chờ xác minh):**`, '', sampleRef.sample_answer, '');
-        if (sampleRef.office_contact) lines.push(`*Đầu mối liên hệ:* ${sampleRef.office_contact}`, '');
+      const openAi = a.card.open_ai_explanation || a.metadata?.open_ai_explanation;
+      if (openAi?.text) {
+        lines.push('> **Trạng thái:** AI diễn giải mở (tham khảo — chưa xác minh văn bản quy chế gốc).', '', openAi.text, '', `> *Miễn trừ trách nhiệm:* ${openAi.disclaimer || 'Nội dung chỉ mang tính tham khảo, không thay thế quy chế chính thức của Trường ĐH Hải Phòng.'}`, '');
+      } else {
+        lines.push('> **Trạng thái:** Từ chối trả lời — chưa đủ căn cứ trong kho quy chế.', '', a.text, '');
+        const sampleRef = a.card.sample_reference || a.metadata?.sample_reference;
+        if (sampleRef?.sample_answer) {
+          lines.push(`> **Gợi ý tham khảo từ Thư viện mẫu (${sampleRef.question_id}, chờ xác minh):**`, '', sampleRef.sample_answer, '');
+          if (sampleRef.office_contact) lines.push(`*Đầu mối liên hệ:* ${sampleRef.office_contact}`, '');
+        }
       }
     } else if (a.presentation === 'greeting') {
       lines.push(a.text, '');
@@ -387,6 +393,10 @@ export function answerMarkdown(a: Answer): string {
 }
 
 export function answerSpeech(a: Answer): string {
+  const openAi = a.presentation === 'refusal' ? (a.card.open_ai_explanation || a.metadata?.open_ai_explanation) : null;
+  if (openAi?.text) {
+    return `${openAi.text}. Lưu ý miễn trừ trách nhiệm: đây là nội dung AI diễn giải tham khảo, chưa thay thế quy chế chính thức của trường.`;
+  }
   const sampleRef = a.presentation === 'refusal' ? (a.card.sample_reference || a.metadata?.sample_reference) : null;
   if (sampleRef?.sample_answer) {
     const cleanSample = sampleRef.sample_answer

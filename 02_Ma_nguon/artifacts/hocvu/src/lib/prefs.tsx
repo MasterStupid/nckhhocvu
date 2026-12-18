@@ -15,6 +15,7 @@ interface Prefs {
   theme: ThemePref;
   aiEnabled: boolean;
   llmMode: LlmMode;
+  openAiExplain: boolean;
   voice: string;
   rate: string;
   autoSpeak: boolean;
@@ -27,7 +28,8 @@ interface PrefsCtx extends Prefs {
 }
 
 const KEYS: Record<keyof Prefs, string> = {
-  theme: 'hv_theme', aiEnabled: 'hv_ai_enabled', llmMode: 'hv_llm_mode', voice: 'hv_voice', rate: 'hv_voice_rate',
+  theme: 'hv_theme', aiEnabled: 'hv_ai_enabled', llmMode: 'hv_llm_mode', openAiExplain: 'hv_open_ai_explain',
+  voice: 'hv_voice', rate: 'hv_voice_rate',
   autoSpeak: 'hv_auto_speak', sttPostProcess: 'hv_stt_postprocess', echoGuard: 'hv_echo_guard',
 };
 const read = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -46,6 +48,7 @@ function load(): Prefs {
     theme: theme === 'dark' || theme === 'system' ? theme : 'light',
     aiEnabled: llmMode !== 'off',
     llmMode,
+    openAiExplain: read(KEYS.openAiExplain) === 'true',
     voice: VOICES.some((v) => v.id === voice) ? (voice as string) : VOICES[0].id,
     rate: RATES.some((r) => r.id === rate) ? (rate as string) : '+0%',
     autoSpeak: read(KEYS.autoSpeak) === 'true',

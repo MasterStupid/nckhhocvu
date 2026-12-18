@@ -273,6 +273,24 @@ class DemandKnowledgeApiTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(oos.status_code, 200)
         self.assertTrue(oos.json()["refused"])
         self.assertIsNone(oos.json()["card"].get("sample_reference"))
+        self.assertIsNone(oos.json()["card"].get("open_ai_explanation"))
+
+        # Opt-in allow_open_ai produces open_ai_explanation with disclaimer while keeping refused=True
+        with patch("core.llm.GroundedLLM.open_explain", return_value="Xin chào bạn! Mình là HocVu AI, bạn cần hỗ trợ gì nào?"):
+            opt_in = await self.client.post(
+                "/api/ask",
+                json={"question": "bạn chào lại tôi đi", "session_id": "open-ai-sess", "use_ai": True, "llm_mode": "api", "allow_open_ai": True},
+                headers={"X-HocVu-Owner": owner},
+            )
+        self.assertEqual(opt_in.status_code, 200)
+        odata = opt_in.json()
+        self.assertTrue(odata["refused"])
+        self.assertEqual(odata["references"], [])
+        self.assertFalse(odata["metadata"]["grounded"])
+        exp = odata["card"].get("open_ai_explanation")
+        self.assertIsNotNone(exp)
+        self.assertIn("Xin chào", exp["text"])
+        self.assertIn("không thay thế", exp["disclaimer"].lower())
 
 
 if __name__ == "__main__":

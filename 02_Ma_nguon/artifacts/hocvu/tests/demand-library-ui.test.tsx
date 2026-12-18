@@ -357,4 +357,83 @@ describe('Demand-driven knowledge UI (Confidence Tier, Verified Date, MOCK badge
     expect(panel).toHaveTextContent('Kiểm tra hạn đóng học phí trên tuyensinh.dhhp.edu.vn');
     expect(panel).toHaveTextContent('Phòng Kế hoạch – Tài chính');
   });
+
+  it('toggles open AI custom explanation with mandatory disclaimer banner and renders open AI answer card', async () => {
+    const user = userEvent.setup();
+    const onOpenAiExplain = vi.fn();
+    const { rerender } = render(
+      <Composer
+        value=""
+        onChange={vi.fn()}
+        onSubmit={vi.fn()}
+        canSend
+        blockedReason={null}
+        refDate=""
+        onRefDate={vi.fn()}
+        useAi={false}
+        onUseAi={vi.fn()}
+        llmMode="api"
+        onLlmMode={vi.fn()}
+        openAiExplain={false}
+        onOpenAiExplain={onOpenAiExplain}
+      />,
+    );
+
+    expect(screen.queryByTestId('banner-open-ai-disclaimer')).not.toBeInTheDocument();
+    await user.click(screen.getByTestId('button-toggle-open-ai'));
+    expect(onOpenAiExplain).toHaveBeenCalledWith(true);
+
+    rerender(
+      <Composer
+        value=""
+        onChange={vi.fn()}
+        onSubmit={vi.fn()}
+        canSend
+        blockedReason={null}
+        refDate=""
+        onRefDate={vi.fn()}
+        useAi
+        onUseAi={vi.fn()}
+        llmMode="api"
+        onLlmMode={vi.fn()}
+        openAiExplain
+        onOpenAiExplain={onOpenAiExplain}
+      />,
+    );
+    expect(screen.getByTestId('banner-open-ai-disclaimer')).toHaveTextContent('Miễn trừ trách nhiệm');
+
+    const openAiAnswer: Answer = {
+      text: 'Chưa đủ căn cứ.',
+      references: [],
+      card: {
+        open_ai_explanation: {
+          text: 'Xin chào bạn! Mình là HocVu AI, luôn sẵn sàng giải đáp.',
+          provider: 'api:gemini:gemini-3.1-flash-lite',
+          mode: 'api',
+          disclaimer: 'Nội dung do AI diễn giải mở để tham khảo, không thay thế quy chế chính thức.',
+        },
+      },
+      intent: 'academic_rules',
+      refused: true,
+      refusalReason: 'Insufficient grounded context',
+      presentation: 'refusal',
+      restored: false,
+      timing: { total_ms: 950 },
+    };
+    render(
+      <AnswerCard
+        answer={openAiAnswer}
+        question="bạn chào lại tôi đi"
+        index={1}
+        turnKey="t-open-ai"
+        onFollowUp={vi.fn()}
+        followUpDisabled={false}
+        speaker={{ activeKey: null, phase: 'idle', speak: vi.fn(), stop: vi.fn() }}
+        speechText={openAiAnswer.text}
+        onCopied={vi.fn()}
+      />,
+    );
+    expect(screen.getByTestId('panel-open-ai-explanation')).toHaveTextContent('Xin chào bạn! Mình là HocVu AI');
+    expect(screen.getByTestId('note-open-ai-disclaimer')).toHaveTextContent('Miễn trừ trách nhiệm');
+  });
 });

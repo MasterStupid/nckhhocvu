@@ -215,6 +215,26 @@ class GroundedLLMTests(unittest.TestCase):
                 self.assertIsNone(LocalQwenRuntime.find_cached_snapshot("Qwen/Qwen2.5-1.5B-Instruct"))
                 self.assertFalse(LocalQwenRuntime.is_model_cached("Qwen/Qwen2.5-1.5B-Instruct"))
 
+    def test_open_explain_handles_custom_question_and_blocks_unsafe_output(self):
+        cfg = AppConfig(llm_backend="gemini", gemini_key="synthetic-key", gemini_model="gemini-3.1-flash-lite")
+        llm = GroundedLLM(cfg)
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = json.dumps({
+            "candidates": [{"content": {"parts": [{"text": "<think>nháp</think>Xin chào bạn! Mình là HocVu AI."}]}}]
+        }).encode()
+        with patch("core.llm.urllib.request.urlopen", return_value=response):
+            text = llm.open_explain("bạn chào lại tôi đi", mode="api")
+        self.assertEqual(text, "Xin chào bạn! Mình là HocVu AI.")
+        self.assertEqual(llm.last_provider, "api:gemini:gemini-3.1-flash-lite")
+
+        bad_resp = MagicMock()
+        bad_resp.__enter__.return_value.read.return_value = json.dumps({
+            "candidates": [{"content": {"parts": [{"text": "<script>alert(1)</script>"}]}}]
+        }).encode()
+        with patch("core.llm.urllib.request.urlopen", return_value=bad_resp):
+            with self.assertRaises(LLMError):
+                llm.open_explain("bạn chào lại tôi đi", mode="api")
+
 
 if __name__ == "__main__":
     unittest.main()

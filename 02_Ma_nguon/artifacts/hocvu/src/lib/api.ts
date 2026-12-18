@@ -41,6 +41,13 @@ export interface SampleReference {
   needed_document?: string;
   disclaimer?: string;
 }
+export interface OpenAiExplanation {
+  text: string;
+  provider?: string;
+  mode?: string;
+  based_on_sample_id?: string | null;
+  disclaimer?: string;
+}
 export interface AnswerCard {
   verdict_segments?: VerdictSegment[];
   grounding?: Grounding;
@@ -48,6 +55,7 @@ export interface AnswerCard {
   suggestions?: string[];
   follow_ups?: string[];
   sample_reference?: SampleReference | null;
+  open_ai_explanation?: OpenAiExplanation | null;
   grounding_layer?: string;
   confidence_tier?: string;
   verified_date?: string;
@@ -79,6 +87,7 @@ export interface AskMetadata {
   is_mock?: boolean;
   tier_c_blocked?: boolean;
   sample_reference?: SampleReference | null;
+  open_ai_explanation?: OpenAiExplanation | null;
   ai_mode?: string;
   lexical_coverage?: number;
   retrieval_provider?: string;
@@ -145,6 +154,7 @@ export interface AskRequest {
   ref_date: string | null;
   use_ai: boolean;
   llm_mode?: LlmMode;
+  allow_open_ai?: boolean;
   with_audio: false;
 }
 /** One saved turn: question AND answer live in the same row. */

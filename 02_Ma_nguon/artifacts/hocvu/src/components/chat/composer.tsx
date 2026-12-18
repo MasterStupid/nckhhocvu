@@ -1,5 +1,5 @@
 import { useEffect, useRef, type FormEvent, type KeyboardEvent } from 'react';
-import { ArrowUp, CalendarDays, Cloud, Cpu, Mic, MicOff, Radio, Sparkles, Square, X } from 'lucide-react';
+import { AlertTriangle, ArrowUp, CalendarDays, Cloud, Cpu, Mic, MicOff, Radio, Sparkles, Square, Wand2, X } from 'lucide-react';
 import { useDictation } from '@/hooks/use-voice';
 import type { LlmMode, LlmModesStatus } from '@/lib/api';
 import { normalizeSpeechTranscript } from '@/lib/format';
@@ -18,6 +18,8 @@ interface Props {
   llmMode?: LlmMode;
   onLlmMode?: (m: LlmMode) => void;
   llmModes?: LlmModesStatus | null;
+  openAiExplain?: boolean;
+  onOpenAiExplain?: (v: boolean) => void;
   onVoiceStart?: () => void;
   /** Increment to request starting dictation (e.g. welcome CTA). */
   voiceRequest?: number;
@@ -35,7 +37,8 @@ const PHASE_TEXT: Record<MicPhase, string> = {
 
 export function Composer({
   value, onChange, onSubmit, canSend, blockedReason, refDate, onRefDate,
-  useAi, onUseAi, llmMode, onLlmMode, llmModes, onVoiceStart, voiceRequest = 0, sttPostProcess = false,
+  useAi, onUseAi, llmMode, onLlmMode, llmModes, openAiExplain = false, onOpenAiExplain,
+  onVoiceStart, voiceRequest = 0, sttPostProcess = false,
   liveActive = false, onToggleLive, llmConfigured,
 }: Props) {
   const effectiveMode: LlmMode = llmMode ?? (useAi ? 'api' : 'off');
@@ -117,6 +120,30 @@ export function Composer({
 
   return (
     <form onSubmit={submit} className={cn('composer paper shadow-md transition-colors', active && 'is-listening')}>
+      {openAiExplain && (
+        <div
+          className="flex items-start gap-2.5 px-3.5 py-2.5 border-b border-ochre/35 bg-ochre/10 text-xs leading-relaxed text-foreground rounded-t-[inherit]"
+          role="status"
+          data-testid="banner-open-ai-disclaimer"
+        >
+          <AlertTriangle className="w-4 h-4 text-ochre shrink-0 mt-0.5" aria-hidden="true" />
+          <p className="flex-1">
+            <strong className="font-semibold text-ochre">Miễn trừ trách nhiệm (AI diễn giải mở đang bật):</strong>{' '}
+            Khi câu hỏi tùy biến nằm ngoài văn bản quy chế đã kiểm chứng, AI sẽ tự diễn giải để tham khảo và{' '}
+            <strong>không thay thế quy chế, thông báo chính thức</strong> của Trường Đại học Hải Phòng. Hãy đối chiếu Phòng Đào tạo trước khi quyết định.
+          </p>
+          {onOpenAiExplain && (
+            <button
+              type="button"
+              onClick={() => onOpenAiExplain(false)}
+              className="shrink-0 rounded px-2 py-0.5 text-[.7rem] font-medium border border-ochre/40 text-ochre hover:bg-ochre/15"
+              data-testid="button-dismiss-open-ai"
+            >
+              Tắt
+            </button>
+          )}
+        </div>
+      )}
       {active && (
         <div className="flex items-center gap-3 px-4 pt-3" role="status" aria-live="polite" data-testid="status-dictation">
           <span className="wave" aria-hidden="true" data-phase={phase}><i /><i /><i /><i /><i /></span>
@@ -207,6 +234,25 @@ export function Composer({
             <span>Local Qwen</span>
           </button>
         </div>
+        {onOpenAiExplain && (
+          <button
+            type="button"
+            role="switch"
+            aria-checked={openAiExplain}
+            onClick={() => onOpenAiExplain(!openAiExplain)}
+            className={cn(
+              'inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border text-[.72rem] font-medium transition-colors',
+              openAiExplain
+                ? 'border-ochre/60 bg-ochre/14 text-ochre shadow-xs'
+                : 'border-border/80 bg-muted/40 text-muted-foreground hover:text-foreground hover:bg-muted/70',
+            )}
+            title="Cho phép AI tự diễn giải các câu hỏi tùy biến ngoài văn bản quy chế (có thông báo miễn trừ trách nhiệm)"
+            data-testid="button-toggle-open-ai"
+          >
+            <Wand2 className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>AI diễn giải mở{openAiExplain ? ': Bật' : ''}</span>
+          </button>
+        )}
         <span className="flex-1" />
         <span className={cn('text-[.7rem] text-muted-foreground font-mono mr-1', value.length <= 3500 && 'hidden sm:inline')}
           role={value.length > 3500 ? 'status' : undefined}>{value.length > 3500 ? `${value.length}/${MAX}` : 'Enter gửi · Shift+Enter xuống dòng'}</span>

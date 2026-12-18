@@ -67,6 +67,17 @@ export default function SettingsPage() {
             ]}
           />
         </Row>
+        <Row
+          title="AI diễn giải mở cho câu hỏi tùy biến (kèm miễn trừ trách nhiệm)"
+          hint="Khi bật, nếu câu hỏi của bạn chưa có trong văn bản quy chế gốc, AI (API hoặc Local Qwen) sẽ tự diễn giải tham khảo kèm thông báo miễn trừ trách nhiệm rõ ràng. Tắt mặc định để chỉ trả lời khi có trích dẫn chính thức."
+        >
+          <Switch
+            checked={p.openAiExplain}
+            onCheckedChange={(v) => p.set('openAiExplain', v)}
+            aria-label="Bật AI diễn giải mở cho câu hỏi tùy biến"
+            data-testid="switch-open-ai-explain"
+          />
+        </Row>
         {health.data?.llm_modes && (
           <div className="grid sm:grid-cols-2 gap-3 py-4 border-b border-border text-xs">
             <div className="rounded-md border border-border bg-paper p-3.5">

@@ -177,6 +177,10 @@ class AskRequest(BaseModel):
         None,
         description="Chọn 1 trong 2 chế độ LLM: 'api' (Gemini/OpenAI/tương thích OpenAI), 'local_qwen' (Qwen cục bộ), hoặc 'off' (trích xuất)",
     )
+    allow_open_ai: Optional[bool] = Field(
+        False,
+        description="Bật AI diễn giải mở cho câu hỏi tùy biến ngoài quy chế (kèm thông báo miễn trừ trách nhiệm)",
+    )
 
     @field_validator("ref_date")
     @classmethod
@@ -586,7 +590,11 @@ async def ask_question(payload: AskRequest, request: Request):
         validate_session_id(session_id)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
-    ai_requested = bool(payload.use_ai) or (payload.llm_mode is not None and payload.llm_mode != "off")
+    ai_requested = (
+        bool(payload.use_ai)
+        or bool(payload.allow_open_ai)
+        or (payload.llm_mode is not None and payload.llm_mode != "off")
+    )
     if ai_requested:
         ai_retry = request_limiter.consume(
             f"llm-ai:{rate_limit_key(client_address(request, trusted_proxies))}",
@@ -606,6 +614,7 @@ async def ask_question(payload: AskRequest, request: Request):
         "ref_date": payload.ref_date,
         "with_audio": bool(payload.with_audio),
         "use_ai": bool(payload.use_ai),
+        "allow_open_ai": bool(payload.allow_open_ai),
     }
     if payload.llm_mode is not None:
         ask_kwargs["llm_mode"] = payload.llm_mode

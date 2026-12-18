@@ -90,11 +90,18 @@ export default function ChatPage() {
   aiRef.current = prefs.aiEnabled;
   const llmModeRef = useRef(prefs.llmMode);
   llmModeRef.current = prefs.llmMode;
+  const openAiRef = useRef(prefs.openAiExplain);
+  openAiRef.current = prefs.openAiExplain;
   const chatAskRef = useRef(chat.ask);
   chatAskRef.current = chat.ask;
 
   const handleLiveTurn = useCallback(async (text: string) => {
-    const res = await chatAskRef.current(text, { refDate: refDateRef.current, useAi: aiRef.current, llmMode: llmModeRef.current });
+    const res = await chatAskRef.current(text, {
+      refDate: refDateRef.current,
+      useAi: aiRef.current,
+      llmMode: llmModeRef.current,
+      allowOpenAi: openAiRef.current,
+    });
     if (!res.ok) return { ok: false as const };
     return { ok: true as const, speech: answerSpeech(res.answer) };
   }, []);
@@ -151,12 +158,33 @@ export default function ChatPage() {
     setStageOpen(true);
   };
 
+  const toggleOpenAi = (next: boolean) => {
+    prefs.set('openAiExplain', next);
+    if (next) {
+      if (prefs.llmMode === 'off') {
+        const apiReady = health.data?.llm_modes?.modes?.api?.ready;
+        const qwenReady = health.data?.llm_modes?.modes?.local_qwen?.ready;
+        if (apiReady) prefs.set('llmMode', 'api');
+        else if (qwenReady) prefs.set('llmMode', 'local_qwen');
+      }
+      toast({
+        title: 'Miễn trừ trách nhiệm · Đã bật AI diễn giải mở',
+        description: 'Với câu hỏi tùy biến ngoài quy chế, AI sẽ tự diễn giải tham khảo và không thay thế quy định chính thức của Trường ĐH Hải Phòng.',
+      });
+    }
+  };
+
   const send = async (text: string) => {
     if (!chat.canSend || !text.trim()) return;
     if (live.active) live.stopLive();
     speaker.stop();
     setDraft('');
-    const res = await chat.ask(text, { refDate, useAi: prefs.aiEnabled, llmMode: prefs.llmMode });
+    const res = await chat.ask(text, {
+      refDate,
+      useAi: prefs.aiEnabled,
+      llmMode: prefs.llmMode,
+      allowOpenAi: prefs.openAiExplain,
+    });
     if (!res.ok && res.restoreText) setDraft(res.restoreText);
     if (res.ok && autoRef.current) speaker.speak(`auto-${Date.now()}`, answerSpeech(res.answer));
   };
@@ -394,6 +422,8 @@ export default function ChatPage() {
               useAi={prefs.aiEnabled} onUseAi={(v) => prefs.set('aiEnabled', v)}
               llmMode={prefs.llmMode} onLlmMode={(m) => prefs.set('llmMode', m)}
               llmModes={health.data?.llm_modes}
+              openAiExplain={prefs.openAiExplain}
+              onOpenAiExplain={toggleOpenAi}
               sttPostProcess={prefs.sttPostProcess}
               liveActive={live.active}
               onToggleLive={toggleLive}
