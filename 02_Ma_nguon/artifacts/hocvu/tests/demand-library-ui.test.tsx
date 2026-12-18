@@ -312,4 +312,49 @@ describe('Demand-driven knowledge UI (Confidence Tier, Verified Date, MOCK badge
     await user.click(screen.getByTestId('button-llm-mode-local_qwen'));
     expect(onLlmMode).toHaveBeenCalledWith('local_qwen');
   });
+
+  it('renders sample_reference guidance panel with clear disclaimer on refused sample questions', () => {
+    const refusalWithSample: Answer = {
+      text: 'Tôi chưa tìm được căn cứ đủ rõ trong cơ sở tri thức hiện có để trả lời chính xác.',
+      references: [],
+      card: {
+        sample_reference: {
+          question_id: 'Q0394',
+          question: 'Tân sinh viên hạn đóng học phí nhập học trực tuyến khi nào?',
+          category: 'Học phí',
+          answer_origin: 'sample_draft',
+          confidence_tier: 'SAMPLE',
+          sample_answer: '[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Kiểm tra hạn đóng học phí trên tuyensinh.dhhp.edu.vn.',
+          office_contact: 'Phòng Kế hoạch – Tài chính & Ban Tuyển sinh ĐHHP',
+          source_urls: ['https://tuyensinh.dhhp.edu.vn/'],
+          needed_document: 'Thông báo mức thu học phí ĐHHP',
+        },
+      },
+      intent: 'academic_rules',
+      refused: true,
+      refusalReason: 'Insufficient grounded context',
+      presentation: 'refusal',
+      restored: false,
+      timing: { total_ms: 42 },
+    };
+    render(
+      <AnswerCard
+        answer={refusalWithSample}
+        question={refusalWithSample.card.sample_reference?.question}
+        index={1}
+        turnKey="t-sample"
+        onFollowUp={vi.fn()}
+        followUpDisabled={false}
+        speaker={{ activeKey: null, phase: 'idle', speak: vi.fn(), stop: vi.fn() }}
+        speechText={refusalWithSample.text}
+        onCopied={vi.fn()}
+      />,
+    );
+
+    const panel = screen.getByTestId('panel-sample-reference');
+    expect(panel).toHaveTextContent('Gợi ý tham khảo từ Thư viện 500 câu mẫu (chờ xác minh)');
+    expect(panel).toHaveTextContent('Q0394');
+    expect(panel).toHaveTextContent('Kiểm tra hạn đóng học phí trên tuyensinh.dhhp.edu.vn');
+    expect(panel).toHaveTextContent('Phòng Kế hoạch – Tài chính');
+  });
 });

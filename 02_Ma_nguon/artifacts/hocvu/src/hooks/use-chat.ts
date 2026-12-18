@@ -350,6 +350,11 @@ export function exportMarkdown(turns: ChatTurn[]): string {
     lines.push(`## Lượt ${++n}: ${t.question}`, '');
     if (a.presentation === 'refusal') {
       lines.push('> **Trạng thái:** Từ chối trả lời — chưa đủ căn cứ trong kho quy chế.', '', a.text, '');
+      const sampleRef = a.card.sample_reference || a.metadata?.sample_reference;
+      if (sampleRef?.sample_answer) {
+        lines.push(`> **Gợi ý tham khảo từ Thư viện mẫu (${sampleRef.question_id}, chờ xác minh):**`, '', sampleRef.sample_answer, '');
+        if (sampleRef.office_contact) lines.push(`*Đầu mối liên hệ:* ${sampleRef.office_contact}`, '');
+      }
     } else if (a.presentation === 'greeting') {
       lines.push(a.text, '');
     } else {
@@ -382,6 +387,16 @@ export function answerMarkdown(a: Answer): string {
 }
 
 export function answerSpeech(a: Answer): string {
+  const sampleRef = a.presentation === 'refusal' ? (a.card.sample_reference || a.metadata?.sample_reference) : null;
+  if (sampleRef?.sample_answer) {
+    const cleanSample = sampleRef.sample_answer
+      .replace(/^\[CÂU TRẢ LỜI MẪU THAM KHẢO[^\]]*\]\s*/i, '')
+      .replace(/•\s*/g, '')
+      .replace(/\n+/g, ' ')
+      .trim();
+    const contact = sampleRef.office_contact ? ` Bạn nên liên hệ ${sampleRef.office_contact} để xác nhận chính xác.` : '';
+    return `Hiện chưa có văn bản quy chế gốc chính thức để kết luận. Tuy nhiên theo câu trả lời mẫu tham khảo trong thư viện: ${cleanSample}${contact}`;
+  }
   const segs = a.card.verdict_segments?.length ? a.card.verdict_segments : [{ text: a.text }];
   return segs.map((s) => s.text).join('. ');
 }

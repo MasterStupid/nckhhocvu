@@ -173,7 +173,12 @@ export function AnswerCard({ answer, question, index, turnKey, onFollowUp, follo
   const hasTrace = Boolean(answer.timing?.total_ms !== undefined || answer.metadata?.top_hits?.length);
 
   const copy = async () => {
-    const text = answer.presentation === 'answer' ? answerMarkdown(answer) : answer.text;
+    const sampleRef = answer.card.sample_reference;
+    const text = answer.presentation === 'answer'
+      ? answerMarkdown(answer)
+      : sampleRef
+        ? `${answer.text}\n\n${sampleRef.sample_answer}${sampleRef.office_contact ? `\nĐầu mối liên hệ: ${sampleRef.office_contact}` : ''}`
+        : answer.text;
     try { await navigator.clipboard.writeText(text); setCopied(true); onCopied(true); setTimeout(() => setCopied(false), 1600); }
     catch { onCopied(false); }
   };
@@ -225,22 +230,86 @@ export function AnswerCard({ answer, question, index, turnKey, onFollowUp, follo
 
   if (answer.presentation === 'refusal') {
     const expiredReview = answer.refusalReason === 'Expired review deadline' || answer.refusalReason === 'Expired notice validity';
+    const sampleRef = answer.card.sample_reference || answer.metadata?.sample_reference || null;
+    const sampleBody = sampleRef
+      ? sampleRef.sample_answer.replace(/^\[CÂU TRẢ LỜI MẪU THAM KHẢO[^\]]*\]\s*/i, '').trim()
+      : '';
+    const sampleLinks = (sampleRef?.source_urls || []).map((u) => safeHttpUrl(u)).filter(Boolean) as string[];
     return (
       <div className="paper border-ochre/50 overflow-hidden bg-[repeating-linear-gradient(135deg,transparent_0_10px,hsl(var(--ochre)/.04)_10px_20px)]">
         <div className="px-5 py-4">
           <div className="flex items-center justify-between gap-2">
             <span className="kicker text-ochre">
-              {expiredReview ? 'Quá hạn rà soát · Chưa kiểm chứng' : 'Không đủ căn cứ'}
+              {expiredReview
+                ? 'Quá hạn rà soát · Chưa kiểm chứng'
+                : sampleRef
+                  ? 'Chưa có văn bản gốc · Đính kèm mẫu tham khảo'
+                  : 'Không đủ căn cứ'}
             </span>
             {answer.timing?.total_ms !== undefined && (
               <span className="font-mono text-[.68rem] text-muted-foreground">{formatLatency(answer.timing.total_ms)}</span>
             )}
           </div>
           <h3 className="font-serif text-xl mt-1">
-            {expiredReview ? 'Thông tin đã quá hạn rà soát định kỳ' : 'Chưa tìm thấy quy định phù hợp'}
+            {expiredReview
+              ? 'Thông tin đã quá hạn rà soát định kỳ'
+              : sampleRef
+                ? 'Chưa có văn bản quy chế gốc chính thức'
+                : 'Chưa tìm thấy quy định phù hợp'}
           </h3>
           <div className="mt-2 text-[.95rem]"><RichText text={answer.text} /></div>
           {answer.refusalReason && <p className="text-xs text-muted-foreground mt-2">Lý do: {refusalLabel(answer.refusalReason)}</p>}
+
+          {sampleRef && sampleBody && (
+            <div
+              className="mt-4 rounded-lg border border-primary/25 bg-paper/95 p-4 shadow-xs"
+              data-testid="panel-sample-reference"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-border/70">
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
+                  <BookMarked className="w-3.5 h-3.5" aria-hidden="true" />
+                  Gợi ý tham khảo từ Thư viện 500 câu mẫu (chờ xác minh)
+                </span>
+                <div className="flex flex-wrap items-center gap-1.5 text-[.68rem]">
+                  <span className="font-mono rounded bg-muted px-1.5 py-0.5 text-muted-foreground">{sampleRef.question_id}</span>
+                  {sampleRef.category && (
+                    <span className="rounded bg-primary/10 px-1.5 py-0.5 font-medium text-primary">{sampleRef.category}</span>
+                  )}
+                </div>
+              </div>
+              <div className="mt-3 text-[.92rem] leading-relaxed text-foreground/90 whitespace-pre-line">
+                <RichText text={sampleBody} />
+              </div>
+              <div className="mt-3 pt-2.5 border-t border-border/60 space-y-1.5 text-xs text-muted-foreground">
+                {sampleRef.office_contact && (
+                  <p>
+                    <strong className="font-medium text-foreground">Đầu mối xác nhận:</strong> {sampleRef.office_contact}
+                  </p>
+                )}
+                {sampleRef.needed_document && (
+                  <p>
+                    <strong className="font-medium text-foreground">Văn bản cần đối chiếu:</strong> {sampleRef.needed_document}
+                  </p>
+                )}
+                {sampleLinks.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                    {sampleLinks.slice(0, 2).map((href) => (
+                      <a
+                        key={href}
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-medium text-seal hover:underline"
+                      >
+                        Cổng thông tin chính thức <ExternalLink className="w-3 h-3" />
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
           <p className="text-sm text-muted-foreground mt-3">
             HocVu không đoán khi nguồn chưa rõ. {answer.card.suggestions?.length
               ? 'Bạn có thể thử một câu hỏi có căn cứ:'

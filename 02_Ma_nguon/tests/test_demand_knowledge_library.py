@@ -239,6 +239,41 @@ class DemandKnowledgeApiTests(unittest.IsolatedAsyncioTestCase):
         freqs = [it["frequency"] for it in qdata["items"]]
         self.assertEqual(freqs, sorted(freqs, reverse=True))
 
+    async def test_refused_sample_qa_question_attaches_sample_reference_while_staying_refused(self):
+        owner = "c" * 64
+        q_sample = (
+            "Tân sinh viên hạn đóng học phí nhập học trực tuyến khi nào, "
+            "có phải đóng trước khi nhập học trực tiếp không, "
+            "đóng ngay khi nhập học online có an toàn không?"
+        )
+        resp = await self.client.post(
+            "/api/ask",
+            json={"question": q_sample, "session_id": "sample-ref-sess", "use_ai": False},
+            headers={"X-HocVu-Owner": owner},
+        )
+        self.assertEqual(resp.status_code, 200)
+        data = resp.json()
+        # Official RAG contract stays fail-closed (refused=True, references=[], grounded=False)
+        self.assertTrue(data["refused"])
+        self.assertEqual(data["references"], [])
+        self.assertFalse(data["metadata"]["grounded"])
+        # Sample reference from the 500-QA library is attached separately with clear disclaimer
+        sref = data["card"].get("sample_reference")
+        self.assertIsNotNone(sref)
+        self.assertEqual(sref["question_id"], "Q0394")
+        self.assertIn("học phí", sref["sample_answer"].lower())
+        self.assertIn("Phòng Kế hoạch", sref["office_contact"])
+
+        # Off-topic chitchat must NOT attach any unrelated sample reference
+        oos = await self.client.post(
+            "/api/ask",
+            json={"question": "bạn chào lại toioi đi", "session_id": "sample-ref-oos", "use_ai": False},
+            headers={"X-HocVu-Owner": owner},
+        )
+        self.assertEqual(oos.status_code, 200)
+        self.assertTrue(oos.json()["refused"])
+        self.assertIsNone(oos.json()["card"].get("sample_reference"))
+
 
 if __name__ == "__main__":
     unittest.main()

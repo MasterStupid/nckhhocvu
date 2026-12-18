@@ -404,7 +404,7 @@ export default function LibraryPage() {
                             href={`/?q=${encodeURIComponent(item.question)}`}
                             className="btn btn-ghost btn-sm !h-7 !px-2 text-xs shrink-0"
                           >
-                            Hỏi trên Trợ lý <ArrowUpRight className="w-3.5 h-3.5" />
+                            {item.is_sample_draft ? 'Hỏi kèm mẫu tham khảo' : 'Hỏi trên Trợ lý'} <ArrowUpRight className="w-3.5 h-3.5" />
                           </Link>
                         </div>
 

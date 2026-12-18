@@ -34,6 +34,17 @@ OUT_PATH = ROOT / "data" / "library_sample_qa_500.json"
 # Specific Vietnamese academic sub-topic templates (matched before category fallback)
 SUBTOPIC_TEMPLATES: list[tuple[str, str, str, list[str]]] = [
     (
+        r"(?:học phí|lệ phí|đóng tiền|khoản thu).*(?:nhập học|đầu khóa|trực tuyến|online)|(?:nhập học|đầu khóa).*(?:học phí|lệ phí|đóng tiền|khoản thu)",
+        "Phòng Kế hoạch – Tài chính & Ban Tuyển sinh ĐHHP",
+        (
+            "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n"
+            "• Hạn đóng học phí và các khoản thu đầu khóa (tạm thu học phí học kỳ I, BHYT, khám sức khỏe, đồng phục...) được ghi cụ thể trong Thông báo nhập học hằng năm trên cổng `tuyensinh.dhhp.edu.vn`.\n"
+            "• Thông thường tân sinh viên nên hoàn tất nộp các khoản đầu khóa trên cổng nhập học trực tuyến chính thức của Trường (hoặc đúng số tài khoản/mã QR định danh của Trường) trước hoặc trong đợt tiếp nhận hồ sơ trực tiếp để hệ thống kịp xác nhận gạch nợ; nếu gặp sự cố chuyển khoản có thể mang biên lai/đóng bổ sung theo hướng dẫn tại bàn tài chính khi nhập học trực tiếp.\n"
+            "• Để đảm bảo an toàn khi đóng trực tuyến: chỉ thanh toán trực tiếp qua tên miền chính thức `*.dhhp.edu.vn`, kiểm tra đúng tên đơn vị thụ hưởng là Trường Đại học Hải Phòng và lưu lại biên lai/ảnh chụp màn hình giao dịch để đối soát."
+        ),
+        ["https://tuyensinh.dhhp.edu.vn/", "https://dhhp.edu.vn/"],
+    ),
+    (
         r"giấy báo trúng tuyển|email nhập học|nhận giấy báo",
         "Hội đồng Tuyển sinh & Phòng Đào tạo ĐHHP",
         (

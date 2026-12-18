@@ -779,6 +779,116 @@ class KnowledgeLibrary:
     def sample_qa_count(self) -> int:
         return len(self._load_sample_qa_payload().get("items") or [])
 
+    def _sample_qa_index(self) -> tuple[dict[str, dict], dict[str, dict], list[tuple[dict, frozenset[str]]]]:
+        cached = getattr(self, "_sample_qa_lookup_cache", None)
+        if cached is not None:
+            return cached
+        payload = self._load_sample_qa_payload()
+        by_acc: dict[str, dict] = {}
+        by_asc: dict[str, dict] = {}
+        tokenized: list[tuple[dict, frozenset[str]]] = []
+        stop = frozenset({
+            "la", "va", "cua", "cac", "co", "duoc", "cho", "trong", "de", "voi", "mot", "nhung",
+            "nay", "khi", "tai", "se", "do", "khong", "ve", "nhu", "theo", "tu", "neu", "da",
+            "thi", "den", "hoac", "cung", "hay", "phai", "dang", "nen", "nao", "ma", "con",
+            "bao", "nhieu", "may", "gi", "sao", "the", "sinh", "vien", "truong", "hoc", "hoi",
+            "toi", "ban", "em", "minh", "nha", "nhe", "a", "o", "dau", "can", "lam", "ra", "bi",
+            "dhhp", "hpu", "hai", "phong", "dai",
+        })
+        for it in payload.get("items") or []:
+            if it.get("answer_origin") not in {"sample_draft", "expired_or_unverified"}:
+                continue
+            q_text = str(it.get("question") or "").strip()
+            if not q_text or not str(it.get("sample_answer") or "").strip():
+                continue
+            by_acc.setdefault(_norm_question_key(q_text, keep_accents=True), it)
+            by_asc.setdefault(_norm_question_key(q_text, keep_accents=False), it)
+            q_ascii = strip_accents(normalize(q_text).lower())
+            toks = frozenset(w for w in re.findall(r"[a-z0-9]{2,}", q_ascii) if w not in stop)
+            if len(toks) >= 2:
+                tokenized.append((it, toks))
+        result = (by_acc, by_asc, tokenized)
+        self._sample_qa_lookup_cache = result
+        return result
+
+    @staticmethod
+    def _format_sample_reference(item: dict) -> dict[str, Any]:
+        safe_urls = []
+        for u in item.get("source_urls") or []:
+            cleaned = safe_http_url(u)
+            if cleaned and cleaned not in safe_urls:
+                safe_urls.append(cleaned)
+        return {
+            "question_id": str(item.get("question_id") or ""),
+            "question": str(item.get("question") or ""),
+            "category": str(item.get("category") or ""),
+            "provenance": str(item.get("provenance") or ""),
+            "answer_origin": str(item.get("answer_origin") or "sample_draft"),
+            "confidence_tier": str(item.get("confidence_tier") or "SAMPLE"),
+            "sample_answer": str(item.get("sample_answer") or ""),
+            "office_contact": str(item.get("office_contact") or ""),
+            "source_urls": safe_urls,
+            "needed_document": str(item.get("needed_document") or ""),
+            "disclaimer": (
+                "Chưa có văn bản quy chế gốc chính thức để kết luận — nội dung dưới đây "
+                "là gợi ý tham khảo (chờ xác minh) từ Thư viện 500 câu hỏi mẫu."
+            ),
+        }
+
+    def match_sample_qa_reference(self, question: str) -> dict[str, Any] | None:
+        """Find a closely matching sample-draft reference from the 500-QA library for refused queries.
+
+        Strictly separated from verified Tier A / Tier B grounding: never turns a refusal
+        into an official grounded answer, and uses conservative thresholds so off-topic
+        chitchat or adversarial queries do not receive unrelated sample drafts.
+        """
+        raw = (question or "").strip()
+        if not raw:
+            return None
+        by_acc, by_asc, tokenized = self._sample_qa_index()
+        key_acc = _norm_question_key(raw, keep_accents=True)
+        if key_acc in by_acc:
+            return self._format_sample_reference(by_acc[key_acc])
+        key_asc = _norm_question_key(raw, keep_accents=False)
+        if not has_diacritics(raw) and key_asc in by_asc:
+            return self._format_sample_reference(by_asc[key_asc])
+        if key_asc in by_asc:
+            return self._format_sample_reference(by_asc[key_asc])
+
+        stop = frozenset({
+            "la", "va", "cua", "cac", "co", "duoc", "cho", "trong", "de", "voi", "mot", "nhung",
+            "nay", "khi", "tai", "se", "do", "khong", "ve", "nhu", "theo", "tu", "neu", "da",
+            "thi", "den", "hoac", "cung", "hay", "phai", "dang", "nen", "nao", "ma", "con",
+            "bao", "nhieu", "may", "gi", "sao", "the", "sinh", "vien", "truong", "hoc", "hoi",
+            "toi", "ban", "em", "minh", "nha", "nhe", "a", "o", "dau", "can", "lam", "ra", "bi",
+            "dhhp", "hpu", "hai", "phong", "dai",
+        })
+        q_ascii = strip_accents(normalize(raw).lower())
+        q_toks = frozenset(w for w in re.findall(r"[a-z0-9]{2,}", q_ascii) if w not in stop)
+        if len(q_toks) < 3:
+            return None
+
+        best_item: dict | None = None
+        best_score = 0.0
+        for it, cand_toks in tokenized:
+            inter = len(q_toks & cand_toks)
+            if inter < 3:
+                continue
+            q_cov = inter / len(q_toks)
+            c_cov = inter / len(cand_toks)
+            if q_cov < 0.60:
+                continue
+            f1 = (2.0 * q_cov * c_cov) / (q_cov + c_cov) if (q_cov + c_cov) > 0 else 0.0
+            if f1 < 0.48:
+                continue
+            # Slight tie-break in favor of real DHHP student demand entries
+            bonus = 0.02 if it.get("provenance") == "dhhp_real" else 0.0
+            score = f1 + bonus
+            if score > best_score:
+                best_score = score
+                best_item = it
+        return self._format_sample_reference(best_item) if best_item is not None else None
+
     def sample_qa_library(
         self,
         *,

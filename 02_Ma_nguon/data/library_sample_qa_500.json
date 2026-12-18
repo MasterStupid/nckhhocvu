@@ -500,8 +500,8 @@
       "answer_origin": "sample_draft",
       "confidence_tier": "SAMPLE",
       "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Quy trình nhập học gồm 2 bước phối hợp: (1) Khai báo hồ sơ và đóng các khoản đầu khóa trên cổng nhập học trực tuyến của trường; (2) Nộp bản giấy hồ sơ nhập học theo lịch tiếp nhận của từng Khoa/Ngành.\n• Bộ hồ sơ nhập học thông thường gồm: Giấy báo trúng tuyển, Bản sao công chứng học bạ THPT, Giấy chứng nhận tốt nghiệp THPT tạm thời (hoặc bằng tốt nghiệp), CCCD bản sao, Giấy khai sinh, ảnh thẻ 3×4/4×6, Giấy chuyển sinh hoạt Đoàn/Đảng và giấy tờ ưu tiên (nếu có).\n• Nếu cổng trực tuyến bị lỗi/kẹt bước hoặc thiếu một giấy tờ, thí sinh giữ lại biên lai/ảnh chụp màn hình và liên hệ bộ phận tiếp nhận tân sinh viên để bổ sung trong thời hạn quy định.\n• Tài liệu gốc cần đối chiếu bổ sung: Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP.",
-      "office_contact": "Phòng Quản lý Đào tạo & Phòng Công tác Sinh viên ĐHHP",
+      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Hạn đóng học phí và các khoản thu đầu khóa (tạm thu học phí học kỳ I, BHYT, khám sức khỏe, đồng phục...) được ghi cụ thể trong Thông báo nhập học hằng năm trên cổng `tuyensinh.dhhp.edu.vn`.\n• Thông thường tân sinh viên nên hoàn tất nộp các khoản đầu khóa trên cổng nhập học trực tuyến chính thức của Trường (hoặc đúng số tài khoản/mã QR định danh của Trường) trước hoặc trong đợt tiếp nhận hồ sơ trực tiếp để hệ thống kịp xác nhận gạch nợ; nếu gặp sự cố chuyển khoản có thể mang biên lai/đóng bổ sung theo hướng dẫn tại bàn tài chính khi nhập học trực tiếp.\n• Để đảm bảo an toàn khi đóng trực tuyến: chỉ thanh toán trực tiếp qua tên miền chính thức `*.dhhp.edu.vn`, kiểm tra đúng tên đơn vị thụ hưởng là Trường Đại học Hải Phòng và lưu lại biên lai/ảnh chụp màn hình giao dịch để đối soát.\n• Tài liệu gốc cần đối chiếu bổ sung: Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP.",
+      "office_contact": "Phòng Kế hoạch – Tài chính & Ban Tuyển sinh ĐHHP",
       "source_title": "",
       "source_urls": [
         "https://tuyensinh.dhhp.edu.vn/",
@@ -662,11 +662,11 @@
       "answer_origin": "sample_draft",
       "confidence_tier": "SAMPLE",
       "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Mức thu học phí được tính theo số tín chỉ đăng ký nhân với đơn giá tín chỉ của từng nhóm ngành/chương trình theo Nghị định 81/2021/NĐ-CP (sửa đổi bởi NĐ 97/2023/NĐ-CP) và thông báo thu học phí từng học kỳ của Trường.\n• Sinh viên nộp học phí qua cổng thanh toán trực tuyến/mã QR ngân hàng đúng cú pháp mã sinh viên; nếu đã trừ tiền nhưng cổng `sv.dhhp.edu.vn` chưa gạch nợ sau 1–3 ngày làm việc, mang sao kê/biên lai tới Phòng Kế hoạch – Tài chính để đối soát.\n• Sinh viên sư phạm hưởng hỗ trợ theo Nghị định 116/2020/NĐ-CP và sinh viên thuộc diện miễn, giảm học phí nộp hồ sơ minh chứng đầu học kỳ tại Phòng Công tác Sinh viên & Phòng Kế hoạch – Tài chính.\n• Tài liệu gốc cần đối chiếu bổ sung: Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP.",
-      "office_contact": "Phòng Kế hoạch – Tài chính ĐHHP",
+      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Hạn đóng học phí và các khoản thu đầu khóa (tạm thu học phí học kỳ I, BHYT, khám sức khỏe, đồng phục...) được ghi cụ thể trong Thông báo nhập học hằng năm trên cổng `tuyensinh.dhhp.edu.vn`.\n• Thông thường tân sinh viên nên hoàn tất nộp các khoản đầu khóa trên cổng nhập học trực tuyến chính thức của Trường (hoặc đúng số tài khoản/mã QR định danh của Trường) trước hoặc trong đợt tiếp nhận hồ sơ trực tiếp để hệ thống kịp xác nhận gạch nợ; nếu gặp sự cố chuyển khoản có thể mang biên lai/đóng bổ sung theo hướng dẫn tại bàn tài chính khi nhập học trực tiếp.\n• Để đảm bảo an toàn khi đóng trực tuyến: chỉ thanh toán trực tiếp qua tên miền chính thức `*.dhhp.edu.vn`, kiểm tra đúng tên đơn vị thụ hưởng là Trường Đại học Hải Phòng và lưu lại biên lai/ảnh chụp màn hình giao dịch để đối soát.\n• Tài liệu gốc cần đối chiếu bổ sung: Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP.",
+      "office_contact": "Phòng Kế hoạch – Tài chính & Ban Tuyển sinh ĐHHP",
       "source_title": "",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/",
+        "https://tuyensinh.dhhp.edu.vn/",
         "https://dhhp.edu.vn/"
       ],
       "verified_date": "",
@@ -1146,10 +1146,11 @@
       "answer_origin": "sample_draft",
       "confidence_tier": "SAMPLE",
       "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Tân sinh viên thực hiện khám sức khỏe đầu khóa theo lịch tổ chức tập trung tại trường (đã bao gồm trong danh mục khoản thu đầu khóa) để lập hồ sơ sức khỏe sinh viên.\n• Nếu quên chọn khoản khám sức khỏe khi nộp trực tuyến hoặc có giấy khám sức khỏe hợp lệ theo mẫu Thông tư Bộ Y tế tại cơ sở y tế đủ điều kiện, sinh viên mang trực tiếp tới Trạm Y tế trường trong đợt tiếp nhận để được hướng dẫn bổ sung hoặc đối chiếu.\n• Tài liệu gốc cần đối chiếu bổ sung: Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng.",
-      "office_contact": "Trạm Y tế & Phòng Công tác Sinh viên ĐHHP",
+      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Hạn đóng học phí và các khoản thu đầu khóa (tạm thu học phí học kỳ I, BHYT, khám sức khỏe, đồng phục...) được ghi cụ thể trong Thông báo nhập học hằng năm trên cổng `tuyensinh.dhhp.edu.vn`.\n• Thông thường tân sinh viên nên hoàn tất nộp các khoản đầu khóa trên cổng nhập học trực tuyến chính thức của Trường (hoặc đúng số tài khoản/mã QR định danh của Trường) trước hoặc trong đợt tiếp nhận hồ sơ trực tiếp để hệ thống kịp xác nhận gạch nợ; nếu gặp sự cố chuyển khoản có thể mang biên lai/đóng bổ sung theo hướng dẫn tại bàn tài chính khi nhập học trực tiếp.\n• Để đảm bảo an toàn khi đóng trực tuyến: chỉ thanh toán trực tiếp qua tên miền chính thức `*.dhhp.edu.vn`, kiểm tra đúng tên đơn vị thụ hưởng là Trường Đại học Hải Phòng và lưu lại biên lai/ảnh chụp màn hình giao dịch để đối soát.\n• Tài liệu gốc cần đối chiếu bổ sung: Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng.",
+      "office_contact": "Phòng Kế hoạch – Tài chính & Ban Tuyển sinh ĐHHP",
       "source_title": "",
       "source_urls": [
+        "https://tuyensinh.dhhp.edu.vn/",
         "https://dhhp.edu.vn/"
       ],
       "verified_date": "",
@@ -2474,11 +2475,11 @@
       "answer_origin": "sample_draft",
       "confidence_tier": "SAMPLE",
       "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Mức thu học phí được tính theo số tín chỉ đăng ký nhân với đơn giá tín chỉ của từng nhóm ngành/chương trình theo Nghị định 81/2021/NĐ-CP (sửa đổi bởi NĐ 97/2023/NĐ-CP) và thông báo thu học phí từng học kỳ của Trường.\n• Sinh viên nộp học phí qua cổng thanh toán trực tuyến/mã QR ngân hàng đúng cú pháp mã sinh viên; nếu đã trừ tiền nhưng cổng `sv.dhhp.edu.vn` chưa gạch nợ sau 1–3 ngày làm việc, mang sao kê/biên lai tới Phòng Kế hoạch – Tài chính để đối soát.\n• Sinh viên sư phạm hưởng hỗ trợ theo Nghị định 116/2020/NĐ-CP và sinh viên thuộc diện miễn, giảm học phí nộp hồ sơ minh chứng đầu học kỳ tại Phòng Công tác Sinh viên & Phòng Kế hoạch – Tài chính.\n• Tài liệu gốc cần đối chiếu bổ sung: Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP.",
-      "office_contact": "Phòng Kế hoạch – Tài chính ĐHHP",
+      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Hạn đóng học phí và các khoản thu đầu khóa (tạm thu học phí học kỳ I, BHYT, khám sức khỏe, đồng phục...) được ghi cụ thể trong Thông báo nhập học hằng năm trên cổng `tuyensinh.dhhp.edu.vn`.\n• Thông thường tân sinh viên nên hoàn tất nộp các khoản đầu khóa trên cổng nhập học trực tuyến chính thức của Trường (hoặc đúng số tài khoản/mã QR định danh của Trường) trước hoặc trong đợt tiếp nhận hồ sơ trực tiếp để hệ thống kịp xác nhận gạch nợ; nếu gặp sự cố chuyển khoản có thể mang biên lai/đóng bổ sung theo hướng dẫn tại bàn tài chính khi nhập học trực tiếp.\n• Để đảm bảo an toàn khi đóng trực tuyến: chỉ thanh toán trực tiếp qua tên miền chính thức `*.dhhp.edu.vn`, kiểm tra đúng tên đơn vị thụ hưởng là Trường Đại học Hải Phòng và lưu lại biên lai/ảnh chụp màn hình giao dịch để đối soát.\n• Tài liệu gốc cần đối chiếu bổ sung: Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP.",
+      "office_contact": "Phòng Kế hoạch – Tài chính & Ban Tuyển sinh ĐHHP",
       "source_title": "",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/",
+        "https://tuyensinh.dhhp.edu.vn/",
         "https://dhhp.edu.vn/"
       ],
       "verified_date": "",
@@ -3150,11 +3151,11 @@
       "answer_origin": "sample_draft",
       "confidence_tier": "SAMPLE",
       "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Mức thu học phí được tính theo số tín chỉ đăng ký nhân với đơn giá tín chỉ của từng nhóm ngành/chương trình theo Nghị định 81/2021/NĐ-CP (sửa đổi bởi NĐ 97/2023/NĐ-CP) và thông báo thu học phí từng học kỳ của Trường.\n• Sinh viên nộp học phí qua cổng thanh toán trực tuyến/mã QR ngân hàng đúng cú pháp mã sinh viên; nếu đã trừ tiền nhưng cổng `sv.dhhp.edu.vn` chưa gạch nợ sau 1–3 ngày làm việc, mang sao kê/biên lai tới Phòng Kế hoạch – Tài chính để đối soát.\n• Sinh viên sư phạm hưởng hỗ trợ theo Nghị định 116/2020/NĐ-CP và sinh viên thuộc diện miễn, giảm học phí nộp hồ sơ minh chứng đầu học kỳ tại Phòng Công tác Sinh viên & Phòng Kế hoạch – Tài chính.\n• Tài liệu gốc cần đối chiếu bổ sung: Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng.",
-      "office_contact": "Phòng Kế hoạch – Tài chính ĐHHP",
+      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Hạn đóng học phí và các khoản thu đầu khóa (tạm thu học phí học kỳ I, BHYT, khám sức khỏe, đồng phục...) được ghi cụ thể trong Thông báo nhập học hằng năm trên cổng `tuyensinh.dhhp.edu.vn`.\n• Thông thường tân sinh viên nên hoàn tất nộp các khoản đầu khóa trên cổng nhập học trực tuyến chính thức của Trường (hoặc đúng số tài khoản/mã QR định danh của Trường) trước hoặc trong đợt tiếp nhận hồ sơ trực tiếp để hệ thống kịp xác nhận gạch nợ; nếu gặp sự cố chuyển khoản có thể mang biên lai/đóng bổ sung theo hướng dẫn tại bàn tài chính khi nhập học trực tiếp.\n• Để đảm bảo an toàn khi đóng trực tuyến: chỉ thanh toán trực tiếp qua tên miền chính thức `*.dhhp.edu.vn`, kiểm tra đúng tên đơn vị thụ hưởng là Trường Đại học Hải Phòng và lưu lại biên lai/ảnh chụp màn hình giao dịch để đối soát.\n• Tài liệu gốc cần đối chiếu bổ sung: Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng.",
+      "office_contact": "Phòng Kế hoạch – Tài chính & Ban Tuyển sinh ĐHHP",
       "source_title": "",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/",
+        "https://tuyensinh.dhhp.edu.vn/",
         "https://dhhp.edu.vn/"
       ],
       "verified_date": "",
@@ -9511,11 +9512,11 @@
       "answer_origin": "sample_draft",
       "confidence_tier": "SAMPLE",
       "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Mức thu học phí được tính theo số tín chỉ đăng ký nhân với đơn giá tín chỉ của từng nhóm ngành/chương trình theo Nghị định 81/2021/NĐ-CP (sửa đổi bởi NĐ 97/2023/NĐ-CP) và thông báo thu học phí từng học kỳ của Trường.\n• Sinh viên nộp học phí qua cổng thanh toán trực tuyến/mã QR ngân hàng đúng cú pháp mã sinh viên; nếu đã trừ tiền nhưng cổng `sv.dhhp.edu.vn` chưa gạch nợ sau 1–3 ngày làm việc, mang sao kê/biên lai tới Phòng Kế hoạch – Tài chính để đối soát.\n• Sinh viên sư phạm hưởng hỗ trợ theo Nghị định 116/2020/NĐ-CP và sinh viên thuộc diện miễn, giảm học phí nộp hồ sơ minh chứng đầu học kỳ tại Phòng Công tác Sinh viên & Phòng Kế hoạch – Tài chính.\n• Tài liệu gốc cần đối chiếu bổ sung: Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP.",
-      "office_contact": "Phòng Kế hoạch – Tài chính ĐHHP",
+      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Hạn đóng học phí và các khoản thu đầu khóa (tạm thu học phí học kỳ I, BHYT, khám sức khỏe, đồng phục...) được ghi cụ thể trong Thông báo nhập học hằng năm trên cổng `tuyensinh.dhhp.edu.vn`.\n• Thông thường tân sinh viên nên hoàn tất nộp các khoản đầu khóa trên cổng nhập học trực tuyến chính thức của Trường (hoặc đúng số tài khoản/mã QR định danh của Trường) trước hoặc trong đợt tiếp nhận hồ sơ trực tiếp để hệ thống kịp xác nhận gạch nợ; nếu gặp sự cố chuyển khoản có thể mang biên lai/đóng bổ sung theo hướng dẫn tại bàn tài chính khi nhập học trực tiếp.\n• Để đảm bảo an toàn khi đóng trực tuyến: chỉ thanh toán trực tiếp qua tên miền chính thức `*.dhhp.edu.vn`, kiểm tra đúng tên đơn vị thụ hưởng là Trường Đại học Hải Phòng và lưu lại biên lai/ảnh chụp màn hình giao dịch để đối soát.\n• Tài liệu gốc cần đối chiếu bổ sung: Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP.",
+      "office_contact": "Phòng Kế hoạch – Tài chính & Ban Tuyển sinh ĐHHP",
       "source_title": "",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/",
+        "https://tuyensinh.dhhp.edu.vn/",
         "https://dhhp.edu.vn/"
       ],
       "verified_date": "",

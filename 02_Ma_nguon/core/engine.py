@@ -629,9 +629,12 @@ class HocVuEngine:
             is_mock_grounding = any(bool(r.is_mock) for r in references)
             confidence_tier = "MOCK" if is_mock_grounding else "A"
 
+        sample_reference: dict | None = None
         if refused and not invalid_ref_date and question and intent == Intent.ACADEMIC_RULES and not tier_b_handled:
             if tier_c_blocked:
                 reason = "Unverified community source (Tier C blocked)"
+            else:
+                sample_reference = self.knowledge.match_sample_qa_reference(question)
             if record_session:
                 dq = self.knowledge.match_demand_question(question)
                 self._safe_record_authoring_gap(
@@ -641,6 +644,8 @@ class HocVuEngine:
                     status="unverified_tier_c" if tier_c_blocked else "chua_co_du_lieu",
                     needed_document="Cần kiểm chứng bằng thông báo/quy chế chính thức của Trường ĐH Hải Phòng",
                 )
+        elif refused and not invalid_ref_date and question and intent == Intent.ACADEMIC_RULES and not tier_c_blocked:
+            sample_reference = self.knowledge.match_sample_qa_reference(question)
 
         follow_ups = (
             build_follow_ups(question, references, searcher.chunks, self._qa_index)
@@ -656,6 +661,8 @@ class HocVuEngine:
                 follow_ups=follow_ups,
             )
         )
+        if sample_reference is not None:
+            card["sample_reference"] = sample_reference
         if repeated_follow_up and card.get("verdict_segments"):
             last_segment = card["verdict_segments"][-1]
             if last_segment.get("text") == FOLLOW_UP_COMPLETE_NOTE:
@@ -699,6 +706,7 @@ class HocVuEngine:
                 "source_urls": source_urls or None,
                 "is_mock": is_mock_grounding,
                 "tier_c_blocked": tier_c_blocked,
+                "sample_reference": sample_reference,
                 "ai_mode": ai_status,
                 "ai_error": ai_error or None,
                 "llm_mode": requested_llm_mode,

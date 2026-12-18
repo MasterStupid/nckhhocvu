@@ -28,12 +28,26 @@ export interface Reference {
 export interface VerdictSegment { text: string; cites?: number[] }
 export interface Grounding { level: number; label: string; source_count: number }
 export interface CardNote { icon?: string; text: string }
+export interface SampleReference {
+  question_id: string;
+  question: string;
+  category: string;
+  provenance?: string;
+  answer_origin: string;
+  confidence_tier: string;
+  sample_answer: string;
+  office_contact?: string;
+  source_urls?: string[];
+  needed_document?: string;
+  disclaimer?: string;
+}
 export interface AnswerCard {
   verdict_segments?: VerdictSegment[];
   grounding?: Grounding;
   notes?: CardNote[];
   suggestions?: string[];
   follow_ups?: string[];
+  sample_reference?: SampleReference | null;
   grounding_layer?: string;
   confidence_tier?: string;
   verified_date?: string;
@@ -64,6 +78,7 @@ export interface AskMetadata {
   source_urls?: string[] | null;
   is_mock?: boolean;
   tier_c_blocked?: boolean;
+  sample_reference?: SampleReference | null;
   ai_mode?: string;
   lexical_coverage?: number;
   retrieval_provider?: string;
