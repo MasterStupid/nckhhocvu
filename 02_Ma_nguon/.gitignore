@@ -40,9 +40,10 @@ data/audio/*.mp3
 data/raw/
 *.npz
 
-# OS / IDE metadata
+# OS / IDE / sync metadata
 .DS_Store
 Thumbs.db
+.tmp.driveupload/
 /.idea
 .vscode/*
 !.vscode/settings.json

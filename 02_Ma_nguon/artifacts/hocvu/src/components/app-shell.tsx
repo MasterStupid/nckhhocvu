@@ -152,7 +152,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <SidebarContext.Provider value={ctx}>
-      <div className={cn('min-h-[100dvh] md:grid', collapsed ? 'md:grid-cols-[1fr]' : 'md:grid-cols-[248px_1fr]')}>
+      <div className={cn('min-h-[100dvh] md:grid', collapsed ? 'md:grid-cols-[1fr]' : 'md:grid-cols-[224px_1fr]')}>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 btn btn-primary">Bỏ qua điều hướng</a>
         {!collapsed && (
           <aside className="hidden md:block sticky top-0 h-[100dvh] bg-sidebar border-r border-sidebar-border" aria-label="Thanh điều hướng">

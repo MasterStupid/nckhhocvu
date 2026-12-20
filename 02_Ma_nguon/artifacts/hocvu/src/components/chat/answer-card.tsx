@@ -58,12 +58,13 @@ function GroundingMeter({ g }: { g?: Grounding }) {
 
 function ModeLabel({ answer }: { answer: Answer }) {
   const llm = answer.providers?.llm;
-  let text: string; let tone = '';
-  if (llm === 'on') text = 'AI diễn đạt lại từ nguồn đã truy xuất';
-  else if (llm === 'fallback') { text = 'AI không khả dụng · dùng câu trả lời trích xuất'; tone = 'text-ochre'; }
-  else if (llm === 'off') text = 'Trả lời trích xuất · không dùng AI';
-  else text = answer.restored ? 'Lượt đã lưu · không rõ chế độ diễn đạt' : 'Chế độ diễn đạt không xác định';
-  return <span className={cn('ml-auto pr-2 kicker', tone)} data-testid="text-answer-mode">{text}</span>;
+  let text: string; let tone = 'text-muted-foreground/80';
+  if (llm === 'on') text = 'AI diễn đạt theo nguồn';
+  else if (llm === 'fallback') { text = 'Bản trích xuất (AI dự phòng)'; tone = 'text-ochre'; }
+  else if (llm === 'off') text = 'Trích xuất trực tiếp';
+  else text = answer.restored ? 'Đã lưu' : '';
+  if (!text) return null;
+  return <span className={cn('ml-auto pr-2 text-[.7rem]', tone)} data-testid="text-answer-mode">{text}</span>;
 }
 
 function RagTracePanel({ answer }: { answer: Answer }) {
@@ -223,9 +224,9 @@ export function AnswerCard({ answer, question, index, turnKey, onFollowUp, follo
 
   if (answer.presentation === 'greeting' || answer.presentation === 'legacy') {
     return (
-      <div className="paper px-5 py-4">
-        <RichText text={answer.text} />
-        {answer.presentation === 'legacy' && <p className="kicker mt-3">Lượt đã lưu · chi tiết căn cứ không có trong bản lưu này</p>}
+      <div className="paper px-5 py-4 shadow-sm">
+        <div className="text-[.97rem] leading-[1.72]"><RichText text={answer.text} /></div>
+        {answer.presentation === 'legacy' && <p className="text-[.7rem] text-muted-foreground mt-2">Lượt đã lưu</p>}
         <div className="flex gap-1 mt-2 -ml-2">{copyBtn}{listen}</div>
       </div>
     );
@@ -242,35 +243,36 @@ export function AnswerCard({ answer, question, index, turnKey, onFollowUp, follo
 
     if (openAi?.text) {
       return (
-        <div className="paper border-ochre/55 overflow-hidden" data-testid="panel-open-ai-explanation">
-          <div className="px-5 py-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 kicker text-ochre">
-                <Wand2 className="w-3.5 h-3.5" aria-hidden="true" />
-                AI diễn giải mở · Tham khảo (chưa xác minh quy chế gốc)
-              </span>
-              <div className="flex items-center gap-2 font-mono text-[.68rem] text-muted-foreground">
-                {openAi.provider && <span>{openAi.provider}</span>}
-                {answer.timing?.total_ms !== undefined && <span>{formatLatency(answer.timing.total_ms)}</span>}
+        <div className="paper border-l-[3px] border-l-ochre overflow-hidden shadow-sm" data-testid="panel-open-ai-explanation">
+          <div className="px-6 py-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3.5 border-b border-border/60">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-ochre/12 px-2.5 py-0.5 text-xs font-semibold text-ochre">
+                  <Wand2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  AI diễn giải mở · Tham khảo
+                </span>
               </div>
+              {answer.timing?.total_ms !== undefined && (
+                <span className="font-mono text-[.7rem] text-muted-foreground">{formatLatency(answer.timing.total_ms)}</span>
+              )}
             </div>
 
-            <div className="mt-3 text-[.96rem] leading-relaxed"><RichText text={openAi.text} /></div>
+            <div className="text-[.98rem] leading-[1.75] text-foreground"><RichText text={openAi.text} /></div>
 
             <div
-              className="mt-4 flex items-start gap-2.5 rounded-md border border-ochre/35 bg-ochre/10 px-3.5 py-2.5 text-xs leading-relaxed text-foreground/90"
+              className="mt-4 flex items-start gap-2 rounded-lg border border-ochre/30 bg-ochre/[0.06] px-3.5 py-2.5 text-xs leading-relaxed text-muted-foreground"
               role="note"
               data-testid="note-open-ai-disclaimer"
             >
-              <AlertTriangle className="w-4 h-4 text-ochre shrink-0 mt-0.5" aria-hidden="true" />
+              <AlertTriangle className="w-3.5 h-3.5 text-ochre shrink-0 mt-0.5" aria-hidden="true" />
               <div className="space-y-1">
                 <p>
-                  <strong className="font-semibold text-ochre">Miễn trừ trách nhiệm:</strong>{' '}
-                  {openAi.disclaimer || 'Nội dung do AI diễn giải mở theo câu hỏi tùy biến để tham khảo, chưa được xác minh bằng văn bản quy chế gốc và không thay thế thông báo chính thức của Trường Đại học Hải Phòng.'}
+                  <strong className="font-semibold text-foreground">Miễn trừ trách nhiệm:</strong>{' '}
+                  {openAi.disclaimer || 'Nội dung do AI diễn giải tham khảo, chưa xác minh bằng văn bản quy chế gốc và không thay thế thông báo chính thức của Trường ĐH Hải Phòng.'}
                 </p>
                 {sampleRef?.office_contact && (
-                  <p className="text-muted-foreground">
-                    <strong className="font-medium text-foreground">Đầu mối xác nhận chính thức:</strong> {sampleRef.office_contact}
+                  <p>
+                    <strong className="font-medium text-foreground">Đầu mối xác nhận:</strong> {sampleRef.office_contact}
                     {sampleLinks[0] && (
                       <>
                         {' · '}
@@ -284,7 +286,10 @@ export function AnswerCard({ answer, question, index, turnKey, onFollowUp, follo
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1 mt-3 -ml-2">{copyBtn}{listen}{traceBtn}</div>
+            <div className="flex flex-wrap items-center gap-1 mt-3 pt-2 border-t border-border/50 -ml-2">
+              {copyBtn}{listen}{traceBtn}
+              {openAi.provider && <span className="ml-auto pr-2 font-mono text-[.68rem] text-muted-foreground/75 hidden sm:inline">{openAi.provider}</span>}
+            </div>
           </div>
           {traceOpen && hasTrace && <RagTracePanel answer={answer} />}
         </div>
@@ -292,93 +297,74 @@ export function AnswerCard({ answer, question, index, turnKey, onFollowUp, follo
     }
 
     return (
-      <div className="paper border-ochre/50 overflow-hidden bg-[repeating-linear-gradient(135deg,transparent_0_10px,hsl(var(--ochre)/.04)_10px_20px)]">
-        <div className="px-5 py-4">
-          <div className="flex items-center justify-between gap-2">
-            <span className="kicker text-ochre">
+      <div className="paper border-l-[3px] border-l-ochre overflow-hidden shadow-sm">
+        <div className="px-6 py-5">
+          <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-border/60">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-ochre/12 px-2.5 py-0.5 text-xs font-semibold text-ochre">
               {expiredReview
-                ? 'Quá hạn rà soát · Chưa kiểm chứng'
+                ? 'Quá hạn rà soát'
                 : sampleRef
-                  ? 'Chưa có văn bản gốc · Đính kèm mẫu tham khảo'
-                  : 'Không đủ căn cứ'}
+                  ? 'Chưa có quy chế gốc · Mẫu tham khảo'
+                  : 'Chưa có căn cứ quy chế'}
             </span>
             {answer.timing?.total_ms !== undefined && (
-              <span className="font-mono text-[.68rem] text-muted-foreground">{formatLatency(answer.timing.total_ms)}</span>
+              <span className="font-mono text-[.7rem] text-muted-foreground">{formatLatency(answer.timing.total_ms)}</span>
             )}
           </div>
-          <h3 className="font-serif text-xl mt-1">
-            {expiredReview
-              ? 'Thông tin đã quá hạn rà soát định kỳ'
-              : sampleRef
-                ? 'Chưa có văn bản quy chế gốc chính thức'
-                : 'Chưa tìm thấy quy định phù hợp'}
-          </h3>
-          <div className="mt-2 text-[.95rem]"><RichText text={answer.text} /></div>
-          {answer.refusalReason && <p className="text-xs text-muted-foreground mt-2">Lý do: {refusalLabel(answer.refusalReason)}</p>}
+          {!sampleRef && (expiredReview || (typeof answer.card.title === 'string' && answer.card.title)) && (
+            <p className="text-[1.02rem] font-semibold text-foreground mb-1.5">
+              {typeof answer.card.title === 'string' && answer.card.title
+                ? answer.card.title
+                : 'Thông tin đã quá hạn rà soát định kỳ'}
+            </p>
+          )}
+          <div className="text-[.96rem] leading-[1.7] text-foreground"><RichText text={answer.text} /></div>
+          {answer.refusalReason && !sampleRef && (
+            <p className="text-xs text-muted-foreground mt-1.5">{refusalLabel(answer.refusalReason)}</p>
+          )}
 
           {sampleRef && sampleBody && (
             <div
-              className="mt-4 rounded-lg border border-primary/25 bg-paper/95 p-4 shadow-xs"
+              className="mt-4 rounded-lg border border-primary/20 bg-muted/35 p-4"
               data-testid="panel-sample-reference"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-border/70">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-border/60">
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary">
                   <BookMarked className="w-3.5 h-3.5" aria-hidden="true" />
                   Gợi ý tham khảo từ Thư viện 500 câu mẫu (chờ xác minh)
                 </span>
                 <div className="flex flex-wrap items-center gap-1.5 text-[.68rem]">
-                  <span className="font-mono rounded bg-muted px-1.5 py-0.5 text-muted-foreground">{sampleRef.question_id}</span>
+                  <span className="font-mono rounded bg-paper px-1.5 py-0.5 text-muted-foreground border border-border/60">{sampleRef.question_id}</span>
                   {sampleRef.category && (
                     <span className="rounded bg-primary/10 px-1.5 py-0.5 font-medium text-primary">{sampleRef.category}</span>
                   )}
                 </div>
               </div>
-              <div className="mt-3 text-[.92rem] leading-relaxed text-foreground/90 whitespace-pre-line">
+              <div className="mt-3 text-[.95rem] leading-[1.72] text-foreground whitespace-pre-line">
                 <RichText text={sampleBody} />
               </div>
-              <div className="mt-3 pt-2.5 border-t border-border/60 space-y-1.5 text-xs text-muted-foreground">
+              <div className="mt-3 pt-2.5 border-t border-border/50 space-y-1 text-xs text-muted-foreground">
                 {sampleRef.office_contact && (
                   <p>
                     <strong className="font-medium text-foreground">Đầu mối xác nhận:</strong> {sampleRef.office_contact}
+                    {sampleLinks[0] && (
+                      <>
+                        {' · '}
+                        <a href={sampleLinks[0]} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-seal hover:underline">
+                          Cổng thông tin <ExternalLink className="w-3 h-3" />
+                        </a>
+                      </>
+                    )}
                   </p>
                 )}
                 {sampleRef.needed_document && (
-                  <p>
-                    <strong className="font-medium text-foreground">Văn bản cần đối chiếu:</strong> {sampleRef.needed_document}
-                  </p>
-                )}
-                {sampleLinks.length > 0 && (
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
-                    {sampleLinks.slice(0, 2).map((href) => (
-                      <a
-                        key={href}
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-medium text-seal hover:underline"
-                      >
-                        Cổng thông tin chính thức <ExternalLink className="w-3 h-3" />
-                      </a>
-                    ))}
-                  </div>
+                  <p><strong className="font-medium text-foreground">Văn bản cần đối chiếu:</strong> {sampleRef.needed_document}</p>
                 )}
               </div>
             </div>
           )}
 
-          <p className="text-sm text-muted-foreground mt-3">
-            HocVu không đoán khi nguồn chưa rõ. {answer.card.suggestions?.length
-              ? 'Bạn có thể thử một câu hỏi có căn cứ:'
-              : 'Hãy bổ sung tên văn bản, điều khoản hoặc nội dung cụ thể cần tra cứu.'}
-          </p>
-          {!!answer.card.suggestions?.length && (
-            <div className="flex flex-wrap gap-2 mt-2.5">
-              {answer.card.suggestions.map((q, i) => (
-                <button key={i} type="button" className="chip" disabled={followUpDisabled} onClick={() => onFollowUp(q)} data-testid={`button-followup-${turnKey}-${i}`}>{q}</button>
-              ))}
-            </div>
-          )}
-          <div className="flex flex-wrap items-center gap-1 mt-3 -ml-2">{copyBtn}{listen}{traceBtn}</div>
+          <div className="flex flex-wrap items-center gap-1 mt-3 pt-2 border-t border-border/50 -ml-2">{copyBtn}{listen}{traceBtn}</div>
         </div>
         {traceOpen && hasTrace && <RagTracePanel answer={answer} />}
       </div>
@@ -396,20 +382,20 @@ export function AnswerCard({ answer, question, index, turnKey, onFollowUp, follo
   const reviewDeadline = String(answer.card.review_deadline || answer.metadata?.review_deadline || primaryRef?.review_deadline || '');
 
   return (
-    <div ref={root} className="paper overflow-hidden shadow-sm">
-      <header className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-b border-border bg-muted/40">
+    <div ref={root} className="paper border-l-[3px] border-l-jade overflow-hidden shadow-sm">
+      <header className="flex flex-wrap items-center justify-between gap-2 px-6 py-3 border-b border-border/70">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="kicker">Phiếu tra cứu · Số {String(index).padStart(2, '0')}</span>
+          <span className="text-xs font-semibold text-foreground">HocVu AI</span>
           {isMock || confTier === 'MOCK' ? (
             <span
-              className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[.64rem] font-mono uppercase bg-ochre/15 text-ochre font-semibold"
+              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[.66rem] font-medium bg-ochre/12 text-ochre"
               data-testid="badge-confidence-tier"
             >
               [MOCK] Quy chế mô phỏng
             </span>
           ) : confTier === 'A' ? (
             <span
-              className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[.64rem] font-mono bg-jade/12 text-jade font-semibold"
+              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[.66rem] font-medium bg-jade/12 text-jade"
               data-testid="badge-confidence-tier"
             >
               <ShieldCheck className="w-3 h-3" aria-hidden="true" />
@@ -417,7 +403,7 @@ export function AnswerCard({ answer, question, index, turnKey, onFollowUp, follo
             </span>
           ) : confTier === 'B' ? (
             <span
-              className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[.64rem] font-mono bg-seal/12 text-seal font-semibold"
+              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[.66rem] font-medium bg-seal/10 text-seal"
               data-testid="badge-confidence-tier"
             >
               <ShieldCheck className="w-3 h-3" aria-hidden="true" />
@@ -426,19 +412,13 @@ export function AnswerCard({ answer, question, index, turnKey, onFollowUp, follo
           ) : null}
           {verifiedDate && (
             <span
-              className="inline-flex items-center gap-1 rounded border border-border bg-paper px-1.5 py-0.5 text-[.64rem] font-mono text-muted-foreground"
+              className="inline-flex items-center gap-1 text-[.68rem] text-muted-foreground"
               data-testid="badge-verified-date"
             >
-              Kiểm chứng {formatDate(verifiedDate)}
-              {reviewDeadline ? ` · Rà soát ${formatDate(reviewDeadline)}` : ''}
+              · Kiểm chứng {formatDate(verifiedDate)}
+              {reviewDeadline ? ` (rà soát ${formatDate(reviewDeadline)})` : ''}
             </span>
           )}
-          {answer.metadata?.context_used && (
-            <span className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[.62rem] font-mono uppercase bg-jade/12 text-jade">
-              Đa lượt
-            </span>
-          )}
-          {answer.restored && <span className="kicker text-ochre">Đã lưu</span>}
         </div>
         <GroundingMeter g={answer.card.grounding} />
       </header>
@@ -449,8 +429,7 @@ export function AnswerCard({ answer, question, index, turnKey, onFollowUp, follo
         </div>
       )}
 
-      <div className="px-5 py-4 space-y-3 text-[.97rem] leading-[1.7]">
-        <h3 className="font-serif text-lg font-medium -mb-1">Kết luận</h3>
+      <div className="px-6 py-5 space-y-3 text-[.98rem] leading-[1.75] text-foreground">
         {segments.map((s, i) => (
           <RichText key={i} text={s.text} tail={(s.cites || []).map((c) => (
             <button key={c} type="button" className="cite" data-active={flash === c} onClick={() => showSource(c)} aria-label={`Xem nguồn ${c}`} data-testid={`button-cite-${turnKey}-${c}`}>{c}</button>
@@ -536,25 +515,20 @@ export function AnswerCard({ answer, question, index, turnKey, onFollowUp, follo
       )}
 
       {followUps.length > 0 && (
-        <section className="px-5 py-3 border-t border-border bg-muted/20">
-          <p className="kicker text-[.64rem] mb-2 flex items-center gap-1.5">
-            <Sparkles className="w-3 h-3 text-seal" aria-hidden="true" /> Hỏi tiếp theo quy định này
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            {followUps.map((q, i) => (
-              <button
-                key={i}
-                type="button"
-                className="chip !text-xs !py-1.5 !px-3"
-                disabled={followUpDisabled}
-                onClick={() => onFollowUp(q)}
-                data-testid={`button-grounded-followup-${turnKey}-${i}`}
-              >
-                {q}
-              </button>
-            ))}
-          </div>
-        </section>
+        <div className="px-6 pb-3 flex flex-wrap items-center gap-1.5">
+          {followUps.slice(0, 2).map((q, i) => (
+            <button
+              key={i}
+              type="button"
+              className="text-xs text-muted-foreground hover:text-foreground border border-border/80 hover:border-foreground/30 rounded-full px-2.5 py-1 transition-colors"
+              disabled={followUpDisabled}
+              onClick={() => onFollowUp(q)}
+              data-testid={`button-grounded-followup-${turnKey}-${i}`}
+            >
+              {q}
+            </button>
+          ))}
+        </div>
       )}
 
       {traceOpen && hasTrace && <RagTracePanel answer={answer} />}

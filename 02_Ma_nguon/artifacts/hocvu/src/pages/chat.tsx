@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertTriangle, Download, FileCode2, FileText, History, Loader2,
   PanelLeftOpen, PanelRightClose, PanelRightOpen,
-  Printer, Radio, RotateCw, Square, Trash2, Volume2, VolumeX,
+  Printer, Radio, RotateCw, Square, Trash2,
 } from 'lucide-react';
 import { useSidebar } from '@/components/app-shell';
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet';
@@ -223,7 +223,7 @@ export default function ChatPage() {
   let answerIndex = 0;
 
   return (
-    <div className={cn('min-h-[calc(100dvh-3.5rem)] md:min-h-[100dvh]', rightOpen ? 'lg:grid lg:grid-cols-[1fr_296px]' : 'lg:grid lg:grid-cols-[1fr]')}>
+    <div className={cn('min-h-[calc(100dvh-3.5rem)] md:min-h-[100dvh]', rightOpen ? 'lg:grid lg:grid-cols-[1fr_256px]' : 'lg:grid lg:grid-cols-[1fr]')}>
       <section className="flex flex-col min-h-[calc(100dvh-3.5rem)] md:min-h-[100dvh] min-w-0">
         <div className="sticky top-14 md:top-0 z-20 flex items-center gap-2 px-4 sm:px-8 h-14 border-b border-border bg-background/90 backdrop-blur print:hidden">
           {sidebar.collapsed && (
@@ -299,7 +299,7 @@ export default function ChatPage() {
         </div>
 
         <div className="flex-1 px-4 sm:px-8">
-          <div className="max-w-3xl mx-auto py-6 space-y-6" aria-live="polite">
+          <div className="max-w-[48rem] mx-auto py-6 pb-10 space-y-6" aria-live="polite">
             {chat.notice && <NoticeBar tone={chat.notice.tone} onClose={() => chat.setNotice(null)}>{chat.notice.text}</NoticeBar>}
 
             {chat.restore.state === 'loading' && (
@@ -346,7 +346,7 @@ export default function ChatPage() {
                 return (
                   <motion.article key={t.key} layout="position" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.28 }} className="space-y-3">
                     <div className="flex justify-end">
-                      <div className="max-w-[85%] rounded-2xl rounded-br-md bg-primary shadow-sm text-primary-foreground px-4 py-2.5 whitespace-pre-wrap break-words text-[.95rem]">
+                      <div className="max-w-[82%] rounded-2xl rounded-br-sm bg-primary shadow-sm text-primary-foreground px-4 py-3 whitespace-pre-wrap break-words text-[.95rem] leading-relaxed">
                         {t.question}
                       </div>
                     </div>
@@ -382,9 +382,9 @@ export default function ChatPage() {
           </div>
         </div>
 
-        <div ref={composerDock} className={cn('bottom-0 z-10 px-4 sm:px-8 pb-2 sm:pb-4 pt-2 bg-gradient-to-t from-background via-background to-background/0 print:hidden',
+        <div ref={composerDock} className={cn('bottom-0 z-10 px-4 sm:px-8 pb-2.5 sm:pb-3 pt-3 bg-gradient-to-t from-background via-background/95 to-background/0 print:hidden',
           chat.turns.length > 0 ? 'sticky' : 'relative sm:sticky')}>
-          <div className="max-w-3xl mx-auto">
+          <div className="max-w-[48rem] mx-auto">
             <LiveVoiceDock
               live={live}
               speaker={speaker}
@@ -424,20 +424,14 @@ export default function ChatPage() {
               llmModes={health.data?.llm_modes}
               openAiExplain={prefs.openAiExplain}
               onOpenAiExplain={toggleOpenAi}
+              autoSpeak={prefs.autoSpeak}
+              onToggleAutoSpeak={toggleAuto}
               sttPostProcess={prefs.sttPostProcess}
               liveActive={live.active}
               onToggleLive={toggleLive}
               llmConfigured={health.data?.llm_configured}
             />
-            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 mt-2 px-2">
-              <button type="button" role="switch" aria-checked={prefs.autoSpeak} onClick={toggleAuto}
-                className={cn('inline-flex items-center gap-1.5 rounded-full px-2.5 h-7 text-[.72rem] border transition-colors', prefs.autoSpeak ? 'border-seal/40 bg-seal/10 text-seal' : 'border-border text-muted-foreground hover:bg-foreground/5')}
-                data-testid="button-toggle-autospeak">
-                {prefs.autoSpeak ? <Volume2 className="w-3.5 h-3.5" aria-hidden="true" /> : <VolumeX className="w-3.5 h-3.5" aria-hidden="true" />}
-                Tự đọc câu trả lời: {prefs.autoSpeak ? 'bật' : 'tắt'}
-              </button>
-              <p className="hidden sm:block text-[.7rem] text-muted-foreground text-center">{DISCLAIMER}</p>
-            </div>
+            <p className="hidden sm:block text-[.68rem] text-muted-foreground/75 text-center mt-1.5 px-2">{DISCLAIMER}</p>
           </div>
         </div>
         {/* On phones the notice follows the transcript instead of staying on
