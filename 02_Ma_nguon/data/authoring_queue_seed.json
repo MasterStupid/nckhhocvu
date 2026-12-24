@@ -1,16 +1,19 @@
 {
   "ref_date": "2026-12-16",
-  "total_queue_items": 461,
+  "total_queue_items": 406,
+  "offset": 0,
+  "limit": null,
+  "returned_items": 406,
   "queue_composition_note": "Tổng mục trong tệp hàng chờ gồm: (1) câu hỏi thật ĐHHP chưa có nguồn chính thức (chua_co_du_lieu + qua_han_ra_soat + unverified_tier_c), (2) câu hỏi thật ĐHHP đang dùng tạm quy chế [MOCK] chờ thay bằng văn bản thật (grounded_tier_a_mock), và (3) câu hỏi mở rộng từ trường khác / tổng hợp (frequency = 0).",
-  "dhhp_real_ungrounded_questions": 255,
-  "dhhp_real_ungrounded_posts": 528,
-  "dhhp_real_white_gap_questions": 252,
-  "dhhp_real_white_gap_posts": 509,
+  "dhhp_real_ungrounded_questions": 232,
+  "dhhp_real_ungrounded_posts": 474,
+  "dhhp_real_white_gap_questions": 229,
+  "dhhp_real_white_gap_posts": 455,
   "dhhp_real_expired_or_tier_c_questions": 3,
   "dhhp_real_expired_or_tier_c_posts": 19,
   "dhhp_real_mock_only_questions": 23,
   "dhhp_real_mock_only_posts": 95,
-  "non_dhhp_zero_freq_questions": 183,
+  "non_dhhp_zero_freq_questions": 151,
   "runtime_live_questions": 0,
   "items": [
     {
@@ -194,30 +197,6 @@
       "last_asked_at": "2026-09-04"
     },
     {
-      "question_id": "Q0014",
-      "category": "Tuyển sinh & nhập học",
-      "question": "Đồng phục tân sinh viên mua/thanh toán cùng lúc nhập học online thế nào, mua lẻ từng món được không, không đăng ký hoặc quên đo/đăng ký size đồng phục thì bổ sung thế nào, chọn size theo chiều cao hay cân nặng?",
-      "provenance": "dhhp_real",
-      "frequency": 7,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng",
-      "source_links_count": 7,
-      "last_asked_at": "2026-08-20"
-    },
-    {
-      "question_id": "Q0395",
-      "category": "Học phí",
-      "question": "Nộp học phí online bị lỗi/không tạo được hoá đơn, đóng tiền quên ghi mã, chuyển khoản rồi mà hệ thống vẫn báo nợ học phí hoặc chưa cập nhật thì xử lý thế nào, bao lâu tiền được ghi nhận?",
-      "provenance": "dhhp_real",
-      "frequency": 7,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
-      "source_links_count": 7,
-      "last_asked_at": "2026-08-20"
-    },
-    {
       "question_id": "Q0423",
       "category": "Thi & phúc khảo",
       "question": "Môn học thi theo hình thức nào (trắc nghiệm/thực hành/vấn đáp, bao nhiêu câu), đề cương ôn có giống đề thi không, bảo vệ bài tập lớn thầy cô hỏi nội dung gì, xin kinh nghiệm thi?",
@@ -276,18 +255,6 @@
       "needed_document": "Cần thay thế căn cứ [MOCK] bằng: Quyết định số 3189/QĐ-ĐHHP ngày 12/08/2025 về Quy định đánh giá kết quả học tập và Quy định khảo thí, phúc khảo của Phòng KT&ĐBCL ĐHHP",
       "source_links_count": 6,
       "last_asked_at": "2026-11-29"
-    },
-    {
-      "question_id": "Q0016",
-      "category": "Tuyển sinh & nhập học",
-      "question": "Trường có yêu cầu bắt buộc về đồng phục/trang phục, giày dép không, thay đồng phục mới thì mặc đồng phục cũ được không?",
-      "provenance": "dhhp_real",
-      "frequency": 5,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng",
-      "source_links_count": 5,
-      "last_asked_at": "2025-09-11"
     },
     {
       "question_id": "Q0216",
@@ -372,42 +339,6 @@
       "needed_document": "Bản mô tả chương trình đào tạo và chuẩn đầu ra các ngành của Khoa chuyên môn trên Cổng ĐHHP (dhhp.edu.vn/category/details/4)",
       "source_links_count": 4,
       "last_asked_at": "2025-08-27"
-    },
-    {
-      "question_id": "Q0249",
-      "category": "Đăng kí học phần, tín chỉ & học vượt",
-      "question": "Đăng ký (thêm) tín chỉ/học phần trên web khi nào mở, đăng ký như thế nào (ví dụ tín chỉ Tin học, tiếng Anh)?",
-      "provenance": "dhhp_real",
-      "frequency": 4,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng",
-      "source_links_count": 4,
-      "last_asked_at": "2025-08-21"
-    },
-    {
-      "question_id": "Q0312",
-      "category": "Ký túc xá & đời sống",
-      "question": "Vé/thẻ gửi xe tháng đăng ký, gia hạn hoặc làm lại khi mất ở đâu, chi phí bao nhiêu?",
-      "provenance": "dhhp_real",
-      "frequency": 4,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Nội quy quản lý phương tiện, nhà xe sinh viên (kèm Thông báo ngày 23/09/2026 bài đăng 75994) của Trường ĐH Hải Phòng",
-      "source_links_count": 4,
-      "last_asked_at": "2026-11-11"
-    },
-    {
-      "question_id": "Q0351",
-      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
-      "question": "Email sinh viên xem ở đâu, trường đã cấp nhưng đăng nhập không thấy/không vào được thì xử lý thế nào?",
-      "provenance": "dhhp_real",
-      "frequency": 4,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
-      "source_links_count": 4,
-      "last_asked_at": "2026-08-27"
     },
     {
       "question_id": "Q0023",
@@ -842,18 +773,6 @@
       "last_asked_at": "2026-06-15"
     },
     {
-      "question_id": "Q0039",
-      "category": "Tuyển sinh & nhập học",
-      "question": "Điểm chuẩn công bố là điểm chung hay điểm riêng từng tổ hợp/khối, có khác nhau giữa tổ hợp gốc và các tổ hợp khác không?",
-      "provenance": "dhhp_real",
-      "frequency": 2,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Quyết định công bố điểm trúng tuyển ĐHCQ hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75916)",
-      "source_links_count": 2,
-      "last_asked_at": "2026-08-10"
-    },
-    {
       "question_id": "Q0040",
       "category": "Tuyển sinh & nhập học",
       "question": "Điểm chuẩn dự kiến năm nay của ngành biến động thế nào?",
@@ -866,18 +785,6 @@
       "last_asked_at": "2026-07-10"
     },
     {
-      "question_id": "Q0041",
-      "category": "Tuyển sinh & nhập học",
-      "question": "Điểm chuẩn/điểm trúng tuyển ngành Luật của trường có cao không?",
-      "provenance": "dhhp_real",
-      "frequency": 2,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Quyết định công bố điểm trúng tuyển ĐHCQ hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75916)",
-      "source_links_count": 2,
-      "last_asked_at": "2024-07-18"
-    },
-    {
       "question_id": "Q0042",
       "category": "Tuyển sinh & nhập học",
       "question": "Điểm xét tuyển của ngành (ví dụ Sư phạm Anh, ngành có dấu sao) được tính như thế nào mà điểm đỗ cao?",
@@ -888,18 +795,6 @@
       "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
       "source_links_count": 2,
       "last_asked_at": "2025-11-22"
-    },
-    {
-      "question_id": "Q0043",
-      "category": "Tuyển sinh & nhập học",
-      "question": "Đo đồng phục rồi mà chưa nhận/quên lấy đồng phục thì nhận bổ sung như thế nào?",
-      "provenance": "dhhp_real",
-      "frequency": 2,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng",
-      "source_links_count": 2,
-      "last_asked_at": "2026-11-10"
     },
     {
       "question_id": "Q0160",
@@ -1034,18 +929,6 @@
       "last_asked_at": "2025-07-23"
     },
     {
-      "question_id": "Q0316",
-      "category": "Ký túc xá & đời sống",
-      "question": "Thư viện trường cơ sở vật chất/dịch vụ như thế nào, đã mở cửa cho mượn sách chưa và giờ mở cửa ra sao?",
-      "provenance": "dhhp_real",
-      "frequency": 2,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Thông báo tiếp nhận sinh viên nội trú, biểu phí phòng ở K1/K2 và Nội quy Ký túc xá của Trung tâm Phục vụ và Nội trú ĐHHP",
-      "source_links_count": 2,
-      "last_asked_at": "2024-10-01"
-    },
-    {
       "question_id": "Q0317",
       "category": "Ký túc xá & đời sống",
       "question": "Trường có chỗ nào để sạc xe điện không?",
@@ -1070,18 +953,6 @@
       "last_asked_at": "2019-08-18"
     },
     {
-      "question_id": "Q0356",
-      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
-      "question": "Giấy chuyển sinh hoạt Đoàn (và giấy giới thiệu chuyển nghĩa vụ quân sự) là giấy gì, lấy/xin ở đâu?",
-      "provenance": "dhhp_real",
-      "frequency": 2,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
-      "source_links_count": 2,
-      "last_asked_at": "2025-09-03"
-    },
-    {
       "question_id": "Q0357",
       "category": "Giấy tờ, hành chính & tài khoản sinh viên",
       "question": "Xin dấu sổ Đoàn ở đâu?",
@@ -1104,18 +975,6 @@
       "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
       "source_links_count": 2,
       "last_asked_at": "2026-07-11"
-    },
-    {
-      "question_id": "Q0398",
-      "category": "Học phí",
-      "question": "Nộp học phí trực tiếp tại trường thay vì nộp online có được không, hay bắt buộc nộp trực tuyến?",
-      "provenance": "dhhp_real",
-      "frequency": 2,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
-      "source_links_count": 2,
-      "last_asked_at": "2025-08-29"
     },
     {
       "question_id": "Q0426",
@@ -2678,18 +2537,6 @@
       "last_asked_at": "2026-10-21"
     },
     {
-      "question_id": "Q0359",
-      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
-      "question": "Giấy chứng nhận Sinh viên khỏe nhận/lấy ở đâu cho lớp?",
-      "provenance": "dhhp_real",
-      "frequency": 1,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
-      "source_links_count": 1,
-      "last_asked_at": "2020-02-22"
-    },
-    {
       "question_id": "Q0360",
       "category": "Giấy tờ, hành chính & tài khoản sinh viên",
       "question": "Gần trường có chỗ nào công chứng giấy tờ vào Chủ nhật không?",
@@ -2714,18 +2561,6 @@
       "last_asked_at": "2021-03-19"
     },
     {
-      "question_id": "Q0362",
-      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
-      "question": "Làm lại thẻ sinh viên và thẻ ngân hàng liên kết của trường ở đâu, thủ tục thế nào?",
-      "provenance": "dhhp_real",
-      "frequency": 1,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
-      "source_links_count": 1,
-      "last_asked_at": "2020-05-22"
-    },
-    {
       "question_id": "Q0363",
       "category": "Giấy tờ, hành chính & tài khoản sinh viên",
       "question": "Mất sổ Đoàn chưa nộp cho trường thì phải làm thế nào?",
@@ -2736,30 +2571,6 @@
       "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
       "source_links_count": 1,
       "last_asked_at": "2026-09-15"
-    },
-    {
-      "question_id": "Q0364",
-      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
-      "question": "Phòng Một cửa của trường nằm ở đâu?",
-      "provenance": "dhhp_real",
-      "frequency": 1,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
-      "source_links_count": 1,
-      "last_asked_at": "2025-10-16"
-    },
-    {
-      "question_id": "Q0365",
-      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
-      "question": "Phòng/ban phụ trách công tác sinh viên của trường nằm ở đâu, giờ làm việc như thế nào để nộp bổ sung hồ sơ?",
-      "provenance": "dhhp_real",
-      "frequency": 1,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
-      "source_links_count": 1,
-      "last_asked_at": "2019-08-24"
     },
     {
       "question_id": "Q0366",
@@ -2798,18 +2609,6 @@
       "last_asked_at": "2024-10-14"
     },
     {
-      "question_id": "Q0369",
-      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
-      "question": "Trường có cấp email sinh viên đuôi .edu không?",
-      "provenance": "dhhp_real",
-      "frequency": 1,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
-      "source_links_count": 1,
-      "last_asked_at": "2024-08-29"
-    },
-    {
       "question_id": "Q0370",
       "category": "Giấy tờ, hành chính & tài khoản sinh viên",
       "question": "Tân sinh viên chụp ảnh thẻ sinh viên ngay khi nhập học hay chụp sau?",
@@ -2846,18 +2645,6 @@
       "last_asked_at": "2021-05-28"
     },
     {
-      "question_id": "Q0373",
-      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
-      "question": "Xin cấp bảng điểm các năm học trước (sinh viên đã ra trường) liên hệ ở đâu?",
-      "provenance": "dhhp_real",
-      "frequency": 1,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
-      "source_links_count": 1,
-      "last_asked_at": "2026-06-08"
-    },
-    {
       "question_id": "Q0374",
       "category": "Giấy tờ, hành chính & tài khoản sinh viên",
       "question": "Đang nợ/trượt một môn thì có được bảo lưu một năm không, hay phải học lại môn đó xong mới được bảo lưu?",
@@ -2868,18 +2655,6 @@
       "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học của Trường ĐH Hải Phòng",
       "source_links_count": 1,
       "last_asked_at": "2021-04-15"
-    },
-    {
-      "question_id": "Q0375",
-      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
-      "question": "Đã nghỉ học từ nhiều năm trước, nay cần xin lại học bạ/giấy trúng tuyển thì có xin lại được không, lên khu nào và gặp ai?",
-      "provenance": "dhhp_real",
-      "frequency": 1,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
-      "source_links_count": 1,
-      "last_asked_at": "2025-09-26"
     },
     {
       "question_id": "Q0376",
@@ -2940,18 +2715,6 @@
       "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
       "source_links_count": 1,
       "last_asked_at": "2024-10-20"
-    },
-    {
-      "question_id": "Q0403",
-      "category": "Học phí",
-      "question": "Rút học phần đã đăng ký trong kỳ thì khi nào được nhận lại tiền học phần đã đóng, nhận ở đâu?",
-      "provenance": "dhhp_real",
-      "frequency": 1,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
-      "source_links_count": 1,
-      "last_asked_at": "2020-09-24"
     },
     {
       "question_id": "Q0405",
@@ -3038,18 +2801,6 @@
       "last_asked_at": "2020-07-07"
     },
     {
-      "question_id": "Q0435",
-      "category": "Thi & phúc khảo",
-      "question": "Sắp thi mà trên web không hiện chỗ ngồi/phòng thi thì phải làm sao?",
-      "provenance": "dhhp_real",
-      "frequency": 1,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Quyết định số 3189/QĐ-ĐHHP ngày 12/08/2025 về Quy định đánh giá kết quả học tập và Quy định khảo thí, phúc khảo của Phòng KT&ĐBCL ĐHHP",
-      "source_links_count": 1,
-      "last_asked_at": "2025-01-10"
-    },
-    {
       "question_id": "Q0436",
       "category": "Thi & phúc khảo",
       "question": "Thi Olympic Toán (giải tích/đại số) hình thức thế nào, nên chọn môn nào?",
@@ -3110,18 +2861,6 @@
       "last_asked_at": "2026-06-17"
     },
     {
-      "question_id": "Q0458",
-      "category": "Quân sự (GDQP-AN)",
-      "question": "Hồ sơ nhập học không có giấy đăng ký nghĩa vụ quân sự thì có bắt buộc phải nộp không?",
-      "provenance": "dhhp_real",
-      "frequency": 1,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Kế hoạch giảng dạy, lịch học tập trung và nội quy của Trung tâm Giáo dục Quốc phòng và An ninh Trường ĐH Hải Phòng",
-      "source_links_count": 1,
-      "last_asked_at": "2020-10-07"
-    },
-    {
       "question_id": "Q0459",
       "category": "Quân sự (GDQP-AN)",
       "question": "Khi nào được trả giấy giới thiệu nghĩa vụ quân sự?",
@@ -3132,18 +2871,6 @@
       "needed_document": "Kế hoạch giảng dạy, lịch học tập trung và nội quy của Trung tâm Giáo dục Quốc phòng và An ninh Trường ĐH Hải Phòng",
       "source_links_count": 1,
       "last_asked_at": "2026-08-25"
-    },
-    {
-      "question_id": "Q0460",
-      "category": "Quân sự (GDQP-AN)",
-      "question": "Không đi học Giáo dục quốc phòng theo lịch của khóa mình thì đăng ký học cùng khóa sau như thế nào?",
-      "provenance": "dhhp_real",
-      "frequency": 1,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Kế hoạch giảng dạy, lịch học tập trung và nội quy của Trung tâm Giáo dục Quốc phòng và An ninh Trường ĐH Hải Phòng",
-      "source_links_count": 1,
-      "last_asked_at": "2021-04-01"
     },
     {
       "question_id": "Q0461",
@@ -3530,18 +3257,6 @@
       "last_asked_at": null
     },
     {
-      "question_id": "Q0119",
-      "category": "Tuyển sinh & nhập học",
-      "question": "Trường chấp nhận kết quả các kỳ thi đánh giá năng lực/đánh giá tư duy của những đơn vị nào?",
-      "provenance": "other_university_real",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
       "question_id": "Q0120",
       "category": "Tuyển sinh & nhập học",
       "question": "Trường là trường công lập hay tư thục?",
@@ -3605,18 +3320,6 @@
       "question_id": "Q0126",
       "category": "Tuyển sinh & nhập học",
       "question": "Điều kiện để được xét tuyển thẳng vào đại học là gì?",
-      "provenance": "other_university_real",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0127",
-      "category": "Tuyển sinh & nhập học",
-      "question": "Điểm thi đánh giá năng lực được quy đổi về thang điểm xét tuyển như thế nào, khi nào biết điểm quy đổi?",
       "provenance": "other_university_real",
       "frequency": 0,
       "runtime_hits": 0,
@@ -3962,30 +3665,6 @@
       "last_asked_at": null
     },
     {
-      "question_id": "Q0382",
-      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
-      "question": "Đăng ký giấy xác nhận sinh viên để bổ sung hồ sơ cá nhân cần gửi thông tin gì và gửi cho bộ phận nào?",
-      "provenance": "other_university_real",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0408",
-      "category": "Học phí",
-      "question": "Học phí có được đóng muộn hơn hạn thông báo không, đóng muộn bị xử lý như thế nào?",
-      "provenance": "other_university_real",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
       "question_id": "Q0409",
       "category": "Học phí",
       "question": "Khoản tiền tạm thu khi nhập học gồm những khoản nào ngoài học phí?",
@@ -4018,30 +3697,6 @@
       "runtime_hits": 0,
       "status": "chua_co_du_lieu",
       "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0412",
-      "category": "Học phí",
-      "question": "Đã có thẻ bảo hiểm y tế ở địa phương thì khoản bảo hiểm y tế thu khi nhập học có được hoàn lại không?",
-      "provenance": "other_university_real",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0441",
-      "category": "Thi & phúc khảo",
-      "question": "Bận lịch cá nhân không thể tham gia kỳ thi thì xin hoãn thi như thế nào, nộp đơn trước bao lâu?",
-      "provenance": "other_university_real",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Quyết định số 3189/QĐ-ĐHHP ngày 12/08/2025 về Quy định đánh giá kết quả học tập và Quy định khảo thí, phúc khảo của Phòng KT&ĐBCL ĐHHP",
       "source_links_count": 0,
       "last_asked_at": null
     },
@@ -4094,33 +3749,9 @@
       "last_asked_at": null
     },
     {
-      "question_id": "Q0478",
-      "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
-      "question": "Sau khi tốt nghiệp sinh viên có được trường giới thiệu việc làm không?",
-      "provenance": "other_university_real",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
       "question_id": "Q0491",
       "category": "Học bổng & hỗ trợ",
       "question": "Bảo hiểm thân thể sinh viên có bắt buộc không, chi phí bao nhiêu và đóng trong bao lâu?",
-      "provenance": "other_university_real",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Quy định xét, cấp học bổng khuyến khích học tập, miễn giảm học phí và trợ cấp xã hội của Phòng Chính trị – Công tác sinh viên ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0492",
-      "category": "Học bổng & hỗ trợ",
-      "question": "Sinh viên có thể tiếp cận những loại học bổng nào của trường và doanh nghiệp?",
       "provenance": "other_university_real",
       "frequency": 0,
       "runtime_hits": 0,
@@ -4274,18 +3905,6 @@
       "last_asked_at": null
     },
     {
-      "question_id": "Q0141",
-      "category": "Tuyển sinh & nhập học",
-      "question": "Tân sinh viên có điểm đầu vào cao có được xét học bổng đầu vào không, trường tự xét theo điểm trúng tuyển hay phải nộp hồ sơ đăng ký riêng?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Quyết định công bố điểm trúng tuyển ĐHCQ hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75916)",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
       "question_id": "Q0142",
       "category": "Tuyển sinh & nhập học",
       "question": "Điểm thi tốt nghiệp THPT của năm trước có dùng để đăng ký xét tuyển đại học năm nay được không, hay bắt buộc phải thi lại?",
@@ -4430,18 +4049,6 @@
       "last_asked_at": null
     },
     {
-      "question_id": "Q0209",
-      "category": "Ngành, chuyển ngành & song ngành",
-      "question": "Đang học ở trường đại học khác muốn chuyển về trường này học cùng ngành thì điều kiện, thời điểm tiếp nhận và việc công nhận tín chỉ đã học như thế nào?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Bản mô tả chương trình đào tạo và chuẩn đầu ra các ngành của Khoa chuyên môn trên Cổng ĐHHP (dhhp.edu.vn/category/details/4)",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
       "question_id": "Q0210",
       "category": "Ngành, chuyển ngành & song ngành",
       "question": "Đã được phân chuyên ngành rồi nhưng muốn đổi sang chuyên ngành khác trong cùng ngành thì có được không, điều kiện và thời điểm xin đổi là khi nào?",
@@ -4462,18 +4069,6 @@
       "runtime_hits": 0,
       "status": "chua_co_du_lieu",
       "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học của Trường ĐH Hải Phòng",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0237",
-      "category": "Chứng chỉ & chuẩn đầu ra",
-      "question": "Chứng chỉ bị sai thông tin cá nhân như họ tên, ngày sinh thì sửa lại như thế nào, có còn được dùng để xét chuẩn đầu ra không?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Quyết định số 4046/QĐ-ĐHHP ngày 01/08/2024 về công nhận kết quả học tập và chuyển đổi tín chỉ, kèm Quy định chuẩn đầu ra Ngoại ngữ – Tin học hiện hành của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75935)",
       "source_links_count": 0,
       "last_asked_at": null
     },
@@ -4517,18 +4112,6 @@
       "question_id": "Q0241",
       "category": "Chứng chỉ & chuẩn đầu ra",
       "question": "Lệ phí thi chuẩn đầu ra đóng ở đâu, đã đóng tiền mà muốn hủy hoặc hoãn sang đợt thi khác thì có được chuyển lệ phí hay hoàn tiền không?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Quyết định số 4046/QĐ-ĐHHP ngày 01/08/2024 về công nhận kết quả học tập và chuyển đổi tín chỉ, kèm Quy định chuẩn đầu ra Ngoại ngữ – Tin học hiện hành của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75935)",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0242",
-      "category": "Chứng chỉ & chuẩn đầu ra",
-      "question": "Nộp chứng chỉ để xét chuẩn đầu ra thì nộp bản gốc, bản scan hay bản photo công chứng, trường có giữ bản gốc không và khi nào được trả lại?",
       "provenance": "synthetic",
       "frequency": 0,
       "runtime_hits": 0,
@@ -4922,18 +4505,6 @@
       "last_asked_at": null
     },
     {
-      "question_id": "Q0384",
-      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
-      "question": "Muốn chuyển trường sang trường đại học khác (hoặc chuyển từ trường khác về) thì điều kiện và thủ tục hồ sơ như thế nào?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
       "question_id": "Q0385",
       "category": "Giấy tờ, hành chính & tài khoản sinh viên",
       "question": "Mất thẻ bảo hiểm y tế sinh viên hoặc muốn đổi nơi đăng ký khám chữa bệnh ban đầu thì làm lại, thay đổi ở đâu?",
@@ -4946,45 +4517,9 @@
       "last_asked_at": null
     },
     {
-      "question_id": "Q0386",
-      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
-      "question": "Sau khi tốt nghiệp, email và tài khoản sinh viên của trường còn dùng được bao lâu, dữ liệu trong đó có bị xóa không?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
       "question_id": "Q0387",
       "category": "Giấy tờ, hành chính & tài khoản sinh viên",
       "question": "Sinh viên ở trọ hoặc ở ký túc xá đăng ký tạm trú cần giấy xác nhận gì của trường, thủ tục làm ở đâu?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0388",
-      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
-      "question": "Thông tin cá nhân trên hệ thống sinh viên bị sai (họ tên, ngày sinh, số CCCD, số điện thoại) thì xin sửa thế nào, cần giấy tờ minh chứng gì?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0389",
-      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
-      "question": "Trước khi ra trường có phải làm thủ tục thanh toán, xác nhận không nợ học phí, sách thư viện và tài sản của trường không, làm ở những đâu?",
       "provenance": "synthetic",
       "frequency": 0,
       "runtime_hits": 0,
@@ -5014,18 +4549,6 @@
       "runtime_hits": 0,
       "status": "chua_co_du_lieu",
       "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0392",
-      "category": "Giấy tờ, hành chính & tài khoản sinh viên",
-      "question": "Xin thôi học, rút hồ sơ khi đang học dở thì thủ tục thế nào, bao lâu nhận lại được giấy tờ gốc đã nộp khi nhập học?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học của Trường ĐH Hải Phòng",
       "source_links_count": 0,
       "last_asked_at": null
     },
@@ -5069,54 +4592,6 @@
       "question_id": "Q0416",
       "category": "Học phí",
       "question": "Học phần thực tập, khóa luận hoặc đồ án tốt nghiệp có phải đóng học phí theo tín chỉ như môn học thông thường không?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0417",
-      "category": "Học phí",
-      "question": "Muốn vay vốn sinh viên để đóng học phí thì xin giấy xác nhận vay vốn ở đâu, trường xác nhận những thông tin gì?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0418",
-      "category": "Học phí",
-      "question": "Sinh viên thuộc diện chính sách (hộ nghèo, con thương binh, dân tộc thiểu số...) xin miễn, giảm học phí cần hồ sơ gì, nộp mỗi kỳ hay mỗi năm học?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0419",
-      "category": "Học phí",
-      "question": "Đã đóng học phí rồi muốn xin hóa đơn, biên lai thu tiền để phụ huynh lưu hồ sơ hoặc quyết toán thì xin ở đâu, xin cấp lại bản đã mất được không?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0420",
-      "category": "Học phí",
-      "question": "Đóng thừa học phí hoặc đóng trùng hai lần cho cùng một kỳ thì số tiền thừa được hoàn lại hay chuyển sang kỳ sau, thủ tục thế nào?",
       "provenance": "synthetic",
       "frequency": 0,
       "runtime_hits": 0,
@@ -5258,30 +4733,6 @@
       "last_asked_at": null
     },
     {
-      "question_id": "Q0453",
-      "category": "Thi & phúc khảo",
-      "question": "Ốm đau, tai nạn hoặc việc gia đình đột xuất đúng ngày thi, không kịp xin hoãn trước thì có được thi bổ sung không, cần giấy tờ chứng minh gì và nộp cho ai trong bao lâu?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Quyết định số 3189/QĐ-ĐHHP ngày 12/08/2025 về Quy định đánh giá kết quả học tập và Quy định khảo thí, phúc khảo của Phòng KT&ĐBCL ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0463",
-      "category": "Quân sự (GDQP-AN)",
-      "question": "Chứng chỉ Giáo dục quốc phòng và an ninh được cấp khi nào sau khi học xong, mất chứng chỉ xin cấp lại thế nào và chưa có chứng chỉ thì có được xét tốt nghiệp không?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Kế hoạch giảng dạy, lịch học tập trung và nội quy của Trung tâm Giáo dục Quốc phòng và An ninh Trường ĐH Hải Phòng",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
       "question_id": "Q0464",
       "category": "Quân sự (GDQP-AN)",
       "question": "Trong kỳ học Giáo dục quốc phòng tập trung có được mang điện thoại, máy tính xách tay không, buổi tối và cuối tuần có được ra ngoài hoặc về nhà không?",
@@ -5330,30 +4781,6 @@
       "last_asked_at": null
     },
     {
-      "question_id": "Q0479",
-      "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
-      "question": "Còn nợ học phí, chưa trả sách thư viện hoặc chưa hoàn thành các nghĩa vụ khác với trường thì có được xét tốt nghiệp và nhận bằng không, thanh toán, hoàn trả như thế nào?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0480",
-      "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
-      "question": "Giấy chứng nhận tốt nghiệp tạm thời xin khi nào, ở đâu, dùng để xin việc hoặc nộp hồ sơ học tiếp được không và có thời hạn sử dụng bao lâu?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
       "question_id": "Q0481",
       "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
       "question": "Làm khóa luận tốt nghiệp và học các học phần thay thế khóa luận khác nhau thế nào, điều kiện điểm trung bình để được đăng ký làm khóa luận là gì và đăng ký khi nào?",
@@ -5378,33 +4805,9 @@
       "last_asked_at": null
     },
     {
-      "question_id": "Q0483",
-      "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
-      "question": "Mất bằng tốt nghiệp thì xin cấp bản sao bằng như thế nào, thông tin trên bằng bị sai (họ tên, ngày sinh) thì đính chính, cấp lại ra sao?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
       "question_id": "Q0484",
       "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
       "question": "Thực tập tốt nghiệp có tự tìm nơi thực tập được không hay phải theo phân công của trường, xin giấy giới thiệu thực tập ở đâu và báo cáo, nhật ký thực tập nộp khi nào?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0485",
-      "category": "Tốt nghiệp, bằng cấp & nghề nghiệp",
-      "question": "Xin bảng điểm toàn khóa và phụ lục văn bằng bản tiếng Anh để nộp hồ sơ du học, xin việc ở nước ngoài thì thủ tục thế nào, bao lâu nhận được?",
       "provenance": "synthetic",
       "frequency": 0,
       "runtime_hits": 0,
@@ -5441,66 +4844,6 @@
       "question_id": "Q0495",
       "category": "Học bổng & hỗ trợ",
       "question": "Học bổng được chi trả khi nào sau khi có danh sách, chuyển vào tài khoản ngân hàng hay trừ vào học phí kỳ sau, chậm nhận học bổng thì liên hệ bộ phận nào?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Quy định xét, cấp học bổng khuyến khích học tập, miễn giảm học phí và trợ cấp xã hội của Phòng Chính trị – Công tác sinh viên ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0496",
-      "category": "Học bổng & hỗ trợ",
-      "question": "Sinh viên thuộc diện chính sách, hộ nghèo, cận nghèo, vùng khó khăn được hưởng trợ cấp xã hội, hỗ trợ chi phí học tập, miễn giảm học phí thế nào, hồ sơ nộp ở đâu và mỗi kỳ có phải nộp lại không?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Quy định xét, cấp học bổng khuyến khích học tập, miễn giảm học phí và trợ cấp xã hội của Phòng Chính trị – Công tác sinh viên ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0497",
-      "category": "Học bổng & hỗ trợ",
-      "question": "Vay vốn sinh viên tại ngân hàng chính sách xã hội điều kiện thế nào, xin giấy xác nhận vay vốn ở trường ra sao và khoản vay được giải ngân, trả nợ như thế nào?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Quy định xét, cấp học bổng khuyến khích học tập, miễn giảm học phí và trợ cấp xã hội của Phòng Chính trị – Công tác sinh viên ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0498",
-      "category": "Học bổng & hỗ trợ",
-      "question": "Xét học bổng khuyến khích học tập sinh viên có phải tự nộp đơn, hồ sơ minh chứng không hay trường tự xét theo điểm, nếu phải nộp thì nộp ở đâu và hạn cuối khi nào?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Quy định xét, cấp học bổng khuyến khích học tập, miễn giảm học phí và trợ cấp xã hội của Phòng Chính trị – Công tác sinh viên ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0499",
-      "category": "Học bổng & hỗ trợ",
-      "question": "Điều kiện xét học bổng khuyến khích học tập gồm những gì (điểm trung bình học kỳ, điểm rèn luyện, số tín chỉ tối thiểu, không nợ môn, không bị kỷ luật...)?",
-      "provenance": "synthetic",
-      "frequency": 0,
-      "runtime_hits": 0,
-      "status": "chua_co_du_lieu",
-      "needed_document": "Quy định xét, cấp học bổng khuyến khích học tập, miễn giảm học phí và trợ cấp xã hội của Phòng Chính trị – Công tác sinh viên ĐHHP",
-      "source_links_count": 0,
-      "last_asked_at": null
-    },
-    {
-      "question_id": "Q0500",
-      "category": "Học bổng & hỗ trợ",
-      "question": "Điểm rèn luyện được tính như thế nào, tham gia câu lạc bộ, hoạt động tình nguyện, hiến máu có được cộng điểm không và thắc mắc điểm rèn luyện thì khiếu nại ở đâu?",
       "provenance": "synthetic",
       "frequency": 0,
       "runtime_hits": 0,

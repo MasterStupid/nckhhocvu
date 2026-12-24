@@ -6,10 +6,10 @@
   "summary": {
     "total_questions": 500,
     "by_origin": {
-      "verified_tier_b": 39,
+      "verified_tier_b": 94,
       "tier_a_mock": 28,
       "expired_or_unverified": 3,
-      "sample_draft": 430
+      "sample_draft": 375
     },
     "by_provenance": {
       "dhhp_real": 314,
@@ -601,20 +601,20 @@
       "provenance": "dhhp_real",
       "frequency": 7,
       "question": "Đồng phục tân sinh viên mua/thanh toán cùng lúc nhập học online thế nào, mua lẻ từng món được không, không đăng ký hoặc quên đo/đăng ký size đồng phục thì bổ sung thế nào, chọn size theo chiều cao hay cân nặng?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Quy trình nhập học gồm 2 bước phối hợp: (1) Khai báo hồ sơ và đóng các khoản đầu khóa trên cổng nhập học trực tuyến của trường; (2) Nộp bản giấy hồ sơ nhập học theo lịch tiếp nhận của từng Khoa/Ngành.\n• Bộ hồ sơ nhập học thông thường gồm: Giấy báo trúng tuyển, Bản sao công chứng học bạ THPT, Giấy chứng nhận tốt nghiệp THPT tạm thời (hoặc bằng tốt nghiệp), CCCD bản sao, Giấy khai sinh, ảnh thẻ 3×4/4×6, Giấy chuyển sinh hoạt Đoàn/Đảng và giấy tờ ưu tiên (nếu có).\n• Nếu cổng trực tuyến bị lỗi/kẹt bước hoặc thiếu một giấy tờ, thí sinh giữ lại biên lai/ảnh chụp màn hình và liên hệ bộ phận tiếp nhận tân sinh viên để bổ sung trong thời hạn quy định.\n• Tài liệu gốc cần đối chiếu bổ sung: Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng.",
-      "office_contact": "Phòng Quản lý Đào tạo & Phòng Công tác Sinh viên ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo số 3485/TB-ĐHHP tháng 08/2026 của Trường Đại học Hải Phòng về việc thực hiện quy định mặc đồng phục đối với sinh viên (áp dụng từ năm học 2026–2027 cho toàn bộ sinh viên ĐHCQ văn bằng thứ nhất): (1) **Lộ trình mẫu cũ vs mẫu mới:** Sinh viên từ **Khóa K27 trở đi** thực hiện đồng bộ theo mẫu đồng phục mới; sinh viên các khóa **K24, K25, K26 tiếp tục được sử dụng đồng phục hiện có** (Nhà trường khuyến khích bổ sung mẫu mới khi có nhu cầu). (2) **Các trường hợp bắt buộc mặc đồng phục:** Vào **Thứ Hai hằng tuần** khi đến Trường học tập/sinh hoạt; khi dự lễ, sự kiện, hội nghị, hội thảo, hoạt động tập thể; khi tham gia kỳ thi, hoạt động đại diện hình ảnh Nhà trường hoặc làm thủ tục hành chính tại Trường; và khi đi thực tế, thực hành, thực tập (riêng sinh viên sư phạm phải mặc đồng phục sư phạm khi thực hành/thực tập tại cơ sở giáo dục). (3) **Quy cách, giày dép & 03 nhóm đồng phục:** Trang phục gọn gàng, lịch sự, **đi giày hoặc dép có quai hậu**, không tự ý sửa kiểu dáng/màu sắc/logo; quần hoặc chân váy do sinh viên tự chọn phù hợp môi trường giáo dục. Gồm 03 nhóm: Nhóm 1 Đồng phục chung (áo sơ mi, áo polo, áo khoác đồng phục); Nhóm 2 Đồng phục thể thao (dùng trong giờ GDTC/thể thao/ngoài trời); Nhóm 3 Đồng phục sư phạm (áo sơ mi, áo polo, áo khoác Blazer). (4) **Đăng ký, nhận bổ sung hoặc đổi size:** Sinh viên liên hệ **Trung tâm Hỗ trợ, Tư vấn và Dịch vụ sinh viên (SSC — Phòng 101, Nhà A7)** là đơn vị đầu mối hướng dẫn nhận biết, đăng ký và kết nối đơn vị cung cấp đồng phục.",
+      "office_contact": "Thông báo số 3485/TB-ĐHHP (08/2026) về quy định mặc đồng phục sinh viên từ năm học 2026–2027 — Trường Đại học Hải Phòng",
+      "source_title": "Thông báo số 3485/TB-ĐHHP (08/2026) về quy định mặc đồng phục sinh viên từ năm học 2026–2027 — Trường Đại học Hải Phòng",
       "source_urls": [
-        "https://tuyensinh.dhhp.edu.vn/",
-        "https://dhhp.edu.vn/"
+        "https://dhhp.edu.vn/",
+        "https://onegate.dhhp.edu.vn/contact"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng"
+      "needed_document": ""
     },
     {
       "question_id": "Q0149",
@@ -659,20 +659,20 @@
       "provenance": "dhhp_real",
       "frequency": 7,
       "question": "Nộp học phí online bị lỗi/không tạo được hoá đơn, đóng tiền quên ghi mã, chuyển khoản rồi mà hệ thống vẫn báo nợ học phí hoặc chưa cập nhật thì xử lý thế nào, bao lâu tiền được ghi nhận?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Hạn đóng học phí và các khoản thu đầu khóa (tạm thu học phí học kỳ I, BHYT, khám sức khỏe, đồng phục...) được ghi cụ thể trong Thông báo nhập học hằng năm trên cổng `tuyensinh.dhhp.edu.vn`.\n• Thông thường tân sinh viên nên hoàn tất nộp các khoản đầu khóa trên cổng nhập học trực tuyến chính thức của Trường (hoặc đúng số tài khoản/mã QR định danh của Trường) trước hoặc trong đợt tiếp nhận hồ sơ trực tiếp để hệ thống kịp xác nhận gạch nợ; nếu gặp sự cố chuyển khoản có thể mang biên lai/đóng bổ sung theo hướng dẫn tại bàn tài chính khi nhập học trực tiếp.\n• Để đảm bảo an toàn khi đóng trực tuyến: chỉ thanh toán trực tiếp qua tên miền chính thức `*.dhhp.edu.vn`, kiểm tra đúng tên đơn vị thụ hưởng là Trường Đại học Hải Phòng và lưu lại biên lai/ảnh chụp màn hình giao dịch để đối soát.\n• Tài liệu gốc cần đối chiếu bổ sung: Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP.",
-      "office_contact": "Phòng Kế hoạch – Tài chính & Ban Tuyển sinh ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 của Trường Đại học Hải Phòng về việc thu học phí, phí Học kỳ I năm học 2026–2027 (căn cứ Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026): (1) **Hình thức nộp bắt buộc:** Sinh viên thanh toán **trực tuyến** trên Cổng thông tin sinh viên eHPUni tại https://sv.dhhp.edu.vn (áp dụng chung cho học phí chính khóa, học lại, học cải thiện điểm, học chương trình 2; kèm mức thu **phí hỗ trợ hoạt động sinh viên là 100.000đ/Học kỳ/Sinh viên**). (2) **Hạn nộp và hệ quả khi đóng muộn/nợ học phí:** Thời hạn thu HK I năm học 2026–2027 từ 08/10/2026 đến hết 25/10/2026. Thông báo nêu rõ: **sau thời gian thu học phí, sinh viên chưa hoàn thành nghĩa vụ học phí sẽ không có tên trong danh sách thi kết thúc học phần** (đồng thời theo Thông báo 5961/TB-ĐHHP tháng 12/2026, sinh viên không hoàn thành nghĩa vụ học phí theo quy định thuộc diện bị rà soát xử lý thôi học). (3) **Xử lý khi giao dịch lỗi/chưa gạch nợ:** Giao dịch chỉ được ghi nhận hoàn thành khi hệ thống báo **“Thanh toán thành công”**. Nếu đã trừ tiền nhưng hệ thống chưa cập nhật hoặc phát sinh sai sót, sinh viên giữ lại biên lai/ảnh giao dịch và liên hệ ngay **Phòng Kế hoạch – Tài chính (ĐT: 0225.3.591.136)** hoặc nộp phiếu xác nhận đã nộp học phí (`KHTC02`: https://onegate.dhhp.edu.vn/ticket/center/1018).",
+      "office_contact": "Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 về thu học phí, phí HK I 2026–2027 (Phòng KH-TC) — Trường Đại học Hải Phòng",
+      "source_title": "Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 về thu học phí, phí HK I 2026–2027 (Phòng KH-TC) — Trường Đại học Hải Phòng",
       "source_urls": [
-        "https://tuyensinh.dhhp.edu.vn/",
-        "https://dhhp.edu.vn/"
+        "https://sv.dhhp.edu.vn/",
+        "https://onegate.dhhp.edu.vn/ticket/center/1018"
       ],
-      "verified_date": "",
-      "valid_until": "",
+      "verified_date": "2026-12-24",
+      "valid_until": "2027-02-28",
       "citations": [],
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0423",
@@ -792,19 +792,20 @@
       "provenance": "dhhp_real",
       "frequency": 5,
       "question": "Trường có yêu cầu bắt buộc về đồng phục/trang phục, giày dép không, thay đồng phục mới thì mặc đồng phục cũ được không?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Khi nhập học, tân sinh viên đăng ký bộ đồng phục thể chất / đồng phục trường theo hướng dẫn trên cổng nhập học trực tuyến và chọn cỡ theo bảng chiều cao – cân nặng kèm theo.\n• Trường hợp quên đăng ký, muốn mua bổ sung lẻ từng món hoặc đổi size, sinh viên liên hệ trực tiếp bộ phận phát đồng phục tại trường trong tuần đầu nhập học.\n• Quy định trang phục đi học hằng ngày yêu cầu lịch sự, phù hợp môi trường sư phạm – đại học; đồng phục thể chất bắt buộc trong giờ học Giáo dục thể chất.\n• Tài liệu gốc cần đối chiếu bổ sung: Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng.",
-      "office_contact": "Phòng Công tác Sinh viên & Trung tâm Phục vụ ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo số 3485/TB-ĐHHP tháng 08/2026 của Trường Đại học Hải Phòng về việc thực hiện quy định mặc đồng phục đối với sinh viên (áp dụng từ năm học 2026–2027 cho toàn bộ sinh viên ĐHCQ văn bằng thứ nhất): (1) **Lộ trình mẫu cũ vs mẫu mới:** Sinh viên từ **Khóa K27 trở đi** thực hiện đồng bộ theo mẫu đồng phục mới; sinh viên các khóa **K24, K25, K26 tiếp tục được sử dụng đồng phục hiện có** (Nhà trường khuyến khích bổ sung mẫu mới khi có nhu cầu). (2) **Các trường hợp bắt buộc mặc đồng phục:** Vào **Thứ Hai hằng tuần** khi đến Trường học tập/sinh hoạt; khi dự lễ, sự kiện, hội nghị, hội thảo, hoạt động tập thể; khi tham gia kỳ thi, hoạt động đại diện hình ảnh Nhà trường hoặc làm thủ tục hành chính tại Trường; và khi đi thực tế, thực hành, thực tập (riêng sinh viên sư phạm phải mặc đồng phục sư phạm khi thực hành/thực tập tại cơ sở giáo dục). (3) **Quy cách, giày dép & 03 nhóm đồng phục:** Trang phục gọn gàng, lịch sự, **đi giày hoặc dép có quai hậu**, không tự ý sửa kiểu dáng/màu sắc/logo; quần hoặc chân váy do sinh viên tự chọn phù hợp môi trường giáo dục. Gồm 03 nhóm: Nhóm 1 Đồng phục chung (áo sơ mi, áo polo, áo khoác đồng phục); Nhóm 2 Đồng phục thể thao (dùng trong giờ GDTC/thể thao/ngoài trời); Nhóm 3 Đồng phục sư phạm (áo sơ mi, áo polo, áo khoác Blazer). (4) **Đăng ký, nhận bổ sung hoặc đổi size:** Sinh viên liên hệ **Trung tâm Hỗ trợ, Tư vấn và Dịch vụ sinh viên (SSC — Phòng 101, Nhà A7)** là đơn vị đầu mối hướng dẫn nhận biết, đăng ký và kết nối đơn vị cung cấp đồng phục.",
+      "office_contact": "Thông báo số 3485/TB-ĐHHP (08/2026) về quy định mặc đồng phục sinh viên từ năm học 2026–2027 — Trường Đại học Hải Phòng",
+      "source_title": "Thông báo số 3485/TB-ĐHHP (08/2026) về quy định mặc đồng phục sinh viên từ năm học 2026–2027 — Trường Đại học Hải Phòng",
       "source_urls": [
-        "https://dhhp.edu.vn/"
+        "https://dhhp.edu.vn/",
+        "https://onegate.dhhp.edu.vn/contact"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng"
+      "needed_document": ""
     },
     {
       "question_id": "Q0017",
@@ -1060,20 +1061,20 @@
       "provenance": "dhhp_real",
       "frequency": 4,
       "question": "Đăng ký (thêm) tín chỉ/học phần trên web khi nào mở, đăng ký như thế nào (ví dụ tín chỉ Tin học, tiếng Anh)?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Sinh viên cần đạt chuẩn đầu ra Ngoại ngữ (theo Khung năng lực 6 bậc Việt Nam — thường bậc 3/6 VSTEP hoặc tương đương TOEIC/IELTS tùy ngành không chuyên/chuyên ngữ) và chuẩn đầu ra Tin học (Ứng dụng CNTT cơ bản / MOS theo quy định từng khóa) trước khi xét tốt nghiệp.\n• Các đợt kiểm tra đánh giá năng lực đầu vào, thi chuẩn đầu ra và nộp chứng chỉ quốc tế xét quy đổi/miễn học phần được công bố định kỳ tại cổng `exam.dhhp.edu.vn` và văn bản quy định chuẩn đầu ra của Trường.\n• Chứng chỉ nộp xét quy đổi phải còn thời hạn hiệu lực tại thời điểm nộp hồ sơ và do đơn vị được Bộ GD&ĐT công nhận cấp.\n• Tài liệu gốc cần đối chiếu bổ sung: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng.",
-      "office_contact": "Trung tâm Ngoại ngữ, Tin học và ĐTBD (`exam.dhhp.edu.vn`) & Phòng Đào tạo",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo số 3216/TB-ĐHHP ngày 30/07/2026 (ban hành TKB HK I 2026–2027, căn cứ Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025) và Thông báo số 19/TB-ĐHHP ngày 06/01/2026 của Trường Đại học Hải Phòng: (1) **Đăng ký học vượt, học lại, cải thiện điểm, học chương trình 2:** Thực hiện trực tuyến trên Cổng thông tin sinh viên eHPUni (https://sv.dhhp.edu.vn) theo khung ngày từng học kỳ (ví dụ HK I 2026–2027 mở từ 03/08 đến 28/08/2026). • Khối lượng đăng ký **học vượt không quá 50% khối lượng học tập** của sinh viên quy định trong kỳ; • Khối lượng đăng ký học lại, cải thiện điểm, học chương trình 2 thực hiện theo khả năng của sinh viên. (2) **Rút bớt học phần trong kỳ:** Sinh viên được rút bớt **tối đa bằng 1/3 khối lượng học tập** quy định trong kỳ, lập **Đơn xin rút học phần (Mẫu 01)** (có xác nhận của CVHT/Khoa) và nộp trực tiếp trong thời hạn thông báo tại **Phòng Quản lý đào tạo (Phòng 104 và Phòng 106, Nhà A2)** trong giờ hành chính từ Thứ Hai đến Thứ Sáu (chuyên viên phụ trách TKB: Vũ Thị Lan Phương, ĐT: 0978.419.099).",
+      "office_contact": "Thông báo số 3216/TB-ĐHHP ngày 30/07/2026 (kèm Mẫu 01 Đơn xin rút học phần, căn cứ VBHN 5205/VBHN-ĐHHP) & TB 19/TB-ĐHHP — ĐHHP",
+      "source_title": "Thông báo số 3216/TB-ĐHHP ngày 30/07/2026 (kèm Mẫu 01 Đơn xin rút học phần, căn cứ VBHN 5205/VBHN-ĐHHP) & TB 19/TB-ĐHHP — ĐHHP",
       "source_urls": [
-        "https://exam.dhhp.edu.vn/",
-        "https://dhhp.edu.vn/"
+        "https://sv.dhhp.edu.vn/",
+        "https://dhhp.edu.vn/category/details/8"
       ],
-      "verified_date": "",
-      "valid_until": "",
+      "verified_date": "2026-12-24",
+      "valid_until": "2027-07-31",
       "citations": [],
-      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (quy định đăng ký tín chỉ, học vượt, sĩ số tối thiểu mở lớp học phần theo nhu cầu) của Trường ĐH Hải Phòng"
+      "needed_document": ""
     },
     {
       "question_id": "Q0312",
@@ -1081,19 +1082,19 @@
       "provenance": "dhhp_real",
       "frequency": 4,
       "question": "Vé/thẻ gửi xe tháng đăng ký, gia hạn hoặc làm lại khi mất ở đâu, chi phí bao nhiêu?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Đăng ký ở Ký túc xá (K1/K2), chọn loại phòng, mức phí nội trú – điện nước và danh sách đối tượng ưu tiên được Ban Quản lý Ký túc xá thông báo vào đầu mỗi năm học/học kỳ.\n• Trường hợp đã đăng ký nhưng muốn chuyển phòng hoặc làm thủ tục hủy/trả phòng KTX, sinh viên cần báo trực tiếp Ban Quản lý KTX để thanh lý phòng, chốt chỉ số điện nước và xác nhận hoàn/quyết toán khoản thu (nếu đủ điều kiện theo nội quy).\n• Với nhu cầu ở trọ ngoài trường hoặc di chuyển xe buýt, sinh viên nên kiểm tra thực tế khu vực Kiến An và đối chiếu tuyến xe buýt công cộng thành phố Hải Phòng.\n• Tài liệu gốc cần đối chiếu bổ sung: Nội quy quản lý phương tiện, nhà xe sinh viên (kèm Thông báo ngày 23/09/2026 bài đăng 75994) của Trường ĐH Hải Phòng.",
-      "office_contact": "Trung tâm Phục vụ & Nội trú (Ban Quản lý Ký túc xá ĐHHP)",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Bảng giá vé xe tháng chính thức của Nhà xe Trường Đại học Hải Phòng (cập nhật 2026): (1) **Giá vé tháng Xe máy – Xe điện:** • 01 tháng: **100.000đ**; • 03 tháng: **270.000đ**; • 06 tháng: **500.000đ**; • 12 tháng: **800.000đ**. (2) **Giá vé tháng Xe đạp (bằng 50% giá xe máy):** • 01 tháng: **50.000đ**; • 03 tháng: **135.000đ**; • 06 tháng: **250.000đ**; • 12 tháng: **400.000đ**. (3) **Lưu ý ưu đãi & thủ tục:** Riêng 100% tân sinh viên các chương trình Chất lượng cao (CLC) năm 2026 được **miễn phí gửi xe năm thứ nhất** (theo Thông báo tuyển sinh 2026). Để đăng ký mới, gia hạn hoặc báo mất làm lại thẻ gửi xe tháng, sinh viên liên hệ trực tiếp quầy quản lý Nhà xe / Trung tâm Phục vụ và Nội trú tại Trường (171 Phan Đăng Lưu).",
+      "office_contact": "Bảng giá vé xe tháng Nhà xe Trường Đại học Hải Phòng (xe máy, xe điện, xe đạp)",
+      "source_title": "Bảng giá vé xe tháng Nhà xe Trường Đại học Hải Phòng (xe máy, xe điện, xe đạp)",
       "source_urls": [
         "https://dhhp.edu.vn/"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Nội quy quản lý phương tiện, nhà xe sinh viên (kèm Thông báo ngày 23/09/2026 bài đăng 75994) của Trường ĐH Hải Phòng"
+      "needed_document": ""
     },
     {
       "question_id": "Q0351",
@@ -1101,20 +1102,20 @@
       "provenance": "dhhp_real",
       "frequency": 4,
       "question": "Email sinh viên xem ở đâu, trường đã cấp nhưng đăng nhập không thấy/không vào được thì xử lý thế nào?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Quên mật khẩu cổng `sv.dhhp.edu.vn` hoặc email sinh viên: sử dụng chức năng khôi phục mật khẩu trên cổng hoặc liên hệ trực tiếp bộ phận hỗ trợ kỹ thuật/Quản trị hệ thống CNTT kèm ảnh thẻ sinh viên/CCCD để cấp lại.\n• Các thủ tục hành chính sinh viên (giấy xác nhận sinh viên, xác nhận vay vốn, tạm hoãn NVQS, cấp bản sao bảng điểm, đăng ký BHYT, chuyển sinh hoạt Đoàn) thực hiện tại Bộ phận Một cửa / Phòng Công tác Sinh viên trong giờ hành chính (thứ Hai đến thứ Sáu).\n• Tài liệu gốc cần đối chiếu bổ sung: Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP.",
-      "office_contact": "Trung tâm CNTT & Bộ phận Một cửa (Phòng Công tác Sinh viên ĐHHP)",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo số 4671/TB-ĐHHP ngày 20/10/2026 của Trường Đại học Hải Phòng về việc cấp tài khoản Email và các dịch vụ số miễn phí cho sinh viên đại học chính quy: (1) **Cấp email đuôi `.edu.vn` và cách lấy tài khoản:** Trường CÓ cấp tài khoản email định danh đuôi `@hpuni.edu.vn` kèm gói Microsoft Office 365 miễn phí (tối đa **200 GB** lưu trữ đám mây: **100 GB Email** + **100 GB OneDrive**, cùng Teams, Office web/mobile, Forms, SharePoint, Sway...). Sinh viên truy cập https://onboard.dhhp.edu.vn/ (đăng nhập bằng tài khoản và mật khẩu Cổng thông tin sinh viên eHPUni) để lấy địa chỉ Email và mật khẩu đăng nhập lần đầu, sau đó đăng nhập hộp thư tại http://mail.hpuni.edu.vn/ hoặc https://outlook.office.com/mail/. (2) **Hỗ trợ sự cố / quên mật khẩu:** Nếu quên mật khẩu hoặc không vào được hộp thư, sinh viên gửi yêu cầu tới Email **Support@hpuni.edu.vn** hoặc liên hệ Trung tâm Ứng dụng CNTT và Chuyển đổi số (CITADT — Chuyên viên Nguyễn Duy Đức, ĐT: 0376.762.034). (3) **Thời hạn sử dụng & thu hồi:** Thời hạn dùng email thực hiện theo chính sách của Microsoft; tài khoản bị thu hồi nếu sinh viên có quyết định buộc thôi học, vượt quá dung lượng cho phép sau tối đa 03 lần cảnh báo email mà không cắt giảm, hoặc sử dụng sai mục đích/vi phạm pháp luật.",
+      "office_contact": "Thông báo số 4671/TB-ĐHHP ngày 20/10/2026 về cấp tài khoản Email (@hpuni.edu.vn) và dịch vụ số miễn phí Office 365 — Trường Đại học Hải Phòng",
+      "source_title": "Thông báo số 4671/TB-ĐHHP ngày 20/10/2026 về cấp tài khoản Email (@hpuni.edu.vn) và dịch vụ số miễn phí Office 365 — Trường Đại học Hải Phòng",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/",
+        "https://onboard.dhhp.edu.vn/",
         "https://dhhp.edu.vn/"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0352",
@@ -1963,19 +1964,20 @@
       "provenance": "dhhp_real",
       "frequency": 2,
       "question": "Điểm chuẩn công bố là điểm chung hay điểm riêng từng tổ hợp/khối, có khác nhau giữa tổ hợp gốc và các tổ hợp khác không?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Trường ĐH Hải Phòng xét tuyển đa phương thức theo Đề án tuyển sinh từng năm: kết quả thi tốt nghiệp THPT, học bạ THPT, kết quả thi đánh giá năng lực/tư duy (nếu áp dụng trong năm đó) và xét tuyển thẳng theo quy chế Bộ GD&ĐT.\n• Điểm ưu tiên khu vực, đối tượng áp dụng quy tắc giảm tuyến tính từ mức 22,5 điểm trở lên theo Thông tư 08/2022/TT-BGDĐT; ngưỡng đảm bảo chất lượng đầu vào (nhất là khối ngành Sư phạm) và bảng điểm chuẩn từng ngành được công bố chính thức trên `tuyensinh.dhhp.edu.vn`.\n• Tài liệu gốc cần đối chiếu bổ sung: Quyết định công bố điểm trúng tuyển ĐHCQ hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75916).",
-      "office_contact": "Hội đồng Tuyển sinh ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo Ngưỡng bảo đảm chất lượng đầu vào & quy tắc quy đổi tương đương điểm xét tuyển (6/6 trang) và Thông báo Điểm trúng tuyển Đại học chính quy năm 2026 (3/3 trang, ký PGS.TS. Bùi Xuân Hải) của Hội đồng tuyển sinh Trường Đại học Hải Phòng: (1) **Một ngưỡng điểm trúng tuyển chung cho mọi phương thức sau quy đổi:** Mọi điểm xét tuyển từ PT2 (học bạ), PT3 (kết hợp chứng chỉ ngoại ngữ) và PT4 (ĐGNL/ĐGTD) đều được quy đổi tương đương về thang điểm 30 của PT1 (thi tốt nghiệp THPT 2026) bằng công thức nội suy tuyến tính; mỗi mã xét tuyển chỉ có **01 ngưỡng BĐCL đầu vào và 01 mức điểm trúng tuyển chung** sau quy đổi (tra cứu trực tiếp tại https://tuyensinh.dhhp.edu.vn/tool/conversion/score/2026). (2) **Các kỳ thi ĐGNL/ĐGTD được chấp nhận (PT4):** **HSA** của ĐHQG Hà Nội (thang 150), **TSA** của ĐH Bách khoa Hà Nội (thang 100) và **SPT** của Trường ĐH Sư phạm Hà Nội (thang 30). (3) **Một số mức điểm trúng tuyển chính thức năm 2026 (thang 30, PT1):** Sư phạm Tiếng Anh **25,75**; Sư phạm Toán học **25,50**; Sư phạm Ngữ văn **25,50**; Giáo dục Tiểu học **25,00**; Giáo dục Mầm non **21,75**; Giáo dục Thể chất **21,50**; **Luật 21,75** (ngưỡng đầu vào 20,00 và Toán ≥ 6 hoặc Ngữ văn ≥ 6 hoặc Toán + Văn ≥ 12; xét học bạ đòi hỏi học lực Tốt/Giỏi cả năm lớp 12 và 3 môn thi THPT ≥ 18,00); Quản trị kinh doanh / Marketing / Marketing số / Truyền thông marketing **22,00**; Thương mại điện tử / Quản trị tài chính kế toán / Kinh tế ngoại thương **22,75**; Quản lý kinh tế **22,25**; Kế toán – Kiểm toán **21,75**; Kế toán doanh nghiệp **21,25**; Tài chính doanh nghiệp **20,50**; Logistics và vận tải đa phương thức (CLC) **23,25**.",
+      "office_contact": "Thông báo Ngưỡng BĐCL & Quy đổi điểm 2026 (6 trang) & Thông báo Điểm trúng tuyển ĐHCQ năm 2026 (3 trang) — Hội đồng Tuyển sinh ĐHHP",
+      "source_title": "Thông báo Ngưỡng BĐCL & Quy đổi điểm 2026 (6 trang) & Thông báo Điểm trúng tuyển ĐHCQ năm 2026 (3 trang) — Hội đồng Tuyển sinh ĐHHP",
       "source_urls": [
+        "https://tuyensinh.dhhp.edu.vn/tool/conversion/score/2026",
         "https://tuyensinh.dhhp.edu.vn/"
       ],
-      "verified_date": "",
-      "valid_until": "",
+      "verified_date": "2026-12-24",
+      "valid_until": "2027-07-31",
       "citations": [],
-      "needed_document": "Quyết định công bố điểm trúng tuyển ĐHCQ hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75916)"
+      "needed_document": ""
     },
     {
       "question_id": "Q0040",
@@ -2003,19 +2005,20 @@
       "provenance": "dhhp_real",
       "frequency": 2,
       "question": "Điểm chuẩn/điểm trúng tuyển ngành Luật của trường có cao không?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Trường ĐH Hải Phòng xét tuyển đa phương thức theo Đề án tuyển sinh từng năm: kết quả thi tốt nghiệp THPT, học bạ THPT, kết quả thi đánh giá năng lực/tư duy (nếu áp dụng trong năm đó) và xét tuyển thẳng theo quy chế Bộ GD&ĐT.\n• Điểm ưu tiên khu vực, đối tượng áp dụng quy tắc giảm tuyến tính từ mức 22,5 điểm trở lên theo Thông tư 08/2022/TT-BGDĐT; ngưỡng đảm bảo chất lượng đầu vào (nhất là khối ngành Sư phạm) và bảng điểm chuẩn từng ngành được công bố chính thức trên `tuyensinh.dhhp.edu.vn`.\n• Tài liệu gốc cần đối chiếu bổ sung: Quyết định công bố điểm trúng tuyển ĐHCQ hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75916).",
-      "office_contact": "Hội đồng Tuyển sinh ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo Ngưỡng bảo đảm chất lượng đầu vào & quy tắc quy đổi tương đương điểm xét tuyển (6/6 trang) và Thông báo Điểm trúng tuyển Đại học chính quy năm 2026 (3/3 trang, ký PGS.TS. Bùi Xuân Hải) của Hội đồng tuyển sinh Trường Đại học Hải Phòng: (1) **Một ngưỡng điểm trúng tuyển chung cho mọi phương thức sau quy đổi:** Mọi điểm xét tuyển từ PT2 (học bạ), PT3 (kết hợp chứng chỉ ngoại ngữ) và PT4 (ĐGNL/ĐGTD) đều được quy đổi tương đương về thang điểm 30 của PT1 (thi tốt nghiệp THPT 2026) bằng công thức nội suy tuyến tính; mỗi mã xét tuyển chỉ có **01 ngưỡng BĐCL đầu vào và 01 mức điểm trúng tuyển chung** sau quy đổi (tra cứu trực tiếp tại https://tuyensinh.dhhp.edu.vn/tool/conversion/score/2026). (2) **Các kỳ thi ĐGNL/ĐGTD được chấp nhận (PT4):** **HSA** của ĐHQG Hà Nội (thang 150), **TSA** của ĐH Bách khoa Hà Nội (thang 100) và **SPT** của Trường ĐH Sư phạm Hà Nội (thang 30). (3) **Một số mức điểm trúng tuyển chính thức năm 2026 (thang 30, PT1):** Sư phạm Tiếng Anh **25,75**; Sư phạm Toán học **25,50**; Sư phạm Ngữ văn **25,50**; Giáo dục Tiểu học **25,00**; Giáo dục Mầm non **21,75**; Giáo dục Thể chất **21,50**; **Luật 21,75** (ngưỡng đầu vào 20,00 và Toán ≥ 6 hoặc Ngữ văn ≥ 6 hoặc Toán + Văn ≥ 12; xét học bạ đòi hỏi học lực Tốt/Giỏi cả năm lớp 12 và 3 môn thi THPT ≥ 18,00); Quản trị kinh doanh / Marketing / Marketing số / Truyền thông marketing **22,00**; Thương mại điện tử / Quản trị tài chính kế toán / Kinh tế ngoại thương **22,75**; Quản lý kinh tế **22,25**; Kế toán – Kiểm toán **21,75**; Kế toán doanh nghiệp **21,25**; Tài chính doanh nghiệp **20,50**; Logistics và vận tải đa phương thức (CLC) **23,25**.",
+      "office_contact": "Thông báo Ngưỡng BĐCL & Quy đổi điểm 2026 (6 trang) & Thông báo Điểm trúng tuyển ĐHCQ năm 2026 (3 trang) — Hội đồng Tuyển sinh ĐHHP",
+      "source_title": "Thông báo Ngưỡng BĐCL & Quy đổi điểm 2026 (6 trang) & Thông báo Điểm trúng tuyển ĐHCQ năm 2026 (3 trang) — Hội đồng Tuyển sinh ĐHHP",
       "source_urls": [
+        "https://tuyensinh.dhhp.edu.vn/tool/conversion/score/2026",
         "https://tuyensinh.dhhp.edu.vn/"
       ],
-      "verified_date": "",
-      "valid_until": "",
+      "verified_date": "2026-12-24",
+      "valid_until": "2027-07-31",
       "citations": [],
-      "needed_document": "Quyết định công bố điểm trúng tuyển ĐHCQ hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75916)"
+      "needed_document": ""
     },
     {
       "question_id": "Q0042",
@@ -2043,19 +2046,20 @@
       "provenance": "dhhp_real",
       "frequency": 2,
       "question": "Đo đồng phục rồi mà chưa nhận/quên lấy đồng phục thì nhận bổ sung như thế nào?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Khi nhập học, tân sinh viên đăng ký bộ đồng phục thể chất / đồng phục trường theo hướng dẫn trên cổng nhập học trực tuyến và chọn cỡ theo bảng chiều cao – cân nặng kèm theo.\n• Trường hợp quên đăng ký, muốn mua bổ sung lẻ từng món hoặc đổi size, sinh viên liên hệ trực tiếp bộ phận phát đồng phục tại trường trong tuần đầu nhập học.\n• Quy định trang phục đi học hằng ngày yêu cầu lịch sự, phù hợp môi trường sư phạm – đại học; đồng phục thể chất bắt buộc trong giờ học Giáo dục thể chất.\n• Tài liệu gốc cần đối chiếu bổ sung: Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng.",
-      "office_contact": "Phòng Công tác Sinh viên & Trung tâm Phục vụ ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo số 3485/TB-ĐHHP tháng 08/2026 của Trường Đại học Hải Phòng về việc thực hiện quy định mặc đồng phục đối với sinh viên (áp dụng từ năm học 2026–2027 cho toàn bộ sinh viên ĐHCQ văn bằng thứ nhất): (1) **Lộ trình mẫu cũ vs mẫu mới:** Sinh viên từ **Khóa K27 trở đi** thực hiện đồng bộ theo mẫu đồng phục mới; sinh viên các khóa **K24, K25, K26 tiếp tục được sử dụng đồng phục hiện có** (Nhà trường khuyến khích bổ sung mẫu mới khi có nhu cầu). (2) **Các trường hợp bắt buộc mặc đồng phục:** Vào **Thứ Hai hằng tuần** khi đến Trường học tập/sinh hoạt; khi dự lễ, sự kiện, hội nghị, hội thảo, hoạt động tập thể; khi tham gia kỳ thi, hoạt động đại diện hình ảnh Nhà trường hoặc làm thủ tục hành chính tại Trường; và khi đi thực tế, thực hành, thực tập (riêng sinh viên sư phạm phải mặc đồng phục sư phạm khi thực hành/thực tập tại cơ sở giáo dục). (3) **Quy cách, giày dép & 03 nhóm đồng phục:** Trang phục gọn gàng, lịch sự, **đi giày hoặc dép có quai hậu**, không tự ý sửa kiểu dáng/màu sắc/logo; quần hoặc chân váy do sinh viên tự chọn phù hợp môi trường giáo dục. Gồm 03 nhóm: Nhóm 1 Đồng phục chung (áo sơ mi, áo polo, áo khoác đồng phục); Nhóm 2 Đồng phục thể thao (dùng trong giờ GDTC/thể thao/ngoài trời); Nhóm 3 Đồng phục sư phạm (áo sơ mi, áo polo, áo khoác Blazer). (4) **Đăng ký, nhận bổ sung hoặc đổi size:** Sinh viên liên hệ **Trung tâm Hỗ trợ, Tư vấn và Dịch vụ sinh viên (SSC — Phòng 101, Nhà A7)** là đơn vị đầu mối hướng dẫn nhận biết, đăng ký và kết nối đơn vị cung cấp đồng phục.",
+      "office_contact": "Thông báo số 3485/TB-ĐHHP (08/2026) về quy định mặc đồng phục sinh viên từ năm học 2026–2027 — Trường Đại học Hải Phòng",
+      "source_title": "Thông báo số 3485/TB-ĐHHP (08/2026) về quy định mặc đồng phục sinh viên từ năm học 2026–2027 — Trường Đại học Hải Phòng",
       "source_urls": [
-        "https://dhhp.edu.vn/"
+        "https://dhhp.edu.vn/",
+        "https://onegate.dhhp.edu.vn/contact"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Hướng dẫn nhập học ĐHCQ hằng năm (tệp đính kèm bài đăng 75926) và Thông báo số 3535/TB-ĐHHP của Trường ĐH Hải Phòng"
+      "needed_document": ""
     },
     {
       "question_id": "Q0160",
@@ -2350,19 +2354,20 @@
       "provenance": "dhhp_real",
       "frequency": 2,
       "question": "Thư viện trường cơ sở vật chất/dịch vụ như thế nào, đã mở cửa cho mượn sách chưa và giờ mở cửa ra sao?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Thủ tục đăng ký nội trú, mức phí phòng/điện nước, nội quy sinh hoạt và thủ tục trả phòng KTX thực hiện trực tiếp tại Ban Quản lý Ký túc xá Trường ĐH Hải Phòng.\n• Tài liệu gốc cần đối chiếu bổ sung: Thông báo tiếp nhận sinh viên nội trú, biểu phí phòng ở K1/K2 và Nội quy Ký túc xá của Trung tâm Phục vụ và Nội trú ĐHHP.",
-      "office_contact": "Ban Quản lý Ký túc xá ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo số 5444/TB-ĐHHP ngày 25/11/2026 (mở cửa ngoài giờ hành chính), Thông báo số 1120/TB-ĐHHP ngày 02/04/2026 (tài khoản KIPOS) và Thông báo số 2584/TB-ĐHHP ngày 01/07/2026 (hoàn trả giáo trình trước xét tốt nghiệp) của Trường Đại học Hải Phòng: (1) **Địa điểm & giờ mở cửa Thư viện:** Trung tâm Thông tin – Thư viện đặt tại **Nhà C4** (và quầy hoàn trả giáo trình tại **Nhà A8**). Trong đợt ôn thi HK I năm học 2026–2027 (từ **30/11/2026 đến hết 27/12/2026**), Thư viện mở cửa phục vụ cả ngoài giờ hành chính từ **07h30 đến 19h00 (Thứ Hai đến Thứ Sáu)**. (2) **Tài khoản Thư viện điện tử KIPOS:** Truy cập https://lib.dhhp.edu.vn bằng Tên đăng nhập là **Mã sinh viên** và mật khẩu gửi tự động từ `thuvienso@dhhp.edu.vn` về email `@hpuni.edu.vn` của sinh viên. (3) **Nghĩa vụ hoàn trả sách trước xét tốt nghiệp:** Thông báo 2584/TB-ĐHHP khẳng định: **việc hoàn trả đầy đủ tài liệu, giáo trình là điều kiện BẮT BUỘC để xét tốt nghiệp**; sinh viên chưa hoàn thành nghĩa vụ sẽ **không đủ điều kiện xét tốt nghiệp**. Cách kiểm tra: đăng nhập https://lib.dhhp.edu.vn → chọn mục *Mượn trả tài liệu in* để đối chiếu và mang trả đầy đủ tại Trung tâm Thông tin – Thư viện (hỗ trợ: Chuyên viên Phạm Thị Ngọc Lan, ĐT: 0853.015.088). Đồng thời sinh viên cần hoàn tất toàn bộ nghĩa vụ học phí trên https://sv.dhhp.edu.vn.",
+      "office_contact": "TB 5444/TB-ĐHHP (25/11/2026), TB 1120/TB-ĐHHP (02/04/2026) & TB 2584/TB-ĐHHP (01/07/2026) — Trung tâm Thông tin – Thư viện ĐHHP",
+      "source_title": "TB 5444/TB-ĐHHP (25/11/2026), TB 1120/TB-ĐHHP (02/04/2026) & TB 2584/TB-ĐHHP (01/07/2026) — Trung tâm Thông tin – Thư viện ĐHHP",
       "source_urls": [
+        "https://lib.dhhp.edu.vn/",
         "https://dhhp.edu.vn/"
       ],
-      "verified_date": "",
-      "valid_until": "",
+      "verified_date": "2026-12-24",
+      "valid_until": "2027-08-31",
       "citations": [],
-      "needed_document": "Thông báo tiếp nhận sinh viên nội trú, biểu phí phòng ở K1/K2 và Nội quy Ký túc xá của Trung tâm Phục vụ và Nội trú ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0317",
@@ -2410,19 +2415,19 @@
       "provenance": "dhhp_real",
       "frequency": 2,
       "question": "Giấy chuyển sinh hoạt Đoàn (và giấy giới thiệu chuyển nghĩa vụ quân sự) là giấy gì, lấy/xin ở đâu?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Học phần Giáo dục Quốc phòng và An ninh (GDQP-AN) được tổ chức học tập trung theo đợt tại Trung tâm GDQP-AN Trường ĐH Hải Phòng; sinh viên chuẩn bị quân phục theo cấp phát, đồ dùng cá nhân và tuân thủ nội quy ăn ở tập trung.\n• Sinh viên thuộc diện được miễn hoặc tạm hoãn học GDQP-AN (sức khỏe, đã có chứng chỉ tương đương, hoàn thành NVQS) nộp đơn kèm minh chứng về Trung tâm GDQP-AN trước đợt học.\n• Giấy xác nhận đang theo học để tạm hoãn nghĩa vụ quân sự (theo Luật NVQS 2015) được xin tại bộ phận Một cửa / Phòng Công tác Sinh viên vào đầu năm học.\n• Tài liệu gốc cần đối chiếu bổ sung: Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP.",
-      "office_contact": "Trung tâm Giáo dục Quốc phòng và An ninh & Phòng Công tác Sinh viên ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo số 962/TB-ĐHHP ngày 19/03/2026 của Trường Đại học Hải Phòng về việc nộp bổ sung Giấy chứng nhận đăng ký nghĩa vụ quân sự và Giấy giới thiệu di chuyển nghĩa vụ quân sự của nam sinh viên đại học chính quy: (1) **Bắt buộc phải nộp:** Mọi nam sinh viên đại học chính quy đều **bắt buộc** hoàn thiện hồ sơ quân sự (xin cấp tại Ban Chỉ huy quân sự xã/phường nơi cư trú). (2) **Các giấy tờ phải nộp bổ sung:** • **Giấy chứng nhận đăng ký nghĩa vụ quân sự** (bản công chứng); • **Giấy giới thiệu di chuyển nghĩa vụ quân sự** do Ban Chỉ huy quân sự địa phương cấp (**bản chính**); • Trường hợp đã hoàn thành nghĩa vụ quân sự/nghĩa vụ công an: nộp **Quyết định ra quân** (bản công chứng). (3) **Địa điểm nộp & hệ quả nếu không nộp:** Nộp trực tiếp tại **Phòng Chính trị – Công tác sinh viên (Phòng 107, Nhà A6)** Trường ĐH Hải Phòng. Thông báo nêu rõ: quá thời hạn quy định nếu nam sinh viên không nộp đầy đủ giấy tờ NVQS, **Nhà trường sẽ không xác nhận các thủ tục hành chính liên quan** và gửi danh sách về địa phương xử lý theo Luật Nghĩa vụ quân sự.",
+      "office_contact": "Thông báo số 962/TB-ĐHHP ngày 19/03/2026 về nộp bổ sung hồ sơ Nghĩa vụ quân sự nam sinh viên — Trường ĐH Hải Phòng",
+      "source_title": "Thông báo số 962/TB-ĐHHP ngày 19/03/2026 về nộp bổ sung hồ sơ Nghĩa vụ quân sự nam sinh viên — Trường ĐH Hải Phòng",
       "source_urls": [
         "https://dhhp.edu.vn/"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0357",
@@ -2472,20 +2477,20 @@
       "provenance": "dhhp_real",
       "frequency": 2,
       "question": "Nộp học phí trực tiếp tại trường thay vì nộp online có được không, hay bắt buộc nộp trực tuyến?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Hạn đóng học phí và các khoản thu đầu khóa (tạm thu học phí học kỳ I, BHYT, khám sức khỏe, đồng phục...) được ghi cụ thể trong Thông báo nhập học hằng năm trên cổng `tuyensinh.dhhp.edu.vn`.\n• Thông thường tân sinh viên nên hoàn tất nộp các khoản đầu khóa trên cổng nhập học trực tuyến chính thức của Trường (hoặc đúng số tài khoản/mã QR định danh của Trường) trước hoặc trong đợt tiếp nhận hồ sơ trực tiếp để hệ thống kịp xác nhận gạch nợ; nếu gặp sự cố chuyển khoản có thể mang biên lai/đóng bổ sung theo hướng dẫn tại bàn tài chính khi nhập học trực tiếp.\n• Để đảm bảo an toàn khi đóng trực tuyến: chỉ thanh toán trực tiếp qua tên miền chính thức `*.dhhp.edu.vn`, kiểm tra đúng tên đơn vị thụ hưởng là Trường Đại học Hải Phòng và lưu lại biên lai/ảnh chụp màn hình giao dịch để đối soát.\n• Tài liệu gốc cần đối chiếu bổ sung: Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP.",
-      "office_contact": "Phòng Kế hoạch – Tài chính & Ban Tuyển sinh ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 của Trường Đại học Hải Phòng về việc thu học phí, phí Học kỳ I năm học 2026–2027 (căn cứ Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026): (1) **Hình thức nộp bắt buộc:** Sinh viên thanh toán **trực tuyến** trên Cổng thông tin sinh viên eHPUni tại https://sv.dhhp.edu.vn (áp dụng chung cho học phí chính khóa, học lại, học cải thiện điểm, học chương trình 2; kèm mức thu **phí hỗ trợ hoạt động sinh viên là 100.000đ/Học kỳ/Sinh viên**). (2) **Hạn nộp và hệ quả khi đóng muộn/nợ học phí:** Thời hạn thu HK I năm học 2026–2027 từ 08/10/2026 đến hết 25/10/2026. Thông báo nêu rõ: **sau thời gian thu học phí, sinh viên chưa hoàn thành nghĩa vụ học phí sẽ không có tên trong danh sách thi kết thúc học phần** (đồng thời theo Thông báo 5961/TB-ĐHHP tháng 12/2026, sinh viên không hoàn thành nghĩa vụ học phí theo quy định thuộc diện bị rà soát xử lý thôi học). (3) **Xử lý khi giao dịch lỗi/chưa gạch nợ:** Giao dịch chỉ được ghi nhận hoàn thành khi hệ thống báo **“Thanh toán thành công”**. Nếu đã trừ tiền nhưng hệ thống chưa cập nhật hoặc phát sinh sai sót, sinh viên giữ lại biên lai/ảnh giao dịch và liên hệ ngay **Phòng Kế hoạch – Tài chính (ĐT: 0225.3.591.136)** hoặc nộp phiếu xác nhận đã nộp học phí (`KHTC02`: https://onegate.dhhp.edu.vn/ticket/center/1018).",
+      "office_contact": "Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 về thu học phí, phí HK I 2026–2027 (Phòng KH-TC) — Trường Đại học Hải Phòng",
+      "source_title": "Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 về thu học phí, phí HK I 2026–2027 (Phòng KH-TC) — Trường Đại học Hải Phòng",
       "source_urls": [
-        "https://tuyensinh.dhhp.edu.vn/",
-        "https://dhhp.edu.vn/"
+        "https://sv.dhhp.edu.vn/",
+        "https://onegate.dhhp.edu.vn/ticket/center/1018"
       ],
-      "verified_date": "",
-      "valid_until": "",
+      "verified_date": "2026-12-24",
+      "valid_until": "2027-02-28",
       "citations": [],
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0426",
@@ -5642,19 +5647,19 @@
       "provenance": "dhhp_real",
       "frequency": 1,
       "question": "Giấy chứng nhận Sinh viên khỏe nhận/lấy ở đâu cho lớp?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Các thủ tục cấp giấy xác nhận sinh viên, BHYT, thẻ sinh viên và hỗ trợ tài khoản `sv.dhhp.edu.vn` được tiếp nhận tại Bộ phận Một cửa / Phòng Công tác Sinh viên trong giờ hành chính.\n• Tài liệu gốc cần đối chiếu bổ sung: Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP.",
-      "office_contact": "Bộ phận Một cửa & Phòng Công tác Sinh viên ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Tiêu chuẩn xét chọn Sinh viên 5 tốt cấp Trường năm học 2025–2026 (Đoàn Thanh niên – Hội Sinh viên & CLB Sinh viên 5 tốt ĐHHP), Quyết định số 24-QĐ/HSV ngày 14/12/2026 của Hội Sinh viên TP. Hải Phòng, Thông báo số 12-TB/ĐTN (06/10/2025) và Thông báo số 32-TB/ĐTN (18/08/2026): (1) **05 tiêu chuẩn Sinh viên 5 tốt cấp Trường:** • **Đạo đức tốt:** Điểm rèn luyện **≥ 80 điểm**, không vi phạm pháp luật/nội quy, duy trì cập nhật ứng dụng *Thanh niên Việt Nam* và đạt thêm 01 tiêu chí thi tìm hiểu Mác–Lênin/Tư tưởng HCM/Đoàn–Hội hoặc cuộc thi đạo đức/pháp luật; • **Học tập tốt:** Điểm TBC **≥ 3,1/4,0** (khối Sư phạm, Kinh tế, Kế toán, Du lịch, Ngoại ngữ, CTXH...) hoặc **≥ 2,9/4,0** (khối Kỹ thuật, Công nghệ); • **Thể lực tốt:** Đạt 1 trong 2 tiêu chí: đạt giải thể thao phong trào từ cấp Khoa trở lên HOẶC có **Giấy chứng nhận Sinh viên khỏe** từ cấp Trường trở lên (do Đoàn TN – Hội SV Trường cấp theo đợt kiểm tra thể lực); • **Tình nguyện tốt:** Tham gia ít nhất **05 ngày tình nguyện/năm** được đánh giá tích cực (quy đổi theo TB 12-TB/ĐTN; **không tính** hoạt động tình nguyện tự phát tại địa phương); • **Hội nhập tốt:** Đạt chứng chỉ Ngoại ngữ **B1 trở lên** hoặc đạt CĐR Ngoại ngữ của Trường hoặc điểm TBC các học phần Ngoại ngữ cơ sở/Ngoại ngữ 2 **≥ 7,0/10 (3,0/4,0)**, đồng thời hoàn thành khóa kỹ năng thực hành xã hội của Đoàn–Hội hoặc được khen thưởng Đoàn–Hội từ cấp Khoa trở lên. (2) **Xác nhận ngày tình nguyện:** Sinh viên tự kê khai theo mẫu Giấy xác nhận, chuẩn bị minh chứng bản mềm trên điện thoại/máy tính (không cần in) và mang đến **Văn phòng Đoàn Thanh niên – Hội Sinh viên Trường (Tòa nhà B9)** theo lịch từng Khoa trong thông báo xác nhận hằng năm.",
+      "office_contact": "Tiêu chuẩn Sinh viên 5 tốt cấp Trường 2025–2026, QĐ 24-QĐ/HSV (14/12/2026), TB 12-TB/ĐTN & TB 32-TB/ĐTN — Đoàn TN – Hội SV ĐHHP",
+      "source_title": "Tiêu chuẩn Sinh viên 5 tốt cấp Trường 2025–2026, QĐ 24-QĐ/HSV (14/12/2026), TB 12-TB/ĐTN & TB 32-TB/ĐTN — Đoàn TN – Hội SV ĐHHP",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/"
+        "https://dhhp.edu.vn/"
       ],
-      "verified_date": "",
-      "valid_until": "",
+      "verified_date": "2026-12-24",
+      "valid_until": "2027-08-31",
       "citations": [],
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0360",
@@ -5702,19 +5707,20 @@
       "provenance": "dhhp_real",
       "frequency": 1,
       "question": "Làm lại thẻ sinh viên và thẻ ngân hàng liên kết của trường ở đâu, thủ tục thế nào?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Thẻ sinh viên (thường tích hợp thẻ ngân hàng liên kết) được làm theo dữ liệu ảnh/CCCD sau khi hoàn tất nhập học và trả về theo từng Khoa/Lớp (thông thường sau 1–2 tháng đầu khóa).\n• Khi chưa nhận thẻ cứng hoặc bị mất thẻ, sinh viên có thể dùng CCCD gắn chip / tài khoản VNeID mức 2 kết hợp xác nhận thông tin trên cổng `sv.dhhp.edu.vn` khi dự thi, và làm đơn xin cấp lại thẻ tại Phòng Công tác Sinh viên.\n• Tài liệu gốc cần đối chiếu bổ sung: Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP.",
-      "office_contact": "Phòng Công tác Sinh viên ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo biểu mẫu chính thức **CTSV09 — Đơn xin làm lại thẻ sinh viên** trên Cổng Một cửa OneGate Trường Đại học Hải Phòng (https://onegate.dhhp.edu.vn/ticket/center/1035, kiểm chứng ngày 23/12/2026): Khi bị mất hoặc hỏng thẻ sinh viên, sinh viên đăng nhập OneGate bằng tài khoản Microsoft của Trường hoặc mã sinh viên, mở thủ tục `CTSV09` tại https://onegate.dhhp.edu.vn/ticket/center/1035. Biểu mẫu thuộc nhóm chuẩn (tự điền mã SV, họ tên, ngày sinh, lớp, ngành, nơi sinh + email/SĐT, không có mục tải ảnh thẻ trên trang). Sinh viên theo dõi tiến độ bằng mã hồ sơ tại https://onegate.dhhp.edu.vn/search và liên hệ/nhận kết quả tại Bộ phận Một cửa Trung tâm SSC Phòng 101 Nhà A7 (T2–T6, 08h00–17h00, ssc@dhhp.edu.vn) để xác nhận xem có cần nộp thêm ảnh thẻ, lệ phí in lại thẻ hoặc thủ tục liên kết ngân hàng trực tiếp hay không.",
+      "office_contact": "Thủ tục OneGate CTSV09 — Đơn xin làm lại thẻ sinh viên (/ticket/center/1035) — Trường Đại học Hải Phòng",
+      "source_title": "Thủ tục OneGate CTSV09 — Đơn xin làm lại thẻ sinh viên (/ticket/center/1035) — Trường Đại học Hải Phòng",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket/center/1035",
+        "https://onegate.dhhp.edu.vn/search"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0363",
@@ -5743,20 +5749,21 @@
       "provenance": "dhhp_real",
       "frequency": 1,
       "question": "Phòng Một cửa của trường nằm ở đâu?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Quên mật khẩu cổng `sv.dhhp.edu.vn` hoặc email sinh viên: sử dụng chức năng khôi phục mật khẩu trên cổng hoặc liên hệ trực tiếp bộ phận hỗ trợ kỹ thuật/Quản trị hệ thống CNTT kèm ảnh thẻ sinh viên/CCCD để cấp lại.\n• Các thủ tục hành chính sinh viên (giấy xác nhận sinh viên, xác nhận vay vốn, tạm hoãn NVQS, cấp bản sao bảng điểm, đăng ký BHYT, chuyển sinh hoạt Đoàn) thực hiện tại Bộ phận Một cửa / Phòng Công tác Sinh viên trong giờ hành chính (thứ Hai đến thứ Sáu).\n• Tài liệu gốc cần đối chiếu bổ sung: Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP.",
-      "office_contact": "Trung tâm CNTT & Bộ phận Một cửa (Phòng Công tác Sinh viên ĐHHP)",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Cổng dịch vụ công Một cửa điện tử OneGate (https://onegate.dhhp.edu.vn, kiểm chứng 28/28 biểu mẫu thật ngày 23/12/2026) và các thông báo hành chính chính thức của Trường Đại học Hải Phòng: (1) Bộ phận Một cửa — Trung tâm Hỗ trợ, Tư vấn và Dịch vụ sinh viên (SSC) đặt tại **Phòng 101, Nhà A7**, Trường Đại học Hải Phòng (làm việc Thứ 2 – Thứ 6, 08h00 – 17h00; Email: ssc@dhhp.edu.vn). Riêng Phòng Chính trị – Công tác sinh viên đặt tại **Phòng 107, Nhà A6** (tiếp nhận hồ sơ miễn giảm học phí, BHYT miễn trừ, giấy nghĩa vụ quân sự, điểm rèn luyện). (2) Sinh viên đăng ký trực tuyến **28 thủ tục hành chính** trên OneGate (https://onegate.dhhp.edu.vn/ticket) gồm 5 nhóm: Công tác sinh viên (`CTSV01`–`CTSV09`), Quản lý đào tạo (`QLDT01`–`QLDT08`), Kế hoạch – Tài chính (`KHTC01`–`KHTC04`), GDQP&AN (`GDQP01`–`GDQP02`) và Khảo thí & ĐBCL (`KTDB01`–`KTDB05`). Cách thực hiện: đăng nhập tại https://onegate.dhhp.edu.vn/login bằng tài khoản Microsoft trường cấp hoặc mã sinh viên, điền biểu mẫu trực tuyến, tra cứu tiến độ bằng mã hồ sơ tại https://onegate.dhhp.edu.vn/search và nhận kết quả tại Phòng 101 Nhà A7 (hoặc qua email đối với thủ tục hỗ trợ). Lưu ý: cổng OneGate không công khai sẵn mức lệ phí hay số ngày trả kết quả; sinh viên kiểm tra trong biểu mẫu sau đăng nhập hoặc hỏi trực tiếp Trung tâm SSC.",
+      "office_contact": "Cổng dịch vụ công Một cửa điện tử OneGate ĐHHP (28 thủ tục CTSV/QLĐT/KHTC/GDQP/KTĐB) & Trung tâm SSC Phòng 101 A7",
+      "source_title": "Cổng dịch vụ công Một cửa điện tử OneGate ĐHHP (28 thủ tục CTSV/QLĐT/KHTC/GDQP/KTĐB) & Trung tâm SSC Phòng 101 A7",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/",
-        "https://dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket",
+        "https://onegate.dhhp.edu.vn/search",
+        "https://onegate.dhhp.edu.vn/contact"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0365",
@@ -5764,20 +5771,21 @@
       "provenance": "dhhp_real",
       "frequency": 1,
       "question": "Phòng/ban phụ trách công tác sinh viên của trường nằm ở đâu, giờ làm việc như thế nào để nộp bổ sung hồ sơ?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Quy trình nhập học gồm 2 bước phối hợp: (1) Khai báo hồ sơ và đóng các khoản đầu khóa trên cổng nhập học trực tuyến của trường; (2) Nộp bản giấy hồ sơ nhập học theo lịch tiếp nhận của từng Khoa/Ngành.\n• Bộ hồ sơ nhập học thông thường gồm: Giấy báo trúng tuyển, Bản sao công chứng học bạ THPT, Giấy chứng nhận tốt nghiệp THPT tạm thời (hoặc bằng tốt nghiệp), CCCD bản sao, Giấy khai sinh, ảnh thẻ 3×4/4×6, Giấy chuyển sinh hoạt Đoàn/Đảng và giấy tờ ưu tiên (nếu có).\n• Nếu cổng trực tuyến bị lỗi/kẹt bước hoặc thiếu một giấy tờ, thí sinh giữ lại biên lai/ảnh chụp màn hình và liên hệ bộ phận tiếp nhận tân sinh viên để bổ sung trong thời hạn quy định.\n• Tài liệu gốc cần đối chiếu bổ sung: Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP.",
-      "office_contact": "Phòng Quản lý Đào tạo & Phòng Công tác Sinh viên ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Cổng dịch vụ công Một cửa điện tử OneGate (https://onegate.dhhp.edu.vn, kiểm chứng 28/28 biểu mẫu thật ngày 23/12/2026) và các thông báo hành chính chính thức của Trường Đại học Hải Phòng: (1) Bộ phận Một cửa — Trung tâm Hỗ trợ, Tư vấn và Dịch vụ sinh viên (SSC) đặt tại **Phòng 101, Nhà A7**, Trường Đại học Hải Phòng (làm việc Thứ 2 – Thứ 6, 08h00 – 17h00; Email: ssc@dhhp.edu.vn). Riêng Phòng Chính trị – Công tác sinh viên đặt tại **Phòng 107, Nhà A6** (tiếp nhận hồ sơ miễn giảm học phí, BHYT miễn trừ, giấy nghĩa vụ quân sự, điểm rèn luyện). (2) Sinh viên đăng ký trực tuyến **28 thủ tục hành chính** trên OneGate (https://onegate.dhhp.edu.vn/ticket) gồm 5 nhóm: Công tác sinh viên (`CTSV01`–`CTSV09`), Quản lý đào tạo (`QLDT01`–`QLDT08`), Kế hoạch – Tài chính (`KHTC01`–`KHTC04`), GDQP&AN (`GDQP01`–`GDQP02`) và Khảo thí & ĐBCL (`KTDB01`–`KTDB05`). Cách thực hiện: đăng nhập tại https://onegate.dhhp.edu.vn/login bằng tài khoản Microsoft trường cấp hoặc mã sinh viên, điền biểu mẫu trực tuyến, tra cứu tiến độ bằng mã hồ sơ tại https://onegate.dhhp.edu.vn/search và nhận kết quả tại Phòng 101 Nhà A7 (hoặc qua email đối với thủ tục hỗ trợ). Lưu ý: cổng OneGate không công khai sẵn mức lệ phí hay số ngày trả kết quả; sinh viên kiểm tra trong biểu mẫu sau đăng nhập hoặc hỏi trực tiếp Trung tâm SSC.",
+      "office_contact": "Cổng dịch vụ công Một cửa điện tử OneGate ĐHHP (28 thủ tục CTSV/QLĐT/KHTC/GDQP/KTĐB) & Trung tâm SSC Phòng 101 A7",
+      "source_title": "Cổng dịch vụ công Một cửa điện tử OneGate ĐHHP (28 thủ tục CTSV/QLĐT/KHTC/GDQP/KTĐB) & Trung tâm SSC Phòng 101 A7",
       "source_urls": [
-        "https://tuyensinh.dhhp.edu.vn/",
-        "https://dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket",
+        "https://onegate.dhhp.edu.vn/search",
+        "https://onegate.dhhp.edu.vn/contact"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0366",
@@ -5847,20 +5855,20 @@
       "provenance": "dhhp_real",
       "frequency": 1,
       "question": "Trường có cấp email sinh viên đuôi .edu không?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Quên mật khẩu cổng `sv.dhhp.edu.vn` hoặc email sinh viên: sử dụng chức năng khôi phục mật khẩu trên cổng hoặc liên hệ trực tiếp bộ phận hỗ trợ kỹ thuật/Quản trị hệ thống CNTT kèm ảnh thẻ sinh viên/CCCD để cấp lại.\n• Các thủ tục hành chính sinh viên (giấy xác nhận sinh viên, xác nhận vay vốn, tạm hoãn NVQS, cấp bản sao bảng điểm, đăng ký BHYT, chuyển sinh hoạt Đoàn) thực hiện tại Bộ phận Một cửa / Phòng Công tác Sinh viên trong giờ hành chính (thứ Hai đến thứ Sáu).\n• Tài liệu gốc cần đối chiếu bổ sung: Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP.",
-      "office_contact": "Trung tâm CNTT & Bộ phận Một cửa (Phòng Công tác Sinh viên ĐHHP)",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo số 4671/TB-ĐHHP ngày 20/10/2026 của Trường Đại học Hải Phòng về việc cấp tài khoản Email và các dịch vụ số miễn phí cho sinh viên đại học chính quy: (1) **Cấp email đuôi `.edu.vn` và cách lấy tài khoản:** Trường CÓ cấp tài khoản email định danh đuôi `@hpuni.edu.vn` kèm gói Microsoft Office 365 miễn phí (tối đa **200 GB** lưu trữ đám mây: **100 GB Email** + **100 GB OneDrive**, cùng Teams, Office web/mobile, Forms, SharePoint, Sway...). Sinh viên truy cập https://onboard.dhhp.edu.vn/ (đăng nhập bằng tài khoản và mật khẩu Cổng thông tin sinh viên eHPUni) để lấy địa chỉ Email và mật khẩu đăng nhập lần đầu, sau đó đăng nhập hộp thư tại http://mail.hpuni.edu.vn/ hoặc https://outlook.office.com/mail/. (2) **Hỗ trợ sự cố / quên mật khẩu:** Nếu quên mật khẩu hoặc không vào được hộp thư, sinh viên gửi yêu cầu tới Email **Support@hpuni.edu.vn** hoặc liên hệ Trung tâm Ứng dụng CNTT và Chuyển đổi số (CITADT — Chuyên viên Nguyễn Duy Đức, ĐT: 0376.762.034). (3) **Thời hạn sử dụng & thu hồi:** Thời hạn dùng email thực hiện theo chính sách của Microsoft; tài khoản bị thu hồi nếu sinh viên có quyết định buộc thôi học, vượt quá dung lượng cho phép sau tối đa 03 lần cảnh báo email mà không cắt giảm, hoặc sử dụng sai mục đích/vi phạm pháp luật.",
+      "office_contact": "Thông báo số 4671/TB-ĐHHP ngày 20/10/2026 về cấp tài khoản Email (@hpuni.edu.vn) và dịch vụ số miễn phí Office 365 — Trường Đại học Hải Phòng",
+      "source_title": "Thông báo số 4671/TB-ĐHHP ngày 20/10/2026 về cấp tài khoản Email (@hpuni.edu.vn) và dịch vụ số miễn phí Office 365 — Trường Đại học Hải Phòng",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/",
+        "https://onboard.dhhp.edu.vn/",
         "https://dhhp.edu.vn/"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0370",
@@ -5930,20 +5938,23 @@
       "provenance": "dhhp_real",
       "frequency": 1,
       "question": "Xin cấp bảng điểm các năm học trước (sinh viên đã ra trường) liên hệ ở đâu?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Điều kiện xét công nhận tốt nghiệp gồm: tích lũy đủ số tín chỉ của chương trình đào tạo, GPA tích lũy ≥ 2,00/4,00, hoàn thành chứng chỉ GDQP-AN, GDTC, đạt chuẩn đầu ra Ngoại ngữ – Tin học và không bị kỷ luật/truy cứu trách nhiệm hình sự.\n• Lịch xét tốt nghiệp theo đợt (thường 2–4 đợt/năm), hướng dẫn đăng ký khóa luận/học phần thay thế và lịch phát bằng gốc/giấy chứng nhận tốt nghiệp tạm thời được công bố trên website Trường và cổng sinh viên; trường hợp nhờ người thân nhận hộ bằng cần giấy ủy quyền công chứng kèm bản sao CCCD hai bên.\n• Tài liệu gốc cần đối chiếu bổ sung: Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP.",
-      "office_contact": "Phòng Quản lý Đào tạo & Khoa chuyên môn ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Cổng Một cửa OneGate Trường Đại học Hải Phòng (kiểm chứng trực tiếp 28/28 thủ tục ngày 23/12/2026), các thủ tục về bảng điểm, văn bằng và xác nhận tốt nghiệp đăng ký trực tuyến gồm: (1) **Cấp bảng sao trích kết quả học tập / bảng điểm (`QLDT04`)**: https://onegate.dhhp.edu.vn/ticket/center/1014 (biểu mẫu chuẩn; liên hệ SSC Phòng 101 A7 nếu cần bản tiếng Anh/phụ lục riêng); (2) **Cấp bản sao Văn bằng, Chứng chỉ, Phụ lục văn bằng (`QLDT01`)**: https://onegate.dhhp.edu.vn/ticket/center/1016; (3) **Chỉnh sửa nội dung văn bằng, chứng chỉ khi sai thông tin (`QLDT07`)**: https://onegate.dhhp.edu.vn/ticket/center/1011; (4) **Xác nhận hoàn thành CTĐT – Xác nhận tốt nghiệp (`QLDT06`)**: https://onegate.dhhp.edu.vn/ticket/center/1012 (biểu mẫu riêng: điền CCCD đầy đủ, nơi sinh, email/SĐT, lý do và cách nhận kết quả, không cần đính kèm); (5) **Hoãn xét tốt nghiệp (`QLDT08`)**: https://onegate.dhhp.edu.vn/ticket/center/1010 (biểu mẫu riêng: khai học kỳ/năm học xin hoãn, lý do viết sẵn và tải lên minh chứng quét sẵn). Tra cứu tiến độ tại https://onegate.dhhp.edu.vn/search và nhận kết quả tại Bộ phận Một cửa Trung tâm SSC Phòng 101 Nhà A7 (T2–T6, 08h00–17h00, ssc@dhhp.edu.vn; lưu ý cổng chưa niêm yết sẵn mức lệ phí và số ngày trả kết quả, cần hỏi trực tiếp SSC hoặc Phòng Quản lý đào tạo Phòng 104 Nhà A2).",
+      "office_contact": "Thủ tục OneGate QLDT01, QLDT04, QLDT06, QLDT07 & QLDT08 (Bảng điểm, Bản sao/chỉnh sửa văn bằng, Xác nhận & Hoãn tốt nghiệp) — ĐHHP",
+      "source_title": "Thủ tục OneGate QLDT01, QLDT04, QLDT06, QLDT07 & QLDT08 (Bảng điểm, Bản sao/chỉnh sửa văn bằng, Xác nhận & Hoãn tốt nghiệp) — ĐHHP",
       "source_urls": [
-        "https://dhhp.edu.vn/",
-        "https://sv.dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket/center/1016",
+        "https://onegate.dhhp.edu.vn/ticket/center/1014",
+        "https://onegate.dhhp.edu.vn/ticket/center/1012",
+        "https://onegate.dhhp.edu.vn/ticket/center/1011",
+        "https://onegate.dhhp.edu.vn/ticket/center/1010"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0374",
@@ -5972,19 +5983,22 @@
       "provenance": "dhhp_real",
       "frequency": 1,
       "question": "Đã nghỉ học từ nhiều năm trước, nay cần xin lại học bạ/giấy trúng tuyển thì có xin lại được không, lên khu nào và gặp ai?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Các thủ tục cấp giấy xác nhận sinh viên, BHYT, thẻ sinh viên và hỗ trợ tài khoản `sv.dhhp.edu.vn` được tiếp nhận tại Bộ phận Một cửa / Phòng Công tác Sinh viên trong giờ hành chính.\n• Tài liệu gốc cần đối chiếu bổ sung: Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP.",
-      "office_contact": "Bộ phận Một cửa & Phòng Công tác Sinh viên ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Cổng Một cửa OneGate Trường Đại học Hải Phòng (kiểm chứng trực tiếp 28/28 thủ tục ngày 23/12/2026), 04 thủ tục hồ sơ học tập/tình trạng học tập nộp trực tuyến gồm: (1) **Đơn xin thôi học (`CTSV02`)**: https://onegate.dhhp.edu.vn/ticket/center/1029; (2) **Đơn xin nghỉ học tạm thời và bảo lưu kết quả học tập (`CTSV03`)**: https://onegate.dhhp.edu.vn/ticket/center/1030; (3) **Đơn xin tiếp tục học tập (`CTSV01`, sau bảo lưu/đình chỉ)**: https://onegate.dhhp.edu.vn/ticket/center/1028; (4) **Đơn xin mượn giấy tờ trong hồ sơ nhập học (`CTSV06`, như học bạ/bằng gốc)**: https://onegate.dhhp.edu.vn/ticket/center/1032. Cách thực hiện: đăng nhập OneGate bằng tài khoản Microsoft của Trường hoặc mã sinh viên, điền đúng biểu mẫu chuẩn (kiểm tra kỹ thông tin tự điền và email/SĐT đang dùng), theo dõi mã hồ sơ tại https://onegate.dhhp.edu.vn/search. Vì 4 thủ tục này dùng biểu mẫu chuẩn (không có mục nhập lý do hay đính kèm trên hệ thống và không công khai sẵn thời gian trả giấy tờ gốc), sinh viên liên hệ trực tiếp **Bộ phận Một cửa Trung tâm SSC — Phòng 101, Nhà A7** (T2–T6, 08h00–17h00, ssc@dhhp.edu.vn) hoặc Phòng Chính trị – Công tác sinh viên (Phòng 107 Nhà A6) để được hướng dẫn nộp kèm đơn giấy/minh chứng và lịch nhận lại học bạ/hồ sơ gốc.",
+      "office_contact": "Thủ tục OneGate CTSV01 (Tiếp tục học), CTSV02 (Thôi học), CTSV03 (Bảo lưu) & CTSV06 (Mượn giấy tờ gốc) — ĐHHP",
+      "source_title": "Thủ tục OneGate CTSV01 (Tiếp tục học), CTSV02 (Thôi học), CTSV03 (Bảo lưu) & CTSV06 (Mượn giấy tờ gốc) — ĐHHP",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket/center/1028",
+        "https://onegate.dhhp.edu.vn/ticket/center/1029",
+        "https://onegate.dhhp.edu.vn/ticket/center/1030",
+        "https://onegate.dhhp.edu.vn/ticket/center/1032"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0376",
@@ -6095,20 +6109,22 @@
       "provenance": "dhhp_real",
       "frequency": 1,
       "question": "Rút học phần đã đăng ký trong kỳ thì khi nào được nhận lại tiền học phần đã đóng, nhận ở đâu?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Sinh viên thực hiện đăng ký, điều chỉnh hoặc rút bớt học phần trực tuyến trên cổng `sv.dhhp.edu.vn` đúng khung thời gian từng đợt (đợt chính và đợt điều chỉnh đầu học kỳ); quá hạn rút học phần, học phần giữ nguyên kết quả và học phí.\n• Khối lượng tín chỉ mỗi học kỳ chính (tối thiểu/tối đa, điều kiện học vượt) và điều kiện xin nghỉ học tạm thời (bảo lưu kết quả) thực hiện theo Quy chế đào tạo tín chỉ hiện hành của Trường (theo khung Thông tư 08/2021/TT-BGDĐT).\n• Khi gặp lỗi trùng lịch, hết chỗ hoặc cần mở rộng tín chỉ, sinh viên liên hệ Cố vấn học tập và Phòng Quản lý Đào tạo trong tuần điều chỉnh.\n• Tài liệu gốc cần đối chiếu bổ sung: Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP.",
-      "office_contact": "Phòng Quản lý Đào tạo & Cố vấn học tập",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Cổng Một cửa OneGate Trường Đại học Hải Phòng (kiểm chứng trực tiếp 28/28 thủ tục ngày 23/12/2026), 04 thủ tục tài chính – học phí của Phòng Kế hoạch – Tài chính nộp trực tuyến gồm: (1) **Đơn xin hoàn tiền dư trong tài khoản HPUni (`KHTC01`)**: https://onegate.dhhp.edu.vn/ticket/center/1017; (2) **Đơn xin xác nhận đã nộp học phí (`KHTC02`)**: https://onegate.dhhp.edu.vn/ticket/center/1018 — biểu mẫu riêng yêu cầu chuẩn bị CCCD + chứng từ đóng phí để khai học kỳ, năm học, ngày đóng, tài khoản đã chuyển vào, ngân hàng, số tiền và quét biên lai tải lên; (3) **Đơn xin rút học phí, các khoản kinh phí (`KHTC03`)**: https://onegate.dhhp.edu.vn/ticket/center/1019; (4) **Đơn xin bổ sung (chỉnh sửa) thông tin chuyển khoản (`KHTC04`)**: https://onegate.dhhp.edu.vn/ticket/center/1020. Sinh viên đăng nhập OneGate, nộp phiếu trực tuyến, theo dõi tiến độ tại https://onegate.dhhp.edu.vn/search và nhận kết quả tại Bộ phận Một cửa SSC Phòng 101 Nhà A7 (T2–T6, 08h00–17h00, ssc@dhhp.edu.vn); thắc mắc tài chính liên hệ thêm Phòng Kế hoạch – Tài chính (ĐT: 0225.3.591.136).",
+      "office_contact": "Thủ tục OneGate KHTC01 (Hoàn tiền dư), KHTC02 (Xác nhận đã nộp học phí), KHTC03 (Rút học phí) & KHTC04 (Sửa thông tin chuyển khoản) — ĐHHP",
+      "source_title": "Thủ tục OneGate KHTC01 (Hoàn tiền dư), KHTC02 (Xác nhận đã nộp học phí), KHTC03 (Rút học phí) & KHTC04 (Sửa thông tin chuyển khoản) — ĐHHP",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/",
-        "https://dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket/center/1017",
+        "https://onegate.dhhp.edu.vn/ticket/center/1018",
+        "https://onegate.dhhp.edu.vn/ticket/center/1019",
+        "https://onegate.dhhp.edu.vn/ticket/center/1020"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0404",
@@ -6308,19 +6324,23 @@
       "provenance": "dhhp_real",
       "frequency": 1,
       "question": "Sắp thi mà trên web không hiện chỗ ngồi/phòng thi thì phải làm sao?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Quy định điều kiện dự thi, giấy tờ vào phòng thi, hoãn thi và phúc khảo điểm thi được thực hiện theo lịch công bố trên `sv.dhhp.edu.vn` và hướng dẫn của Phòng Khảo thí & ĐBCL.\n• Tài liệu gốc cần đối chiếu bổ sung: Quyết định số 3189/QĐ-ĐHHP ngày 12/08/2025 về Quy định đánh giá kết quả học tập và Quy định khảo thí, phúc khảo của Phòng KT&ĐBCL ĐHHP.",
-      "office_contact": "Phòng Khảo thí & Đảm bảo Chất lượng ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Cổng Một cửa OneGate Trường Đại học Hải Phòng (kiểm chứng trực tiếp 28/28 thủ tục ngày 23/12/2026), 05 thủ tục Khảo thí & Đảm bảo chất lượng đăng ký trực tuyến gồm: (1) **Đơn xin hoãn thi (`KTDB03`)**: https://onegate.dhhp.edu.vn/ticket/center/1025 — biểu mẫu riêng cần khai danh sách học phần xin hoãn, học kỳ/năm học, lý do và quét sẵn giấy minh chứng (giấy khám/điều trị...) để tải lên; (2) **Đơn xin thi bổ sung (`KTDB04`)**: https://onegate.dhhp.edu.vn/ticket/center/1026 — biểu mẫu riêng khai danh sách học phần, học kỳ/năm học và lý do (không có mục đính kèm trên trang); (3) **Đơn xin bổ sung vào danh sách dự thi học phần (`KTDB01`, khi không thấy tên/phòng thi trên web)**: https://onegate.dhhp.edu.vn/ticket/center/1023 (lưu ý kiểm tra đã hoàn thành học phí chưa vì nợ học phí theo TB 4382/TB-ĐHHP sẽ không có tên trong danh sách thi); (4) **Đơn xin công nhận điểm học phần (`KTDB02`)**: https://onegate.dhhp.edu.vn/ticket/center/1024; (5) **Đơn xin miễn thi, công nhận CĐR Tin học, Ngoại ngữ (`KTDB05`)**: https://onegate.dhhp.edu.vn/ticket/center/1027 — biểu mẫu riêng khai thông tin chứng chỉ (số hiệu, ngày cấp, nơi cấp) và tải lên bản quét chứng chỉ. Tra cứu tiến độ tại https://onegate.dhhp.edu.vn/search và nhận kết quả/hỏi hạn nộp cụ thể tại Trung tâm SSC Phòng 101 Nhà A7 (T2–T6, 08h00–17h00, ssc@dhhp.edu.vn).",
+      "office_contact": "Thủ tục OneGate KTDB01–KTDB05 (Bổ sung danh sách thi, Công nhận điểm, Hoãn thi, Thi bổ sung & Miễn thi/CĐR) — ĐHHP",
+      "source_title": "Thủ tục OneGate KTDB01–KTDB05 (Bổ sung danh sách thi, Công nhận điểm, Hoãn thi, Thi bổ sung & Miễn thi/CĐR) — ĐHHP",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket/center/1023",
+        "https://onegate.dhhp.edu.vn/ticket/center/1024",
+        "https://onegate.dhhp.edu.vn/ticket/center/1025",
+        "https://onegate.dhhp.edu.vn/ticket/center/1026",
+        "https://onegate.dhhp.edu.vn/ticket/center/1027"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Quyết định số 3189/QĐ-ĐHHP ngày 12/08/2025 về Quy định đánh giá kết quả học tập và Quy định khảo thí, phúc khảo của Phòng KT&ĐBCL ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0436",
@@ -6429,20 +6449,19 @@
       "provenance": "dhhp_real",
       "frequency": 1,
       "question": "Hồ sơ nhập học không có giấy đăng ký nghĩa vụ quân sự thì có bắt buộc phải nộp không?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Quy trình nhập học gồm 2 bước phối hợp: (1) Khai báo hồ sơ và đóng các khoản đầu khóa trên cổng nhập học trực tuyến của trường; (2) Nộp bản giấy hồ sơ nhập học theo lịch tiếp nhận của từng Khoa/Ngành.\n• Bộ hồ sơ nhập học thông thường gồm: Giấy báo trúng tuyển, Bản sao công chứng học bạ THPT, Giấy chứng nhận tốt nghiệp THPT tạm thời (hoặc bằng tốt nghiệp), CCCD bản sao, Giấy khai sinh, ảnh thẻ 3×4/4×6, Giấy chuyển sinh hoạt Đoàn/Đảng và giấy tờ ưu tiên (nếu có).\n• Nếu cổng trực tuyến bị lỗi/kẹt bước hoặc thiếu một giấy tờ, thí sinh giữ lại biên lai/ảnh chụp màn hình và liên hệ bộ phận tiếp nhận tân sinh viên để bổ sung trong thời hạn quy định.\n• Tài liệu gốc cần đối chiếu bổ sung: Kế hoạch giảng dạy, lịch học tập trung và nội quy của Trung tâm Giáo dục Quốc phòng và An ninh Trường ĐH Hải Phòng.",
-      "office_contact": "Phòng Quản lý Đào tạo & Phòng Công tác Sinh viên ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo số 962/TB-ĐHHP ngày 19/03/2026 của Trường Đại học Hải Phòng về việc nộp bổ sung Giấy chứng nhận đăng ký nghĩa vụ quân sự và Giấy giới thiệu di chuyển nghĩa vụ quân sự của nam sinh viên đại học chính quy: (1) **Bắt buộc phải nộp:** Mọi nam sinh viên đại học chính quy đều **bắt buộc** hoàn thiện hồ sơ quân sự (xin cấp tại Ban Chỉ huy quân sự xã/phường nơi cư trú). (2) **Các giấy tờ phải nộp bổ sung:** • **Giấy chứng nhận đăng ký nghĩa vụ quân sự** (bản công chứng); • **Giấy giới thiệu di chuyển nghĩa vụ quân sự** do Ban Chỉ huy quân sự địa phương cấp (**bản chính**); • Trường hợp đã hoàn thành nghĩa vụ quân sự/nghĩa vụ công an: nộp **Quyết định ra quân** (bản công chứng). (3) **Địa điểm nộp & hệ quả nếu không nộp:** Nộp trực tiếp tại **Phòng Chính trị – Công tác sinh viên (Phòng 107, Nhà A6)** Trường ĐH Hải Phòng. Thông báo nêu rõ: quá thời hạn quy định nếu nam sinh viên không nộp đầy đủ giấy tờ NVQS, **Nhà trường sẽ không xác nhận các thủ tục hành chính liên quan** và gửi danh sách về địa phương xử lý theo Luật Nghĩa vụ quân sự.",
+      "office_contact": "Thông báo số 962/TB-ĐHHP ngày 19/03/2026 về nộp bổ sung hồ sơ Nghĩa vụ quân sự nam sinh viên — Trường ĐH Hải Phòng",
+      "source_title": "Thông báo số 962/TB-ĐHHP ngày 19/03/2026 về nộp bổ sung hồ sơ Nghĩa vụ quân sự nam sinh viên — Trường ĐH Hải Phòng",
       "source_urls": [
-        "https://tuyensinh.dhhp.edu.vn/",
         "https://dhhp.edu.vn/"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Kế hoạch giảng dạy, lịch học tập trung và nội quy của Trung tâm Giáo dục Quốc phòng và An ninh Trường ĐH Hải Phòng"
+      "needed_document": ""
     },
     {
       "question_id": "Q0459",
@@ -6470,19 +6489,20 @@
       "provenance": "dhhp_real",
       "frequency": 1,
       "question": "Không đi học Giáo dục quốc phòng theo lịch của khóa mình thì đăng ký học cùng khóa sau như thế nào?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Học phần Giáo dục Quốc phòng và An ninh (GDQP-AN) được tổ chức học tập trung theo đợt tại Trung tâm GDQP-AN Trường ĐH Hải Phòng; sinh viên chuẩn bị quân phục theo cấp phát, đồ dùng cá nhân và tuân thủ nội quy ăn ở tập trung.\n• Sinh viên thuộc diện được miễn hoặc tạm hoãn học GDQP-AN (sức khỏe, đã có chứng chỉ tương đương, hoàn thành NVQS) nộp đơn kèm minh chứng về Trung tâm GDQP-AN trước đợt học.\n• Giấy xác nhận đang theo học để tạm hoãn nghĩa vụ quân sự (theo Luật NVQS 2015) được xin tại bộ phận Một cửa / Phòng Công tác Sinh viên vào đầu năm học.\n• Tài liệu gốc cần đối chiếu bổ sung: Kế hoạch giảng dạy, lịch học tập trung và nội quy của Trung tâm Giáo dục Quốc phòng và An ninh Trường ĐH Hải Phòng.",
-      "office_contact": "Trung tâm Giáo dục Quốc phòng và An ninh & Phòng Công tác Sinh viên ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Cổng Một cửa OneGate Trường Đại học Hải Phòng (kiểm chứng trực tiếp ngày 23/12/2026), 02 thủ tục Giáo dục Quốc phòng và An ninh nộp trực tuyến gồm: (1) **Đơn đăng ký học GDQP&AN (`GDQP01`, dành cho sinh viên đăng ký học bổ sung/học cùng khóa sau)**: https://onegate.dhhp.edu.vn/ticket/center/1021; (2) **Đơn xin cấp bản sao chứng chỉ GDQP&AN (`GDQP02`, khi mất hoặc cần bản sao chứng chỉ)**: https://onegate.dhhp.edu.vn/ticket/center/1022. Cả 2 thủ tục dùng biểu mẫu chuẩn (kiểm tra thông tin tự điền và email/SĐT đang dùng), theo dõi tiến độ tại https://onegate.dhhp.edu.vn/search và nhận kết quả/hỏi lịch ghép lớp cụ thể tại Bộ phận Một cửa Trung tâm SSC Phòng 101 Nhà A7 (T2–T6, 08h00–17h00, ssc@dhhp.edu.vn) hoặc Trung tâm GDQP&AN Trường ĐH Hải Phòng.",
+      "office_contact": "Thủ tục OneGate GDQP01 (Đăng ký học GDQP&AN) & GDQP02 (Bản sao chứng chỉ GDQP&AN) — Trường Đại học Hải Phòng",
+      "source_title": "Thủ tục OneGate GDQP01 (Đăng ký học GDQP&AN) & GDQP02 (Bản sao chứng chỉ GDQP&AN) — Trường Đại học Hải Phòng",
       "source_urls": [
-        "https://dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket/center/1021",
+        "https://onegate.dhhp.edu.vn/ticket/center/1022"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Kế hoạch giảng dạy, lịch học tập trung và nội quy của Trung tâm Giáo dục Quốc phòng và An ninh Trường ĐH Hải Phòng"
+      "needed_document": ""
     },
     {
       "question_id": "Q0461",
@@ -7081,19 +7101,20 @@
       "provenance": "other_university_real",
       "frequency": 0,
       "question": "Trường chấp nhận kết quả các kỳ thi đánh giá năng lực/đánh giá tư duy của những đơn vị nào?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Trường ĐH Hải Phòng xét tuyển đa phương thức theo Đề án tuyển sinh từng năm: kết quả thi tốt nghiệp THPT, học bạ THPT, kết quả thi đánh giá năng lực/tư duy (nếu áp dụng trong năm đó) và xét tuyển thẳng theo quy chế Bộ GD&ĐT.\n• Điểm ưu tiên khu vực, đối tượng áp dụng quy tắc giảm tuyến tính từ mức 22,5 điểm trở lên theo Thông tư 08/2022/TT-BGDĐT; ngưỡng đảm bảo chất lượng đầu vào (nhất là khối ngành Sư phạm) và bảng điểm chuẩn từng ngành được công bố chính thức trên `tuyensinh.dhhp.edu.vn`.\n• Tài liệu gốc cần đối chiếu bổ sung: Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn).",
-      "office_contact": "Hội đồng Tuyển sinh ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo Ngưỡng bảo đảm chất lượng đầu vào & quy tắc quy đổi tương đương điểm xét tuyển (6/6 trang) và Thông báo Điểm trúng tuyển Đại học chính quy năm 2026 (3/3 trang, ký PGS.TS. Bùi Xuân Hải) của Hội đồng tuyển sinh Trường Đại học Hải Phòng: (1) **Một ngưỡng điểm trúng tuyển chung cho mọi phương thức sau quy đổi:** Mọi điểm xét tuyển từ PT2 (học bạ), PT3 (kết hợp chứng chỉ ngoại ngữ) và PT4 (ĐGNL/ĐGTD) đều được quy đổi tương đương về thang điểm 30 của PT1 (thi tốt nghiệp THPT 2026) bằng công thức nội suy tuyến tính; mỗi mã xét tuyển chỉ có **01 ngưỡng BĐCL đầu vào và 01 mức điểm trúng tuyển chung** sau quy đổi (tra cứu trực tiếp tại https://tuyensinh.dhhp.edu.vn/tool/conversion/score/2026). (2) **Các kỳ thi ĐGNL/ĐGTD được chấp nhận (PT4):** **HSA** của ĐHQG Hà Nội (thang 150), **TSA** của ĐH Bách khoa Hà Nội (thang 100) và **SPT** của Trường ĐH Sư phạm Hà Nội (thang 30). (3) **Một số mức điểm trúng tuyển chính thức năm 2026 (thang 30, PT1):** Sư phạm Tiếng Anh **25,75**; Sư phạm Toán học **25,50**; Sư phạm Ngữ văn **25,50**; Giáo dục Tiểu học **25,00**; Giáo dục Mầm non **21,75**; Giáo dục Thể chất **21,50**; **Luật 21,75** (ngưỡng đầu vào 20,00 và Toán ≥ 6 hoặc Ngữ văn ≥ 6 hoặc Toán + Văn ≥ 12; xét học bạ đòi hỏi học lực Tốt/Giỏi cả năm lớp 12 và 3 môn thi THPT ≥ 18,00); Quản trị kinh doanh / Marketing / Marketing số / Truyền thông marketing **22,00**; Thương mại điện tử / Quản trị tài chính kế toán / Kinh tế ngoại thương **22,75**; Quản lý kinh tế **22,25**; Kế toán – Kiểm toán **21,75**; Kế toán doanh nghiệp **21,25**; Tài chính doanh nghiệp **20,50**; Logistics và vận tải đa phương thức (CLC) **23,25**.",
+      "office_contact": "Thông báo Ngưỡng BĐCL & Quy đổi điểm 2026 (6 trang) & Thông báo Điểm trúng tuyển ĐHCQ năm 2026 (3 trang) — Hội đồng Tuyển sinh ĐHHP",
+      "source_title": "Thông báo Ngưỡng BĐCL & Quy đổi điểm 2026 (6 trang) & Thông báo Điểm trúng tuyển ĐHCQ năm 2026 (3 trang) — Hội đồng Tuyển sinh ĐHHP",
       "source_urls": [
+        "https://tuyensinh.dhhp.edu.vn/tool/conversion/score/2026",
         "https://tuyensinh.dhhp.edu.vn/"
       ],
-      "verified_date": "",
-      "valid_until": "",
+      "verified_date": "2026-12-24",
+      "valid_until": "2027-07-31",
       "citations": [],
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)"
+      "needed_document": ""
     },
     {
       "question_id": "Q0120",
@@ -7242,19 +7263,20 @@
       "provenance": "other_university_real",
       "frequency": 0,
       "question": "Điểm thi đánh giá năng lực được quy đổi về thang điểm xét tuyển như thế nào, khi nào biết điểm quy đổi?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Trường ĐH Hải Phòng xét tuyển đa phương thức theo Đề án tuyển sinh từng năm: kết quả thi tốt nghiệp THPT, học bạ THPT, kết quả thi đánh giá năng lực/tư duy (nếu áp dụng trong năm đó) và xét tuyển thẳng theo quy chế Bộ GD&ĐT.\n• Điểm ưu tiên khu vực, đối tượng áp dụng quy tắc giảm tuyến tính từ mức 22,5 điểm trở lên theo Thông tư 08/2022/TT-BGDĐT; ngưỡng đảm bảo chất lượng đầu vào (nhất là khối ngành Sư phạm) và bảng điểm chuẩn từng ngành được công bố chính thức trên `tuyensinh.dhhp.edu.vn`.\n• Tài liệu gốc cần đối chiếu bổ sung: Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn).",
-      "office_contact": "Hội đồng Tuyển sinh ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo Ngưỡng bảo đảm chất lượng đầu vào & quy tắc quy đổi tương đương điểm xét tuyển (6/6 trang) và Thông báo Điểm trúng tuyển Đại học chính quy năm 2026 (3/3 trang, ký PGS.TS. Bùi Xuân Hải) của Hội đồng tuyển sinh Trường Đại học Hải Phòng: (1) **Một ngưỡng điểm trúng tuyển chung cho mọi phương thức sau quy đổi:** Mọi điểm xét tuyển từ PT2 (học bạ), PT3 (kết hợp chứng chỉ ngoại ngữ) và PT4 (ĐGNL/ĐGTD) đều được quy đổi tương đương về thang điểm 30 của PT1 (thi tốt nghiệp THPT 2026) bằng công thức nội suy tuyến tính; mỗi mã xét tuyển chỉ có **01 ngưỡng BĐCL đầu vào và 01 mức điểm trúng tuyển chung** sau quy đổi (tra cứu trực tiếp tại https://tuyensinh.dhhp.edu.vn/tool/conversion/score/2026). (2) **Các kỳ thi ĐGNL/ĐGTD được chấp nhận (PT4):** **HSA** của ĐHQG Hà Nội (thang 150), **TSA** của ĐH Bách khoa Hà Nội (thang 100) và **SPT** của Trường ĐH Sư phạm Hà Nội (thang 30). (3) **Một số mức điểm trúng tuyển chính thức năm 2026 (thang 30, PT1):** Sư phạm Tiếng Anh **25,75**; Sư phạm Toán học **25,50**; Sư phạm Ngữ văn **25,50**; Giáo dục Tiểu học **25,00**; Giáo dục Mầm non **21,75**; Giáo dục Thể chất **21,50**; **Luật 21,75** (ngưỡng đầu vào 20,00 và Toán ≥ 6 hoặc Ngữ văn ≥ 6 hoặc Toán + Văn ≥ 12; xét học bạ đòi hỏi học lực Tốt/Giỏi cả năm lớp 12 và 3 môn thi THPT ≥ 18,00); Quản trị kinh doanh / Marketing / Marketing số / Truyền thông marketing **22,00**; Thương mại điện tử / Quản trị tài chính kế toán / Kinh tế ngoại thương **22,75**; Quản lý kinh tế **22,25**; Kế toán – Kiểm toán **21,75**; Kế toán doanh nghiệp **21,25**; Tài chính doanh nghiệp **20,50**; Logistics và vận tải đa phương thức (CLC) **23,25**.",
+      "office_contact": "Thông báo Ngưỡng BĐCL & Quy đổi điểm 2026 (6 trang) & Thông báo Điểm trúng tuyển ĐHCQ năm 2026 (3 trang) — Hội đồng Tuyển sinh ĐHHP",
+      "source_title": "Thông báo Ngưỡng BĐCL & Quy đổi điểm 2026 (6 trang) & Thông báo Điểm trúng tuyển ĐHCQ năm 2026 (3 trang) — Hội đồng Tuyển sinh ĐHHP",
       "source_urls": [
+        "https://tuyensinh.dhhp.edu.vn/tool/conversion/score/2026",
         "https://tuyensinh.dhhp.edu.vn/"
       ],
-      "verified_date": "",
-      "valid_until": "",
+      "verified_date": "2026-12-24",
+      "valid_until": "2027-07-31",
       "citations": [],
-      "needed_document": "Đề án / Thông tin tuyển sinh đại học chính quy hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tuyensinh.dhhp.edu.vn)"
+      "needed_document": ""
     },
     {
       "question_id": "Q0128",
@@ -7524,19 +7546,20 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Tân sinh viên có điểm đầu vào cao có được xét học bổng đầu vào không, trường tự xét theo điểm trúng tuyển hay phải nộp hồ sơ đăng ký riêng?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Học bổng khuyến khích học tập được xét theo từng học kỳ dựa trên điểm trung bình học kỳ, điểm rèn luyện (từ Khá trở lên), số tín chỉ tối thiểu đạt trong kỳ và không có học phần dưới điểm chuẩn/thi lại, xếp từ cao xuống thấp theo quỹ học bổng của từng ngành/khóa.\n• Các chế độ trợ cấp xã hội, miễn giảm học phí và giấy xác nhận vay vốn Ngân hàng Chính sách Xã hội được tiếp nhận đầu học kỳ tại Phòng Công tác Sinh viên.\n• Tài liệu gốc cần đối chiếu bổ sung: Quyết định công bố điểm trúng tuyển ĐHCQ hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75916).",
-      "office_contact": "Phòng Công tác Sinh viên ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Mục 3 Thông báo Ngưỡng bảo đảm chất lượng đầu vào và quy tắc quy đổi điểm xét tuyển đại học chính quy năm 2026 của Hội đồng tuyển sinh Trường Đại học Hải Phòng (ký PGS.TS. Bùi Xuân Hải): Trường áp dụng chính sách học bổng đầu vào và ưu đãi dành riêng cho tân sinh viên trúng tuyển các **chương trình đào tạo Chất lượng cao (CLC)** năm 2026 như sau: (1) **Học bổng 100% học phí năm thứ nhất** cho sinh viên vào học chương trình CLC có điểm trúng tuyển đạt **từ 27,00 điểm trở lên** theo phương thức xét điểm thi tốt nghiệp THPT năm 2026 (PT1); (2) **Học bổng 50% học phí năm thứ nhất** cho sinh viên vào học chương trình CLC có điểm trúng tuyển đạt **từ 25,00 đến dưới 27,00 điểm** theo PT1; (3) **100% sinh viên chương trình CLC** được nhận gói quà tặng ưu đãi gồm: **miễn phí gửi xe** và **miễn phí ở Ký túc xá năm thứ nhất**. Mọi thắc mắc về danh sách xét hưởng liên hệ Hotline tuyển sinh 0398.171.171 hoặc https://tuyensinh.dhhp.edu.vn/.",
+      "office_contact": "Thông báo Ngưỡng BĐCL đầu vào, quy tắc quy đổi điểm & Chính sách học bổng chương trình CLC năm 2026 — Hội đồng Tuyển sinh ĐHHP",
+      "source_title": "Thông báo Ngưỡng BĐCL đầu vào, quy tắc quy đổi điểm & Chính sách học bổng chương trình CLC năm 2026 — Hội đồng Tuyển sinh ĐHHP",
       "source_urls": [
+        "https://tuyensinh.dhhp.edu.vn/",
         "https://dhhp.edu.vn/"
       ],
-      "verified_date": "",
-      "valid_until": "",
+      "verified_date": "2026-12-24",
+      "valid_until": "2027-07-31",
       "citations": [],
-      "needed_document": "Quyết định công bố điểm trúng tuyển ĐHCQ hằng năm của Hội đồng tuyển sinh Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75916)"
+      "needed_document": ""
     },
     {
       "question_id": "Q0142",
@@ -7888,20 +7911,21 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Đang học ở trường đại học khác muốn chuyển về trường này học cùng ngành thì điều kiện, thời điểm tiếp nhận và việc công nhận tín chỉ đã học như thế nào?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Sinh viên thực hiện đăng ký, điều chỉnh hoặc rút bớt học phần trực tuyến trên cổng `sv.dhhp.edu.vn` đúng khung thời gian từng đợt (đợt chính và đợt điều chỉnh đầu học kỳ); quá hạn rút học phần, học phần giữ nguyên kết quả và học phí.\n• Khối lượng tín chỉ mỗi học kỳ chính (tối thiểu/tối đa, điều kiện học vượt) và điều kiện xin nghỉ học tạm thời (bảo lưu kết quả) thực hiện theo Quy chế đào tạo tín chỉ hiện hành của Trường (theo khung Thông tư 08/2021/TT-BGDĐT).\n• Khi gặp lỗi trùng lịch, hết chỗ hoặc cần mở rộng tín chỉ, sinh viên liên hệ Cố vấn học tập và Phòng Quản lý Đào tạo trong tuần điều chỉnh.\n• Tài liệu gốc cần đối chiếu bổ sung: Bản mô tả chương trình đào tạo và chuẩn đầu ra các ngành của Khoa chuyên môn trên Cổng ĐHHP (dhhp.edu.vn/category/details/4).",
-      "office_contact": "Phòng Quản lý Đào tạo & Cố vấn học tập",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Cổng Một cửa OneGate Trường Đại học Hải Phòng (kiểm chứng trực tiếp ngày 23/12/2026), 03 thủ tục chuyển trường/chuyển ngành nộp trực tuyến gồm: (1) **Đơn xin chuyển trường đi (`QLDT02`)**: https://onegate.dhhp.edu.vn/ticket/center/1015; (2) **Đơn xin xét chuyển trường đến ĐH Hải Phòng (`QLDT03`)**: https://onegate.dhhp.edu.vn/ticket/center/1036; (3) **Đơn xin chuyển ngành (`QLDT05`)**: https://onegate.dhhp.edu.vn/ticket/center/1013. Cả 3 thủ tục đều sử dụng biểu mẫu chuẩn trên OneGate (tự điền thông tin cá nhân + email/SĐT, chưa có mục đính kèm hồ sơ chuyên môn trên trang). Sinh viên tạo hồ sơ trực tuyến, theo dõi mã phiếu tại https://onegate.dhhp.edu.vn/search và liên hệ trực tiếp **Bộ phận Một cửa SSC Phòng 101 Nhà A7** (T2–T6, 08h00–17h00, ssc@dhhp.edu.vn) hoặc **Phòng Quản lý đào tạo (Phòng 104 Nhà A2)** để được hướng dẫn chi tiết hồ sơ giấy, điều kiện tiếp nhận và đối chiếu công nhận tín chỉ theo Quy chế đào tạo.",
+      "office_contact": "Thủ tục OneGate QLDT02 (Chuyển trường đi), QLDT03 (Chuyển trường đến) & QLDT05 (Chuyển ngành) — Trường Đại học Hải Phòng",
+      "source_title": "Thủ tục OneGate QLDT02 (Chuyển trường đi), QLDT03 (Chuyển trường đến) & QLDT05 (Chuyển ngành) — Trường Đại học Hải Phòng",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/",
-        "https://dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket/center/1015",
+        "https://onegate.dhhp.edu.vn/ticket/center/1036",
+        "https://onegate.dhhp.edu.vn/ticket/center/1013"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Bản mô tả chương trình đào tạo và chuẩn đầu ra các ngành của Khoa chuyên môn trên Cổng ĐHHP (dhhp.edu.vn/category/details/4)"
+      "needed_document": ""
     },
     {
       "question_id": "Q0210",
@@ -7972,20 +7996,20 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Chứng chỉ bị sai thông tin cá nhân như họ tên, ngày sinh thì sửa lại như thế nào, có còn được dùng để xét chuẩn đầu ra không?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Sinh viên cần đạt chuẩn đầu ra Ngoại ngữ (theo Khung năng lực 6 bậc Việt Nam — thường bậc 3/6 VSTEP hoặc tương đương TOEIC/IELTS tùy ngành không chuyên/chuyên ngữ) và chuẩn đầu ra Tin học (Ứng dụng CNTT cơ bản / MOS theo quy định từng khóa) trước khi xét tốt nghiệp.\n• Các đợt kiểm tra đánh giá năng lực đầu vào, thi chuẩn đầu ra và nộp chứng chỉ quốc tế xét quy đổi/miễn học phần được công bố định kỳ tại cổng `exam.dhhp.edu.vn` và văn bản quy định chuẩn đầu ra của Trường.\n• Chứng chỉ nộp xét quy đổi phải còn thời hạn hiệu lực tại thời điểm nộp hồ sơ và do đơn vị được Bộ GD&ĐT công nhận cấp.\n• Tài liệu gốc cần đối chiếu bổ sung: Quyết định số 4046/QĐ-ĐHHP ngày 01/08/2024 về công nhận kết quả học tập và chuyển đổi tín chỉ, kèm Quy định chuẩn đầu ra Ngoại ngữ – Tin học hiện hành của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75935).",
-      "office_contact": "Trung tâm Ngoại ngữ, Tin học và ĐTBD (`exam.dhhp.edu.vn`) & Phòng Đào tạo",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo số 2563/TB-ĐHHP (06/2026), Thông báo số 4608/TB-ĐHHP (16/10/2026), Tài liệu Hướng dẫn cập nhật dữ liệu Cổng sinh viên eHPUni và Thủ tục OneGate `CTSV04` của Trường Đại học Hải Phòng: (1) **Tự cập nhật trực tuyến trên eHPUni (đồng bộ HEMIS & VNeID):** • Bước 1: Đăng nhập https://sv.dhhp.edu.vn; • Bước 2: Vào *THÔNG TIN CÁ NHÂN → Cập nhật thông tin sinh viên* — đối chiếu chính xác với CCCD gắn chip hoặc mục *Thông tin cư trú* trên VNeID theo đơn vị hành chính 2 cấp mới (Tỉnh/TP và Xã/Phường/Đặc khu), **đính kèm ảnh Mặt trước và Mặt sau CCCD**, cập nhật Thông tin gia đình & Thông tin liên hệ rồi bấm gửi; • Bước 3: Vào riêng mục *THÔNG TIN CÁ NHÂN → Cập nhật thông tin in bằng* và chọn **Gửi yêu cầu** (mục này độc lập với thông tin sinh viên, bắt buộc cập nhật đầy đủ để tránh sai lệch văn bằng sau này). Sau đó Cố vấn học tập xác nhận trên https://qtdh.dhhp.edu.vn. (2) **Sửa thông tin hồ sơ nhập học đã khóa:** Nộp trực tuyến **CTSV04 — Đơn xin sửa thông tin cá nhân trong hồ sơ nhập học** tại https://onegate.dhhp.edu.vn/ticket/center/1031 và liên hệ Bộ phận Một cửa SSC Phòng 101 Nhà A7 nếu cần xuất trình bản gốc CCCD/Giấy khai sinh.",
+      "office_contact": "TB 2563/TB-ĐHHP (06/2026), TB 4608/TB-ĐHHP (16/10/2026), Hướng dẫn cập nhật eHPUni/HEMIS & OneGate CTSV04 — ĐHHP",
+      "source_title": "TB 2563/TB-ĐHHP (06/2026), TB 4608/TB-ĐHHP (16/10/2026), Hướng dẫn cập nhật eHPUni/HEMIS & OneGate CTSV04 — ĐHHP",
       "source_urls": [
-        "https://exam.dhhp.edu.vn/",
-        "https://dhhp.edu.vn/"
+        "https://sv.dhhp.edu.vn/",
+        "https://onegate.dhhp.edu.vn/ticket/center/1031"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Quyết định số 4046/QĐ-ĐHHP ngày 01/08/2024 về công nhận kết quả học tập và chuyển đổi tín chỉ, kèm Quy định chuẩn đầu ra Ngoại ngữ – Tin học hiện hành của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75935)"
+      "needed_document": ""
     },
     {
       "question_id": "Q0238",
@@ -8077,20 +8101,23 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Nộp chứng chỉ để xét chuẩn đầu ra thì nộp bản gốc, bản scan hay bản photo công chứng, trường có giữ bản gốc không và khi nào được trả lại?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Sinh viên cần đạt chuẩn đầu ra Ngoại ngữ (theo Khung năng lực 6 bậc Việt Nam — thường bậc 3/6 VSTEP hoặc tương đương TOEIC/IELTS tùy ngành không chuyên/chuyên ngữ) và chuẩn đầu ra Tin học (Ứng dụng CNTT cơ bản / MOS theo quy định từng khóa) trước khi xét tốt nghiệp.\n• Các đợt kiểm tra đánh giá năng lực đầu vào, thi chuẩn đầu ra và nộp chứng chỉ quốc tế xét quy đổi/miễn học phần được công bố định kỳ tại cổng `exam.dhhp.edu.vn` và văn bản quy định chuẩn đầu ra của Trường.\n• Chứng chỉ nộp xét quy đổi phải còn thời hạn hiệu lực tại thời điểm nộp hồ sơ và do đơn vị được Bộ GD&ĐT công nhận cấp.\n• Tài liệu gốc cần đối chiếu bổ sung: Quyết định số 4046/QĐ-ĐHHP ngày 01/08/2024 về công nhận kết quả học tập và chuyển đổi tín chỉ, kèm Quy định chuẩn đầu ra Ngoại ngữ – Tin học hiện hành của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75935).",
-      "office_contact": "Trung tâm Ngoại ngữ, Tin học và ĐTBD (`exam.dhhp.edu.vn`) & Phòng Đào tạo",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Cổng Một cửa OneGate Trường Đại học Hải Phòng (kiểm chứng trực tiếp 28/28 thủ tục ngày 23/12/2026), 05 thủ tục Khảo thí & Đảm bảo chất lượng đăng ký trực tuyến gồm: (1) **Đơn xin hoãn thi (`KTDB03`)**: https://onegate.dhhp.edu.vn/ticket/center/1025 — biểu mẫu riêng cần khai danh sách học phần xin hoãn, học kỳ/năm học, lý do và quét sẵn giấy minh chứng (giấy khám/điều trị...) để tải lên; (2) **Đơn xin thi bổ sung (`KTDB04`)**: https://onegate.dhhp.edu.vn/ticket/center/1026 — biểu mẫu riêng khai danh sách học phần, học kỳ/năm học và lý do (không có mục đính kèm trên trang); (3) **Đơn xin bổ sung vào danh sách dự thi học phần (`KTDB01`, khi không thấy tên/phòng thi trên web)**: https://onegate.dhhp.edu.vn/ticket/center/1023 (lưu ý kiểm tra đã hoàn thành học phí chưa vì nợ học phí theo TB 4382/TB-ĐHHP sẽ không có tên trong danh sách thi); (4) **Đơn xin công nhận điểm học phần (`KTDB02`)**: https://onegate.dhhp.edu.vn/ticket/center/1024; (5) **Đơn xin miễn thi, công nhận CĐR Tin học, Ngoại ngữ (`KTDB05`)**: https://onegate.dhhp.edu.vn/ticket/center/1027 — biểu mẫu riêng khai thông tin chứng chỉ (số hiệu, ngày cấp, nơi cấp) và tải lên bản quét chứng chỉ. Tra cứu tiến độ tại https://onegate.dhhp.edu.vn/search và nhận kết quả/hỏi hạn nộp cụ thể tại Trung tâm SSC Phòng 101 Nhà A7 (T2–T6, 08h00–17h00, ssc@dhhp.edu.vn).",
+      "office_contact": "Thủ tục OneGate KTDB01–KTDB05 (Bổ sung danh sách thi, Công nhận điểm, Hoãn thi, Thi bổ sung & Miễn thi/CĐR) — ĐHHP",
+      "source_title": "Thủ tục OneGate KTDB01–KTDB05 (Bổ sung danh sách thi, Công nhận điểm, Hoãn thi, Thi bổ sung & Miễn thi/CĐR) — ĐHHP",
       "source_urls": [
-        "https://exam.dhhp.edu.vn/",
-        "https://dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket/center/1023",
+        "https://onegate.dhhp.edu.vn/ticket/center/1024",
+        "https://onegate.dhhp.edu.vn/ticket/center/1025",
+        "https://onegate.dhhp.edu.vn/ticket/center/1026",
+        "https://onegate.dhhp.edu.vn/ticket/center/1027"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Quyết định số 4046/QĐ-ĐHHP ngày 01/08/2024 về công nhận kết quả học tập và chuyển đổi tín chỉ, kèm Quy định chuẩn đầu ra Ngoại ngữ – Tin học hiện hành của Trường ĐH Hải Phòng (tệp đính kèm bài đăng 75935)"
+      "needed_document": ""
     },
     {
       "question_id": "Q0243",
@@ -9260,20 +9287,21 @@
       "provenance": "other_university_real",
       "frequency": 0,
       "question": "Đăng ký giấy xác nhận sinh viên để bổ sung hồ sơ cá nhân cần gửi thông tin gì và gửi cho bộ phận nào?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Quy trình nhập học gồm 2 bước phối hợp: (1) Khai báo hồ sơ và đóng các khoản đầu khóa trên cổng nhập học trực tuyến của trường; (2) Nộp bản giấy hồ sơ nhập học theo lịch tiếp nhận của từng Khoa/Ngành.\n• Bộ hồ sơ nhập học thông thường gồm: Giấy báo trúng tuyển, Bản sao công chứng học bạ THPT, Giấy chứng nhận tốt nghiệp THPT tạm thời (hoặc bằng tốt nghiệp), CCCD bản sao, Giấy khai sinh, ảnh thẻ 3×4/4×6, Giấy chuyển sinh hoạt Đoàn/Đảng và giấy tờ ưu tiên (nếu có).\n• Nếu cổng trực tuyến bị lỗi/kẹt bước hoặc thiếu một giấy tờ, thí sinh giữ lại biên lai/ảnh chụp màn hình và liên hệ bộ phận tiếp nhận tân sinh viên để bổ sung trong thời hạn quy định.\n• Tài liệu gốc cần đối chiếu bổ sung: Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP.",
-      "office_contact": "Phòng Quản lý Đào tạo & Phòng Công tác Sinh viên ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo biểu mẫu chính thức trên Cổng Một cửa OneGate Trường Đại học Hải Phòng (kiểm chứng trực tiếp ngày 23/12/2026): (1) **Đơn xin xác nhận sinh viên (Mã `CTSV05`)**: nộp trực tuyến tại https://onegate.dhhp.edu.vn/ticket/center/1009 (đăng nhập bằng tài khoản Microsoft trường cấp hoặc mã sinh viên). Sinh viên cần chuẩn bị và điền: số CCCD, ngày cấp, nơi cấp, địa chỉ thường trú, lý do xin xác nhận (xác nhận sinh viên / vay vốn / lý do khác), email/SĐT liên hệ và chọn cách nhận kết quả (nhận trực tiếp tại Bộ phận Một cửa SSC Phòng 101 Nhà A7 hoặc qua email). Lưu ý mang lệ phí khi nhận nếu có (trang không niêm yết sẵn mức thu). (2) **Đơn xin xác nhận ưu đãi giáo dục (Mã `CTSV08`)**: nộp tại https://onegate.dhhp.edu.vn/ticket/center/1034 (dùng biểu mẫu chuẩn tự điền mã SV/họ tên/lớp/ngành + email/SĐT; nên hỏi trước Trung tâm SSC Phòng 101 A7 xem có cần nộp kèm giấy chứng minh đối tượng ưu đãi bản giấy). Theo dõi tiến độ bằng mã hồ sơ tại https://onegate.dhhp.edu.vn/search; liên hệ SSC Phòng 101 Nhà A7 (T2–T6, 08h00–17h00, ssc@dhhp.edu.vn).",
+      "office_contact": "Thủ tục OneGate CTSV05 (Xác nhận sinh viên) & CTSV08 (Xác nhận ưu đãi giáo dục) — Trường Đại học Hải Phòng",
+      "source_title": "Thủ tục OneGate CTSV05 (Xác nhận sinh viên) & CTSV08 (Xác nhận ưu đãi giáo dục) — Trường Đại học Hải Phòng",
       "source_urls": [
-        "https://tuyensinh.dhhp.edu.vn/",
-        "https://dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket/center/1009",
+        "https://onegate.dhhp.edu.vn/ticket/center/1034",
+        "https://onegate.dhhp.edu.vn/search"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0383",
@@ -9302,19 +9330,21 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Muốn chuyển trường sang trường đại học khác (hoặc chuyển từ trường khác về) thì điều kiện và thủ tục hồ sơ như thế nào?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Việc chuyển ngành hoặc đăng ký học cùng lúc hai chương trình (song ngành) thực hiện theo Điều 16–18 Thông tư 08/2021/TT-BGDĐT và Quy chế đào tạo hiện hành của Trường ĐH Hải Phòng.\n• Điều kiện nền tảng: không phải sinh viên năm thứ nhất hoặc năm cuối (với chuyển ngành), đáp ứng điều kiện trúng tuyển của ngành chuyển đến trong cùng năm tuyển sinh, không đang trong thời gian bị kỷ luật/cảnh báo học vụ, và đạt ngưỡng học lực theo quy định (với song ngành cần từ loại Khá trở lên hoặc đáp ứng chuẩn điểm trung bình tích lũy).\n• Hồ sơ nộp tại Phòng Quản lý Đào tạo vào đầu học kỳ để Hội đồng xem xét chuyển điểm các học phần tương đương.\n• Tài liệu gốc cần đối chiếu bổ sung: Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP.",
-      "office_contact": "Phòng Quản lý Đào tạo ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Cổng Một cửa OneGate Trường Đại học Hải Phòng (kiểm chứng trực tiếp ngày 23/12/2026), 03 thủ tục chuyển trường/chuyển ngành nộp trực tuyến gồm: (1) **Đơn xin chuyển trường đi (`QLDT02`)**: https://onegate.dhhp.edu.vn/ticket/center/1015; (2) **Đơn xin xét chuyển trường đến ĐH Hải Phòng (`QLDT03`)**: https://onegate.dhhp.edu.vn/ticket/center/1036; (3) **Đơn xin chuyển ngành (`QLDT05`)**: https://onegate.dhhp.edu.vn/ticket/center/1013. Cả 3 thủ tục đều sử dụng biểu mẫu chuẩn trên OneGate (tự điền thông tin cá nhân + email/SĐT, chưa có mục đính kèm hồ sơ chuyên môn trên trang). Sinh viên tạo hồ sơ trực tuyến, theo dõi mã phiếu tại https://onegate.dhhp.edu.vn/search và liên hệ trực tiếp **Bộ phận Một cửa SSC Phòng 101 Nhà A7** (T2–T6, 08h00–17h00, ssc@dhhp.edu.vn) hoặc **Phòng Quản lý đào tạo (Phòng 104 Nhà A2)** để được hướng dẫn chi tiết hồ sơ giấy, điều kiện tiếp nhận và đối chiếu công nhận tín chỉ theo Quy chế đào tạo.",
+      "office_contact": "Thủ tục OneGate QLDT02 (Chuyển trường đi), QLDT03 (Chuyển trường đến) & QLDT05 (Chuyển ngành) — Trường Đại học Hải Phòng",
+      "source_title": "Thủ tục OneGate QLDT02 (Chuyển trường đi), QLDT03 (Chuyển trường đến) & QLDT05 (Chuyển ngành) — Trường Đại học Hải Phòng",
       "source_urls": [
-        "https://dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket/center/1015",
+        "https://onegate.dhhp.edu.vn/ticket/center/1036",
+        "https://onegate.dhhp.edu.vn/ticket/center/1013"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0385",
@@ -9343,20 +9373,20 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Sau khi tốt nghiệp, email và tài khoản sinh viên của trường còn dùng được bao lâu, dữ liệu trong đó có bị xóa không?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Điều kiện xét công nhận tốt nghiệp gồm: tích lũy đủ số tín chỉ của chương trình đào tạo, GPA tích lũy ≥ 2,00/4,00, hoàn thành chứng chỉ GDQP-AN, GDTC, đạt chuẩn đầu ra Ngoại ngữ – Tin học và không bị kỷ luật/truy cứu trách nhiệm hình sự.\n• Lịch xét tốt nghiệp theo đợt (thường 2–4 đợt/năm), hướng dẫn đăng ký khóa luận/học phần thay thế và lịch phát bằng gốc/giấy chứng nhận tốt nghiệp tạm thời được công bố trên website Trường và cổng sinh viên; trường hợp nhờ người thân nhận hộ bằng cần giấy ủy quyền công chứng kèm bản sao CCCD hai bên.\n• Tài liệu gốc cần đối chiếu bổ sung: Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP.",
-      "office_contact": "Phòng Quản lý Đào tạo & Khoa chuyên môn ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo số 4671/TB-ĐHHP ngày 20/10/2026 của Trường Đại học Hải Phòng về việc cấp tài khoản Email và các dịch vụ số miễn phí cho sinh viên đại học chính quy: (1) **Cấp email đuôi `.edu.vn` và cách lấy tài khoản:** Trường CÓ cấp tài khoản email định danh đuôi `@hpuni.edu.vn` kèm gói Microsoft Office 365 miễn phí (tối đa **200 GB** lưu trữ đám mây: **100 GB Email** + **100 GB OneDrive**, cùng Teams, Office web/mobile, Forms, SharePoint, Sway...). Sinh viên truy cập https://onboard.dhhp.edu.vn/ (đăng nhập bằng tài khoản và mật khẩu Cổng thông tin sinh viên eHPUni) để lấy địa chỉ Email và mật khẩu đăng nhập lần đầu, sau đó đăng nhập hộp thư tại http://mail.hpuni.edu.vn/ hoặc https://outlook.office.com/mail/. (2) **Hỗ trợ sự cố / quên mật khẩu:** Nếu quên mật khẩu hoặc không vào được hộp thư, sinh viên gửi yêu cầu tới Email **Support@hpuni.edu.vn** hoặc liên hệ Trung tâm Ứng dụng CNTT và Chuyển đổi số (CITADT — Chuyên viên Nguyễn Duy Đức, ĐT: 0376.762.034). (3) **Thời hạn sử dụng & thu hồi:** Thời hạn dùng email thực hiện theo chính sách của Microsoft; tài khoản bị thu hồi nếu sinh viên có quyết định buộc thôi học, vượt quá dung lượng cho phép sau tối đa 03 lần cảnh báo email mà không cắt giảm, hoặc sử dụng sai mục đích/vi phạm pháp luật.",
+      "office_contact": "Thông báo số 4671/TB-ĐHHP ngày 20/10/2026 về cấp tài khoản Email (@hpuni.edu.vn) và dịch vụ số miễn phí Office 365 — Trường Đại học Hải Phòng",
+      "source_title": "Thông báo số 4671/TB-ĐHHP ngày 20/10/2026 về cấp tài khoản Email (@hpuni.edu.vn) và dịch vụ số miễn phí Office 365 — Trường Đại học Hải Phòng",
       "source_urls": [
-        "https://dhhp.edu.vn/",
-        "https://sv.dhhp.edu.vn/"
+        "https://onboard.dhhp.edu.vn/",
+        "https://dhhp.edu.vn/"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0387",
@@ -9384,19 +9414,20 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Thông tin cá nhân trên hệ thống sinh viên bị sai (họ tên, ngày sinh, số CCCD, số điện thoại) thì xin sửa thế nào, cần giấy tờ minh chứng gì?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Các thủ tục cấp giấy xác nhận sinh viên, BHYT, thẻ sinh viên và hỗ trợ tài khoản `sv.dhhp.edu.vn` được tiếp nhận tại Bộ phận Một cửa / Phòng Công tác Sinh viên trong giờ hành chính.\n• Tài liệu gốc cần đối chiếu bổ sung: Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP.",
-      "office_contact": "Bộ phận Một cửa & Phòng Công tác Sinh viên ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo số 2563/TB-ĐHHP (06/2026), Thông báo số 4608/TB-ĐHHP (16/10/2026), Tài liệu Hướng dẫn cập nhật dữ liệu Cổng sinh viên eHPUni và Thủ tục OneGate `CTSV04` của Trường Đại học Hải Phòng: (1) **Tự cập nhật trực tuyến trên eHPUni (đồng bộ HEMIS & VNeID):** • Bước 1: Đăng nhập https://sv.dhhp.edu.vn; • Bước 2: Vào *THÔNG TIN CÁ NHÂN → Cập nhật thông tin sinh viên* — đối chiếu chính xác với CCCD gắn chip hoặc mục *Thông tin cư trú* trên VNeID theo đơn vị hành chính 2 cấp mới (Tỉnh/TP và Xã/Phường/Đặc khu), **đính kèm ảnh Mặt trước và Mặt sau CCCD**, cập nhật Thông tin gia đình & Thông tin liên hệ rồi bấm gửi; • Bước 3: Vào riêng mục *THÔNG TIN CÁ NHÂN → Cập nhật thông tin in bằng* và chọn **Gửi yêu cầu** (mục này độc lập với thông tin sinh viên, bắt buộc cập nhật đầy đủ để tránh sai lệch văn bằng sau này). Sau đó Cố vấn học tập xác nhận trên https://qtdh.dhhp.edu.vn. (2) **Sửa thông tin hồ sơ nhập học đã khóa:** Nộp trực tuyến **CTSV04 — Đơn xin sửa thông tin cá nhân trong hồ sơ nhập học** tại https://onegate.dhhp.edu.vn/ticket/center/1031 và liên hệ Bộ phận Một cửa SSC Phòng 101 Nhà A7 nếu cần xuất trình bản gốc CCCD/Giấy khai sinh.",
+      "office_contact": "TB 2563/TB-ĐHHP (06/2026), TB 4608/TB-ĐHHP (16/10/2026), Hướng dẫn cập nhật eHPUni/HEMIS & OneGate CTSV04 — ĐHHP",
+      "source_title": "TB 2563/TB-ĐHHP (06/2026), TB 4608/TB-ĐHHP (16/10/2026), Hướng dẫn cập nhật eHPUni/HEMIS & OneGate CTSV04 — ĐHHP",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/"
+        "https://sv.dhhp.edu.vn/",
+        "https://onegate.dhhp.edu.vn/ticket/center/1031"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0389",
@@ -9404,20 +9435,20 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Trước khi ra trường có phải làm thủ tục thanh toán, xác nhận không nợ học phí, sách thư viện và tài sản của trường không, làm ở những đâu?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Mức thu học phí được tính theo số tín chỉ đăng ký nhân với đơn giá tín chỉ của từng nhóm ngành/chương trình theo Nghị định 81/2021/NĐ-CP (sửa đổi bởi NĐ 97/2023/NĐ-CP) và thông báo thu học phí từng học kỳ của Trường.\n• Sinh viên nộp học phí qua cổng thanh toán trực tuyến/mã QR ngân hàng đúng cú pháp mã sinh viên; nếu đã trừ tiền nhưng cổng `sv.dhhp.edu.vn` chưa gạch nợ sau 1–3 ngày làm việc, mang sao kê/biên lai tới Phòng Kế hoạch – Tài chính để đối soát.\n• Sinh viên sư phạm hưởng hỗ trợ theo Nghị định 116/2020/NĐ-CP và sinh viên thuộc diện miễn, giảm học phí nộp hồ sơ minh chứng đầu học kỳ tại Phòng Công tác Sinh viên & Phòng Kế hoạch – Tài chính.\n• Tài liệu gốc cần đối chiếu bổ sung: Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP.",
-      "office_contact": "Phòng Kế hoạch – Tài chính ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo số 5444/TB-ĐHHP ngày 25/11/2026 (mở cửa ngoài giờ hành chính), Thông báo số 1120/TB-ĐHHP ngày 02/04/2026 (tài khoản KIPOS) và Thông báo số 2584/TB-ĐHHP ngày 01/07/2026 (hoàn trả giáo trình trước xét tốt nghiệp) của Trường Đại học Hải Phòng: (1) **Địa điểm & giờ mở cửa Thư viện:** Trung tâm Thông tin – Thư viện đặt tại **Nhà C4** (và quầy hoàn trả giáo trình tại **Nhà A8**). Trong đợt ôn thi HK I năm học 2026–2027 (từ **30/11/2026 đến hết 27/12/2026**), Thư viện mở cửa phục vụ cả ngoài giờ hành chính từ **07h30 đến 19h00 (Thứ Hai đến Thứ Sáu)**. (2) **Tài khoản Thư viện điện tử KIPOS:** Truy cập https://lib.dhhp.edu.vn bằng Tên đăng nhập là **Mã sinh viên** và mật khẩu gửi tự động từ `thuvienso@dhhp.edu.vn` về email `@hpuni.edu.vn` của sinh viên. (3) **Nghĩa vụ hoàn trả sách trước xét tốt nghiệp:** Thông báo 2584/TB-ĐHHP khẳng định: **việc hoàn trả đầy đủ tài liệu, giáo trình là điều kiện BẮT BUỘC để xét tốt nghiệp**; sinh viên chưa hoàn thành nghĩa vụ sẽ **không đủ điều kiện xét tốt nghiệp**. Cách kiểm tra: đăng nhập https://lib.dhhp.edu.vn → chọn mục *Mượn trả tài liệu in* để đối chiếu và mang trả đầy đủ tại Trung tâm Thông tin – Thư viện (hỗ trợ: Chuyên viên Phạm Thị Ngọc Lan, ĐT: 0853.015.088). Đồng thời sinh viên cần hoàn tất toàn bộ nghĩa vụ học phí trên https://sv.dhhp.edu.vn.",
+      "office_contact": "TB 5444/TB-ĐHHP (25/11/2026), TB 1120/TB-ĐHHP (02/04/2026) & TB 2584/TB-ĐHHP (01/07/2026) — Trung tâm Thông tin – Thư viện ĐHHP",
+      "source_title": "TB 5444/TB-ĐHHP (25/11/2026), TB 1120/TB-ĐHHP (02/04/2026) & TB 2584/TB-ĐHHP (01/07/2026) — Trung tâm Thông tin – Thư viện ĐHHP",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/",
+        "https://lib.dhhp.edu.vn/",
         "https://dhhp.edu.vn/"
       ],
-      "verified_date": "",
-      "valid_until": "",
+      "verified_date": "2026-12-24",
+      "valid_until": "2027-08-31",
       "citations": [],
-      "needed_document": "Hướng dẫn thủ tục hành chính một cửa sinh viên của Phòng Chính trị – Công tác sinh viên & Phòng Quản lý đào tạo ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0390",
@@ -9467,20 +9498,22 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Xin thôi học, rút hồ sơ khi đang học dở thì thủ tục thế nào, bao lâu nhận lại được giấy tờ gốc đã nộp khi nhập học?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Quy trình nhập học gồm 2 bước phối hợp: (1) Khai báo hồ sơ và đóng các khoản đầu khóa trên cổng nhập học trực tuyến của trường; (2) Nộp bản giấy hồ sơ nhập học theo lịch tiếp nhận của từng Khoa/Ngành.\n• Bộ hồ sơ nhập học thông thường gồm: Giấy báo trúng tuyển, Bản sao công chứng học bạ THPT, Giấy chứng nhận tốt nghiệp THPT tạm thời (hoặc bằng tốt nghiệp), CCCD bản sao, Giấy khai sinh, ảnh thẻ 3×4/4×6, Giấy chuyển sinh hoạt Đoàn/Đảng và giấy tờ ưu tiên (nếu có).\n• Nếu cổng trực tuyến bị lỗi/kẹt bước hoặc thiếu một giấy tờ, thí sinh giữ lại biên lai/ảnh chụp màn hình và liên hệ bộ phận tiếp nhận tân sinh viên để bổ sung trong thời hạn quy định.\n• Tài liệu gốc cần đối chiếu bổ sung: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học của Trường ĐH Hải Phòng.",
-      "office_contact": "Phòng Quản lý Đào tạo & Phòng Công tác Sinh viên ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Cổng Một cửa OneGate Trường Đại học Hải Phòng (kiểm chứng trực tiếp 28/28 thủ tục ngày 23/12/2026), 04 thủ tục hồ sơ học tập/tình trạng học tập nộp trực tuyến gồm: (1) **Đơn xin thôi học (`CTSV02`)**: https://onegate.dhhp.edu.vn/ticket/center/1029; (2) **Đơn xin nghỉ học tạm thời và bảo lưu kết quả học tập (`CTSV03`)**: https://onegate.dhhp.edu.vn/ticket/center/1030; (3) **Đơn xin tiếp tục học tập (`CTSV01`, sau bảo lưu/đình chỉ)**: https://onegate.dhhp.edu.vn/ticket/center/1028; (4) **Đơn xin mượn giấy tờ trong hồ sơ nhập học (`CTSV06`, như học bạ/bằng gốc)**: https://onegate.dhhp.edu.vn/ticket/center/1032. Cách thực hiện: đăng nhập OneGate bằng tài khoản Microsoft của Trường hoặc mã sinh viên, điền đúng biểu mẫu chuẩn (kiểm tra kỹ thông tin tự điền và email/SĐT đang dùng), theo dõi mã hồ sơ tại https://onegate.dhhp.edu.vn/search. Vì 4 thủ tục này dùng biểu mẫu chuẩn (không có mục nhập lý do hay đính kèm trên hệ thống và không công khai sẵn thời gian trả giấy tờ gốc), sinh viên liên hệ trực tiếp **Bộ phận Một cửa Trung tâm SSC — Phòng 101, Nhà A7** (T2–T6, 08h00–17h00, ssc@dhhp.edu.vn) hoặc Phòng Chính trị – Công tác sinh viên (Phòng 107 Nhà A6) để được hướng dẫn nộp kèm đơn giấy/minh chứng và lịch nhận lại học bạ/hồ sơ gốc.",
+      "office_contact": "Thủ tục OneGate CTSV01 (Tiếp tục học), CTSV02 (Thôi học), CTSV03 (Bảo lưu) & CTSV06 (Mượn giấy tờ gốc) — ĐHHP",
+      "source_title": "Thủ tục OneGate CTSV01 (Tiếp tục học), CTSV02 (Thôi học), CTSV03 (Bảo lưu) & CTSV06 (Mượn giấy tờ gốc) — ĐHHP",
       "source_urls": [
-        "https://tuyensinh.dhhp.edu.vn/",
-        "https://dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket/center/1028",
+        "https://onegate.dhhp.edu.vn/ticket/center/1029",
+        "https://onegate.dhhp.edu.vn/ticket/center/1030",
+        "https://onegate.dhhp.edu.vn/ticket/center/1032"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học của Trường ĐH Hải Phòng"
+      "needed_document": ""
     },
     {
       "question_id": "Q0408",
@@ -9488,20 +9521,20 @@
       "provenance": "other_university_real",
       "frequency": 0,
       "question": "Học phí có được đóng muộn hơn hạn thông báo không, đóng muộn bị xử lý như thế nào?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Mức thu học phí được tính theo số tín chỉ đăng ký nhân với đơn giá tín chỉ của từng nhóm ngành/chương trình theo Nghị định 81/2021/NĐ-CP (sửa đổi bởi NĐ 97/2023/NĐ-CP) và thông báo thu học phí từng học kỳ của Trường.\n• Sinh viên nộp học phí qua cổng thanh toán trực tuyến/mã QR ngân hàng đúng cú pháp mã sinh viên; nếu đã trừ tiền nhưng cổng `sv.dhhp.edu.vn` chưa gạch nợ sau 1–3 ngày làm việc, mang sao kê/biên lai tới Phòng Kế hoạch – Tài chính để đối soát.\n• Sinh viên sư phạm hưởng hỗ trợ theo Nghị định 116/2020/NĐ-CP và sinh viên thuộc diện miễn, giảm học phí nộp hồ sơ minh chứng đầu học kỳ tại Phòng Công tác Sinh viên & Phòng Kế hoạch – Tài chính.\n• Tài liệu gốc cần đối chiếu bổ sung: Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP.",
-      "office_contact": "Phòng Kế hoạch – Tài chính ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 của Trường Đại học Hải Phòng về việc thu học phí, phí Học kỳ I năm học 2026–2027 (căn cứ Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026): (1) **Hình thức nộp bắt buộc:** Sinh viên thanh toán **trực tuyến** trên Cổng thông tin sinh viên eHPUni tại https://sv.dhhp.edu.vn (áp dụng chung cho học phí chính khóa, học lại, học cải thiện điểm, học chương trình 2; kèm mức thu **phí hỗ trợ hoạt động sinh viên là 100.000đ/Học kỳ/Sinh viên**). (2) **Hạn nộp và hệ quả khi đóng muộn/nợ học phí:** Thời hạn thu HK I năm học 2026–2027 từ 08/10/2026 đến hết 25/10/2026. Thông báo nêu rõ: **sau thời gian thu học phí, sinh viên chưa hoàn thành nghĩa vụ học phí sẽ không có tên trong danh sách thi kết thúc học phần** (đồng thời theo Thông báo 5961/TB-ĐHHP tháng 12/2026, sinh viên không hoàn thành nghĩa vụ học phí theo quy định thuộc diện bị rà soát xử lý thôi học). (3) **Xử lý khi giao dịch lỗi/chưa gạch nợ:** Giao dịch chỉ được ghi nhận hoàn thành khi hệ thống báo **“Thanh toán thành công”**. Nếu đã trừ tiền nhưng hệ thống chưa cập nhật hoặc phát sinh sai sót, sinh viên giữ lại biên lai/ảnh giao dịch và liên hệ ngay **Phòng Kế hoạch – Tài chính (ĐT: 0225.3.591.136)** hoặc nộp phiếu xác nhận đã nộp học phí (`KHTC02`: https://onegate.dhhp.edu.vn/ticket/center/1018).",
+      "office_contact": "Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 về thu học phí, phí HK I 2026–2027 (Phòng KH-TC) — Trường Đại học Hải Phòng",
+      "source_title": "Thông báo số 4382/TB-ĐHHP ngày 07/10/2026 về thu học phí, phí HK I 2026–2027 (Phòng KH-TC) — Trường Đại học Hải Phòng",
       "source_urls": [
         "https://sv.dhhp.edu.vn/",
-        "https://dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket/center/1018"
       ],
-      "verified_date": "",
-      "valid_until": "",
+      "verified_date": "2026-12-24",
+      "valid_until": "2027-02-28",
       "citations": [],
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0409",
@@ -9570,20 +9603,20 @@
       "provenance": "other_university_real",
       "frequency": 0,
       "question": "Đã có thẻ bảo hiểm y tế ở địa phương thì khoản bảo hiểm y tế thu khi nhập học có được hoàn lại không?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Quên mật khẩu cổng `sv.dhhp.edu.vn` hoặc email sinh viên: sử dụng chức năng khôi phục mật khẩu trên cổng hoặc liên hệ trực tiếp bộ phận hỗ trợ kỹ thuật/Quản trị hệ thống CNTT kèm ảnh thẻ sinh viên/CCCD để cấp lại.\n• Các thủ tục hành chính sinh viên (giấy xác nhận sinh viên, xác nhận vay vốn, tạm hoãn NVQS, cấp bản sao bảng điểm, đăng ký BHYT, chuyển sinh hoạt Đoàn) thực hiện tại Bộ phận Một cửa / Phòng Công tác Sinh viên trong giờ hành chính (thứ Hai đến thứ Sáu).\n• Tài liệu gốc cần đối chiếu bổ sung: Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP.",
-      "office_contact": "Trung tâm CNTT & Bộ phận Một cửa (Phòng Công tác Sinh viên ĐHHP)",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo số 5680/TB-ĐHHP ngày 07/12/2026 của Trường Đại học Hải Phòng (kèm Phụ lục hướng dẫn thanh toán trên HPUni's Onboard) về triển khai BHYT bắt buộc đối với sinh viên Đại học K24, K25, K26 năm 2027: (1) **Mức phí BHYT năm 2027:** Sinh viên K25, K26 đóng **683.100 đồng** (thời hạn thẻ 12 tháng: 01/01/2027 – 31/12/2027); sinh viên K24 đóng **398.475 đồng** (thời hạn thẻ 07 tháng: 01/01/2027 – 31/07/2027). (2) **Cách nộp:** Thanh toán trực tuyến bằng mã QR qua hệ thống HPUni's Onboard tại https://onboard.dhhp.edu.vn (đăng nhập tài khoản trường cấp → chọn *Thanh toán BHXH* → xác nhận số tiền → quét mã QR; hạn đóng đợt chính 08/12–18/12/2026; hỗ trợ kỹ thuật: Đinh Công Tân, ĐT 0762.559.696). (3) **Đối tượng đã có thẻ BHYT / được miễn phí:** Sinh viên thuộc diện cấp BHYT miễn phí (hộ nghèo, cận nghèo, vùng ĐBKK, xã đảo, bảo trợ xã hội...) hoặc đã có mã thẻ BHYT còn hạn sử dụng sau ngày 31/12/2026 **không phải mua BHYT tại Trường**, nhưng bắt buộc đến **Phòng Chính trị – Công tác sinh viên (Phòng 107, Nhà A6, gặp chuyên viên Cao Đức Toàn)** để khai báo mã BHYT (hạn đợt 2027: 10/12–25/12/2026). Trường hợp đã nộp trùng/dư tiền học phí hoặc khoản thu trên hệ thống, sinh viên làm thủ tục hoàn tiền dư `KHTC01` trên OneGate (https://onegate.dhhp.edu.vn/ticket/center/1017).",
+      "office_contact": "Thông báo số 5680/TB-ĐHHP ngày 07/12/2026 về BHYT bắt buộc SV K24, K25, K26 năm 2027 & Phụ lục HPUni's Onboard — Trường ĐH Hải Phòng",
+      "source_title": "Thông báo số 5680/TB-ĐHHP ngày 07/12/2026 về BHYT bắt buộc SV K24, K25, K26 năm 2027 & Phụ lục HPUni's Onboard — Trường ĐH Hải Phòng",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/",
-        "https://dhhp.edu.vn/"
+        "https://onboard.dhhp.edu.vn/",
+        "https://onegate.dhhp.edu.vn/ticket/center/1017"
       ],
-      "verified_date": "",
-      "valid_until": "",
+      "verified_date": "2026-12-24",
+      "valid_until": "2027-12-31",
       "citations": [],
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0413",
@@ -9674,20 +9707,20 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Muốn vay vốn sinh viên để đóng học phí thì xin giấy xác nhận vay vốn ở đâu, trường xác nhận những thông tin gì?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Mức thu học phí được tính theo số tín chỉ đăng ký nhân với đơn giá tín chỉ của từng nhóm ngành/chương trình theo Nghị định 81/2021/NĐ-CP (sửa đổi bởi NĐ 97/2023/NĐ-CP) và thông báo thu học phí từng học kỳ của Trường.\n• Sinh viên nộp học phí qua cổng thanh toán trực tuyến/mã QR ngân hàng đúng cú pháp mã sinh viên; nếu đã trừ tiền nhưng cổng `sv.dhhp.edu.vn` chưa gạch nợ sau 1–3 ngày làm việc, mang sao kê/biên lai tới Phòng Kế hoạch – Tài chính để đối soát.\n• Sinh viên sư phạm hưởng hỗ trợ theo Nghị định 116/2020/NĐ-CP và sinh viên thuộc diện miễn, giảm học phí nộp hồ sơ minh chứng đầu học kỳ tại Phòng Công tác Sinh viên & Phòng Kế hoạch – Tài chính.\n• Tài liệu gốc cần đối chiếu bổ sung: Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP.",
-      "office_contact": "Phòng Kế hoạch – Tài chính ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo biểu mẫu chính thức **CTSV07 — Đơn xin vay vốn tín dụng** trên Cổng Một cửa OneGate Trường Đại học Hải Phòng (https://onegate.dhhp.edu.vn/ticket/center/1033, kiểm chứng trực tiếp ngày 23/12/2026): (1) **Cách đăng ký tại Trường:** Sinh viên đăng nhập OneGate bằng tài khoản Microsoft của Trường hoặc mã sinh viên, mở thủ tục `CTSV07` tại https://onegate.dhhp.edu.vn/ticket/center/1033 và chọn đúng biểu mẫu theo nhóm ngành (mã biểu mẫu phụ `1037` / `1038`). (2) **Thông tin & minh chứng cần chuẩn bị:** hệ đào tạo; đối với nhóm ngành thường cần điền thêm số tài khoản của Trường và ngân hàng; quét sẵn giấy chứng minh đối tượng để tải lên (sổ hộ nghèo/cận nghèo còn hạn niên độ có dấu gia hạn, hoặc giấy xác nhận mồ côi, khuyết tật, dân tộc thiểu số, vùng đặc biệt khó khăn) và ảnh CCCD rõ nét đủ góc. (3) **Nhận kết quả & lưu ý:** Theo dõi hồ sơ bằng mã phiếu tại https://onegate.dhhp.edu.vn/search và nhận giấy xác nhận tại Bộ phận Một cửa SSC Phòng 101 Nhà A7 (T2–T6, 08h00–17h00, ssc@dhhp.edu.vn). Lưu ý: sinh viên đang trong diện đình chỉ/bảo lưu học phần có thể bị trả hồ sơ; về hạn mức, giải ngân và lịch trả nợ cụ thể thực hiện theo quy định của Ngân hàng Chính sách xã hội tại địa phương sau khi có giấy xác nhận của Trường.",
+      "office_contact": "Thủ tục OneGate CTSV07 — Đơn xin vay vốn tín dụng sinh viên (/ticket/center/1033) — Trường Đại học Hải Phòng",
+      "source_title": "Thủ tục OneGate CTSV07 — Đơn xin vay vốn tín dụng sinh viên (/ticket/center/1033) — Trường Đại học Hải Phòng",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/",
-        "https://dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket/center/1033",
+        "https://onegate.dhhp.edu.vn/search"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0418",
@@ -9695,20 +9728,19 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Sinh viên thuộc diện chính sách (hộ nghèo, con thương binh, dân tộc thiểu số...) xin miễn, giảm học phí cần hồ sơ gì, nộp mỗi kỳ hay mỗi năm học?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Mức thu học phí được tính theo số tín chỉ đăng ký nhân với đơn giá tín chỉ của từng nhóm ngành/chương trình theo Nghị định 81/2021/NĐ-CP (sửa đổi bởi NĐ 97/2023/NĐ-CP) và thông báo thu học phí từng học kỳ của Trường.\n• Sinh viên nộp học phí qua cổng thanh toán trực tuyến/mã QR ngân hàng đúng cú pháp mã sinh viên; nếu đã trừ tiền nhưng cổng `sv.dhhp.edu.vn` chưa gạch nợ sau 1–3 ngày làm việc, mang sao kê/biên lai tới Phòng Kế hoạch – Tài chính để đối soát.\n• Sinh viên sư phạm hưởng hỗ trợ theo Nghị định 116/2020/NĐ-CP và sinh viên thuộc diện miễn, giảm học phí nộp hồ sơ minh chứng đầu học kỳ tại Phòng Công tác Sinh viên & Phòng Kế hoạch – Tài chính.\n• Tài liệu gốc cần đối chiếu bổ sung: Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP.",
-      "office_contact": "Phòng Kế hoạch – Tài chính ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo số 4438/TB-ĐHHP ngày 09/10/2026 (miễn, giảm học phí theo Nghị định 238/2025/NĐ-CP) và Thông báo số 4643/TB-ĐHHP ngày 18/10/2026 (hỗ trợ chi phí học tập theo QĐ 66/2013/QĐ-TTg & hỗ trợ học tập theo NĐ 57/2017/NĐ-CP) của Trường Đại học Hải Phòng: (1) **Mức hưởng chính sách:** Miễn 100%, giảm 70% hoặc giảm 50% học phí theo các nhóm đối tượng Mã ĐT 01–07 của Nghị định 238/2025/NĐ-CP; **Hỗ trợ chi phí học tập** (Mã ĐT 08, SV dân tộc thiểu số hộ nghèo/cận nghèo) bằng **60% mức lương cơ sở** (tối đa 10 tháng/năm học); **Hỗ trợ học tập** (Mã ĐT 09, SV dân tộc thiểu số rất ít người) bằng **100% mức lương cơ sở** (12 tháng/năm). (2) **Có phải nộp lại hồ sơ mỗi kỳ không?** Sinh viên đã nộp hồ sơ lần đầu thuộc Mã ĐT 01, 02, 03, 07 và 09 **không phải nộp lại hồ sơ** cho cả khóa học; riêng Mã ĐT 04 và 08 (hộ nghèo/cận nghèo) phải nộp bổ sung bản sao Giấy xác nhận hộ nghèo/cận nghèo còn hạn do UBND xã/phường/đặc khu cấp; Mã ĐT 05, 06 phải nộp bản chính hoặc bản in có mã QR Giấy xác nhận thông tin cư trú (Mẫu CT07). (3) **Quy trình & nơi nộp:** Thực hiện theo 4 bước: Sinh viên nộp cho Lớp trưởng (Mẫu `01-MGHP` / `01-HTCPHT` / `01-HTHT`) → Cố vấn học tập → Khoa tổng hợp → nộp về **Phòng Chính trị – Công tác sinh viên (Phòng 107, Nhà A6; chuyên viên Hà Lê Vân, ĐT: 0989.244.711; Email: phongctcthssv@dhhp.edu.vn)**.",
+      "office_contact": "Thông báo số 4438/TB-ĐHHP ngày 09/10/2026 (Miễn giảm học phí NĐ 238/2025) & Thông báo số 4643/TB-ĐHHP ngày 18/10/2026 (HTCPHT, HTHT) — ĐHHP",
+      "source_title": "Thông báo số 4438/TB-ĐHHP ngày 09/10/2026 (Miễn giảm học phí NĐ 238/2025) & Thông báo số 4643/TB-ĐHHP ngày 18/10/2026 (HTCPHT, HTHT) — ĐHHP",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/",
         "https://dhhp.edu.vn/"
       ],
-      "verified_date": "",
-      "valid_until": "",
+      "verified_date": "2026-12-24",
+      "valid_until": "2027-08-31",
       "citations": [],
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0419",
@@ -9716,20 +9748,22 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Đã đóng học phí rồi muốn xin hóa đơn, biên lai thu tiền để phụ huynh lưu hồ sơ hoặc quyết toán thì xin ở đâu, xin cấp lại bản đã mất được không?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Mức thu học phí được tính theo số tín chỉ đăng ký nhân với đơn giá tín chỉ của từng nhóm ngành/chương trình theo Nghị định 81/2021/NĐ-CP (sửa đổi bởi NĐ 97/2023/NĐ-CP) và thông báo thu học phí từng học kỳ của Trường.\n• Sinh viên nộp học phí qua cổng thanh toán trực tuyến/mã QR ngân hàng đúng cú pháp mã sinh viên; nếu đã trừ tiền nhưng cổng `sv.dhhp.edu.vn` chưa gạch nợ sau 1–3 ngày làm việc, mang sao kê/biên lai tới Phòng Kế hoạch – Tài chính để đối soát.\n• Sinh viên sư phạm hưởng hỗ trợ theo Nghị định 116/2020/NĐ-CP và sinh viên thuộc diện miễn, giảm học phí nộp hồ sơ minh chứng đầu học kỳ tại Phòng Công tác Sinh viên & Phòng Kế hoạch – Tài chính.\n• Tài liệu gốc cần đối chiếu bổ sung: Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP.",
-      "office_contact": "Phòng Kế hoạch – Tài chính ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Cổng Một cửa OneGate Trường Đại học Hải Phòng (kiểm chứng trực tiếp 28/28 thủ tục ngày 23/12/2026), 04 thủ tục tài chính – học phí của Phòng Kế hoạch – Tài chính nộp trực tuyến gồm: (1) **Đơn xin hoàn tiền dư trong tài khoản HPUni (`KHTC01`)**: https://onegate.dhhp.edu.vn/ticket/center/1017; (2) **Đơn xin xác nhận đã nộp học phí (`KHTC02`)**: https://onegate.dhhp.edu.vn/ticket/center/1018 — biểu mẫu riêng yêu cầu chuẩn bị CCCD + chứng từ đóng phí để khai học kỳ, năm học, ngày đóng, tài khoản đã chuyển vào, ngân hàng, số tiền và quét biên lai tải lên; (3) **Đơn xin rút học phí, các khoản kinh phí (`KHTC03`)**: https://onegate.dhhp.edu.vn/ticket/center/1019; (4) **Đơn xin bổ sung (chỉnh sửa) thông tin chuyển khoản (`KHTC04`)**: https://onegate.dhhp.edu.vn/ticket/center/1020. Sinh viên đăng nhập OneGate, nộp phiếu trực tuyến, theo dõi tiến độ tại https://onegate.dhhp.edu.vn/search và nhận kết quả tại Bộ phận Một cửa SSC Phòng 101 Nhà A7 (T2–T6, 08h00–17h00, ssc@dhhp.edu.vn); thắc mắc tài chính liên hệ thêm Phòng Kế hoạch – Tài chính (ĐT: 0225.3.591.136).",
+      "office_contact": "Thủ tục OneGate KHTC01 (Hoàn tiền dư), KHTC02 (Xác nhận đã nộp học phí), KHTC03 (Rút học phí) & KHTC04 (Sửa thông tin chuyển khoản) — ĐHHP",
+      "source_title": "Thủ tục OneGate KHTC01 (Hoàn tiền dư), KHTC02 (Xác nhận đã nộp học phí), KHTC03 (Rút học phí) & KHTC04 (Sửa thông tin chuyển khoản) — ĐHHP",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/",
-        "https://dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket/center/1017",
+        "https://onegate.dhhp.edu.vn/ticket/center/1018",
+        "https://onegate.dhhp.edu.vn/ticket/center/1019",
+        "https://onegate.dhhp.edu.vn/ticket/center/1020"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0420",
@@ -9737,20 +9771,22 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Đóng thừa học phí hoặc đóng trùng hai lần cho cùng một kỳ thì số tiền thừa được hoàn lại hay chuyển sang kỳ sau, thủ tục thế nào?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Mức thu học phí được tính theo số tín chỉ đăng ký nhân với đơn giá tín chỉ của từng nhóm ngành/chương trình theo Nghị định 81/2021/NĐ-CP (sửa đổi bởi NĐ 97/2023/NĐ-CP) và thông báo thu học phí từng học kỳ của Trường.\n• Sinh viên nộp học phí qua cổng thanh toán trực tuyến/mã QR ngân hàng đúng cú pháp mã sinh viên; nếu đã trừ tiền nhưng cổng `sv.dhhp.edu.vn` chưa gạch nợ sau 1–3 ngày làm việc, mang sao kê/biên lai tới Phòng Kế hoạch – Tài chính để đối soát.\n• Sinh viên sư phạm hưởng hỗ trợ theo Nghị định 116/2020/NĐ-CP và sinh viên thuộc diện miễn, giảm học phí nộp hồ sơ minh chứng đầu học kỳ tại Phòng Công tác Sinh viên & Phòng Kế hoạch – Tài chính.\n• Tài liệu gốc cần đối chiếu bổ sung: Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP.",
-      "office_contact": "Phòng Kế hoạch – Tài chính ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Cổng Một cửa OneGate Trường Đại học Hải Phòng (kiểm chứng trực tiếp 28/28 thủ tục ngày 23/12/2026), 04 thủ tục tài chính – học phí của Phòng Kế hoạch – Tài chính nộp trực tuyến gồm: (1) **Đơn xin hoàn tiền dư trong tài khoản HPUni (`KHTC01`)**: https://onegate.dhhp.edu.vn/ticket/center/1017; (2) **Đơn xin xác nhận đã nộp học phí (`KHTC02`)**: https://onegate.dhhp.edu.vn/ticket/center/1018 — biểu mẫu riêng yêu cầu chuẩn bị CCCD + chứng từ đóng phí để khai học kỳ, năm học, ngày đóng, tài khoản đã chuyển vào, ngân hàng, số tiền và quét biên lai tải lên; (3) **Đơn xin rút học phí, các khoản kinh phí (`KHTC03`)**: https://onegate.dhhp.edu.vn/ticket/center/1019; (4) **Đơn xin bổ sung (chỉnh sửa) thông tin chuyển khoản (`KHTC04`)**: https://onegate.dhhp.edu.vn/ticket/center/1020. Sinh viên đăng nhập OneGate, nộp phiếu trực tuyến, theo dõi tiến độ tại https://onegate.dhhp.edu.vn/search và nhận kết quả tại Bộ phận Một cửa SSC Phòng 101 Nhà A7 (T2–T6, 08h00–17h00, ssc@dhhp.edu.vn); thắc mắc tài chính liên hệ thêm Phòng Kế hoạch – Tài chính (ĐT: 0225.3.591.136).",
+      "office_contact": "Thủ tục OneGate KHTC01 (Hoàn tiền dư), KHTC02 (Xác nhận đã nộp học phí), KHTC03 (Rút học phí) & KHTC04 (Sửa thông tin chuyển khoản) — ĐHHP",
+      "source_title": "Thủ tục OneGate KHTC01 (Hoàn tiền dư), KHTC02 (Xác nhận đã nộp học phí), KHTC03 (Rút học phí) & KHTC04 (Sửa thông tin chuyển khoản) — ĐHHP",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/",
-        "https://dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket/center/1017",
+        "https://onegate.dhhp.edu.vn/ticket/center/1018",
+        "https://onegate.dhhp.edu.vn/ticket/center/1019",
+        "https://onegate.dhhp.edu.vn/ticket/center/1020"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Nghị quyết Hội đồng trường và Thông báo mức thu học phí, lệ phí theo tín chỉ năm học hiện hành của Phòng Kế hoạch – Tài chính ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0421",
@@ -9800,20 +9836,23 @@
       "provenance": "other_university_real",
       "frequency": 0,
       "question": "Bận lịch cá nhân không thể tham gia kỳ thi thì xin hoãn thi như thế nào, nộp đơn trước bao lâu?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Lịch thi, phòng thi và danh sách đủ điều kiện dự thi được công bố trên cổng `sv.dhhp.edu.vn` trước kỳ thi; sinh viên vắng quá tỷ lệ tiết quy định không đủ điều kiện dự thi kết thúc học phần.\n• Khi đi thi cần mang Thẻ sinh viên hoặc CCCD/VNeID mức 2 để đối chiếu; chỉ mang tài liệu được ghi rõ trên đề thi.\n• Đơn xin hoãn thi (có minh chứng lý do chính đáng như giấy xác nhận viện) hoặc đơn xin phúc khảo bài thi nộp tại Phòng Khảo thí & ĐBCL trong đúng thời hạn sau khi công bố điểm thi.\n• Tài liệu gốc cần đối chiếu bổ sung: Quyết định số 3189/QĐ-ĐHHP ngày 12/08/2025 về Quy định đánh giá kết quả học tập và Quy định khảo thí, phúc khảo của Phòng KT&ĐBCL ĐHHP.",
-      "office_contact": "Phòng Khảo thí & Đảm bảo Chất lượng ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Cổng Một cửa OneGate Trường Đại học Hải Phòng (kiểm chứng trực tiếp 28/28 thủ tục ngày 23/12/2026), 05 thủ tục Khảo thí & Đảm bảo chất lượng đăng ký trực tuyến gồm: (1) **Đơn xin hoãn thi (`KTDB03`)**: https://onegate.dhhp.edu.vn/ticket/center/1025 — biểu mẫu riêng cần khai danh sách học phần xin hoãn, học kỳ/năm học, lý do và quét sẵn giấy minh chứng (giấy khám/điều trị...) để tải lên; (2) **Đơn xin thi bổ sung (`KTDB04`)**: https://onegate.dhhp.edu.vn/ticket/center/1026 — biểu mẫu riêng khai danh sách học phần, học kỳ/năm học và lý do (không có mục đính kèm trên trang); (3) **Đơn xin bổ sung vào danh sách dự thi học phần (`KTDB01`, khi không thấy tên/phòng thi trên web)**: https://onegate.dhhp.edu.vn/ticket/center/1023 (lưu ý kiểm tra đã hoàn thành học phí chưa vì nợ học phí theo TB 4382/TB-ĐHHP sẽ không có tên trong danh sách thi); (4) **Đơn xin công nhận điểm học phần (`KTDB02`)**: https://onegate.dhhp.edu.vn/ticket/center/1024; (5) **Đơn xin miễn thi, công nhận CĐR Tin học, Ngoại ngữ (`KTDB05`)**: https://onegate.dhhp.edu.vn/ticket/center/1027 — biểu mẫu riêng khai thông tin chứng chỉ (số hiệu, ngày cấp, nơi cấp) và tải lên bản quét chứng chỉ. Tra cứu tiến độ tại https://onegate.dhhp.edu.vn/search và nhận kết quả/hỏi hạn nộp cụ thể tại Trung tâm SSC Phòng 101 Nhà A7 (T2–T6, 08h00–17h00, ssc@dhhp.edu.vn).",
+      "office_contact": "Thủ tục OneGate KTDB01–KTDB05 (Bổ sung danh sách thi, Công nhận điểm, Hoãn thi, Thi bổ sung & Miễn thi/CĐR) — ĐHHP",
+      "source_title": "Thủ tục OneGate KTDB01–KTDB05 (Bổ sung danh sách thi, Công nhận điểm, Hoãn thi, Thi bổ sung & Miễn thi/CĐR) — ĐHHP",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/",
-        "https://dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket/center/1023",
+        "https://onegate.dhhp.edu.vn/ticket/center/1024",
+        "https://onegate.dhhp.edu.vn/ticket/center/1025",
+        "https://onegate.dhhp.edu.vn/ticket/center/1026",
+        "https://onegate.dhhp.edu.vn/ticket/center/1027"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Quyết định số 3189/QĐ-ĐHHP ngày 12/08/2025 về Quy định đánh giá kết quả học tập và Quy định khảo thí, phúc khảo của Phòng KT&ĐBCL ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0442",
@@ -10046,19 +10085,23 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Ốm đau, tai nạn hoặc việc gia đình đột xuất đúng ngày thi, không kịp xin hoãn trước thì có được thi bổ sung không, cần giấy tờ chứng minh gì và nộp cho ai trong bao lâu?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Quy định điều kiện dự thi, giấy tờ vào phòng thi, hoãn thi và phúc khảo điểm thi được thực hiện theo lịch công bố trên `sv.dhhp.edu.vn` và hướng dẫn của Phòng Khảo thí & ĐBCL.\n• Tài liệu gốc cần đối chiếu bổ sung: Quyết định số 3189/QĐ-ĐHHP ngày 12/08/2025 về Quy định đánh giá kết quả học tập và Quy định khảo thí, phúc khảo của Phòng KT&ĐBCL ĐHHP.",
-      "office_contact": "Phòng Khảo thí & Đảm bảo Chất lượng ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Cổng Một cửa OneGate Trường Đại học Hải Phòng (kiểm chứng trực tiếp 28/28 thủ tục ngày 23/12/2026), 05 thủ tục Khảo thí & Đảm bảo chất lượng đăng ký trực tuyến gồm: (1) **Đơn xin hoãn thi (`KTDB03`)**: https://onegate.dhhp.edu.vn/ticket/center/1025 — biểu mẫu riêng cần khai danh sách học phần xin hoãn, học kỳ/năm học, lý do và quét sẵn giấy minh chứng (giấy khám/điều trị...) để tải lên; (2) **Đơn xin thi bổ sung (`KTDB04`)**: https://onegate.dhhp.edu.vn/ticket/center/1026 — biểu mẫu riêng khai danh sách học phần, học kỳ/năm học và lý do (không có mục đính kèm trên trang); (3) **Đơn xin bổ sung vào danh sách dự thi học phần (`KTDB01`, khi không thấy tên/phòng thi trên web)**: https://onegate.dhhp.edu.vn/ticket/center/1023 (lưu ý kiểm tra đã hoàn thành học phí chưa vì nợ học phí theo TB 4382/TB-ĐHHP sẽ không có tên trong danh sách thi); (4) **Đơn xin công nhận điểm học phần (`KTDB02`)**: https://onegate.dhhp.edu.vn/ticket/center/1024; (5) **Đơn xin miễn thi, công nhận CĐR Tin học, Ngoại ngữ (`KTDB05`)**: https://onegate.dhhp.edu.vn/ticket/center/1027 — biểu mẫu riêng khai thông tin chứng chỉ (số hiệu, ngày cấp, nơi cấp) và tải lên bản quét chứng chỉ. Tra cứu tiến độ tại https://onegate.dhhp.edu.vn/search và nhận kết quả/hỏi hạn nộp cụ thể tại Trung tâm SSC Phòng 101 Nhà A7 (T2–T6, 08h00–17h00, ssc@dhhp.edu.vn).",
+      "office_contact": "Thủ tục OneGate KTDB01–KTDB05 (Bổ sung danh sách thi, Công nhận điểm, Hoãn thi, Thi bổ sung & Miễn thi/CĐR) — ĐHHP",
+      "source_title": "Thủ tục OneGate KTDB01–KTDB05 (Bổ sung danh sách thi, Công nhận điểm, Hoãn thi, Thi bổ sung & Miễn thi/CĐR) — ĐHHP",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket/center/1023",
+        "https://onegate.dhhp.edu.vn/ticket/center/1024",
+        "https://onegate.dhhp.edu.vn/ticket/center/1025",
+        "https://onegate.dhhp.edu.vn/ticket/center/1026",
+        "https://onegate.dhhp.edu.vn/ticket/center/1027"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Quyết định số 3189/QĐ-ĐHHP ngày 12/08/2025 về Quy định đánh giá kết quả học tập và Quy định khảo thí, phúc khảo của Phòng KT&ĐBCL ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0462",
@@ -10086,20 +10129,20 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Chứng chỉ Giáo dục quốc phòng và an ninh được cấp khi nào sau khi học xong, mất chứng chỉ xin cấp lại thế nào và chưa có chứng chỉ thì có được xét tốt nghiệp không?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Sinh viên cần đạt chuẩn đầu ra Ngoại ngữ (theo Khung năng lực 6 bậc Việt Nam — thường bậc 3/6 VSTEP hoặc tương đương TOEIC/IELTS tùy ngành không chuyên/chuyên ngữ) và chuẩn đầu ra Tin học (Ứng dụng CNTT cơ bản / MOS theo quy định từng khóa) trước khi xét tốt nghiệp.\n• Các đợt kiểm tra đánh giá năng lực đầu vào, thi chuẩn đầu ra và nộp chứng chỉ quốc tế xét quy đổi/miễn học phần được công bố định kỳ tại cổng `exam.dhhp.edu.vn` và văn bản quy định chuẩn đầu ra của Trường.\n• Chứng chỉ nộp xét quy đổi phải còn thời hạn hiệu lực tại thời điểm nộp hồ sơ và do đơn vị được Bộ GD&ĐT công nhận cấp.\n• Tài liệu gốc cần đối chiếu bổ sung: Kế hoạch giảng dạy, lịch học tập trung và nội quy của Trung tâm Giáo dục Quốc phòng và An ninh Trường ĐH Hải Phòng.",
-      "office_contact": "Trung tâm Ngoại ngữ, Tin học và ĐTBD (`exam.dhhp.edu.vn`) & Phòng Đào tạo",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Cổng Một cửa OneGate Trường Đại học Hải Phòng (kiểm chứng trực tiếp ngày 23/12/2026), 02 thủ tục Giáo dục Quốc phòng và An ninh nộp trực tuyến gồm: (1) **Đơn đăng ký học GDQP&AN (`GDQP01`, dành cho sinh viên đăng ký học bổ sung/học cùng khóa sau)**: https://onegate.dhhp.edu.vn/ticket/center/1021; (2) **Đơn xin cấp bản sao chứng chỉ GDQP&AN (`GDQP02`, khi mất hoặc cần bản sao chứng chỉ)**: https://onegate.dhhp.edu.vn/ticket/center/1022. Cả 2 thủ tục dùng biểu mẫu chuẩn (kiểm tra thông tin tự điền và email/SĐT đang dùng), theo dõi tiến độ tại https://onegate.dhhp.edu.vn/search và nhận kết quả/hỏi lịch ghép lớp cụ thể tại Bộ phận Một cửa Trung tâm SSC Phòng 101 Nhà A7 (T2–T6, 08h00–17h00, ssc@dhhp.edu.vn) hoặc Trung tâm GDQP&AN Trường ĐH Hải Phòng.",
+      "office_contact": "Thủ tục OneGate GDQP01 (Đăng ký học GDQP&AN) & GDQP02 (Bản sao chứng chỉ GDQP&AN) — Trường Đại học Hải Phòng",
+      "source_title": "Thủ tục OneGate GDQP01 (Đăng ký học GDQP&AN) & GDQP02 (Bản sao chứng chỉ GDQP&AN) — Trường Đại học Hải Phòng",
       "source_urls": [
-        "https://exam.dhhp.edu.vn/",
-        "https://dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket/center/1021",
+        "https://onegate.dhhp.edu.vn/ticket/center/1022"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Kế hoạch giảng dạy, lịch học tập trung và nội quy của Trung tâm Giáo dục Quốc phòng và An ninh Trường ĐH Hải Phòng"
+      "needed_document": ""
     },
     {
       "question_id": "Q0464",
@@ -10211,20 +10254,20 @@
       "provenance": "other_university_real",
       "frequency": 0,
       "question": "Sau khi tốt nghiệp sinh viên có được trường giới thiệu việc làm không?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Điều kiện xét công nhận tốt nghiệp gồm: tích lũy đủ số tín chỉ của chương trình đào tạo, GPA tích lũy ≥ 2,00/4,00, hoàn thành chứng chỉ GDQP-AN, GDTC, đạt chuẩn đầu ra Ngoại ngữ – Tin học và không bị kỷ luật/truy cứu trách nhiệm hình sự.\n• Lịch xét tốt nghiệp theo đợt (thường 2–4 đợt/năm), hướng dẫn đăng ký khóa luận/học phần thay thế và lịch phát bằng gốc/giấy chứng nhận tốt nghiệp tạm thời được công bố trên website Trường và cổng sinh viên; trường hợp nhờ người thân nhận hộ bằng cần giấy ủy quyền công chứng kèm bản sao CCCD hai bên.\n• Tài liệu gốc cần đối chiếu bổ sung: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng.",
-      "office_contact": "Phòng Quản lý Đào tạo & Khoa chuyên môn ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Công văn số 2013/ĐHHP-SSC ngày 07/05/2026 của Trường Đại học Hải Phòng về việc triển khai thông tin việc làm cho sinh viên: Trường Đại học Hải Phòng **CÓ** hoạt động thường xuyên kết nối, giới thiệu cơ hội việc làm và trải nghiệm nghề nghiệp giữa sinh viên với các doanh nghiệp đối tác (như LG Electronics Việt Nam Hải Phòng, LITEON Việt Nam, Công ty CP Chứng khoán Hải Phòng, K&P Electronics, Premier Việt Nam...). Đầu mối tiếp nhận, tổng hợp và tư vấn kết nối việc làm là **Trung tâm Hỗ trợ, Tư vấn và Dịch vụ sinh viên (SSC — Phòng 101, Nhà A7)** (Chuyên viên Nguyễn Quang Thái, ĐT: 0966.985.314, Email: thainq@dhhp.edu.vn), phối hợp cùng Ban Chủ nhiệm các Khoa và Cố vấn học tập thông tin tới sinh viên.",
+      "office_contact": "Công văn số 2013/ĐHHP-SSC ngày 07/05/2026 về triển khai thông tin việc làm cho sinh viên — Trung tâm SSC ĐHHP",
+      "source_title": "Công văn số 2013/ĐHHP-SSC ngày 07/05/2026 về triển khai thông tin việc làm cho sinh viên — Trung tâm SSC ĐHHP",
       "source_urls": [
-        "https://dhhp.edu.vn/",
-        "https://sv.dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/contact",
+        "https://dhhp.edu.vn/"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng"
+      "needed_document": ""
     },
     {
       "question_id": "Q0479",
@@ -10232,20 +10275,20 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Còn nợ học phí, chưa trả sách thư viện hoặc chưa hoàn thành các nghĩa vụ khác với trường thì có được xét tốt nghiệp và nhận bằng không, thanh toán, hoàn trả như thế nào?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Mức thu học phí được tính theo số tín chỉ đăng ký nhân với đơn giá tín chỉ của từng nhóm ngành/chương trình theo Nghị định 81/2021/NĐ-CP (sửa đổi bởi NĐ 97/2023/NĐ-CP) và thông báo thu học phí từng học kỳ của Trường.\n• Sinh viên nộp học phí qua cổng thanh toán trực tuyến/mã QR ngân hàng đúng cú pháp mã sinh viên; nếu đã trừ tiền nhưng cổng `sv.dhhp.edu.vn` chưa gạch nợ sau 1–3 ngày làm việc, mang sao kê/biên lai tới Phòng Kế hoạch – Tài chính để đối soát.\n• Sinh viên sư phạm hưởng hỗ trợ theo Nghị định 116/2020/NĐ-CP và sinh viên thuộc diện miễn, giảm học phí nộp hồ sơ minh chứng đầu học kỳ tại Phòng Công tác Sinh viên & Phòng Kế hoạch – Tài chính.\n• Tài liệu gốc cần đối chiếu bổ sung: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng.",
-      "office_contact": "Phòng Kế hoạch – Tài chính ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo số 5444/TB-ĐHHP ngày 25/11/2026 (mở cửa ngoài giờ hành chính), Thông báo số 1120/TB-ĐHHP ngày 02/04/2026 (tài khoản KIPOS) và Thông báo số 2584/TB-ĐHHP ngày 01/07/2026 (hoàn trả giáo trình trước xét tốt nghiệp) của Trường Đại học Hải Phòng: (1) **Địa điểm & giờ mở cửa Thư viện:** Trung tâm Thông tin – Thư viện đặt tại **Nhà C4** (và quầy hoàn trả giáo trình tại **Nhà A8**). Trong đợt ôn thi HK I năm học 2026–2027 (từ **30/11/2026 đến hết 27/12/2026**), Thư viện mở cửa phục vụ cả ngoài giờ hành chính từ **07h30 đến 19h00 (Thứ Hai đến Thứ Sáu)**. (2) **Tài khoản Thư viện điện tử KIPOS:** Truy cập https://lib.dhhp.edu.vn bằng Tên đăng nhập là **Mã sinh viên** và mật khẩu gửi tự động từ `thuvienso@dhhp.edu.vn` về email `@hpuni.edu.vn` của sinh viên. (3) **Nghĩa vụ hoàn trả sách trước xét tốt nghiệp:** Thông báo 2584/TB-ĐHHP khẳng định: **việc hoàn trả đầy đủ tài liệu, giáo trình là điều kiện BẮT BUỘC để xét tốt nghiệp**; sinh viên chưa hoàn thành nghĩa vụ sẽ **không đủ điều kiện xét tốt nghiệp**. Cách kiểm tra: đăng nhập https://lib.dhhp.edu.vn → chọn mục *Mượn trả tài liệu in* để đối chiếu và mang trả đầy đủ tại Trung tâm Thông tin – Thư viện (hỗ trợ: Chuyên viên Phạm Thị Ngọc Lan, ĐT: 0853.015.088). Đồng thời sinh viên cần hoàn tất toàn bộ nghĩa vụ học phí trên https://sv.dhhp.edu.vn.",
+      "office_contact": "TB 5444/TB-ĐHHP (25/11/2026), TB 1120/TB-ĐHHP (02/04/2026) & TB 2584/TB-ĐHHP (01/07/2026) — Trung tâm Thông tin – Thư viện ĐHHP",
+      "source_title": "TB 5444/TB-ĐHHP (25/11/2026), TB 1120/TB-ĐHHP (02/04/2026) & TB 2584/TB-ĐHHP (01/07/2026) — Trung tâm Thông tin – Thư viện ĐHHP",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/",
+        "https://lib.dhhp.edu.vn/",
         "https://dhhp.edu.vn/"
       ],
-      "verified_date": "",
-      "valid_until": "",
+      "verified_date": "2026-12-24",
+      "valid_until": "2027-08-31",
       "citations": [],
-      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng"
+      "needed_document": ""
     },
     {
       "question_id": "Q0480",
@@ -10253,20 +10296,23 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Giấy chứng nhận tốt nghiệp tạm thời xin khi nào, ở đâu, dùng để xin việc hoặc nộp hồ sơ học tiếp được không và có thời hạn sử dụng bao lâu?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Điều kiện xét công nhận tốt nghiệp gồm: tích lũy đủ số tín chỉ của chương trình đào tạo, GPA tích lũy ≥ 2,00/4,00, hoàn thành chứng chỉ GDQP-AN, GDTC, đạt chuẩn đầu ra Ngoại ngữ – Tin học và không bị kỷ luật/truy cứu trách nhiệm hình sự.\n• Lịch xét tốt nghiệp theo đợt (thường 2–4 đợt/năm), hướng dẫn đăng ký khóa luận/học phần thay thế và lịch phát bằng gốc/giấy chứng nhận tốt nghiệp tạm thời được công bố trên website Trường và cổng sinh viên; trường hợp nhờ người thân nhận hộ bằng cần giấy ủy quyền công chứng kèm bản sao CCCD hai bên.\n• Tài liệu gốc cần đối chiếu bổ sung: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng.",
-      "office_contact": "Phòng Quản lý Đào tạo & Khoa chuyên môn ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Cổng Một cửa OneGate Trường Đại học Hải Phòng (kiểm chứng trực tiếp 28/28 thủ tục ngày 23/12/2026), các thủ tục về bảng điểm, văn bằng và xác nhận tốt nghiệp đăng ký trực tuyến gồm: (1) **Cấp bảng sao trích kết quả học tập / bảng điểm (`QLDT04`)**: https://onegate.dhhp.edu.vn/ticket/center/1014 (biểu mẫu chuẩn; liên hệ SSC Phòng 101 A7 nếu cần bản tiếng Anh/phụ lục riêng); (2) **Cấp bản sao Văn bằng, Chứng chỉ, Phụ lục văn bằng (`QLDT01`)**: https://onegate.dhhp.edu.vn/ticket/center/1016; (3) **Chỉnh sửa nội dung văn bằng, chứng chỉ khi sai thông tin (`QLDT07`)**: https://onegate.dhhp.edu.vn/ticket/center/1011; (4) **Xác nhận hoàn thành CTĐT – Xác nhận tốt nghiệp (`QLDT06`)**: https://onegate.dhhp.edu.vn/ticket/center/1012 (biểu mẫu riêng: điền CCCD đầy đủ, nơi sinh, email/SĐT, lý do và cách nhận kết quả, không cần đính kèm); (5) **Hoãn xét tốt nghiệp (`QLDT08`)**: https://onegate.dhhp.edu.vn/ticket/center/1010 (biểu mẫu riêng: khai học kỳ/năm học xin hoãn, lý do viết sẵn và tải lên minh chứng quét sẵn). Tra cứu tiến độ tại https://onegate.dhhp.edu.vn/search và nhận kết quả tại Bộ phận Một cửa Trung tâm SSC Phòng 101 Nhà A7 (T2–T6, 08h00–17h00, ssc@dhhp.edu.vn; lưu ý cổng chưa niêm yết sẵn mức lệ phí và số ngày trả kết quả, cần hỏi trực tiếp SSC hoặc Phòng Quản lý đào tạo Phòng 104 Nhà A2).",
+      "office_contact": "Thủ tục OneGate QLDT01, QLDT04, QLDT06, QLDT07 & QLDT08 (Bảng điểm, Bản sao/chỉnh sửa văn bằng, Xác nhận & Hoãn tốt nghiệp) — ĐHHP",
+      "source_title": "Thủ tục OneGate QLDT01, QLDT04, QLDT06, QLDT07 & QLDT08 (Bảng điểm, Bản sao/chỉnh sửa văn bằng, Xác nhận & Hoãn tốt nghiệp) — ĐHHP",
       "source_urls": [
-        "https://dhhp.edu.vn/",
-        "https://sv.dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket/center/1016",
+        "https://onegate.dhhp.edu.vn/ticket/center/1014",
+        "https://onegate.dhhp.edu.vn/ticket/center/1012",
+        "https://onegate.dhhp.edu.vn/ticket/center/1011",
+        "https://onegate.dhhp.edu.vn/ticket/center/1010"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng"
+      "needed_document": ""
     },
     {
       "question_id": "Q0481",
@@ -10316,20 +10362,23 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Mất bằng tốt nghiệp thì xin cấp bản sao bằng như thế nào, thông tin trên bằng bị sai (họ tên, ngày sinh) thì đính chính, cấp lại ra sao?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Điều kiện xét công nhận tốt nghiệp gồm: tích lũy đủ số tín chỉ của chương trình đào tạo, GPA tích lũy ≥ 2,00/4,00, hoàn thành chứng chỉ GDQP-AN, GDTC, đạt chuẩn đầu ra Ngoại ngữ – Tin học và không bị kỷ luật/truy cứu trách nhiệm hình sự.\n• Lịch xét tốt nghiệp theo đợt (thường 2–4 đợt/năm), hướng dẫn đăng ký khóa luận/học phần thay thế và lịch phát bằng gốc/giấy chứng nhận tốt nghiệp tạm thời được công bố trên website Trường và cổng sinh viên; trường hợp nhờ người thân nhận hộ bằng cần giấy ủy quyền công chứng kèm bản sao CCCD hai bên.\n• Tài liệu gốc cần đối chiếu bổ sung: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng.",
-      "office_contact": "Phòng Quản lý Đào tạo & Khoa chuyên môn ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Cổng Một cửa OneGate Trường Đại học Hải Phòng (kiểm chứng trực tiếp 28/28 thủ tục ngày 23/12/2026), các thủ tục về bảng điểm, văn bằng và xác nhận tốt nghiệp đăng ký trực tuyến gồm: (1) **Cấp bảng sao trích kết quả học tập / bảng điểm (`QLDT04`)**: https://onegate.dhhp.edu.vn/ticket/center/1014 (biểu mẫu chuẩn; liên hệ SSC Phòng 101 A7 nếu cần bản tiếng Anh/phụ lục riêng); (2) **Cấp bản sao Văn bằng, Chứng chỉ, Phụ lục văn bằng (`QLDT01`)**: https://onegate.dhhp.edu.vn/ticket/center/1016; (3) **Chỉnh sửa nội dung văn bằng, chứng chỉ khi sai thông tin (`QLDT07`)**: https://onegate.dhhp.edu.vn/ticket/center/1011; (4) **Xác nhận hoàn thành CTĐT – Xác nhận tốt nghiệp (`QLDT06`)**: https://onegate.dhhp.edu.vn/ticket/center/1012 (biểu mẫu riêng: điền CCCD đầy đủ, nơi sinh, email/SĐT, lý do và cách nhận kết quả, không cần đính kèm); (5) **Hoãn xét tốt nghiệp (`QLDT08`)**: https://onegate.dhhp.edu.vn/ticket/center/1010 (biểu mẫu riêng: khai học kỳ/năm học xin hoãn, lý do viết sẵn và tải lên minh chứng quét sẵn). Tra cứu tiến độ tại https://onegate.dhhp.edu.vn/search và nhận kết quả tại Bộ phận Một cửa Trung tâm SSC Phòng 101 Nhà A7 (T2–T6, 08h00–17h00, ssc@dhhp.edu.vn; lưu ý cổng chưa niêm yết sẵn mức lệ phí và số ngày trả kết quả, cần hỏi trực tiếp SSC hoặc Phòng Quản lý đào tạo Phòng 104 Nhà A2).",
+      "office_contact": "Thủ tục OneGate QLDT01, QLDT04, QLDT06, QLDT07 & QLDT08 (Bảng điểm, Bản sao/chỉnh sửa văn bằng, Xác nhận & Hoãn tốt nghiệp) — ĐHHP",
+      "source_title": "Thủ tục OneGate QLDT01, QLDT04, QLDT06, QLDT07 & QLDT08 (Bảng điểm, Bản sao/chỉnh sửa văn bằng, Xác nhận & Hoãn tốt nghiệp) — ĐHHP",
       "source_urls": [
-        "https://dhhp.edu.vn/",
-        "https://sv.dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket/center/1016",
+        "https://onegate.dhhp.edu.vn/ticket/center/1014",
+        "https://onegate.dhhp.edu.vn/ticket/center/1012",
+        "https://onegate.dhhp.edu.vn/ticket/center/1011",
+        "https://onegate.dhhp.edu.vn/ticket/center/1010"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng"
+      "needed_document": ""
     },
     {
       "question_id": "Q0484",
@@ -10358,20 +10407,23 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Xin bảng điểm toàn khóa và phụ lục văn bằng bản tiếng Anh để nộp hồ sơ du học, xin việc ở nước ngoài thì thủ tục thế nào, bao lâu nhận được?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Điều kiện xét công nhận tốt nghiệp gồm: tích lũy đủ số tín chỉ của chương trình đào tạo, GPA tích lũy ≥ 2,00/4,00, hoàn thành chứng chỉ GDQP-AN, GDTC, đạt chuẩn đầu ra Ngoại ngữ – Tin học và không bị kỷ luật/truy cứu trách nhiệm hình sự.\n• Lịch xét tốt nghiệp theo đợt (thường 2–4 đợt/năm), hướng dẫn đăng ký khóa luận/học phần thay thế và lịch phát bằng gốc/giấy chứng nhận tốt nghiệp tạm thời được công bố trên website Trường và cổng sinh viên; trường hợp nhờ người thân nhận hộ bằng cần giấy ủy quyền công chứng kèm bản sao CCCD hai bên.\n• Tài liệu gốc cần đối chiếu bổ sung: Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng.",
-      "office_contact": "Phòng Quản lý Đào tạo & Khoa chuyên môn ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Cổng Một cửa OneGate Trường Đại học Hải Phòng (kiểm chứng trực tiếp 28/28 thủ tục ngày 23/12/2026), các thủ tục về bảng điểm, văn bằng và xác nhận tốt nghiệp đăng ký trực tuyến gồm: (1) **Cấp bảng sao trích kết quả học tập / bảng điểm (`QLDT04`)**: https://onegate.dhhp.edu.vn/ticket/center/1014 (biểu mẫu chuẩn; liên hệ SSC Phòng 101 A7 nếu cần bản tiếng Anh/phụ lục riêng); (2) **Cấp bản sao Văn bằng, Chứng chỉ, Phụ lục văn bằng (`QLDT01`)**: https://onegate.dhhp.edu.vn/ticket/center/1016; (3) **Chỉnh sửa nội dung văn bằng, chứng chỉ khi sai thông tin (`QLDT07`)**: https://onegate.dhhp.edu.vn/ticket/center/1011; (4) **Xác nhận hoàn thành CTĐT – Xác nhận tốt nghiệp (`QLDT06`)**: https://onegate.dhhp.edu.vn/ticket/center/1012 (biểu mẫu riêng: điền CCCD đầy đủ, nơi sinh, email/SĐT, lý do và cách nhận kết quả, không cần đính kèm); (5) **Hoãn xét tốt nghiệp (`QLDT08`)**: https://onegate.dhhp.edu.vn/ticket/center/1010 (biểu mẫu riêng: khai học kỳ/năm học xin hoãn, lý do viết sẵn và tải lên minh chứng quét sẵn). Tra cứu tiến độ tại https://onegate.dhhp.edu.vn/search và nhận kết quả tại Bộ phận Một cửa Trung tâm SSC Phòng 101 Nhà A7 (T2–T6, 08h00–17h00, ssc@dhhp.edu.vn; lưu ý cổng chưa niêm yết sẵn mức lệ phí và số ngày trả kết quả, cần hỏi trực tiếp SSC hoặc Phòng Quản lý đào tạo Phòng 104 Nhà A2).",
+      "office_contact": "Thủ tục OneGate QLDT01, QLDT04, QLDT06, QLDT07 & QLDT08 (Bảng điểm, Bản sao/chỉnh sửa văn bằng, Xác nhận & Hoãn tốt nghiệp) — ĐHHP",
+      "source_title": "Thủ tục OneGate QLDT01, QLDT04, QLDT06, QLDT07 & QLDT08 (Bảng điểm, Bản sao/chỉnh sửa văn bằng, Xác nhận & Hoãn tốt nghiệp) — ĐHHP",
       "source_urls": [
-        "https://dhhp.edu.vn/",
-        "https://sv.dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket/center/1016",
+        "https://onegate.dhhp.edu.vn/ticket/center/1014",
+        "https://onegate.dhhp.edu.vn/ticket/center/1012",
+        "https://onegate.dhhp.edu.vn/ticket/center/1011",
+        "https://onegate.dhhp.edu.vn/ticket/center/1010"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Văn bản hợp nhất số 5205/VBHN-ĐHHP ngày 30/12/2025 về Quy chế đào tạo trình độ đại học (điều kiện xét tốt nghiệp, xếp loại và cấp phát văn bằng) của Trường ĐH Hải Phòng"
+      "needed_document": ""
     },
     {
       "question_id": "Q0486",
@@ -10420,19 +10472,19 @@
       "provenance": "other_university_real",
       "frequency": 0,
       "question": "Sinh viên có thể tiếp cận những loại học bổng nào của trường và doanh nghiệp?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Học bổng khuyến khích học tập được xét theo từng học kỳ dựa trên điểm trung bình học kỳ, điểm rèn luyện (từ Khá trở lên), số tín chỉ tối thiểu đạt trong kỳ và không có học phần dưới điểm chuẩn/thi lại, xếp từ cao xuống thấp theo quỹ học bổng của từng ngành/khóa.\n• Các chế độ trợ cấp xã hội, miễn giảm học phí và giấy xác nhận vay vốn Ngân hàng Chính sách Xã hội được tiếp nhận đầu học kỳ tại Phòng Công tác Sinh viên.\n• Tài liệu gốc cần đối chiếu bổ sung: Quy định xét, cấp học bổng khuyến khích học tập, miễn giảm học phí và trợ cấp xã hội của Phòng Chính trị – Công tác sinh viên ĐHHP.",
-      "office_contact": "Phòng Công tác Sinh viên ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Kế hoạch số 1779/KH-ĐHHP ngày 08/05/2026 (căn cứ Quyết định số 2550/QĐ-ĐHHP ngày 09/07/2025), Quyết định số 3438/QĐ-ĐHHP (481 SV, HK I 2025–2026), Quyết định số 5428/QĐ-ĐHHP (445 SV, HK II 2025–2026) và Thông báo học bổng Khoa CNTT của Trường Đại học Hải Phòng: (1) **05 điều kiện bắt buộc để xét HBKKHT** (dành cho SV ĐHCQ văn bằng thứ nhất): • Đăng ký và học đủ khối lượng quy định tối thiểu **15 tín chỉ/học kỳ** (không tính tín chỉ học lại, cải thiện điểm, chuyển đổi, GDTC, GDQP&AN); • Kết quả học tập học kỳ đạt từ loại **Khá trở lên** (chỉ tính điểm thi lần thứ nhất, **không có học phần điểm F**); • Kết quả rèn luyện đạt từ loại **Khá trở lên (ĐRL ≥ 65 điểm)**; • Hoàn thành nghĩa vụ nộp học phí; • Không bị kỷ luật từ mức khiển trách trở lên. (2) **Nguyên tắc & cách xét:** Nhà trường và Hội đồng xét cấp học bổng tự tổng hợp xét duyệt theo **Khoa/Khóa/Ngành** (tách riêng đại trà và chất lượng cao), xét từ loại **Xuất sắc → Giỏi → Khá** cho đến hết quỹ định mức phân bổ (sinh viên không phải tự nộp đơn xin xét HBKKHT định kỳ). Tham khảo mức cấp thực tế ngành CNTT (HK I 2025–2026): Xuất sắc **11.880.000đ/kỳ**, Giỏi đại trà **10.890.000đ/kỳ**, Giỏi CLC **16.335.000đ/kỳ**. (3) **Học bổng ngoài ngân sách/doanh nghiệp:** Ngoài HBKKHT và học bổng đầu vào CLC, sinh viên có thể ứng tuyển các học bổng doanh nghiệp/quỹ tài trợ công bố hằng năm như Học bổng **Unjung** (20 suất × 9.244.000đ theo TB 1862/TB-ĐHHP cho nhóm ngành CNKT, CNTT, Du lịch, Logistics), Pegatron, USI, LGDVH.",
+      "office_contact": "Kế hoạch 1779/KH-ĐHHP (08/05/2026), QĐ 2550/QĐ-ĐHHP, QĐ 3438/QĐ-ĐHHP, QĐ 5428/QĐ-ĐHHP & TB 1862/TB-ĐHHP (Unjung) — ĐHHP",
+      "source_title": "Kế hoạch 1779/KH-ĐHHP (08/05/2026), QĐ 2550/QĐ-ĐHHP, QĐ 3438/QĐ-ĐHHP, QĐ 5428/QĐ-ĐHHP & TB 1862/TB-ĐHHP (Unjung) — ĐHHP",
       "source_urls": [
         "https://dhhp.edu.vn/"
       ],
-      "verified_date": "",
-      "valid_until": "",
+      "verified_date": "2026-12-24",
+      "valid_until": "2027-08-31",
       "citations": [],
-      "needed_document": "Quy định xét, cấp học bổng khuyến khích học tập, miễn giảm học phí và trợ cấp xã hội của Phòng Chính trị – Công tác sinh viên ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0493",
@@ -10502,20 +10554,19 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Sinh viên thuộc diện chính sách, hộ nghèo, cận nghèo, vùng khó khăn được hưởng trợ cấp xã hội, hỗ trợ chi phí học tập, miễn giảm học phí thế nào, hồ sơ nộp ở đâu và mỗi kỳ có phải nộp lại không?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Mức thu học phí được tính theo số tín chỉ đăng ký nhân với đơn giá tín chỉ của từng nhóm ngành/chương trình theo Nghị định 81/2021/NĐ-CP (sửa đổi bởi NĐ 97/2023/NĐ-CP) và thông báo thu học phí từng học kỳ của Trường.\n• Sinh viên nộp học phí qua cổng thanh toán trực tuyến/mã QR ngân hàng đúng cú pháp mã sinh viên; nếu đã trừ tiền nhưng cổng `sv.dhhp.edu.vn` chưa gạch nợ sau 1–3 ngày làm việc, mang sao kê/biên lai tới Phòng Kế hoạch – Tài chính để đối soát.\n• Sinh viên sư phạm hưởng hỗ trợ theo Nghị định 116/2020/NĐ-CP và sinh viên thuộc diện miễn, giảm học phí nộp hồ sơ minh chứng đầu học kỳ tại Phòng Công tác Sinh viên & Phòng Kế hoạch – Tài chính.\n• Tài liệu gốc cần đối chiếu bổ sung: Quy định xét, cấp học bổng khuyến khích học tập, miễn giảm học phí và trợ cấp xã hội của Phòng Chính trị – Công tác sinh viên ĐHHP.",
-      "office_contact": "Phòng Kế hoạch – Tài chính ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo số 4438/TB-ĐHHP ngày 09/10/2026 (miễn, giảm học phí theo Nghị định 238/2025/NĐ-CP) và Thông báo số 4643/TB-ĐHHP ngày 18/10/2026 (hỗ trợ chi phí học tập theo QĐ 66/2013/QĐ-TTg & hỗ trợ học tập theo NĐ 57/2017/NĐ-CP) của Trường Đại học Hải Phòng: (1) **Mức hưởng chính sách:** Miễn 100%, giảm 70% hoặc giảm 50% học phí theo các nhóm đối tượng Mã ĐT 01–07 của Nghị định 238/2025/NĐ-CP; **Hỗ trợ chi phí học tập** (Mã ĐT 08, SV dân tộc thiểu số hộ nghèo/cận nghèo) bằng **60% mức lương cơ sở** (tối đa 10 tháng/năm học); **Hỗ trợ học tập** (Mã ĐT 09, SV dân tộc thiểu số rất ít người) bằng **100% mức lương cơ sở** (12 tháng/năm). (2) **Có phải nộp lại hồ sơ mỗi kỳ không?** Sinh viên đã nộp hồ sơ lần đầu thuộc Mã ĐT 01, 02, 03, 07 và 09 **không phải nộp lại hồ sơ** cho cả khóa học; riêng Mã ĐT 04 và 08 (hộ nghèo/cận nghèo) phải nộp bổ sung bản sao Giấy xác nhận hộ nghèo/cận nghèo còn hạn do UBND xã/phường/đặc khu cấp; Mã ĐT 05, 06 phải nộp bản chính hoặc bản in có mã QR Giấy xác nhận thông tin cư trú (Mẫu CT07). (3) **Quy trình & nơi nộp:** Thực hiện theo 4 bước: Sinh viên nộp cho Lớp trưởng (Mẫu `01-MGHP` / `01-HTCPHT` / `01-HTHT`) → Cố vấn học tập → Khoa tổng hợp → nộp về **Phòng Chính trị – Công tác sinh viên (Phòng 107, Nhà A6; chuyên viên Hà Lê Vân, ĐT: 0989.244.711; Email: phongctcthssv@dhhp.edu.vn)**.",
+      "office_contact": "Thông báo số 4438/TB-ĐHHP ngày 09/10/2026 (Miễn giảm học phí NĐ 238/2025) & Thông báo số 4643/TB-ĐHHP ngày 18/10/2026 (HTCPHT, HTHT) — ĐHHP",
+      "source_title": "Thông báo số 4438/TB-ĐHHP ngày 09/10/2026 (Miễn giảm học phí NĐ 238/2025) & Thông báo số 4643/TB-ĐHHP ngày 18/10/2026 (HTCPHT, HTHT) — ĐHHP",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/",
         "https://dhhp.edu.vn/"
       ],
-      "verified_date": "",
-      "valid_until": "",
+      "verified_date": "2026-12-24",
+      "valid_until": "2027-08-31",
       "citations": [],
-      "needed_document": "Quy định xét, cấp học bổng khuyến khích học tập, miễn giảm học phí và trợ cấp xã hội của Phòng Chính trị – Công tác sinh viên ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0497",
@@ -10523,19 +10574,20 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Vay vốn sinh viên tại ngân hàng chính sách xã hội điều kiện thế nào, xin giấy xác nhận vay vốn ở trường ra sao và khoản vay được giải ngân, trả nợ như thế nào?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Học bổng khuyến khích học tập được xét theo từng học kỳ dựa trên điểm trung bình học kỳ, điểm rèn luyện (từ Khá trở lên), số tín chỉ tối thiểu đạt trong kỳ và không có học phần dưới điểm chuẩn/thi lại, xếp từ cao xuống thấp theo quỹ học bổng của từng ngành/khóa.\n• Các chế độ trợ cấp xã hội, miễn giảm học phí và giấy xác nhận vay vốn Ngân hàng Chính sách Xã hội được tiếp nhận đầu học kỳ tại Phòng Công tác Sinh viên.\n• Tài liệu gốc cần đối chiếu bổ sung: Quy định xét, cấp học bổng khuyến khích học tập, miễn giảm học phí và trợ cấp xã hội của Phòng Chính trị – Công tác sinh viên ĐHHP.",
-      "office_contact": "Phòng Công tác Sinh viên ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo biểu mẫu chính thức **CTSV07 — Đơn xin vay vốn tín dụng** trên Cổng Một cửa OneGate Trường Đại học Hải Phòng (https://onegate.dhhp.edu.vn/ticket/center/1033, kiểm chứng trực tiếp ngày 23/12/2026): (1) **Cách đăng ký tại Trường:** Sinh viên đăng nhập OneGate bằng tài khoản Microsoft của Trường hoặc mã sinh viên, mở thủ tục `CTSV07` tại https://onegate.dhhp.edu.vn/ticket/center/1033 và chọn đúng biểu mẫu theo nhóm ngành (mã biểu mẫu phụ `1037` / `1038`). (2) **Thông tin & minh chứng cần chuẩn bị:** hệ đào tạo; đối với nhóm ngành thường cần điền thêm số tài khoản của Trường và ngân hàng; quét sẵn giấy chứng minh đối tượng để tải lên (sổ hộ nghèo/cận nghèo còn hạn niên độ có dấu gia hạn, hoặc giấy xác nhận mồ côi, khuyết tật, dân tộc thiểu số, vùng đặc biệt khó khăn) và ảnh CCCD rõ nét đủ góc. (3) **Nhận kết quả & lưu ý:** Theo dõi hồ sơ bằng mã phiếu tại https://onegate.dhhp.edu.vn/search và nhận giấy xác nhận tại Bộ phận Một cửa SSC Phòng 101 Nhà A7 (T2–T6, 08h00–17h00, ssc@dhhp.edu.vn). Lưu ý: sinh viên đang trong diện đình chỉ/bảo lưu học phần có thể bị trả hồ sơ; về hạn mức, giải ngân và lịch trả nợ cụ thể thực hiện theo quy định của Ngân hàng Chính sách xã hội tại địa phương sau khi có giấy xác nhận của Trường.",
+      "office_contact": "Thủ tục OneGate CTSV07 — Đơn xin vay vốn tín dụng sinh viên (/ticket/center/1033) — Trường Đại học Hải Phòng",
+      "source_title": "Thủ tục OneGate CTSV07 — Đơn xin vay vốn tín dụng sinh viên (/ticket/center/1033) — Trường Đại học Hải Phòng",
       "source_urls": [
-        "https://dhhp.edu.vn/"
+        "https://onegate.dhhp.edu.vn/ticket/center/1033",
+        "https://onegate.dhhp.edu.vn/search"
       ],
-      "verified_date": "",
+      "verified_date": "2026-12-24",
       "valid_until": "",
       "citations": [],
-      "needed_document": "Quy định xét, cấp học bổng khuyến khích học tập, miễn giảm học phí và trợ cấp xã hội của Phòng Chính trị – Công tác sinh viên ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0498",
@@ -10543,19 +10595,19 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Xét học bổng khuyến khích học tập sinh viên có phải tự nộp đơn, hồ sơ minh chứng không hay trường tự xét theo điểm, nếu phải nộp thì nộp ở đâu và hạn cuối khi nào?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Học bổng khuyến khích học tập được xét theo từng học kỳ dựa trên điểm trung bình học kỳ, điểm rèn luyện (từ Khá trở lên), số tín chỉ tối thiểu đạt trong kỳ và không có học phần dưới điểm chuẩn/thi lại, xếp từ cao xuống thấp theo quỹ học bổng của từng ngành/khóa.\n• Các chế độ trợ cấp xã hội, miễn giảm học phí và giấy xác nhận vay vốn Ngân hàng Chính sách Xã hội được tiếp nhận đầu học kỳ tại Phòng Công tác Sinh viên.\n• Tài liệu gốc cần đối chiếu bổ sung: Quy định xét, cấp học bổng khuyến khích học tập, miễn giảm học phí và trợ cấp xã hội của Phòng Chính trị – Công tác sinh viên ĐHHP.",
-      "office_contact": "Phòng Công tác Sinh viên ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Kế hoạch số 1779/KH-ĐHHP ngày 08/05/2026 (căn cứ Quyết định số 2550/QĐ-ĐHHP ngày 09/07/2025), Quyết định số 3438/QĐ-ĐHHP (481 SV, HK I 2025–2026), Quyết định số 5428/QĐ-ĐHHP (445 SV, HK II 2025–2026) và Thông báo học bổng Khoa CNTT của Trường Đại học Hải Phòng: (1) **05 điều kiện bắt buộc để xét HBKKHT** (dành cho SV ĐHCQ văn bằng thứ nhất): • Đăng ký và học đủ khối lượng quy định tối thiểu **15 tín chỉ/học kỳ** (không tính tín chỉ học lại, cải thiện điểm, chuyển đổi, GDTC, GDQP&AN); • Kết quả học tập học kỳ đạt từ loại **Khá trở lên** (chỉ tính điểm thi lần thứ nhất, **không có học phần điểm F**); • Kết quả rèn luyện đạt từ loại **Khá trở lên (ĐRL ≥ 65 điểm)**; • Hoàn thành nghĩa vụ nộp học phí; • Không bị kỷ luật từ mức khiển trách trở lên. (2) **Nguyên tắc & cách xét:** Nhà trường và Hội đồng xét cấp học bổng tự tổng hợp xét duyệt theo **Khoa/Khóa/Ngành** (tách riêng đại trà và chất lượng cao), xét từ loại **Xuất sắc → Giỏi → Khá** cho đến hết quỹ định mức phân bổ (sinh viên không phải tự nộp đơn xin xét HBKKHT định kỳ). Tham khảo mức cấp thực tế ngành CNTT (HK I 2025–2026): Xuất sắc **11.880.000đ/kỳ**, Giỏi đại trà **10.890.000đ/kỳ**, Giỏi CLC **16.335.000đ/kỳ**. (3) **Học bổng ngoài ngân sách/doanh nghiệp:** Ngoài HBKKHT và học bổng đầu vào CLC, sinh viên có thể ứng tuyển các học bổng doanh nghiệp/quỹ tài trợ công bố hằng năm như Học bổng **Unjung** (20 suất × 9.244.000đ theo TB 1862/TB-ĐHHP cho nhóm ngành CNKT, CNTT, Du lịch, Logistics), Pegatron, USI, LGDVH.",
+      "office_contact": "Kế hoạch 1779/KH-ĐHHP (08/05/2026), QĐ 2550/QĐ-ĐHHP, QĐ 3438/QĐ-ĐHHP, QĐ 5428/QĐ-ĐHHP & TB 1862/TB-ĐHHP (Unjung) — ĐHHP",
+      "source_title": "Kế hoạch 1779/KH-ĐHHP (08/05/2026), QĐ 2550/QĐ-ĐHHP, QĐ 3438/QĐ-ĐHHP, QĐ 5428/QĐ-ĐHHP & TB 1862/TB-ĐHHP (Unjung) — ĐHHP",
       "source_urls": [
         "https://dhhp.edu.vn/"
       ],
-      "verified_date": "",
-      "valid_until": "",
+      "verified_date": "2026-12-24",
+      "valid_until": "2027-08-31",
       "citations": [],
-      "needed_document": "Quy định xét, cấp học bổng khuyến khích học tập, miễn giảm học phí và trợ cấp xã hội của Phòng Chính trị – Công tác sinh viên ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0499",
@@ -10563,20 +10615,19 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Điều kiện xét học bổng khuyến khích học tập gồm những gì (điểm trung bình học kỳ, điểm rèn luyện, số tín chỉ tối thiểu, không nợ môn, không bị kỷ luật...)?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Sinh viên có học phần điểm F (học lại) hoặc muốn cải thiện điểm D/C đăng ký học ghép cùng các lớp khóa sau đang mở trên cổng `sv.dhhp.edu.vn` hoặc đăng ký nguyện vọng mở lớp học lại/học kỳ phụ theo nhu cầu tại Khoa quản lý học phần và Phòng Đào tạo.\n• Lớp mở theo nhu cầu cần đủ sĩ số tối thiểu theo quy định hiện hành của Nhà trường (nếu không đủ sĩ số, sinh viên có thể ghép sang học kỳ chính kế tiếp hoặc làm đơn xin mở lớp theo mức học phí tự nguyện nếu được phê duyệt).\n• Lưu ý kiểm tra Văn bản hợp nhất Quy chế đào tạo ĐHHP và thông báo đăng ký học lại từng học kỳ để biết sĩ số và hạn nộp đơn chính xác.\n• Tài liệu gốc cần đối chiếu bổ sung: Quy định xét, cấp học bổng khuyến khích học tập, miễn giảm học phí và trợ cấp xã hội của Phòng Chính trị – Công tác sinh viên ĐHHP.",
-      "office_contact": "Phòng Quản lý Đào tạo ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Kế hoạch số 1779/KH-ĐHHP ngày 08/05/2026 (căn cứ Quyết định số 2550/QĐ-ĐHHP ngày 09/07/2025), Quyết định số 3438/QĐ-ĐHHP (481 SV, HK I 2025–2026), Quyết định số 5428/QĐ-ĐHHP (445 SV, HK II 2025–2026) và Thông báo học bổng Khoa CNTT của Trường Đại học Hải Phòng: (1) **05 điều kiện bắt buộc để xét HBKKHT** (dành cho SV ĐHCQ văn bằng thứ nhất): • Đăng ký và học đủ khối lượng quy định tối thiểu **15 tín chỉ/học kỳ** (không tính tín chỉ học lại, cải thiện điểm, chuyển đổi, GDTC, GDQP&AN); • Kết quả học tập học kỳ đạt từ loại **Khá trở lên** (chỉ tính điểm thi lần thứ nhất, **không có học phần điểm F**); • Kết quả rèn luyện đạt từ loại **Khá trở lên (ĐRL ≥ 65 điểm)**; • Hoàn thành nghĩa vụ nộp học phí; • Không bị kỷ luật từ mức khiển trách trở lên. (2) **Nguyên tắc & cách xét:** Nhà trường và Hội đồng xét cấp học bổng tự tổng hợp xét duyệt theo **Khoa/Khóa/Ngành** (tách riêng đại trà và chất lượng cao), xét từ loại **Xuất sắc → Giỏi → Khá** cho đến hết quỹ định mức phân bổ (sinh viên không phải tự nộp đơn xin xét HBKKHT định kỳ). Tham khảo mức cấp thực tế ngành CNTT (HK I 2025–2026): Xuất sắc **11.880.000đ/kỳ**, Giỏi đại trà **10.890.000đ/kỳ**, Giỏi CLC **16.335.000đ/kỳ**. (3) **Học bổng ngoài ngân sách/doanh nghiệp:** Ngoài HBKKHT và học bổng đầu vào CLC, sinh viên có thể ứng tuyển các học bổng doanh nghiệp/quỹ tài trợ công bố hằng năm như Học bổng **Unjung** (20 suất × 9.244.000đ theo TB 1862/TB-ĐHHP cho nhóm ngành CNKT, CNTT, Du lịch, Logistics), Pegatron, USI, LGDVH.",
+      "office_contact": "Kế hoạch 1779/KH-ĐHHP (08/05/2026), QĐ 2550/QĐ-ĐHHP, QĐ 3438/QĐ-ĐHHP, QĐ 5428/QĐ-ĐHHP & TB 1862/TB-ĐHHP (Unjung) — ĐHHP",
+      "source_title": "Kế hoạch 1779/KH-ĐHHP (08/05/2026), QĐ 2550/QĐ-ĐHHP, QĐ 3438/QĐ-ĐHHP, QĐ 5428/QĐ-ĐHHP & TB 1862/TB-ĐHHP (Unjung) — ĐHHP",
       "source_urls": [
-        "https://sv.dhhp.edu.vn/",
         "https://dhhp.edu.vn/"
       ],
-      "verified_date": "",
-      "valid_until": "",
+      "verified_date": "2026-12-24",
+      "valid_until": "2027-08-31",
       "citations": [],
-      "needed_document": "Quy định xét, cấp học bổng khuyến khích học tập, miễn giảm học phí và trợ cấp xã hội của Phòng Chính trị – Công tác sinh viên ĐHHP"
+      "needed_document": ""
     },
     {
       "question_id": "Q0500",
@@ -10584,19 +10635,19 @@
       "provenance": "synthetic",
       "frequency": 0,
       "question": "Điểm rèn luyện được tính như thế nào, tham gia câu lạc bộ, hoạt động tình nguyện, hiến máu có được cộng điểm không và thắc mắc điểm rèn luyện thì khiếu nại ở đâu?",
-      "answer_origin": "sample_draft",
-      "confidence_tier": "SAMPLE",
-      "is_sample_draft": true,
-      "sample_answer": "[CÂU TRẢ LỜI MẪU THAM KHẢO — CHỜ XÁC MINH]\n• Học bổng khuyến khích học tập được xét theo từng học kỳ dựa trên điểm trung bình học kỳ, điểm rèn luyện (từ Khá trở lên), số tín chỉ tối thiểu đạt trong kỳ và không có học phần dưới điểm chuẩn/thi lại, xếp từ cao xuống thấp theo quỹ học bổng của từng ngành/khóa.\n• Các chế độ trợ cấp xã hội, miễn giảm học phí và giấy xác nhận vay vốn Ngân hàng Chính sách Xã hội được tiếp nhận đầu học kỳ tại Phòng Công tác Sinh viên.\n• Tài liệu gốc cần đối chiếu bổ sung: Quy định xét, cấp học bổng khuyến khích học tập, miễn giảm học phí và trợ cấp xã hội của Phòng Chính trị – Công tác sinh viên ĐHHP.",
-      "office_contact": "Phòng Công tác Sinh viên ĐHHP",
-      "source_title": "",
+      "answer_origin": "verified_tier_b",
+      "confidence_tier": "B",
+      "is_sample_draft": false,
+      "sample_answer": "Theo Thông báo số 1057/TB-ĐHHP (27/03/2026) và Thông báo số 3977/TB-ĐHHP (09/2026) hướng dẫn đánh giá kết quả rèn luyện sinh viên (căn cứ Thông tư 16/2015/TT-BGDĐT và Quyết định số 58/QĐ-ĐHHP ngày 29/01/2016) của Trường Đại học Hải Phòng: (1) **Thang điểm & xếp loại (thang 100, làm tròn nguyên, trần tối đa 100 điểm dù có điểm thưởng):** • **Xuất sắc:** 90 – 100 điểm; • **Tốt:** 80 – dưới 90 điểm; • **Khá:** 65 – dưới 80 điểm; • **Trung bình:** 50 – dưới 65 điểm; • **Yếu:** 35 – dưới 50 điểm; • **Kém:** dưới 35 điểm. (2) **Quy trình 4 bước mỗi học kỳ:** Bước 1: Sinh viên tự chấm theo các tiêu chí và mức cộng điểm (gồm học tập, chấp hành nội quy, hoạt động chính trị – xã hội – văn hóa – thể thao – tình nguyện) trong Phiếu đánh giá rèn luyện; Bước 2: Cố vấn học tập tổ chức họp lớp xem xét, thông qua điểm từng sinh viên; Bước 3: Hội đồng đánh giá cấp Khoa họp xét và gửi Trường; Bước 4: Hội đồng cấp Trường họp xét trình Hiệu trưởng ra quyết định công nhận. (3) **Khiếu nại/vướng mắc điểm rèn luyện:** Sinh viên phản ánh trước qua Cố vấn học tập và Hội đồng đánh giá cấp Khoa; đầu mối thường trực cấp Trường là **Phòng Chính trị – Công tác sinh viên (Phòng 107, Nhà A6; chuyên viên Phạm Thùy Trang, ĐT: 0962.333.389, Email: phongctcthssv@dhhp.edu.vn)**.",
+      "office_contact": "Thông báo 1057/TB-ĐHHP (27/03/2026) & Thông báo 3977/TB-ĐHHP (09/2026) hướng dẫn đánh giá điểm rèn luyện theo QĐ 58/QĐ-ĐHHP — ĐHHP",
+      "source_title": "Thông báo 1057/TB-ĐHHP (27/03/2026) & Thông báo 3977/TB-ĐHHP (09/2026) hướng dẫn đánh giá điểm rèn luyện theo QĐ 58/QĐ-ĐHHP — ĐHHP",
       "source_urls": [
         "https://dhhp.edu.vn/"
       ],
-      "verified_date": "",
-      "valid_until": "",
+      "verified_date": "2026-12-24",
+      "valid_until": "2027-08-31",
       "citations": [],
-      "needed_document": "Quy định xét, cấp học bổng khuyến khích học tập, miễn giảm học phí và trợ cấp xã hội của Phòng Chính trị – Công tác sinh viên ĐHHP"
+      "needed_document": ""
     }
   ]
 }
