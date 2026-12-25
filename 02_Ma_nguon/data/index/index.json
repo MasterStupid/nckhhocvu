@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "article_version": "extraction-5.articles-3",
-  "index_fingerprint": "91e47b574e967b2c92dfeacc3d715da65e9cfe16b92db78f34435264fa559afd",
+  "index_fingerprint": "6436e2cf223aefc8f5660fbb1ce56e8748f63151f34be00610bb84349876068e",
   "chunks": [
     {
       "cid": "7ca76fb79b2cafc856062e6d72bc7b29",
@@ -516,52 +516,52 @@
       "folded_text": "3485 tb dhhp 2026 tb 3485 tb dhhp thong bao thuc hien quy dinh mac dong phuc doi voi sinh vien tu nam hoc 2026 2027 cac truong hop bat buoc mac dong phuc quy cach giay dep va dau moi ho tro ssc cac truong hop bat buoc mac dong phuc quy cach giay dep va dau moi ho tro ssc quy cach gom 03 nhom dong phuc chung ao so mi ao polo ao khoac dong phuc dong phuc the thao gio gdtc the thao va dong phuc su pham ao so mi ao polo ao khoac blazer trang phuc gon gang di giay hoac dep co quai hau khong tu y sua kieu dang mau sac logo dau moi huong dan dang ky nhan bo sung hoac doi size trung tam ho tro tu van va dich vu sinh vien ssc phong 101 nha a 7"
     },
     {
-      "cid": "391140776397efa6b0f2ce7f1b0a0aed",
+      "cid": "b176b4f1ad3fbde0aa1afb76ba764ad7",
       "rid": "4382/TB-ĐHHP",
       "reg_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
       "version": "2026–2027 (TB 4382/TB-ĐHHP)",
       "valid_from": "2026-10-07",
-      "valid_until": "2027-06-30",
+      "valid_until": "2027-08-31",
       "aid": "Mục 1",
-      "art_heading": "Lịch thu học phí chính thức 03 đợt năm học 2026–2027",
+      "art_heading": "Lịch thu học phí chính thức năm học 2026–2027 (phối hợp TB 3465/TB-ĐHHP)",
       "clause_ids": [
         "1"
       ],
-      "text": "Lịch thu học phí chính thức 03 đợt năm học 2026–2027\nĐợt Học kỳ I và học kỳ phụ học kỳ I (sinh viên hệ chính quy K24, K25, K26, các khóa còn nghĩa vụ học phí và K27 theo kế hoạch nhập học): thời gian thu từ 08/10/2026 đến 25/10/2026.",
+      "text": "Lịch thu học phí chính thức năm học 2026–2027 (phối hợp TB 3465/TB-ĐHHP)\nĐợt Học kỳ I và học kỳ phụ học kỳ I (sinh viên hệ chính quy K24, K25, K26, các khóa còn nghĩa vụ học phí và K27 theo kế hoạch nhập học): thời gian thu từ 08/10/2026 đến 25/10/2026.",
       "seq": 1,
-      "folded_text": "4382 tb dhhp 2026 2027 tb 4382 tb dhhp thong bao thu hoc phi phi va lich thu hoc phi nam hoc 2026 2027 hk i hk ii lich thu hoc phi chinh thuc 03 dot nam hoc 2026 2027 lich thu hoc phi chinh thuc 03 dot nam hoc 2026 2027 dot hoc ky i va hoc ky phu hoc ky i sinh vien he chinh quy k 24 k 25 k 26 cac khoa con nghia vu hoc phi va k 27 theo ke hoach nhap hoc thoi gian thu tu 08 10 2026 den 25 10 2026"
+      "folded_text": "4382 tb dhhp 2026 2027 tb 4382 tb dhhp thong bao thu hoc phi phi va lich thu hoc phi nam hoc 2026 2027 hk i hk ii lich thu hoc phi chinh thuc nam hoc 2026 2027 phoi hop tb 3465 tb dhhp lich thu hoc phi chinh thuc nam hoc 2026 2027 phoi hop tb 3465 tb dhhp dot hoc ky i va hoc ky phu hoc ky i sinh vien he chinh quy k 24 k 25 k 26 cac khoa con nghia vu hoc phi va k 27 theo ke hoach nhap hoc thoi gian thu tu 08 10 2026 den 25 10 2026"
     },
     {
-      "cid": "8dc486158a1762a19f3ffe8fc2b50f85",
+      "cid": "3c06103f5d96f29bbfbbbec8c97c6fdd",
       "rid": "4382/TB-ĐHHP",
       "reg_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
       "version": "2026–2027 (TB 4382/TB-ĐHHP)",
       "valid_from": "2026-10-07",
-      "valid_until": "2027-06-30",
+      "valid_until": "2027-08-31",
       "aid": "Mục 1",
-      "art_heading": "Lịch thu học phí chính thức 03 đợt năm học 2026–2027",
+      "art_heading": "Lịch thu học phí chính thức năm học 2026–2027 (phối hợp TB 3465/TB-ĐHHP)",
       "clause_ids": [
         "2"
       ],
-      "text": "Lịch thu học phí chính thức 03 đợt năm học 2026–2027\nĐợt Học kỳ II – đợt 1 (áp dụng cho sinh viên Khóa K24): thời gian thu dự kiến từ 24/01/2027 đến 31/01/2027. Đợt Học kỳ II – đợt 2 (áp dụng cho sinh viên các khóa K25, K26, K27 và các khóa còn lại): thời gian thu dự kiến từ 01/03/2027 đến 20/03/2027.",
+      "text": "Lịch thu học phí chính thức năm học 2026–2027 (phối hợp TB 3465/TB-ĐHHP)\nĐợt Học kỳ II – đợt 1 (áp dụng cho sinh viên Khóa K24): thời gian thu dự kiến từ 24/01/2027 đến 31/01/2027. Đợt Học kỳ II – đợt 2 (áp dụng cho sinh viên các khóa K25, K26, K27 và các khóa còn lại): thời gian thu dự kiến từ 01/03/2027 đến 20/03/2027. Các đợt học kỳ phụ tiếp theo theo Thông báo 3465/TB-ĐHHP: học kỳ phụ HK II từ 12/04/2027 đến 25/04/2027; học kỳ phụ (Hè 2027) từ 19/07/2027 đến 01/08/2027.",
       "seq": 2,
-      "folded_text": "4382 tb dhhp 2026 2027 tb 4382 tb dhhp thong bao thu hoc phi phi va lich thu hoc phi nam hoc 2026 2027 hk i hk ii lich thu hoc phi chinh thuc 03 dot nam hoc 2026 2027 lich thu hoc phi chinh thuc 03 dot nam hoc 2026 2027 dot hoc ky ii dot 1 ap dung cho sinh vien khoa k 24 thoi gian thu du kien tu 24 01 2027 den 31 01 2027 dot hoc ky ii dot 2 ap dung cho sinh vien cac khoa k 25 k 26 k 27 va cac khoa con lai thoi gian thu du kien tu 01 03 2027 den 20 03 2027"
+      "folded_text": "4382 tb dhhp 2026 2027 tb 4382 tb dhhp thong bao thu hoc phi phi va lich thu hoc phi nam hoc 2026 2027 hk i hk ii lich thu hoc phi chinh thuc nam hoc 2026 2027 phoi hop tb 3465 tb dhhp lich thu hoc phi chinh thuc nam hoc 2026 2027 phoi hop tb 3465 tb dhhp dot hoc ky ii dot 1 ap dung cho sinh vien khoa k 24 thoi gian thu du kien tu 24 01 2027 den 31 01 2027 dot hoc ky ii dot 2 ap dung cho sinh vien cac khoa k 25 k 26 k 27 va cac khoa con lai thoi gian thu du kien tu 01 03 2027 den 20 03 2027 cac dot hoc ky phu tiep theo theo thong bao 3465 tb dhhp hoc ky phu hk ii tu 12 04 2027 den 25 04 2027 hoc ky phu he 2027 tu 19 07 2027 den 01 08 2027"
     },
     {
-      "cid": "b71d930719b1e2eb4a9bfd0dcb0672ba",
+      "cid": "26c52def55de3b775fed8e6fba351519",
       "rid": "4382/TB-ĐHHP",
       "reg_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
       "version": "2026–2027 (TB 4382/TB-ĐHHP)",
       "valid_from": "2026-10-07",
-      "valid_until": "2027-06-30",
+      "valid_until": "2027-08-31",
       "aid": "Mục 2",
       "art_heading": "Hình thức thanh toán trực tuyến, phí hoạt động 100.000đ và xử lý nợ học phí",
       "clause_ids": [
         "1"
       ],
-      "text": "Hình thức thanh toán trực tuyến, phí hoạt động 100.000đ và xử lý nợ học phí\nCăn cứ Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026, sinh viên thanh toán trực tuyến học phí (chính khóa, học lại, cải thiện điểm, chương trình 2) và phí hỗ trợ hoạt động sinh viên 100.000đ/Học kỳ/Sinh viên trên Cổng thông tin sinh viên eHPUni (https://sv.dhhp.edu.vn). Giao dịch chỉ hoàn thành khi hệ thống báo “Thanh toán thành công”.",
+      "text": "Hình thức thanh toán trực tuyến, phí hoạt động 100.000đ và xử lý nợ học phí\nCăn cứ Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 về mức thu học phí năm học 2026–2027, sinh viên thanh toán trực tuyến học phí (chính khóa, học lại, cải thiện điểm, chương trình 2) và phí hỗ trợ hoạt động sinh viên 100.000đ/Học kỳ/Sinh viên trên Cổng thông tin sinh viên eHPUni (https://sv.dhhp.edu.vn). Giao dịch chỉ hoàn thành khi hệ thống báo “Thanh toán thành công”.",
       "seq": 3,
-      "folded_text": "4382 tb dhhp 2026 2027 tb 4382 tb dhhp thong bao thu hoc phi phi va lich thu hoc phi nam hoc 2026 2027 hk i hk ii hinh thuc thanh toan truc tuyen phi hoat dong 100 000 d va xu ly no hoc phi hinh thuc thanh toan truc tuyen phi hoat dong 100 000 d va xu ly no hoc phi can cu quyet dinh so 3457 qd dhhp ngay 13 08 2026 sinh vien thanh toan truc tuyen hoc phi chinh khoa hoc lai cai thien diem chuong trinh 2 va phi ho tro hoat dong sinh vien 100 000 d hoc ky sinh vien tren cong thong tin sinh vien ehpuni https sv dhhp edu vn giao dich chi hoan thanh khi he thong bao thanh toan thanh cong"
+      "folded_text": "4382 tb dhhp 2026 2027 tb 4382 tb dhhp thong bao thu hoc phi phi va lich thu hoc phi nam hoc 2026 2027 hk i hk ii hinh thuc thanh toan truc tuyen phi hoat dong 100 000 d va xu ly no hoc phi hinh thuc thanh toan truc tuyen phi hoat dong 100 000 d va xu ly no hoc phi can cu quyet dinh so 3457 qd dhhp ngay 13 08 2026 ve muc thu hoc phi nam hoc 2026 2027 sinh vien thanh toan truc tuyen hoc phi chinh khoa hoc lai cai thien diem chuong trinh 2 va phi ho tro hoat dong sinh vien 100 000 d hoc ky sinh vien tren cong thong tin sinh vien ehpuni https sv dhhp edu vn giao dich chi hoan thanh khi he thong bao thanh toan thanh cong"
     },
     {
       "cid": "5d8dfed4a08492ea48332cf0f13af541",
@@ -569,7 +569,7 @@
       "reg_title": "Thông báo thu học phí, phí và Lịch thu học phí năm học 2026–2027 (HK I & HK II)",
       "version": "2026–2027 (TB 4382/TB-ĐHHP)",
       "valid_from": "2026-10-07",
-      "valid_until": "2027-06-30",
+      "valid_until": "2027-08-31",
       "aid": "Mục 2",
       "art_heading": "Hình thức thanh toán trực tuyến, phí hoạt động 100.000đ và xử lý nợ học phí",
       "clause_ids": [
@@ -580,7 +580,7 @@
       "folded_text": "4382 tb dhhp 2026 2027 tb 4382 tb dhhp thong bao thu hoc phi phi va lich thu hoc phi nam hoc 2026 2027 hk i hk ii hinh thuc thanh toan truc tuyen phi hoat dong 100 000 d va xu ly no hoc phi hinh thuc thanh toan truc tuyen phi hoat dong 100 000 d va xu ly no hoc phi sau thoi gian thu hoc phi sinh vien chua hoan thanh nghia vu hoc phi se khong co ten trong danh sach thi ket thuc hoc phan va thuoc dien ra soat xu ly thoi hoc theo thong bao 5961 tb dhhp neu chuyen khoan loi hoac chua gach no lien he phong ke hoach tai chinh dt 0225 3 591 136 hoac nop thu tuc onegate khtc 02 xac nhan da nop hoc phi"
     },
     {
-      "cid": "50294f410fd29ec0b85ce447b8b589a7",
+      "cid": "6abff7451f446bedc682fdc1080e3d0d",
       "rid": "5680/TB-ĐHHP",
       "reg_title": "Thông báo triển khai Bảo hiểm y tế bắt buộc sinh viên K24, K25, K26 năm 2027",
       "version": "2027 (TB 5680/TB-ĐHHP)",
@@ -591,9 +591,9 @@
       "clause_ids": [
         "1"
       ],
-      "text": "Mức đóng Bảo hiểm y tế bắt buộc năm 2027 theo từng khóa học\nTheo Thông báo số 5680/TB-ĐHHP ngày 07/12/2026: Sinh viên Khóa K25, K26 đóng 683.100 đồng cho thời hạn thẻ 12 tháng (từ 01/01/2027 đến 31/12/2027); sinh viên Khóa K24 đóng 398.475 đồng cho thời hạn thẻ 07 tháng (từ 01/01/2027 đến 31/07/2027).",
+      "text": "Mức đóng Bảo hiểm y tế bắt buộc năm 2027 theo từng khóa học\nTheo Thông báo số 5680/TB-ĐHHP ngày 07/12/2026 (căn cứ NĐ 188/2025/NĐ-CP, NĐ 233/2025/NĐ-CP, TT 116/2025/TT-BTC và QĐ 366/QĐ-BHXH): Áp dụng đối với sinh viên đại học chính quy K24, K25, K26 có thẻ BHYT hết hạn ngày 31/12/2026. Sinh viên Đại học Khóa K25, K26 có mức đóng 683.100 đồng cho thời hạn thẻ 12 tháng (từ 01/01/2027 đến hết 31/12/2027); sinh viên Đại học Khóa K24 có mức đóng 398.475 đồng cho thời hạn thẻ 07 tháng (từ 01/01/2027 đến hết 31/07/2027).",
       "seq": 1,
-      "folded_text": "5680 tb dhhp 2027 tb 5680 tb dhhp thong bao trien khai bao hiem y te bat buoc sinh vien k 24 k 25 k 26 nam 2027 muc dong bao hiem y te bat buoc nam 2027 theo tung khoa hoc muc dong bao hiem y te bat buoc nam 2027 theo tung khoa hoc theo thong bao so 5680 tb dhhp ngay 07 12 2026 sinh vien khoa k 25 k 26 dong 683 100 dong cho thoi han the 12 thang tu 01 01 2027 den 31 12 2027 sinh vien khoa k 24 dong 398 475 dong cho thoi han the 07 thang tu 01 01 2027 den 31 07 2027"
+      "folded_text": "5680 tb dhhp 2027 tb 5680 tb dhhp thong bao trien khai bao hiem y te bat buoc sinh vien k 24 k 25 k 26 nam 2027 muc dong bao hiem y te bat buoc nam 2027 theo tung khoa hoc muc dong bao hiem y te bat buoc nam 2027 theo tung khoa hoc theo thong bao so 5680 tb dhhp ngay 07 12 2026 can cu nd 188 2025 nd cp nd 233 2025 nd cp tt 116 2025 tt btc va qd 366 qd bhxh ap dung doi voi sinh vien dai hoc chinh quy k 24 k 25 k 26 co the bhyt het han ngay 31 12 2026 sinh vien dai hoc khoa k 25 k 26 co muc dong 683 100 dong cho thoi han the 12 thang tu 01 01 2027 den het 31 12 2027 sinh vien dai hoc khoa k 24 co muc dong 398 475 dong cho thoi han the 07 thang tu 01 01 2027 den het 31 07 2027"
     },
     {
       "cid": "7d6b1a748945fea9664867c62904843f",
@@ -1442,6 +1442,326 @@
       "text": "Lịch học Ngoại ngữ cơ sở 3 trên eHPUni và thủ tục rút học phần NNCS 3 (TB 3385/TB-ĐHHP)\nSinh viên có nhu cầu rút bớt học phần Ngoại ngữ cơ sở 3 thực hiện theo Mục 4 Thông báo 3216/TB-ĐHHP ngày 30/07/2026 (lập Mẫu 01 Đơn xin rút học phần nộp trực tiếp tại Phòng Quản lý đào tạo — Phòng 104 và 106 Nhà A2). Đầu mối giải đáp vướng mắc Thời khóa biểu: Phòng Quản lý đào tạo (chuyên viên Vũ Thị Lan Phương, ĐT: 0978.419.099).",
       "seq": 2,
       "folded_text": "3385 tb dhhp 2026 tb 3385 tb dhhp thong bao ban hanh thoi khoa bieu hoc phan ngoai ngu co so 3 hk i nam hoc 2026 2027 lich hoc ngoai ngu co so 3 tren ehpuni va thu tuc rut hoc phan nncs 3 tb 3385 tb dhhp lich hoc ngoai ngu co so 3 tren ehpuni va thu tuc rut hoc phan nncs 3 tb 3385 tb dhhp sinh vien co nhu cau rut bot hoc phan ngoai ngu co so 3 thuc hien theo muc 4 thong bao 3216 tb dhhp ngay 30 07 2026 lap mau 01 don xin rut hoc phan nop truc tiep tai phong quan ly dao tao phong 104 va 106 nha a 2 dau moi giai dap vuong mac thoi khoa bieu phong quan ly dao tao chuyen vien vu thi lan phuong dt 0978 419 099"
+    },
+    {
+      "cid": "e34cc77c118e70d6634c2ae1f1aaa38c",
+      "rid": "3457/QĐ-ĐHHP",
+      "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+      "version": "2026–2027 (QĐ 3457/QĐ-ĐHHP)",
+      "valid_from": "2026-08-13",
+      "valid_until": "2027-08-31",
+      "aid": "Mục 1.1",
+      "art_heading": "Mức thu học phí Đào tạo đại học — Chương trình đào tạo chuẩn năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP)",
+      "clause_ids": [
+        "1"
+      ],
+      "text": "Mức thu học phí Đào tạo đại học — Chương trình đào tạo chuẩn năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP)\nTheo Phụ lục Mức thu học phí năm học 2026–2027 ban hành kèm theo Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 (đơn vị bảng gốc: 1.000 đồng/người học): Khối ngành I — Khoa học giáo dục và đào tạo giáo viên (gồm: Sư phạm Toán học, Sư phạm Ngữ văn, Giáo dục Tiểu học, Giáo dục Thể chất, Giáo dục Mầm non, Sư phạm Tiếng Anh, Giáo dục chính trị): mức học phí theo tháng là 2.045.000 đồng/tháng; mức học phí theo tín chỉ là 654.000 đồng/tín chỉ. Ghi chú đối với Khối ngành I: Chỉ áp dụng thu học phí với đối tượng sinh viên sư phạm theo hình thức đào tạo chính quy đăng ký không hưởng chế độ theo Nghị định số 116/2020/NĐ-CP (được sửa đổi, bổ sung bởi Nghị định số 65/2025/NĐ-CP).",
+      "seq": 1,
+      "folded_text": "3457 qd dhhp 2026 2027 qd 3457 qd dhhp quyet dinh so 3457 qd dhhp ngay 13 08 2026 ban hanh phu luc muc thu hoc phi nam hoc 2026 2027 cua truong dai hoc hai phong muc thu hoc phi dao tao dai hoc chuong trinh dao tao chuan nam hoc 2026 2027 qd 3457 qd dhhp muc thu hoc phi dao tao dai hoc chuong trinh dao tao chuan nam hoc 2026 2027 qd 3457 qd dhhp theo phu luc muc thu hoc phi nam hoc 2026 2027 ban hanh kem theo quyet dinh so 3457 qd dhhp ngay 13 08 2026 don vi bang goc 1 000 dong nguoi hoc khoi nganh i khoa hoc giao duc va dao tao giao vien gom su pham toan hoc su pham ngu van giao duc tieu hoc giao duc the chat giao duc mam non su pham tieng anh giao duc chinh tri muc hoc phi theo thang la 2 045 000 dong thang muc hoc phi theo tin chi la 654 000 dong tin chi ghi chu doi voi khoi nganh i chi ap dung thu hoc phi voi doi tuong sinh vien su pham theo hinh thuc dao tao chinh quy dang ky khong huong che do theo nghi dinh so 116 2020 nd cp duoc sua doi bo sung boi nghi dinh so 65 2025 nd cp"
+    },
+    {
+      "cid": "701c26f741134a712743813348a0ba38",
+      "rid": "3457/QĐ-ĐHHP",
+      "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+      "version": "2026–2027 (QĐ 3457/QĐ-ĐHHP)",
+      "valid_from": "2026-08-13",
+      "valid_until": "2027-08-31",
+      "aid": "Mục 1.1",
+      "art_heading": "Mức thu học phí Đào tạo đại học — Chương trình đào tạo chuẩn năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP)",
+      "clause_ids": [
+        "2"
+      ],
+      "text": "Mức thu học phí Đào tạo đại học — Chương trình đào tạo chuẩn năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP)\nKhối ngành III — Kinh doanh và quản lý, pháp luật (gồm: Quản trị kinh doanh, Tài chính ngân hàng, Marketing, Thương mại điện tử, Kế toán, Luật) — Chương trình đào tạo chuẩn năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP): mức học phí theo tháng là 1.876.000 đồng/tháng; mức học phí theo tín chỉ là 600.000 đồng/tín chỉ.",
+      "seq": 2,
+      "folded_text": "3457 qd dhhp 2026 2027 qd 3457 qd dhhp quyet dinh so 3457 qd dhhp ngay 13 08 2026 ban hanh phu luc muc thu hoc phi nam hoc 2026 2027 cua truong dai hoc hai phong muc thu hoc phi dao tao dai hoc chuong trinh dao tao chuan nam hoc 2026 2027 qd 3457 qd dhhp muc thu hoc phi dao tao dai hoc chuong trinh dao tao chuan nam hoc 2026 2027 qd 3457 qd dhhp khoi nganh iii kinh doanh va quan ly phap luat gom quan tri kinh doanh tai chinh ngan hang marketing thuong mai dien tu ke toan luat chuong trinh dao tao chuan nam hoc 2026 2027 qd 3457 qd dhhp muc hoc phi theo thang la 1 876 000 dong thang muc hoc phi theo tin chi la 600 000 dong tin chi"
+    },
+    {
+      "cid": "974e6fdbfe62ec030cef33d8e5b67d74",
+      "rid": "3457/QĐ-ĐHHP",
+      "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+      "version": "2026–2027 (QĐ 3457/QĐ-ĐHHP)",
+      "valid_from": "2026-08-13",
+      "valid_until": "2027-08-31",
+      "aid": "Mục 1.1",
+      "art_heading": "Mức thu học phí Đào tạo đại học — Chương trình đào tạo chuẩn năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP)",
+      "clause_ids": [
+        "3"
+      ],
+      "text": "Mức thu học phí Đào tạo đại học — Chương trình đào tạo chuẩn năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP)\nKhối ngành V — Công nghệ thông tin, Công nghệ kỹ thuật, kiến trúc và xây dựng — Chương trình đào tạo chuẩn năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP): mức học phí theo tháng là 2.178.000 đồng/tháng. Mức học phí theo tín chỉ: ngành Công nghệ thông tin (CNTT) là 697.000 đồng/tín chỉ; các ngành Công nghệ kỹ thuật xây dựng, Công nghệ kỹ thuật Điện – điện tử, Công nghệ chế tạo máy, Công nghệ kỹ thuật Cơ điện tử, Công nghệ kỹ thuật điều khiển và tự động hóa, Kiến trúc là 653.000 đồng/tín chỉ.",
+      "seq": 3,
+      "folded_text": "3457 qd dhhp 2026 2027 qd 3457 qd dhhp quyet dinh so 3457 qd dhhp ngay 13 08 2026 ban hanh phu luc muc thu hoc phi nam hoc 2026 2027 cua truong dai hoc hai phong muc thu hoc phi dao tao dai hoc chuong trinh dao tao chuan nam hoc 2026 2027 qd 3457 qd dhhp muc thu hoc phi dao tao dai hoc chuong trinh dao tao chuan nam hoc 2026 2027 qd 3457 qd dhhp khoi nganh v cong nghe thong tin cong nghe ky thuat kien truc va xay dung chuong trinh dao tao chuan nam hoc 2026 2027 qd 3457 qd dhhp muc hoc phi theo thang la 2 178 000 dong thang muc hoc phi theo tin chi nganh cong nghe thong tin cntt la 697 000 dong tin chi cac nganh cong nghe ky thuat xay dung cong nghe ky thuat dien dien tu cong nghe che tao may cong nghe ky thuat co dien tu cong nghe ky thuat dieu khien va tu dong hoa kien truc la 653 000 dong tin chi"
+    },
+    {
+      "cid": "7dfd3841270e56d8d74e6dd505c2e6bf",
+      "rid": "3457/QĐ-ĐHHP",
+      "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+      "version": "2026–2027 (QĐ 3457/QĐ-ĐHHP)",
+      "valid_from": "2026-08-13",
+      "valid_until": "2027-08-31",
+      "aid": "Mục 1.1",
+      "art_heading": "Mức thu học phí Đào tạo đại học — Chương trình đào tạo chuẩn năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP)",
+      "clause_ids": [
+        "4"
+      ],
+      "text": "Mức thu học phí Đào tạo đại học — Chương trình đào tạo chuẩn năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP)\nKhối ngành VII — Nhân văn, Khoa học xã hội và hành vi, dịch vụ xã hội, du lịch (gồm: Ngôn ngữ Anh, Ngôn ngữ Trung Quốc, Văn học, Kinh tế, Tâm lý học, Đông phương học, Việt Nam học, Quản trị dịch vụ du lịch và lữ hành, Công tác xã hội) — Chương trình đào tạo chuẩn năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP): mức học phí theo tháng là 1.997.000 đồng/tháng; mức học phí theo tín chỉ là 639.000 đồng/tín chỉ.",
+      "seq": 4,
+      "folded_text": "3457 qd dhhp 2026 2027 qd 3457 qd dhhp quyet dinh so 3457 qd dhhp ngay 13 08 2026 ban hanh phu luc muc thu hoc phi nam hoc 2026 2027 cua truong dai hoc hai phong muc thu hoc phi dao tao dai hoc chuong trinh dao tao chuan nam hoc 2026 2027 qd 3457 qd dhhp muc thu hoc phi dao tao dai hoc chuong trinh dao tao chuan nam hoc 2026 2027 qd 3457 qd dhhp khoi nganh vii nhan van khoa hoc xa hoi va hanh vi dich vu xa hoi du lich gom ngon ngu anh ngon ngu trung quoc van hoc kinh te tam ly hoc dong phuong hoc viet nam hoc quan tri dich vu du lich va lu hanh cong tac xa hoi chuong trinh dao tao chuan nam hoc 2026 2027 qd 3457 qd dhhp muc hoc phi theo thang la 1 997 000 dong thang muc hoc phi theo tin chi la 639 000 dong tin chi"
+    },
+    {
+      "cid": "f941e6c1fc1ed89111e19e8d497af1a9",
+      "rid": "3457/QĐ-ĐHHP",
+      "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+      "version": "2026–2027 (QĐ 3457/QĐ-ĐHHP)",
+      "valid_from": "2026-08-13",
+      "valid_until": "2027-08-31",
+      "aid": "Mục 1.1",
+      "art_heading": "Mức thu học phí Đào tạo đại học — Chương trình đào tạo chuẩn năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP)",
+      "clause_ids": [
+        "5"
+      ],
+      "text": "Mức thu học phí Đào tạo đại học — Chương trình đào tạo chuẩn năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP)\nPhạm vi áp dụng đơn giá học phí theo tín chỉ (QĐ 3457/QĐ-ĐHHP): Mức thu học phí theo tín chỉ (Khối I: 654.000 đồng/tín chỉ; Khối III: 600.000 đồng/tín chỉ; Khối V CNTT: 697.000 đồng/tín chỉ; Khối V Kỹ thuật/Kiến trúc: 653.000 đồng/tín chỉ; Khối VII: 639.000 đồng/tín chỉ) áp dụng đối với học lại (kể cả học lại môn điểm F), học cải thiện điểm, học phần ngoài khung chương trình đào tạo và các trường hợp khác theo quy định của Trường (trường hợp lớp học lại, học cải thiện điểm, học kỳ phụ dưới 05 sinh viên áp dụng thêm hệ số theo Thông báo 3465/TB-ĐHHP: 1 SV nhân 3; 2 SV nhân 2; 3 SV nhân 1,5; 4 SV nhân 1,2).",
+      "seq": 5,
+      "folded_text": "3457 qd dhhp 2026 2027 qd 3457 qd dhhp quyet dinh so 3457 qd dhhp ngay 13 08 2026 ban hanh phu luc muc thu hoc phi nam hoc 2026 2027 cua truong dai hoc hai phong muc thu hoc phi dao tao dai hoc chuong trinh dao tao chuan nam hoc 2026 2027 qd 3457 qd dhhp muc thu hoc phi dao tao dai hoc chuong trinh dao tao chuan nam hoc 2026 2027 qd 3457 qd dhhp pham vi ap dung don gia hoc phi theo tin chi qd 3457 qd dhhp muc thu hoc phi theo tin chi khoi i 654 000 dong tin chi khoi iii 600 000 dong tin chi khoi v cntt 697 000 dong tin chi khoi v ky thuat kien truc 653 000 dong tin chi khoi vii 639 000 dong tin chi ap dung doi voi hoc lai ke ca hoc lai mon diem f hoc cai thien diem hoc phan ngoai khung chuong trinh dao tao va cac truong hop khac theo quy dinh cua truong truong hop lop hoc lai hoc cai thien diem hoc ky phu duoi 05 sinh vien ap dung them he so theo thong bao 3465 tb dhhp 1 sv nhan 3 2 sv nhan 2 3 sv nhan 1 5 4 sv nhan 1 2"
+    },
+    {
+      "cid": "5ef1e29bee3b0e43b6350072cb5bbac4",
+      "rid": "3457/QĐ-ĐHHP",
+      "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+      "version": "2026–2027 (QĐ 3457/QĐ-ĐHHP)",
+      "valid_from": "2026-08-13",
+      "valid_until": "2027-08-31",
+      "aid": "Mục 1.2",
+      "art_heading": "Mức thu học phí Chương trình đào tạo chất lượng cao (CLC) năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP)",
+      "clause_ids": [
+        "1"
+      ],
+      "text": "Mức thu học phí Chương trình đào tạo chất lượng cao (CLC) năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP)\nMức thu học phí Chương trình đào tạo chất lượng cao (CLC) năm học 2026–2027 theo QĐ 3457/QĐ-ĐHHP: Khối ngành III CLC (Kinh doanh số và đổi mới sáng tạo, Quản trị kinh doanh quốc tế, Kế toán doanh nghiệp theo định hướng ACCA): 2.814.000 đồng/tháng và 900.000 đồng/tín chỉ. Khối ngành V CLC: 3.267.000 đồng/tháng; mức học phí theo tín chỉ đối với ngành Thiết kế game và multimedia là 1.045.000 đồng/tín chỉ, đối với ngành Công nghệ điện tử, vi mạch và bán dẫn là 980.000 đồng/tín chỉ. Khối ngành VII CLC (Logistic và vận tải đa phương thức): 2.995.500 đồng/tháng và 958.000 đồng/tín chỉ.",
+      "seq": 6,
+      "folded_text": "3457 qd dhhp 2026 2027 qd 3457 qd dhhp quyet dinh so 3457 qd dhhp ngay 13 08 2026 ban hanh phu luc muc thu hoc phi nam hoc 2026 2027 cua truong dai hoc hai phong muc thu hoc phi chuong trinh dao tao chat luong cao clc nam hoc 2026 2027 qd 3457 qd dhhp muc thu hoc phi chuong trinh dao tao chat luong cao clc nam hoc 2026 2027 qd 3457 qd dhhp muc thu hoc phi chuong trinh dao tao chat luong cao clc nam hoc 2026 2027 theo qd 3457 qd dhhp khoi nganh iii clc kinh doanh so va doi moi sang tao quan tri kinh doanh quoc te ke toan doanh nghiep theo dinh huong acca 2 814 000 dong thang va 900 000 dong tin chi khoi nganh v clc 3 267 000 dong thang muc hoc phi theo tin chi doi voi nganh thiet ke game va multimedia la 1 045 000 dong tin chi doi voi nganh cong nghe dien tu vi mach va ban dan la 980 000 dong tin chi khoi nganh vii clc logistic va van tai da phuong thuc 2 995 500 dong thang va 958 000 dong tin chi"
+    },
+    {
+      "cid": "224c7bda0aeaa6fc5bcb6cadfe4d4551",
+      "rid": "3457/QĐ-ĐHHP",
+      "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+      "version": "2026–2027 (QĐ 3457/QĐ-ĐHHP)",
+      "valid_from": "2026-08-13",
+      "valid_until": "2027-08-31",
+      "aid": "Mục 1.3",
+      "art_heading": "Mức thu học phí Chương trình đào tạo thứ 2 (song ngành) theo tín chỉ năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP)",
+      "clause_ids": [
+        "1"
+      ],
+      "text": "Mức thu học phí Chương trình đào tạo thứ 2 (song ngành) theo tín chỉ năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP)\nMức thu học phí theo tín chỉ đối với Chương trình đào tạo thứ 2 (học cùng lúc hai chương trình / song ngành) năm học 2026–2027 theo QĐ 3457/QĐ-ĐHHP: Khối ngành I: 589.000 đồng/tín chỉ. Khối ngành III: Chương trình đào tạo chuẩn 540.000 đồng/tín chỉ; Chương trình đào tạo chất lượng cao 810.000 đồng/tín chỉ. Khối ngành V — Công nghệ thông tin: Chương trình chuẩn 627.000 đồng/tín chỉ; Chương trình CLC 940.000 đồng/tín chỉ. Khối ngành V — Công nghệ kỹ thuật xây dựng, Điện–điện tử, Chế tạo máy, Cơ điện tử, Điều khiển và tự động hóa, Kiến trúc: Chương trình chuẩn 588.000 đồng/tín chỉ; Chương trình CLC 882.000 đồng/tín chỉ.",
+      "seq": 7,
+      "folded_text": "3457 qd dhhp 2026 2027 qd 3457 qd dhhp quyet dinh so 3457 qd dhhp ngay 13 08 2026 ban hanh phu luc muc thu hoc phi nam hoc 2026 2027 cua truong dai hoc hai phong muc thu hoc phi chuong trinh dao tao thu 2 song nganh theo tin chi nam hoc 2026 2027 qd 3457 qd dhhp muc thu hoc phi chuong trinh dao tao thu 2 song nganh theo tin chi nam hoc 2026 2027 qd 3457 qd dhhp muc thu hoc phi theo tin chi doi voi chuong trinh dao tao thu 2 hoc cung luc hai chuong trinh song nganh nam hoc 2026 2027 theo qd 3457 qd dhhp khoi nganh i 589 000 dong tin chi khoi nganh iii chuong trinh dao tao chuan 540 000 dong tin chi chuong trinh dao tao chat luong cao 810 000 dong tin chi khoi nganh v cong nghe thong tin chuong trinh chuan 627 000 dong tin chi chuong trinh clc 940 000 dong tin chi khoi nganh v cong nghe ky thuat xay dung dien dien tu che tao may co dien tu dieu khien va tu dong hoa kien truc chuong trinh chuan 588 000 dong tin chi chuong trinh clc 882 000 dong tin chi"
+    },
+    {
+      "cid": "5ceb2b2b4e09f44c9fd9d7f1b6866810",
+      "rid": "3457/QĐ-ĐHHP",
+      "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+      "version": "2026–2027 (QĐ 3457/QĐ-ĐHHP)",
+      "valid_from": "2026-08-13",
+      "valid_until": "2027-08-31",
+      "aid": "Mục 1.3",
+      "art_heading": "Mức thu học phí Chương trình đào tạo thứ 2 (song ngành) theo tín chỉ năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP)",
+      "clause_ids": [
+        "1"
+      ],
+      "text": "Mức thu học phí Chương trình đào tạo thứ 2 (song ngành) theo tín chỉ năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP)\nKhối ngành V — Công nghệ kỹ thuật xây dựng, Điện–điện tử, Chế tạo máy, Cơ điện tử, Điều khiển và tự động hóa, Kiến trúc: Chương trình chuẩn 588.000 đồng/tín chỉ; Chương trình CLC 882.000 đồng/tín chỉ. Khối ngành VII: Chương trình chuẩn 575.000 đồng/tín chỉ; Chương trình CLC 862.000 đồng/tín chỉ.",
+      "seq": 8,
+      "folded_text": "3457 qd dhhp 2026 2027 qd 3457 qd dhhp quyet dinh so 3457 qd dhhp ngay 13 08 2026 ban hanh phu luc muc thu hoc phi nam hoc 2026 2027 cua truong dai hoc hai phong muc thu hoc phi chuong trinh dao tao thu 2 song nganh theo tin chi nam hoc 2026 2027 qd 3457 qd dhhp muc thu hoc phi chuong trinh dao tao thu 2 song nganh theo tin chi nam hoc 2026 2027 qd 3457 qd dhhp khoi nganh v cong nghe ky thuat xay dung dien dien tu che tao may co dien tu dieu khien va tu dong hoa kien truc chuong trinh chuan 588 000 dong tin chi chuong trinh clc 882 000 dong tin chi khoi nganh vii chuong trinh chuan 575 000 dong tin chi chuong trinh clc 862 000 dong tin chi"
+    },
+    {
+      "cid": "a494dd7cc74c6c69a0c326c3bd25414b",
+      "rid": "3457/QĐ-ĐHHP",
+      "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+      "version": "2026–2027 (QĐ 3457/QĐ-ĐHHP)",
+      "valid_from": "2026-08-13",
+      "valid_until": "2027-08-31",
+      "aid": "Mục 1.4",
+      "art_heading": "Học phí văn bằng thứ hai (VB2), đào tạo thường xuyên (VLVH), từ xa và sinh viên nước ngoài (QĐ 3457/QĐ-ĐHHP)",
+      "clause_ids": [
+        "1"
+      ],
+      "text": "Học phí văn bằng thứ hai (VB2), đào tạo thường xuyên (VLVH), từ xa và sinh viên nước ngoài (QĐ 3457/QĐ-ĐHHP)\nTheo Mục 1.4 Phụ lục QĐ 3457/QĐ-ĐHHP: Chương trình đào tạo văn bằng thứ hai, đào tạo trình độ đại học theo hình thức đào tạo thường xuyên (vừa làm vừa học), hình thức đào tạo từ xa và đào tạo sinh viên nước ngoài áp dụng hệ số học phí không vượt quá 1,5 so với mức thu ở Mục 1.1 (Chương trình đào tạo chuẩn; mức thu cụ thể theo thông báo thu học phí từng đợt).",
+      "seq": 9,
+      "folded_text": "3457 qd dhhp 2026 2027 qd 3457 qd dhhp quyet dinh so 3457 qd dhhp ngay 13 08 2026 ban hanh phu luc muc thu hoc phi nam hoc 2026 2027 cua truong dai hoc hai phong hoc phi van bang thu hai vb 2 dao tao thuong xuyen vlvh tu xa va sinh vien nuoc ngoai qd 3457 qd dhhp hoc phi van bang thu hai vb 2 dao tao thuong xuyen vlvh tu xa va sinh vien nuoc ngoai qd 3457 qd dhhp theo muc 1 4 phu luc qd 3457 qd dhhp chuong trinh dao tao van bang thu hai dao tao trinh do dai hoc theo hinh thuc dao tao thuong xuyen vua lam vua hoc hinh thuc dao tao tu xa va dao tao sinh vien nuoc ngoai ap dung he so hoc phi khong vuot qua 1 5 so voi muc thu o muc 1 1 chuong trinh dao tao chuan muc thu cu the theo thong bao thu hoc phi tung dot"
+    },
+    {
+      "cid": "d8ac018f131c349baae050b086fb4804",
+      "rid": "3457/QĐ-ĐHHP",
+      "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+      "version": "2026–2027 (QĐ 3457/QĐ-ĐHHP)",
+      "valid_from": "2026-08-13",
+      "valid_until": "2027-08-31",
+      "aid": "Mục 2–3",
+      "art_heading": "Mức thu học phí Đào tạo sau đại học (Thạc sĩ, Tiến sĩ) và học riêng theo nhu cầu (QĐ 3457/QĐ-ĐHHP)",
+      "clause_ids": [
+        "1"
+      ],
+      "text": "Mức thu học phí Đào tạo sau đại học (Thạc sĩ, Tiến sĩ) và học riêng theo nhu cầu (QĐ 3457/QĐ-ĐHHP)\nMức thu học phí Đào tạo sau đại học năm học 2026–2027 theo Mục 2 Phụ lục QĐ 3457/QĐ-ĐHHP (đơn vị theo tháng): Khối ngành I (Lý luận và phương pháp dạy học bộ môn, Giáo dục học) — Thạc sĩ: 3.067.500 đồng/tháng. Khối ngành III (Quản trị kinh doanh) — Thạc sĩ: 2.814.000 đồng/tháng. Khối ngành V (Công nghệ thông tin, Kỹ thuật xây dựng) — Thạc sĩ: 3.267.000 đồng/tháng. Khối ngành VII (Ngôn ngữ Việt Nam, Quản lý kinh tế) — Thạc sĩ: 2.995.500 đồng/tháng; Tiến sĩ: 4.992.500 đồng/tháng.",
+      "seq": 10,
+      "folded_text": "3457 qd dhhp 2026 2027 qd 3457 qd dhhp quyet dinh so 3457 qd dhhp ngay 13 08 2026 ban hanh phu luc muc thu hoc phi nam hoc 2026 2027 cua truong dai hoc hai phong muc thu hoc phi dao tao sau dai hoc thac si tien si va hoc rieng theo nhu cau qd 3457 qd dhhp muc thu hoc phi dao tao sau dai hoc thac si tien si va hoc rieng theo nhu cau qd 3457 qd dhhp muc thu hoc phi dao tao sau dai hoc nam hoc 2026 2027 theo muc 2 phu luc qd 3457 qd dhhp don vi theo thang khoi nganh i ly luan va phuong phap day hoc bo mon giao duc hoc thac si 3 067 500 dong thang khoi nganh iii quan tri kinh doanh thac si 2 814 000 dong thang khoi nganh v cong nghe thong tin ky thuat xay dung thac si 3 267 000 dong thang khoi nganh vii ngon ngu viet nam quan ly kinh te thac si 2 995 500 dong thang tien si 4 992 500 dong thang"
+    },
+    {
+      "cid": "640e6e5cb57033587ca593fa6cd6ceeb",
+      "rid": "3457/QĐ-ĐHHP",
+      "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+      "version": "2026–2027 (QĐ 3457/QĐ-ĐHHP)",
+      "valid_from": "2026-08-13",
+      "valid_until": "2027-08-31",
+      "aid": "Mục 2–3",
+      "art_heading": "Mức thu học phí Đào tạo sau đại học (Thạc sĩ, Tiến sĩ) và học riêng theo nhu cầu (QĐ 3457/QĐ-ĐHHP)",
+      "clause_ids": [
+        "2"
+      ],
+      "text": "Mức thu học phí Đào tạo sau đại học (Thạc sĩ, Tiến sĩ) và học riêng theo nhu cầu (QĐ 3457/QĐ-ĐHHP)\nMục 3 Phụ lục QĐ 3457/QĐ-ĐHHP: Trường hợp tổ chức học riêng theo nhu cầu người học thì mức học phí thu theo thỏa thuận giữa người học và Trường Đại học Hải Phòng trên cơ sở bù đắp chi phí, đảm bảo đúng các quy định tài chính hiện hành.",
+      "seq": 11,
+      "folded_text": "3457 qd dhhp 2026 2027 qd 3457 qd dhhp quyet dinh so 3457 qd dhhp ngay 13 08 2026 ban hanh phu luc muc thu hoc phi nam hoc 2026 2027 cua truong dai hoc hai phong muc thu hoc phi dao tao sau dai hoc thac si tien si va hoc rieng theo nhu cau qd 3457 qd dhhp muc thu hoc phi dao tao sau dai hoc thac si tien si va hoc rieng theo nhu cau qd 3457 qd dhhp muc 3 phu luc qd 3457 qd dhhp truong hop to chuc hoc rieng theo nhu cau nguoi hoc thi muc hoc phi thu theo thoa thuan giua nguoi hoc va truong dai hoc hai phong tren co so bu dap chi phi dam bao dung cac quy dinh tai chinh hien hanh"
+    },
+    {
+      "cid": "bb4bd4ee5a4b5810e3f327c39f3b032c",
+      "rid": "3457/QĐ-ĐHHP",
+      "reg_title": "Quyết định số 3457/QĐ-ĐHHP ngày 13/08/2026 ban hành Phụ lục Mức thu học phí năm học 2026–2027 của Trường Đại học Hải Phòng",
+      "version": "2026–2027 (QĐ 3457/QĐ-ĐHHP)",
+      "valid_from": "2026-08-13",
+      "valid_until": "2027-08-31",
+      "aid": "Mục 4",
+      "art_heading": "Mức thu học phí Học phần Giáo dục Quốc phòng (GDQP-AN) năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP)",
+      "clause_ids": [
+        "1"
+      ],
+      "text": "Mức thu học phí Học phần Giáo dục Quốc phòng (GDQP-AN) năm học 2026–2027 (QĐ 3457/QĐ-ĐHHP)\nMức thu học phí Học phần Giáo dục Quốc phòng và An ninh (GDQP-AN) theo Mục 4 Phụ lục QĐ 3457/QĐ-ĐHHP (đơn vị theo khóa học): Đại học, Cao đẳng sư phạm, Trung cấp sư phạm (186 tiết): 2.178.000 đồng/khóa học; Cao đẳng (96 tiết): 1.124.000 đồng/khóa học; Trung cấp (45 tiết): 527.000 đồng/khóa học; Liên thông từ trung cấp lên cao đẳng (30 tiết): 351.000 đồng/khóa học; Liên thông từ trung cấp lên đại học (141 tiết): 1.651.000 đồng/khóa học; Liên thông từ cao đẳng lên đại học (111 tiết): 1.300.000 đồng/khóa học.",
+      "seq": 12,
+      "folded_text": "3457 qd dhhp 2026 2027 qd 3457 qd dhhp quyet dinh so 3457 qd dhhp ngay 13 08 2026 ban hanh phu luc muc thu hoc phi nam hoc 2026 2027 cua truong dai hoc hai phong muc thu hoc phi hoc phan giao duc quoc phong gdqp an nam hoc 2026 2027 qd 3457 qd dhhp muc thu hoc phi hoc phan giao duc quoc phong gdqp an nam hoc 2026 2027 qd 3457 qd dhhp muc thu hoc phi hoc phan giao duc quoc phong va an ninh gdqp an theo muc 4 phu luc qd 3457 qd dhhp don vi theo khoa hoc dai hoc cao dang su pham trung cap su pham 186 tiet 2 178 000 dong khoa hoc cao dang 96 tiet 1 124 000 dong khoa hoc trung cap 45 tiet 527 000 dong khoa hoc lien thong tu trung cap len cao dang 30 tiet 351 000 dong khoa hoc lien thong tu trung cap len dai hoc 141 tiet 1 651 000 dong khoa hoc lien thong tu cao dang len dai hoc 111 tiet 1 300 000 dong khoa hoc"
+    },
+    {
+      "cid": "49f1345e9e4c3333755b3210fe0640f3",
+      "rid": "3465/TB-ĐHHP",
+      "reg_title": "Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên",
+      "version": "2026–2027 (TB 3465/TB-ĐHHP)",
+      "valid_from": "2026-08-14",
+      "valid_until": "2027-08-31",
+      "aid": "Mục 1",
+      "art_heading": "Lịch thu học phí dự kiến 05 đợt năm học 2026–2027 (TB 3465/TB-ĐHHP)",
+      "clause_ids": [
+        "1"
+      ],
+      "text": "Lịch thu học phí dự kiến 05 đợt năm học 2026–2027 (TB 3465/TB-ĐHHP)\nTheo Mục 1 Thông báo số 3465/TB-ĐHHP ngày 14/08/2026, kế hoạch thời gian thu học phí hệ chính quy năm học 2026–2027 gồm 05 đợt dự kiến: (1) Học phí học kỳ I và học phí học kỳ phụ học kỳ I (SV hệ chính quy K24, K25, K26 và các khóa còn nghĩa vụ học phí; K27 thu theo kế hoạch nhập học): 08/10/2026 – 25/10/2026; (2) Học phí học kỳ II – đợt 1 (SV K24): 24/01/2027 – 31/01/2027; (3) Học phí học kỳ II – đợt 2 (SV K25, K26, K27 và các khóa còn lại): 01/03/2027 – 20/03/2027; (4) Học phí học kỳ phụ học kỳ II (SV đăng ký học kỳ phụ theo thông báo của Phòng QLĐT): 12/04/2027 – 25/04/2027; (5) Học phí học kỳ phụ (Hè 2027, SV đăng ký học kỳ hè/học kỳ phụ): 19/07/2027 – 01/08/2027.",
+      "seq": 1,
+      "folded_text": "3465 tb dhhp 2026 2027 tb 3465 tb dhhp thong bao so 3465 tb dhhp ngay 14 08 2026 ve thoi gian thu hoc phi he chinh quy nam hoc 2026 2027 va he so hoc phi lop duoi 5 sinh vien lich thu hoc phi du kien 05 dot nam hoc 2026 2027 tb 3465 tb dhhp lich thu hoc phi du kien 05 dot nam hoc 2026 2027 tb 3465 tb dhhp theo muc 1 thong bao so 3465 tb dhhp ngay 14 08 2026 ke hoach thoi gian thu hoc phi he chinh quy nam hoc 2026 2027 gom 05 dot du kien 1 hoc phi hoc ky i va hoc phi hoc ky phu hoc ky i sv he chinh quy k 24 k 25 k 26 va cac khoa con nghia vu hoc phi k 27 thu theo ke hoach nhap hoc 08 10 2026 25 10 2026 2 hoc phi hoc ky ii dot 1 sv k 24 24 01 2027 31 01 2027 3 hoc phi hoc ky ii dot 2 sv k 25 k 26 k 27 va cac khoa con lai 01 03 2027 20 03 2027 4 hoc phi hoc ky phu hoc ky ii sv dang ky hoc ky phu theo thong bao cua phong qldt 12 04 2027 25 04 2027 5 hoc phi hoc ky phu he 2027 sv dang ky hoc ky he hoc ky phu 19 07 2027 01 08 2027"
+    },
+    {
+      "cid": "0cb3788754e4b0ecd29e2f95fbd1afb9",
+      "rid": "3465/TB-ĐHHP",
+      "reg_title": "Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên",
+      "version": "2026–2027 (TB 3465/TB-ĐHHP)",
+      "valid_from": "2026-08-14",
+      "valid_until": "2027-08-31",
+      "aid": "Mục 1",
+      "art_heading": "Lịch thu học phí dự kiến 05 đợt năm học 2026–2027 (TB 3465/TB-ĐHHP)",
+      "clause_ids": [
+        "1"
+      ],
+      "text": "Lịch thu học phí dự kiến 05 đợt năm học 2026–2027 (TB 3465/TB-ĐHHP)\nSố tiền học phí phải nộp được cập nhật, hiển thị trên Cổng thông tin sinh viên e-HPUni (https://sv.dhhp.edu.vn).",
+      "seq": 2,
+      "folded_text": "3465 tb dhhp 2026 2027 tb 3465 tb dhhp thong bao so 3465 tb dhhp ngay 14 08 2026 ve thoi gian thu hoc phi he chinh quy nam hoc 2026 2027 va he so hoc phi lop duoi 5 sinh vien lich thu hoc phi du kien 05 dot nam hoc 2026 2027 tb 3465 tb dhhp lich thu hoc phi du kien 05 dot nam hoc 2026 2027 tb 3465 tb dhhp so tien hoc phi phai nop duoc cap nhat hien thi tren cong thong tin sinh vien e hpuni https sv dhhp edu vn"
+    },
+    {
+      "cid": "0f936868a8a25ce5351f1851111a4c06",
+      "rid": "3465/TB-ĐHHP",
+      "reg_title": "Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên",
+      "version": "2026–2027 (TB 3465/TB-ĐHHP)",
+      "valid_from": "2026-08-14",
+      "valid_until": "2027-08-31",
+      "aid": "Mục 2",
+      "art_heading": "Học phí học lại, học cải thiện điểm, học kỳ phụ đối với lớp học phần dưới 5 sinh viên (TB 3465/TB-ĐHHP)",
+      "clause_ids": [
+        "1"
+      ],
+      "text": "Học phí học lại, học cải thiện điểm, học kỳ phụ đối với lớp học phần dưới 5 sinh viên (TB 3465/TB-ĐHHP)\nTheo Mục 2 Thông báo số 3465/TB-ĐHHP ngày 14/08/2026, mức học phí học lại, học cải thiện điểm, học kỳ phụ đối với lớp học phần có dưới 05 sinh viên được tính theo hệ số sĩ số lớp như sau: Lớp 01 sinh viên: Học phí = Số tín chỉ × 3 × Mức học phí/tín chỉ của khối ngành đào tạo; Lớp 02 sinh viên: Học phí = Số tín chỉ × 2 × Mức học phí/tín chỉ của khối ngành đào tạo; Lớp 03 sinh viên: Học phí = Số tín chỉ × 1,5 × Mức học phí/tín chỉ của khối ngành đào tạo; Lớp 04 sinh viên: Học phí = Số tín chỉ × 1,2 × Mức học phí/tín chỉ của khối ngành đào tạo (mức học phí/tín chỉ áp dụng theo Phụ lục Quyết định 3457/QĐ-ĐHHP: Khối I 654.000 đồng/tín chỉ, Khối III 600.000 đồng/tín chỉ, Khối V CNTT 697.000",
+      "seq": 3,
+      "folded_text": "3465 tb dhhp 2026 2027 tb 3465 tb dhhp thong bao so 3465 tb dhhp ngay 14 08 2026 ve thoi gian thu hoc phi he chinh quy nam hoc 2026 2027 va he so hoc phi lop duoi 5 sinh vien hoc phi hoc lai hoc cai thien diem hoc ky phu doi voi lop hoc phan duoi 5 sinh vien tb 3465 tb dhhp hoc phi hoc lai hoc cai thien diem hoc ky phu doi voi lop hoc phan duoi 5 sinh vien tb 3465 tb dhhp theo muc 2 thong bao so 3465 tb dhhp ngay 14 08 2026 muc hoc phi hoc lai hoc cai thien diem hoc ky phu doi voi lop hoc phan co duoi 05 sinh vien duoc tinh theo he so si so lop nhu sau lop 01 sinh vien hoc phi so tin chi 3 muc hoc phi tin chi cua khoi nganh dao tao lop 02 sinh vien hoc phi so tin chi 2 muc hoc phi tin chi cua khoi nganh dao tao lop 03 sinh vien hoc phi so tin chi 1 5 muc hoc phi tin chi cua khoi nganh dao tao lop 04 sinh vien hoc phi so tin chi 1 2 muc hoc phi tin chi cua khoi nganh dao tao muc hoc phi tin chi ap dung theo phu luc quyet dinh 3457 qd dhhp khoi i 654 000 dong tin chi khoi iii 600 000 dong tin chi khoi v cntt 697 000"
+    },
+    {
+      "cid": "e215752a468f533b41bf58d00ac32063",
+      "rid": "3465/TB-ĐHHP",
+      "reg_title": "Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên",
+      "version": "2026–2027 (TB 3465/TB-ĐHHP)",
+      "valid_from": "2026-08-14",
+      "valid_until": "2027-08-31",
+      "aid": "Mục 2",
+      "art_heading": "Học phí học lại, học cải thiện điểm, học kỳ phụ đối với lớp học phần dưới 5 sinh viên (TB 3465/TB-ĐHHP)",
+      "clause_ids": [
+        "1"
+      ],
+      "text": "Học phí học lại, học cải thiện điểm, học kỳ phụ đối với lớp học phần dưới 5 sinh viên (TB 3465/TB-ĐHHP)\nđồng/tín chỉ, Khối V Kỹ thuật/Kiến trúc 653.000 đồng/tín chỉ, Khối VII 639.000 đồng/tín chỉ).",
+      "seq": 4,
+      "folded_text": "3465 tb dhhp 2026 2027 tb 3465 tb dhhp thong bao so 3465 tb dhhp ngay 14 08 2026 ve thoi gian thu hoc phi he chinh quy nam hoc 2026 2027 va he so hoc phi lop duoi 5 sinh vien hoc phi hoc lai hoc cai thien diem hoc ky phu doi voi lop hoc phan duoi 5 sinh vien tb 3465 tb dhhp hoc phi hoc lai hoc cai thien diem hoc ky phu doi voi lop hoc phan duoi 5 sinh vien tb 3465 tb dhhp dong tin chi khoi v ky thuat kien truc 653 000 dong tin chi khoi vii 639 000 dong tin chi"
+    },
+    {
+      "cid": "1b09a03ad10002aff5b709fa229df28a",
+      "rid": "3465/TB-ĐHHP",
+      "reg_title": "Thông báo số 3465/TB-ĐHHP ngày 14/08/2026 về Thời gian thu học phí hệ chính quy năm học 2026–2027 và hệ số học phí lớp dưới 5 sinh viên",
+      "version": "2026–2027 (TB 3465/TB-ĐHHP)",
+      "valid_from": "2026-08-14",
+      "valid_until": "2027-08-31",
+      "aid": "Mục 3",
+      "art_heading": "Xử lý sau thời hạn thu học phí và đầu mối liên hệ Phòng Kế hoạch – Tài chính (TB 3465/TB-ĐHHP)",
+      "clause_ids": [
+        "1"
+      ],
+      "text": "Xử lý sau thời hạn thu học phí và đầu mối liên hệ Phòng Kế hoạch – Tài chính (TB 3465/TB-ĐHHP)\nTheo Mục 3 Thông báo số 3465/TB-ĐHHP: Sau khi kết thúc từng đợt thu, Phòng Kế hoạch – Tài chính đối soát và chuyển danh sách sinh viên chưa hoàn thành nghĩa vụ học phí đến Phòng KT&ĐBCL, Phòng QLĐT, Phòng CT-CTSV, các Khoa và Cố vấn học tập để đôn đốc, xử lý. Sinh viên chưa hoàn thành nghĩa vụ học phí sau thời gian thu sẽ không có tên trong danh sách thi kết thúc học phần. Mọi vướng mắc về công nợ và thanh toán học phí phản ánh kịp thời về Phòng Kế hoạch – Tài chính (Điện thoại: 0225.3591136).",
+      "seq": 5,
+      "folded_text": "3465 tb dhhp 2026 2027 tb 3465 tb dhhp thong bao so 3465 tb dhhp ngay 14 08 2026 ve thoi gian thu hoc phi he chinh quy nam hoc 2026 2027 va he so hoc phi lop duoi 5 sinh vien xu ly sau thoi han thu hoc phi va dau moi lien he phong ke hoach tai chinh tb 3465 tb dhhp xu ly sau thoi han thu hoc phi va dau moi lien he phong ke hoach tai chinh tb 3465 tb dhhp theo muc 3 thong bao so 3465 tb dhhp sau khi ket thuc tung dot thu phong ke hoach tai chinh doi soat va chuyen danh sach sinh vien chua hoan thanh nghia vu hoc phi den phong kt dbcl phong qldt phong ct ctsv cac khoa va co van hoc tap de don doc xu ly sinh vien chua hoan thanh nghia vu hoc phi sau thoi gian thu se khong co ten trong danh sach thi ket thuc hoc phan moi vuong mac ve cong no va thanh toan hoc phi phan anh kip thoi ve phong ke hoach tai chinh dien thoai 0225 3591136"
+    },
+    {
+      "cid": "96f00d24d8164da457a7540fd8556c80",
+      "rid": "6008/TB-ĐHHP",
+      "reg_title": "Thông báo số 6008/TB-ĐHHP ngày 21/12/2026 về việc tổ chức học lại, học cải thiện điểm cho sinh viên ĐHCQ từ khóa 24 trở về trước, Học kỳ II năm học 2026–2027 (kèm Mẫu 01 & Mẫu 02)",
+      "version": "2026–2027 (TB 6008/TB-ĐHHP)",
+      "valid_from": "2026-12-21",
+      "valid_until": "2027-07-31",
+      "aid": "Mục 1",
+      "art_heading": "Đối tượng đăng ký học lại, học cải thiện điểm Học kỳ II năm học 2026–2027 (TB 6008/TB-ĐHHP)",
+      "clause_ids": [
+        "1"
+      ],
+      "text": "Đối tượng đăng ký học lại, học cải thiện điểm Học kỳ II năm học 2026–2027 (TB 6008/TB-ĐHHP)\nTheo Thông báo số 6008/TB-ĐHHP ngày 21/12/2026 (căn cứ Kế hoạch đào tạo hệ chính quy năm học 2026–2027 ban hành ngày 02/06/2026): Đối tượng đăng ký học lại, học cải thiện điểm Học kỳ II năm học 2026–2027 gồm: (1) Sinh viên đại học chính quy khóa 24 (K24); và (2) Sinh viên đại học chính quy từ khóa 23 trở về trước còn trong thời gian đào tạo tại Trường.",
+      "seq": 1,
+      "folded_text": "6008 tb dhhp 2026 2027 tb 6008 tb dhhp thong bao so 6008 tb dhhp ngay 21 12 2026 ve viec to chuc hoc lai hoc cai thien diem cho sinh vien dhcq tu khoa 24 tro ve truoc hoc ky ii nam hoc 2026 2027 kem mau 01 mau 02 doi tuong dang ky hoc lai hoc cai thien diem hoc ky ii nam hoc 2026 2027 tb 6008 tb dhhp doi tuong dang ky hoc lai hoc cai thien diem hoc ky ii nam hoc 2026 2027 tb 6008 tb dhhp theo thong bao so 6008 tb dhhp ngay 21 12 2026 can cu ke hoach dao tao he chinh quy nam hoc 2026 2027 ban hanh ngay 02 06 2026 doi tuong dang ky hoc lai hoc cai thien diem hoc ky ii nam hoc 2026 2027 gom 1 sinh vien dai hoc chinh quy khoa 24 k 24 va 2 sinh vien dai hoc chinh quy tu khoa 23 tro ve truoc con trong thoi gian dao tao tai truong"
+    },
+    {
+      "cid": "767f6459abe7a6c33418c09e3ad9f90d",
+      "rid": "6008/TB-ĐHHP",
+      "reg_title": "Thông báo số 6008/TB-ĐHHP ngày 21/12/2026 về việc tổ chức học lại, học cải thiện điểm cho sinh viên ĐHCQ từ khóa 24 trở về trước, Học kỳ II năm học 2026–2027 (kèm Mẫu 01 & Mẫu 02)",
+      "version": "2026–2027 (TB 6008/TB-ĐHHP)",
+      "valid_from": "2026-12-21",
+      "valid_until": "2027-07-31",
+      "aid": "Mục 2",
+      "art_heading": "Kế hoạch 07 bước tổ chức đăng ký, lịch học, lịch thi và biểu mẫu Mẫu 01, Mẫu 02 (TB 6008/TB-ĐHHP)",
+      "clause_ids": [
+        "1"
+      ],
+      "text": "Kế hoạch 07 bước tổ chức đăng ký, lịch học, lịch thi và biểu mẫu Mẫu 01, Mẫu 02 (TB 6008/TB-ĐHHP)\nLộ trình tổ chức học lại, học cải thiện điểm Học kỳ II (học kỳ 2) năm học 2026–2027 cho sinh viên đại học chính quy từ khóa 24 (K24) trở về trước (TB 6008/TB-ĐHHP): Bước 1 (Trước ngày 10/01/2027): Khoa chuyên môn tổng hợp số lượng sinh viên có nhu cầu học lại, học cải thiện điểm theo Mẫu 01 (Danh sách SV gồm Họ và tên, Mã sinh viên, Lớp, SĐT, Tên học phần, Mã học phần, Số TC) và lập Thời khóa biểu dự kiến theo Mẫu 02; Bước 2 (Trước ngày 17/01/2027): Phòng Quản lý đào tạo tạo lớp học phần và lập Thời khóa biểu; Bước 3 (Từ 18/01/2027 đến 31/01/2027): Sinh viên thuộc đối tượng đăng ký trực tiếp trên Cổng thông tin sinh viên eHPUni (https://sv.dhhp.edu.vn).",
+      "seq": 2,
+      "folded_text": "6008 tb dhhp 2026 2027 tb 6008 tb dhhp thong bao so 6008 tb dhhp ngay 21 12 2026 ve viec to chuc hoc lai hoc cai thien diem cho sinh vien dhcq tu khoa 24 tro ve truoc hoc ky ii nam hoc 2026 2027 kem mau 01 mau 02 ke hoach 07 buoc to chuc dang ky lich hoc lich thi va bieu mau mau 01 mau 02 tb 6008 tb dhhp ke hoach 07 buoc to chuc dang ky lich hoc lich thi va bieu mau mau 01 mau 02 tb 6008 tb dhhp lo trinh to chuc hoc lai hoc cai thien diem hoc ky ii hoc ky 2 nam hoc 2026 2027 cho sinh vien dai hoc chinh quy tu khoa 24 k 24 tro ve truoc tb 6008 tb dhhp buoc 1 truoc ngay 10 01 2027 khoa chuyen mon tong hop so luong sinh vien co nhu cau hoc lai hoc cai thien diem theo mau 01 danh sach sv gom ho va ten ma sinh vien lop sdt ten hoc phan ma hoc phan so tc va lap thoi khoa bieu du kien theo mau 02 buoc 2 truoc ngay 17 01 2027 phong quan ly dao tao tao lop hoc phan va lap thoi khoa bieu buoc 3 tu 18 01 2027 den 31 01 2027 sinh vien thuoc doi tuong dang ky truc tiep tren cong thong tin sinh vien ehpuni https sv dhhp edu vn"
+    },
+    {
+      "cid": "963485ecb644f5c6e1bc01b5e9db0e7e",
+      "rid": "6008/TB-ĐHHP",
+      "reg_title": "Thông báo số 6008/TB-ĐHHP ngày 21/12/2026 về việc tổ chức học lại, học cải thiện điểm cho sinh viên ĐHCQ từ khóa 24 trở về trước, Học kỳ II năm học 2026–2027 (kèm Mẫu 01 & Mẫu 02)",
+      "version": "2026–2027 (TB 6008/TB-ĐHHP)",
+      "valid_from": "2026-12-21",
+      "valid_until": "2027-07-31",
+      "aid": "Mục 2",
+      "art_heading": "Kế hoạch 07 bước tổ chức đăng ký, lịch học, lịch thi và biểu mẫu Mẫu 01, Mẫu 02 (TB 6008/TB-ĐHHP)",
+      "clause_ids": [
+        "2"
+      ],
+      "text": "Kế hoạch 07 bước tổ chức đăng ký, lịch học, lịch thi và biểu mẫu Mẫu 01, Mẫu 02 (TB 6008/TB-ĐHHP)\nLịch ban hành thời khóa biểu, học tập và thi kết thúc học phần đợt học lại/cải thiện HK II năm học 2026–2027 (TB 6008/TB-ĐHHP & Mẫu 02): Bước 4 (Trước ngày 26/02/2027): Phòng QLĐT ban hành thời khóa biểu chính thức; Bước 5 (Từ 01/03/2027 đến 13/06/2027): Phòng QLĐT tổ chức và theo dõi học tập (theo Mẫu 02, thời gian học bố trí các ngày trong tuần, kể cả Thứ 7 và Chủ nhật); Bước 6 (Từ 14/06/2027 đến 04/07/2027): Phòng KT&ĐBCL tổ chức thi; Bước 7: Trung tâm CITADT đảm bảo hệ thống vận hành thông suốt. Mọi vướng mắc liên hệ Phòng Quản lý đào tạo — chuyên viên phụ trách Vũ Thị Lan Phương (ĐT: 0978.419.099).",
+      "seq": 3,
+      "folded_text": "6008 tb dhhp 2026 2027 tb 6008 tb dhhp thong bao so 6008 tb dhhp ngay 21 12 2026 ve viec to chuc hoc lai hoc cai thien diem cho sinh vien dhcq tu khoa 24 tro ve truoc hoc ky ii nam hoc 2026 2027 kem mau 01 mau 02 ke hoach 07 buoc to chuc dang ky lich hoc lich thi va bieu mau mau 01 mau 02 tb 6008 tb dhhp ke hoach 07 buoc to chuc dang ky lich hoc lich thi va bieu mau mau 01 mau 02 tb 6008 tb dhhp lich ban hanh thoi khoa bieu hoc tap va thi ket thuc hoc phan dot hoc lai cai thien hk ii nam hoc 2026 2027 tb 6008 tb dhhp mau 02 buoc 4 truoc ngay 26 02 2027 phong qldt ban hanh thoi khoa bieu chinh thuc buoc 5 tu 01 03 2027 den 13 06 2027 phong qldt to chuc va theo doi hoc tap theo mau 02 thoi gian hoc bo tri cac ngay trong tuan ke ca thu 7 va chu nhat buoc 6 tu 14 06 2027 den 04 07 2027 phong kt dbcl to chuc thi buoc 7 trung tam citadt dam bao he thong van hanh thong suot moi vuong mac lien he phong quan ly dao tao chuyen vien phu trach vu thi lan phuong dt 0978 419 099"
     }
   ]
 }
